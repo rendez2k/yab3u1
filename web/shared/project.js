@@ -69,9 +69,17 @@ const xmlText=value=>String(value).replace(/&(#x[0-9a-f]+|#\d+|amp|lt|gt|quot|ap
   return Number.isInteger(n)&&n>0&&n<=0x10ffff?String.fromCodePoint(n):match;
 });
 
+// Decoded once per member and kept for as long as its bytes are. A large project is one
+// model file of several hundred megabytes holding over a hundred parts, and every part
+// asks for its text: decoding it afresh each time took minutes.
+const textCache = new WeakMap();
 const text = (entries, name) => {
   const data = entries.get(name);
-  return data ? decoder.decode(data) : null;
+  if (!data) return null;
+  if (typeof data !== 'object') return decoder.decode(data);
+  let blob = textCache.get(data);
+  if (blob === undefined) { blob = decoder.decode(data); textCache.set(data, blob); }
+  return blob;
 };
 
 const attr = (tag, name) => {
@@ -80,6 +88,26 @@ const attr = (tag, name) => {
 };
 
 const OBJECT_RE = /<object\b([^>]*)>([\s\S]*?)<\/object>/g;
+// Where each object sits in a member, found in one pass. Looking a part up by scanning
+// from the top of the file each time is quadratic in the number of parts.
+const objectIndexCache = new WeakMap();
+function objectIndex(entries, member) {
+  const data = entries.get(member), blob = text(entries, member);
+  if (blob === null) return null;
+  const cached = typeof data === 'object' ? objectIndexCache.get(data) : null;
+  if (cached) return cached;
+  const index = new Map(), re = new RegExp(OBJECT_RE.source, 'g');
+  let match;
+  while ((match = re.exec(blob)) !== null) {
+    const id = attr(match[1], "id");
+    // The first object with an id wins, as a scan from the top would find it.
+    if (id !== null && !index.has(String(id))) index.set(String(id), [match[0], match[1], match[2]]);
+  }
+  if (typeof data === 'object') objectIndexCache.set(data, index);
+  return index;
+}
+/** The one object with this id as a regex-style match ([whole, attributes, body]), in a list. */
+const objectMatches = (entries, member, id) => { const found = objectIndex(entries, member)?.get(String(id)); return found ? [found] : []; };
 const COMPONENT_RE = /<component\b([^>]*?)\/>/g;
 const TRIANGLE_RE = /<triangle\b([^>]*?)\/>/g;
 const VERTEX_RE = /<vertex x="([-0-9.eE+]+)" y="([-0-9.eE+]+)" z="([-0-9.eE+]+)"/g;
@@ -870,10 +898,7 @@ function meshBox(entries, member, id, cache) {
   const blob = text(entries, member);
   let box = null;
   if (blob !== null) {
-    OBJECT_RE.lastIndex = 0;
-    let match;
-    while ((match = OBJECT_RE.exec(blob)) !== null) {
-      if (String(attr(match[1], "id")) !== String(id)) continue;
+    for (const match of objectMatches(entries, member, id)) {
       const mesh = /<mesh\b[\s\S]*?<\/mesh>/.exec(match[2]);
       if (!mesh) break;
       box = emptyBox();
@@ -1007,11 +1032,8 @@ function scanMemberNow(entries, member, wanted) {
     throw new ProjectError(`${member} is referenced but not in the archive`);
   }
   const out = new Map();
-  OBJECT_RE.lastIndex = 0;
-  let match;
-  while ((match = OBJECT_RE.exec(blob)) !== null) {
-    const id = attr(match[1], "id");
-    if (id === null || !wanted.has(String(id))) continue;
+  for (const [id, match] of objectIndex(entries, member)) {
+    if (!wanted.has(id)) continue;
     const entry = { id: String(id), triangles: 0, states: new Map(), unpainted: 0,
                     split: 0, splitStates: new Map(), unknown: 0, components: [] };
     COMPONENT_RE.lastIndex = 0;
@@ -1412,10 +1434,7 @@ export function supportPaintPresent(project, plateId, objectIds) {
 function countMesh(entries, member, id) {
   const blob = text(entries, member);
   if (blob === null) return 0;
-  OBJECT_RE.lastIndex = 0;
-  let match;
-  while ((match = OBJECT_RE.exec(blob)) !== null) {
-    if (String(attr(match[1], "id")) !== String(id)) continue;
+  for (const match of objectMatches(entries, member, id)) {
     const found = match[2].match(/<triangle\b/g);
     return found ? found.length : 0;
   }
@@ -1567,10 +1586,7 @@ function meshSoup(entries, part, base, stride, cursor, stats, emit = null) {
   if (blob === null) throw new ProjectError(`${part.member} is not in the archive`);
   const out = { positions: [], states: [], truncated: false,
                 subdivided: stats.subdivided, unknown: stats.unknown };
-  OBJECT_RE.lastIndex = 0;
-  let match;
-  while ((match = OBJECT_RE.exec(blob)) !== null) {
-    if (String(attr(match[1], "id")) !== part.id) continue;
+  for (const match of objectMatches(entries, part.member, part.id)) {
     const points = [];
     VERTEX_RE.lastIndex = 0;
     let vertex;
