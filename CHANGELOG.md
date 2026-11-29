@@ -1,3 +1,11 @@
+## 2.7.14 — Very large models open
+
+A 70 MB project with 152 parts and five million triangles sat on "Reading your model…" for minutes and never seemed to open.
+
+- **Fixed: large models with many parts took minutes to read.** The project keeps all its parts in one file, 420 MB once unpacked, and that whole file was being decoded and searched from the top again for every part. It is now decoded once, and each part is found from an index built in a single pass.
+- On that model the two slowest steps drop from about 200 seconds to about 5. Smaller models with many parts are quicker too.
+- No output changes: the same projects produce the same files.
+
 ## 2.7.13 — Remove stray specks of colour
 
 - **New export option under Print options · advanced: Remove stray specks of colour.** Painted models often carry tiny patches of a colour left behind by a fill, narrower than the nozzle can draw. Each one still costs a filament change on every layer it touches. This repaints a patch narrower than 0.5 mm (adjustable) to match the single colour around it.
