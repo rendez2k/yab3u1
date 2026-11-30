@@ -50,7 +50,7 @@ import { speckProblem } from './shared/paintSpecks.js';
 import { INTERWEAVE_TARGETS, INTERWEAVE_MIN_UP, interweaveProblem } from './shared/topInterweave.js';
 import { setHueFidelity, hueFidelity } from './shared/mix.js';
 
-const VERSION = "2.7.15";
+const VERSION = "2.7.16";
 
 const $ = (id) => document.getElementById(id);
 const esc = (value) => String(value).replace(/[&<>"]/g, (c) => ({
@@ -996,7 +996,15 @@ function renderReels() {
       clearReview();
       refresh();
     };
-    $(`reel${index}`).addEventListener('input',event=>changeColour(event.target.value));
+    // While the picker is being dragged only its own labels follow; the model is recoloured once
+    // the pointer rests or the picker closes. Recolouring on every movement froze large models.
+    let settle=null;
+    $(`reel${index}`).addEventListener('input',event=>{
+      const colour=norm(event.target.value);if(!colour)return;
+      hex.value=colour;$(`reelname${index}`).textContent=colourName(colour);
+      clearTimeout(settle);settle=setTimeout(()=>changeColour(colour),400);
+    });
+    $(`reel${index}`).addEventListener('change',event=>{clearTimeout(settle);changeColour(event.target.value);});
     hex.addEventListener('change',()=>{if(!/^#?[0-9a-f]{6}$/i.test(hex.value)){hex.setCustomValidity('Enter a six-digit colour, for example #3F8E43.');hex.reportValidity();return;}changeColour(hex.value);});
   });
   $("reels").querySelectorAll("select[data-type]").forEach((select) => {
@@ -1229,7 +1237,7 @@ function renderOutcome(payload=resultPlan()) {
   const changed=rows.filter(r=>r.kind!=='preserved');
   host.innerHTML=`<h3>Original → ${state.reelView==='recommended'?'suggested':'applied'} colours</h3><strong>${colours} source colours · ${outcome.blendCount ? `${outcome.blendCount} blend recipe${outcome.blendCount===1?'':'s'}` : 'No blends'}</strong>
     <p class="hint">${esc(tally)}</p>
-    <ul>${changed.map(row=>`<li>${colourChange(row)}</li>`).join('')}</ul>
+    <ul>${changed.map(row=>`<li>${colourChange(row)}${state.strategy==='blend'&&state.reelView!=='recommended'?`<button type="button" class="explore-blends" data-explore-source="${esc(String(row.source))}">Explore other blends for this colour</button>`:''}</li>`).join('')}</ul>
     ${activeApproximation() && state.strategy==='blend' ? '<p><strong>Approximate blends selected. Review the changed shades before exporting.</strong></p>' : ''}
     ${counts.unresolved ? '<p class="outcomewarning">Export blocked. Unresolved regions are highlighted pink in Loaded and Suggested views; pink is not an output filament.</p>' : counts.substituted ? '<p class="hint">Solid-colour replacement is selected. The listed source colours will change.</p>' : counts.blended ? '<p class="hint">Recorded print samples are labelled; other blends are estimates. Printed results and slicer previews may differ.</p>' : ''}`;
 }
@@ -1993,6 +2001,8 @@ blendEditor=mountBlendEditor($('blendeditor'),{read:()=>{
     manual:manualRecipes(),current:Object.fromEntries((payload.outcome?.rows||[]).filter(r=>r.recipe).map(r=>[r.source,r.recipe])),canUndo:blendCanUndo(),busy:state.loading||state.exporting,
     blocked:state.loading||state.exporting?'Wait for the current operation to finish.':state.strategy!=='blend'?'Choose Predicted blends in Advanced to edit recipes.':modelPalettePending()||state.reelView==='recommended'?'Apply your filament palette first, then edit its blends.':''};
 },apply:editBlend,undo:undoBlend});
+// Each row of the colour plan leads straight to Quick blend for that colour.
+$('colouroutcome').addEventListener('click',event=>{const button=event.target.closest('[data-explore-source]');if(button)quickBlend?.choose(button.dataset.exploreSource);});
 // Quick blend: the closest blends of the loaded reels for one model colour, applied with a press.
 quickBlend=mountQuickBlend($('quickblend'),{read:()=>{
   if(!state.project||!state.assessed)return null;

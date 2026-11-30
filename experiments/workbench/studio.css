@@ -587,3 +587,5 @@ button.test-label[data-fresh]::after{content:"";position:absolute;top:-3px;right
 .quick-blend-ramp button:focus-visible{outline:3px solid var(--fg);outline-offset:1px}
 .quick-blend-clear{margin-top:14px;font:inherit;font-size:12px}
 @media(max-width:760px){.quick-blend-ramp button{height:40px}}
+.explore-blends{display:block;margin:8px 0 2px;font:inherit;font-size:12px;padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--fg);cursor:pointer}
+.explore-blends:hover{border-color:var(--accent)}

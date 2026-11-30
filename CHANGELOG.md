@@ -1,3 +1,8 @@
+## 2.7.16 — A colour picker that keeps up, and a shortcut to Quick blend
+
+- **Fixed: the reel colour picker was slow and froze the screen on large models.** Every movement of the picker recoloured the whole model. Now only the picker's own labels follow while you drag; the model is recoloured once you pause or close the picker.
+- **Each row of the colour plan has an "Explore other blends for this colour" button.** It opens Quick blend on that colour, so the tool is found where the question arises instead of further down the page.
+
 ## 2.7.15 — Quick blend, and tags for what the original file asks for
 
 - **Quick blend (Full Spectrum, step 2).** Pick one of the model's colours and see what your loaded reels can make in its place. Each row is one pair of reels across its whole range, from mostly the first to mostly the second, with the closest step marked. Press a swatch to use it; the preview updates, and one more press removes it. For example, a medium brown reel with a touch of black gives a dark brown without loading a second brown.
