@@ -105,6 +105,7 @@ export function composeView(doc,kind) {
     const others=make('button',{type:'button','data-other-palettes':'','aria-expanded':'false'},'Compare other reel sets');
     $('palettechoices').after(others);
     body.prepend($('filamentbundles'),$('recommendation'),$('colouroutcome'));
+    $('colouroutcome').after($('quickblend'));
     $('filamentbundles').before(make('h2',{class:'colour-section'},'Reels to load'));
     $('recommendheading').textContent='Suggested set';
     tune.append($('blendstrengthfield'),$('slotoptions'),$('blendeditor'),$('colourpriorities'),$('supportinterface'),$('modelchoices'),$('spoolimport'),$('blendcalibration'),$('savedsettings'),$('advanced'));

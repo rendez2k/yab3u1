@@ -1,3 +1,9 @@
+## 2.7.15 — Quick blend, and tags for what the original file asks for
+
+- **Quick blend (Full Spectrum, step 2).** Pick one of the model's colours and see what your loaded reels can make in its place. Each row is one pair of reels across its whole range, from mostly the first to mostly the second, with the closest step marked. Press a swatch to use it; the preview updates, and one more press removes it. For example, a medium brown reel with a touch of black gives a dark brown without loading a second brown.
+- **Tags in step 1 for what the original file asks for.** Under the model colours there is now a row of short tags: whether supports are on, off or painted on the model, the layer height, raft or brim, infill, walls, ironing, pauses, cut-out parts and the printer the file was saved for. Things a print relies on are highlighted. Press a tag to read what it means.
+- Quick blend colours are estimates from the colour model, not measurements of your reels.
+
 ## 2.7.14 — Very large models open
 
 A 70 MB project with 152 parts and five million triangles sat on "Reading your model…" for minutes and never seemed to open.

@@ -20,6 +20,7 @@ import { describeColourMapping, mappingFromPlan, planBlends, setBlendStrength, b
 import { Preview, mountPlateControls } from "./shared/preview.js";
 import { LABELS, RECOLOUR_TARGETS, colourLimit } from "./shared/targets.js";
 import {mountBlendEditor} from './shared/blendEditor.js';
+import {mountQuickBlend} from './shared/quickBlend.js';
 import {applyManualRecipes,recipeData,recipeLabel} from './shared/blendRecipes.js';
 import { thumbnailSizes } from "./shared/thumbnail.js";
 import { RecolourWorker, loadModelWithRecovery } from "./shared/workerClient.js";
@@ -49,7 +50,7 @@ import { speckProblem } from './shared/paintSpecks.js';
 import { INTERWEAVE_TARGETS, INTERWEAVE_MIN_UP, interweaveProblem } from './shared/topInterweave.js';
 import { setHueFidelity, hueFidelity } from './shared/mix.js';
 
-const VERSION = "2.7.14";
+const VERSION = "2.7.15";
 
 const $ = (id) => document.getElementById(id);
 const esc = (value) => String(value).replace(/[&<>"]/g, (c) => ({
@@ -78,7 +79,7 @@ window.__recolour = state;                    // the QA harness and the console
 
 let printerPanel=null, calibrationPanel=null, printOptimiser=null, bundlePanel=null, bambuPicker=null;
 let focusBrush=null,focusGeometry=null;
-let blendEditor=null;
+let blendEditor=null,quickBlend=null;
 function layerChoice() {
   const mode=$('spectrumlayermode').value;
   return ['snapmaker','bambu'].includes(state.target) ? (mode.startsWith('height:') ? {mode:'custom',value:mode.slice(7)} : {mode,value:$('spectrumlayerheight').value}) : null;
@@ -725,7 +726,7 @@ function restartWorker(fresh = false) {
 /** Rebuild the light structures the page renders from, out of worker metadata. */
 function applyMeta(meta, assessed) {
   state.project = {
-    kind: meta.kind, sourceSettings:meta.sourceSettings, filamentProfiles:meta.filamentProfiles || [],colourPlan:meta.colourPlan,
+    kind: meta.kind, sourceSettings:meta.sourceSettings, sourcePrinter:meta.sourcePrinter||'', negativeVolumes:Boolean(meta.negativeVolumes), customLayerActions:Boolean(meta.customLayerActions), objectSettings:meta.objectSettings||[], filamentProfiles:meta.filamentProfiles || [],colourPlan:meta.colourPlan,
     title: meta.title,
     colors: meta.colors,
     types: meta.types,
@@ -1236,7 +1237,7 @@ function renderOutcome(payload=resultPlan()) {
 function renderMix(assessed) {
   const payload = resultPlan();
   renderOutcome(payload);
-  blendEditor?.render();
+  blendEditor?.render();try{quickBlend?.render();}catch{}
   const slots = activeReels().map((reel) => norm(reel.color));
   const rows = comparison(assessed.sourceColors, payload.mapping, [...slots,...payload.kept.map(r=>r.color)]);
   const blendMode = state.strategy === "blend";
@@ -1992,6 +1993,12 @@ blendEditor=mountBlendEditor($('blendeditor'),{read:()=>{
     manual:manualRecipes(),current:Object.fromEntries((payload.outcome?.rows||[]).filter(r=>r.recipe).map(r=>[r.source,r.recipe])),canUndo:blendCanUndo(),busy:state.loading||state.exporting,
     blocked:state.loading||state.exporting?'Wait for the current operation to finish.':state.strategy!=='blend'?'Choose Predicted blends in Advanced to edit recipes.':modelPalettePending()||state.reelView==='recommended'?'Apply your filament palette first, then edit its blends.':''};
 },apply:editBlend,undo:undoBlend});
+// Quick blend: the closest blends of the loaded reels for one model colour, applied with a press.
+quickBlend=mountQuickBlend($('quickblend'),{read:()=>{
+  if(!state.project||!state.assessed)return null;
+  return {sources:state.assessed.sourceColors||{},reels:withTd(activeReels()),manual:manualRecipes(),
+    blocked:state.loading||state.exporting?'Wait for the current operation to finish.':state.strategy!=='blend'?'Quick blend works with blended colours. Choose "Blend the extra colours" first.':modelPalettePending()||state.reelView==='recommended'?'Apply your reels first, then make a blend.':''};
+},apply:editBlend});
 export const workbenchFocus={stop:()=>focusBrush?.stop(),key:event=>focusBrush?.key(event)};
 export {state, load, refresh, renderObjects, renderQuantityFields, layoutChanged, textureImporter};
 const workbenchSettingKeys=['capacity','capacityChosen','priority','paletteSource','importantColours','focusMarks','compareBundles','bambuSetup','bambuRequired','bambuError','target','u1Nozzle','supportInterface','interfacePosition','reels','strategy','overrides','manualBlends','workflow','modelType','keepExact','useOwned','modelApplied','modeReels','locked','appliedSlotOrder','loadedTuning','reelView'];
