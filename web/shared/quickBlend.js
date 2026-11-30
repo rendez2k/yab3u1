@@ -85,5 +85,11 @@ export function mountQuickBlend(host, api) {
       button.onclick = () => { chosen = chosen === button.dataset.quickSource ? '' : button.dataset.quickSource; signature = ''; draw(); if (chosen) $(`[data-quick-source="${CSS.escape(chosen)}"]`)?.focus(); };
     });
   }
-  return { render: draw };
+  /** Open the explorer on one model colour and bring it into view. */
+  function choose(id) {
+    chosen = String(id); signature = ''; draw();
+    host.scrollIntoView?.({ block: 'start', behavior: 'smooth' });
+    $(`[data-quick-source="${CSS.escape(chosen)}"]`)?.focus({ preventScroll: true });
+  }
+  return { render: draw, choose };
 }
