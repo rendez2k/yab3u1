@@ -1,3 +1,11 @@
+## 2.7.17 — Models that colour a logo with a modifier
+
+A two-colour box was refused with "has a settings modifier with a filament override". Its logo is not painted on: a second volume, a modifier, names another filament for the part of the body it overlaps. That is a common way to make a two-colour logo or inlay.
+
+- **Modifiers that name a filament now open and export.** The filament is counted as one of the model's colours, takes part in merging, blending and slot assignment like any other, and is written back onto the modifier in Snapmaker Orca, Bambu Studio and OrcaSlicer projects.
+- **More modifier settings are kept:** infill and surface patterns, how far infill is tied into the walls, and infill-to-wall overlap, alongside the densities and wall and shell counts already supported.
+- The preview still shows the model without the modifier's colour. Step 1 flags this with a "Colour set by a modifier" tag. Settings that have not been reviewed are refused by name, as before.
+
 ## 2.7.16 — A colour picker that keeps up, and a shortcut to Quick blend
 
 - **Fixed: the reel colour picker was slow and froze the screen on large models.** Every movement of the picker recoloured the whole model. Now only the picker's own labels follow while you drag; the model is recoloured once you pause or close the picker.

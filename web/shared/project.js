@@ -200,19 +200,27 @@ export function readProject(entries, options = {}) {
 
 // Only these reviewed native modifier settings can currently be preserved.
 // Unknown options must not disappear just because their mesh can be copied.
-const MODIFIER_DENSITIES = new Set(['sparse_infill_density', 'skin_infill_density', 'skeleton_infill_density']);
+const MODIFIER_DENSITIES = new Set(['sparse_infill_density', 'skin_infill_density', 'skeleton_infill_density', 'infill_wall_overlap']);
 const MODIFIER_COUNTS = new Set(['wall_loops', 'top_shell_layers', 'bottom_shell_layers']);
+// A named pattern, and how far infill lines are tied back into the walls (a length or a share of line width).
+const MODIFIER_PATTERNS = new Set(['sparse_infill_pattern', 'top_surface_pattern', 'bottom_surface_pattern', 'internal_solid_infill_pattern']);
+const MODIFIER_LENGTHS = new Set(['sparse_infill_anchor', 'sparse_infill_anchor_max']);
 const PART_DESCRIPTORS = new Set(['name', 'extruder', 'matrix', 'source_file',
   'source_object_id', 'source_volume_id', 'source_offset_x', 'source_offset_y', 'source_offset_z']);
 
 function modifierProblem(part) {
-  if (part.extruder !== null && part.extruder !== undefined && Number(part.extruder) !== 0)
-    return 'a filament override';
+  // A modifier may name a filament: the part of the model it overlaps prints in that one.
+  // It is carried through the colour mapping like any other part's filament.
+  if (part.extruder !== null && part.extruder !== undefined && Number(part.extruder) !== 0
+      && !(Number.isInteger(Number(part.extruder)) && Number(part.extruder) > 0))
+    return 'a filament override that is not a filament number';
   for (const [key, value] of Object.entries(part.settings || {})) {
     const number = Number(String(value).replace(/%$/, ''));
     const density = MODIFIER_DENSITIES.has(key) && /^\d+(?:\.\d+)?%?$/.test(String(value)) && number <= 100;
     const count = MODIFIER_COUNTS.has(key) && /^\d+$/.test(String(value)) && number <= 1000;
-    if (!density && !count) return `${key}=${value}`;
+    const pattern = MODIFIER_PATTERNS.has(key) && /^[a-z0-9_-]{1,40}$/i.test(String(value));
+    const length = MODIFIER_LENGTHS.has(key) && /^\d+(?:\.\d+)?%?$/.test(String(value)) && number <= 10000;
+    if (!density && !count && !pattern && !length) return `${key}=${value}`;
   }
   return '';
 }
@@ -220,7 +228,7 @@ function modifierProblem(part) {
 /** Native negative parts and reviewed settings modifiers keep their geometry,
  * transforms and roles. They are excluded from the printable preview. */
 function refuseHiddenRoles(project, allowNegative = false, allowModifiers = false) {
-  let modifiers = 0;
+  let modifiers = 0, filamentModifiers = 0;
   for (const meta of project.meta.values()) {
     for (const part of meta.parts || []) {
       if (isHiddenPart(part.subtype)) {
@@ -228,6 +236,7 @@ function refuseHiddenRoles(project, allowNegative = false, allowModifiers = fals
           const problem = modifierProblem(part);
           if (problem) throw new ProjectError(`${meta.name || 'This model'} has a settings modifier with ${problem}. This override cannot yet be preserved; open this project in its original slicer.`);
           modifiers += 1;
+          if (positive(part.extruder)) filamentModifiers += 1;
           continue;
         }
         if (part.subtype === "negative_part") {
@@ -240,7 +249,7 @@ function refuseHiddenRoles(project, allowNegative = false, allowModifiers = fals
       }
     }
   }
-  if (modifiers) project.warnings.push(`${modifiers} settings modifier${modifiers === 1 ? '' : 's'} retained. These affect slicing and are hidden in the preview. Native Snapmaker, Bambu and Orca exports preserve their infill and shell overrides.`);
+  if (modifiers) project.warnings.push(`${modifiers} settings modifier${modifiers === 1 ? '' : 's'} retained. These affect slicing and are hidden in the preview. Native Snapmaker, Bambu and Orca exports preserve their infill and shell overrides.${filamentModifiers ? ` ${filamentModifiers === 1 ? 'One changes' : `${filamentModifiers} change`} the filament of the part of the model ${filamentModifiers === 1 ? 'it overlaps' : 'they overlap'} (a logo or inlay, for example): that colour is planned and exported, but the preview shows the model without it.` : ''}`);
 }
 
 export function hasNegativeVolumes(project, objectIds = null) {
@@ -1209,8 +1218,16 @@ export function analyse(project, plateId, objectIds) {
           ? meta.parts.find((item) => item.id === String(component.objectid))
           : null;
         if (part && isHiddenPart(part.subtype)) {
-          // A negative or modifier volume is not printed geometry; it must not
-          // add a colour to the assessment.
+          // A negative or modifier volume is not printed geometry and adds no
+          // triangles. A modifier that names a filament does add a colour: the model
+          // prints in it wherever the modifier overlaps, so it has to be planned for.
+          const override = part.subtype === 'modifier_part' ? positive(part.extruder) : null;
+          if (override) {
+            let faces = 0;
+            const overlap = scanMember(project.entries, component.path ? component.path.replace(/^\//, "") : MODEL_FILE, new Set([String(component.objectid)]));
+            for (const entry of overlap.values()) faces += entry.triangles;
+            detail.set(override, (detail.get(override) || 0) + Math.max(1, faces));
+          }
           continue;
         }
         const member = component.path ? component.path.replace(/^\//, "") : MODEL_FILE;
@@ -2021,7 +2038,7 @@ export function conversionUsage(project) {
     }
     for (const meta of project.meta.values()) {
       for (const entry of [meta, ...(meta.parts || [])]) {
-        if (entry.subtype === 'modifier_part' && !modifierProblem(entry)) continue;
+        if (entry.subtype === 'modifier_part' && !modifierProblem(entry)) { if (positive(entry.extruder)) used.add(positive(entry.extruder)); continue; }
         if (isHiddenPart(entry.subtype)) uncertain = true;
         if (positive(entry.extruder)) used.add(positive(entry.extruder));
       }
@@ -2345,7 +2362,8 @@ export function exportProject(project, plateId, objectIds, options) {
       if (part?.subtype === 'modifier_part' && modifierProblem(part))
         throw new ProjectError(`${name}: unsupported modifier override ${modifierProblem(part)}.`);
       parts.push({ id: String(component.objectid), name: (part && part.name) || name,
-                   extruder: part?.subtype === 'modifier_part' ? 0 : !convert && part?.subtype === 'negative_part' ? 1 : resolveExtruder(project, mapping, highest, sourceExtruder,
+                   // A modifier's own filament goes through the mapping too; one without stays unset.
+                   extruder: part?.subtype === 'modifier_part' && !positive(part.extruder) ? 0 : !convert && part?.subtype === 'negative_part' ? 1 : resolveExtruder(project, mapping, highest, sourceExtruder,
                                              `${name} (${member} object `
                                              + `${component.objectid})`),
                    // Prusa's ModelPart is the same printable volume as Orca's
@@ -2494,7 +2512,7 @@ export function exportProject(project, plateId, objectIds, options) {
       + root.parts.map((part) => `<part id="${esc(part.id)}" `
         + `subtype="${esc(part.subtype || "normal_part")}">`
         + `<metadata key="name" value="${esc(part.name)}"/>`
-        + `${part.subtype === 'modifier_part' ? '' : extruderOf(part.extruder)}`
+        + `${part.subtype === 'modifier_part' && !part.extruder ? '' : extruderOf(part.extruder)}`
         + Object.entries(part.modifierSettings || {}).map(([key, value]) => `<metadata key="${key}" value="${esc(value)}"/>`).join('')
         + '</part>').join("")
       + "</object>");

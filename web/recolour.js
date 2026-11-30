@@ -50,7 +50,7 @@ import { speckProblem } from './shared/paintSpecks.js';
 import { INTERWEAVE_TARGETS, INTERWEAVE_MIN_UP, interweaveProblem } from './shared/topInterweave.js';
 import { setHueFidelity, hueFidelity } from './shared/mix.js';
 
-const VERSION = "2.7.16";
+const VERSION = "2.7.17";
 
 const $ = (id) => document.getElementById(id);
 const esc = (value) => String(value).replace(/[&<>"]/g, (c) => ({
@@ -726,7 +726,7 @@ function restartWorker(fresh = false) {
 /** Rebuild the light structures the page renders from, out of worker metadata. */
 function applyMeta(meta, assessed) {
   state.project = {
-    kind: meta.kind, sourceSettings:meta.sourceSettings, sourcePrinter:meta.sourcePrinter||'', negativeVolumes:Boolean(meta.negativeVolumes), customLayerActions:Boolean(meta.customLayerActions), objectSettings:meta.objectSettings||[], filamentProfiles:meta.filamentProfiles || [],colourPlan:meta.colourPlan,
+    kind: meta.kind, sourceSettings:meta.sourceSettings, sourcePrinter:meta.sourcePrinter||'', filamentModifiers:Number(meta.filamentModifiers)||0, negativeVolumes:Boolean(meta.negativeVolumes), customLayerActions:Boolean(meta.customLayerActions), objectSettings:meta.objectSettings||[], filamentProfiles:meta.filamentProfiles || [],colourPlan:meta.colourPlan,
     title: meta.title,
     colors: meta.colors,
     types: meta.types,
