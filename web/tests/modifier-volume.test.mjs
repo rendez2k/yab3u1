@@ -24,12 +24,16 @@ test('native modifier opening is explicit and validates every override', () => {
   assert.equal(p.hasModifierVolumes(model,['10']),false);
   assert.deepEqual(model.meta.get('9').parts[0].settings,settings);
   assert.match(model.warnings.join(' '),/1 settings modifier retained/);
-  for(const override of [{unknown_setting:'2'},{sparse_infill_density:'101%'},{wall_loops:'1.5'},{extruder:'1'},{machine_start_gcode:'G28'}])
+  for(const override of [{unknown_setting:'2'},{sparse_infill_density:'101%'},{wall_loops:'1.5'},{extruder:'x'},{extruder:'1.5'},{machine_start_gcode:'G28'}])
     assert.throws(()=>read(fixture(override)), /cannot yet be preserved/);
+  // A modifier may name a filament (a logo or inlay): it opens, and is announced.
+  const logo=read(fixture({extruder:'1'}));
+  assert.match(logo.warnings.join(' '),/changes the filament of the part of the model it overlaps/);
+  // Attribute order cannot hide a filament override: it is still read as one.
   const reordered=fixture({extruder:'1'});
   reordered.set(p.SRC_BBL_MODEL,enc.encode(dec.decode(reordered.get(p.SRC_BBL_MODEL))
     .replace('<metadata key="extruder" value="1"/>','<metadata value="1" key="extruder"></metadata>')));
-  assert.throws(()=>read(reordered), /cannot yet be preserved/, 'attribute order cannot hide a filament override');
+  assert.match(read(reordered).warnings.join(' '),/changes the filament of the part of the model it overlaps/,'attribute order cannot hide a filament override');
 });
 
 test('modifiers do not add visible geometry, bounds, colours or separate objects', () => {

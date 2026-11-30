@@ -636,6 +636,7 @@ export class ConvertSession {
         filename: file.name || "",
         sourceSettings: reply.meta.sourceSettings || null,
         sourcePrinter: reply.meta.sourcePrinter || '',
+        filamentModifiers: Number(reply.meta.filamentModifiers) || 0,
         filamentProfiles:reply.meta.filamentProfiles || [],
         objectSettings: reply.meta.objectSettings || [],
         summary: reply.summary || null,

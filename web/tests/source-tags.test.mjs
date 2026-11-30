@@ -21,6 +21,11 @@ test('painted supports win over the switch, and Prusa files are read too', () =>
   const prusa = sourceTags({ settings: { support_material: '0', fill_density: '20%', perimeters: '1' } });
   assert.deepEqual(prusa.map(t => t.label), ['No supports', '20% infill', '1 wall']);
 });
+test('a logo coloured by a modifier is flagged, because the preview cannot show it', () => {
+  const tag = by(sourceTags({ settings: {}, filamentModifiers: 1 }), 'modifier');
+  assert.equal(tag.label, 'Colour set by a modifier'); assert.equal(tag.tone, 'alert'); assert.match(tag.detail, /preview shows the model without it/);
+  assert.equal(by(sourceTags({ settings: {}, filamentModifiers: 0 }), 'modifier'), undefined);
+});
 test('a file that states nothing gives no tags', () => {
   assert.deepEqual(sourceTags(), []); assert.deepEqual(sourceTags({ settings: {} }), []); assert.deepEqual(sourceTags({ settings: null }), []);
 });

@@ -58,6 +58,8 @@ function metaOf(parsed) {
     baseExtruder: parsed.baseExtruder,
     warnings: parsed.warnings.slice(),
     negativeVolumes: project.hasNegativeVolumes(parsed),
+    // Modifier volumes that name a filament: a logo or inlay coloured without paint.
+    filamentModifiers: [...parsed.meta.values()].reduce((n,meta)=>n+(meta.parts||[]).filter(part=>part.subtype==='modifier_part'&&Number(part.extruder)>0).length,0),
     customLayerActions: [...parsed.entries].some(([name,bytes])=>/custom_gcode_per_(?:layer|print_z)\.xml$/i.test(name) && /<(?:layer|code)\b/.test(new TextDecoder().decode(bytes))),
     // The narrow slice the optional preservation control may carry; null when the
     // source states nothing.
