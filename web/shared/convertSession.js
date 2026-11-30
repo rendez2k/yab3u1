@@ -635,6 +635,7 @@ export class ConvertSession {
         supportsPainted: Boolean(reply.summary && reply.summary.supportsPainted),
         filename: file.name || "",
         sourceSettings: reply.meta.sourceSettings || null,
+        sourcePrinter: reply.meta.sourcePrinter || '',
         filamentProfiles:reply.meta.filamentProfiles || [],
         objectSettings: reply.meta.objectSettings || [],
         summary: reply.summary || null,

@@ -6,14 +6,14 @@ import {prepareWorkbenchPlates,connectPlatePreview} from './shared/sequentialPan
 import {mountPreparedPreview} from './prepared-preview.js';
 import {mountProjectPlates} from './project-plates.js';
 import {installModelDrop} from './file-drop.js';
-import {mountModelColours,modelColours} from './model-colours.js';
+import {mountModelColours,modelColours,mountSourceTags} from './model-colours.js';
 import {mountFeatureToolbox,STEPS} from './feature-toolbox.js';
 import {inspectPlates,trimProject,PICKER_THRESHOLD_BYTES} from './project-trim.js';
 import {distance} from './shared/colour.js';
 import {colourName} from './shared/assignment.js';
 const kind=document.body.dataset.engine,$=id=>document.getElementById(id);
 const view=composeView(document,kind);
-let engine, currentPanel='project', lastReport='', source=null, workspaceMode='studio', colourSummary, toolbox;
+let engine, currentPanel='project', lastReport='', source=null, workspaceMode='studio', colourSummary, sourceSummary, toolbox;
 let lastStep='project', readColours=null, currentReport=null, methodOpen=false, interweaveSkipped=false;
 let fallbackKey='',fallbackPending=false,fallbackUrl=null;
 let objectTools, filamentTools, studio, prepared, projectPlates, loading=false, busySince=0,previewSettledAt=0;
@@ -377,7 +377,7 @@ function tick() {
   if(plateStatus?.textContent)status=plateStatus.textContent;
   const report={kind,loaded,pending:Boolean(studio?.pending),busy:busy||plateBusy,batch,title:file?.yab3dDisplayName||file?.name||'Untitled project',status:status||'Files stay in your browser.',exports:menu?exports:[],action:batch?'Batch conversion':studio?.pending?'Finish edit to export':loaded?(menu?'Export':button.textContent==='Review & download'?'Download project':button.textContent):'Open a model to start',disabled:studio?.pending||busy||!loaded||(menu?exports.every(choice=>choice.disabled):button.disabled)||batch};
   const serial=JSON.stringify(report);if(serial!==lastReport){lastReport=serial;parentHost?.workbench?.report(report);}
-  currentReport=report;colourSummary?.sync();syncSteps(loaded,busy,batch,report);
+  currentReport=report;colourSummary?.sync();try{sourceSummary?.sync();}catch{}syncSteps(loaded,busy,batch,report);
   let snapshot;try{snapshot=engine.workbenchPreview();}catch{}
   if(snapshot&&!fallbackPending&&snapshot.key!==fallbackKey){
     fallbackPending=true;fallback.hidden=false;document.body.classList.add('software-mode');
@@ -460,6 +460,8 @@ try {
   toolbox=mountFeatureToolbox({view,choose:feature=>{if(feature==='paint'||feature==='split')studio.show(feature==='paint'?'colour':'split');else if(feature==='download'){setPanel('output');stepBar.querySelector('[data-step-next]').focus();}else setPanel(feature);}});
   readColours=()=>{const state=kind==='converter'?engine.session.state:engine.state.project;const data=engine.workbenchObjects();return {loaded:Boolean(state),checking:loading||data.busy,palette:kind==='converter'?state?.colours:state?.colors,objects:data.objects,quantities:data.quantities,copies:data.copies};};
   colourSummary=mountModelColours({view,read:readColours,manage:()=>setPanel('colours')});
+  sourceSummary=mountSourceTags({view,after:colourSummary.element,read:()=>{const state=kind==='converter'?engine.session.state:engine.state.project;
+    return state?{settings:state.sourceSettings,printer:state.sourcePrinter,supportsPainted:kind==='converter'?state.supportsPainted:false,negativeVolumes:state.negativeVolumes,customLayerActions:state.customLayerActions,objectSettings:state.objectSettings}:null;}});
   prepared=mountPreparedPreview(view,{edit:()=>studio.show('select'),onSelect:id=>{
     document.querySelectorAll('[data-preview-plate]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.previewPlate===id)));
     const heading=view.panels.layout.querySelector('.task-heading');heading.querySelector('h1').textContent=id?'Prepared plates':kind==='converter'?'Plates & objects':'Arrange your plate';heading.querySelector('p').textContent=id?'Choose a plate to inspect the copies. Edit model returns to your original quantities.':kind==='converter'?'Choose a plate, edit its objects, then save the complete project.':'Click an object in the preview to duplicate or remove it.';
