@@ -1,3 +1,8 @@
+## 2.7.18 — The preview shows a modifier's colour
+
+- **A logo coloured by a modifier now appears in the preview.** Every unpainted face of the model whose middle lies inside the modifier is drawn in the modifier's filament, and follows your colour choices like any other colour. Paint still takes priority, as it does in the slicer.
+- The preview colours whole faces, so on a coarsely meshed model the edge of the logo can look stepped. The slicer cuts the exact boundary, and the exported file is unchanged by this release.
+
 ## 2.7.17 — Models that colour a logo with a modifier
 
 A two-colour box was refused with "has a settings modifier with a filament override". Its logo is not painted on: a second volume, a modifier, names another filament for the part of the body it overlaps. That is a common way to make a two-colour logo or inlay.
