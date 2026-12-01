@@ -55,3 +55,21 @@ test('settings that have not been reviewed are still refused, by name', () => {
   const parsed = open('<metadata key="extruder" value="9"/>');
   assert.throws(() => project.convertProject(parsed, parsed.plates[0].id, parsed.plates[0].objectIds.map(String), { target: 'snapmaker' }), /filament 9/);
 });
+test('the preview shows the modifier\'s colour on the faces it covers', async () => {
+  // A finely divided body wall, with a slab modifier over the middle of it.
+  const n = 10, size = 20, vs = [], ts = [];
+  for (let j = 0; j <= n; j += 1) for (let i = 0; i <= n; i += 1) vs.push([0, i * size / n, j * size / n]);
+  for (let j = 0; j < n; j += 1) for (let i = 0; i < n; i += 1) { const a = j * (n + 1) + i; ts.push([a, a + 1, a + n + 2], [a, a + n + 2, a + n + 1]); }
+  const wall = `<object id="1" type="model"><mesh><vertices>${vs.map(p => `<vertex x="${p[0]}" y="${p[1]}" z="${p[2]}"/>`).join('')}</vertices><triangles>${ts.map(t => `<triangle v1="${t[0]}" v2="${t[1]}" v3="${t[2]}"/>`).join('')}</triangles></mesh></object>`;
+  const box = (id, lo, hi) => cube(id, 0, 1).replace(/<vertex x="([\d.-]+)" y="([\d.-]+)" z="([\d.-]+)"\/>/g, (_, x, y, z) => `<vertex x="${lo[0] + x * (hi[0] - lo[0])}" y="${lo[1] + y * (hi[1] - lo[1])}" z="${lo[2] + z * (hi[2] - lo[2])}"/>`);
+  const entries = fixture('<metadata key="extruder" value="2"/>');
+  const ns = /<model [^>]*>/.exec(dec.decode(entries.get('3D/Objects/object_1.model')))[0];
+  const withLogo = slab => { entries.set('3D/Objects/object_1.model', enc.encode(`<?xml version="1.0"?>${ns}<resources>${wall}${slab}</resources><build/></model>`)); return project.readProject(new Map(entries), { allowNegative: true, allowModifiers: true }); };
+  const counts = async parsed => { const soup = await project.previewSoup(parsed, parsed.plates[0].id, parsed.plates[0].objectIds.map(String), ['#FFFFFF', '#FF6A13', '#000000'], null, 100000); const by = {}; for (const state of soup.states || soup.state || []) by[state] = (by[state] || 0) + 1; return { by, soup }; };
+  const { by, soup } = await counts(withLogo(box(2, [-0.1, 4, 6], [2, 16, 14])));
+  assert.ok(soup, 'a preview is produced');
+  // 6 columns by 4 rows of squares lie wholly inside the slab: 48 triangles of 200.
+  assert.equal(by[2], 48); assert.equal(by[1], 152);
+  // A modifier that misses the model changes nothing.
+  assert.equal((await counts(withLogo(box(2, [5, 4, 6], [7, 16, 14])))).by[2], undefined);
+});

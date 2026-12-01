@@ -37,6 +37,7 @@ import { applyInterfaceSettings, validateInterfaceExport, interfaceSlot } from '
 import { BASE_SETTINGS } from "../base_settings.js";
 import {selectionUsage} from './selectionUsage.js';
 import { placePrimeTower } from './primeTower.js';
+import { volumeTester } from './modifierVolumes.js';
 
 export const SNAPMAKER_SPECTRUM_APPLICATION = "BambuStudio-2.3.5";
 // The agnostic colour model is written by this tool and says so: no Bambu Studio
@@ -249,7 +250,7 @@ function refuseHiddenRoles(project, allowNegative = false, allowModifiers = fals
       }
     }
   }
-  if (modifiers) project.warnings.push(`${modifiers} settings modifier${modifiers === 1 ? '' : 's'} retained. These affect slicing and are hidden in the preview. Native Snapmaker, Bambu and Orca exports preserve their infill and shell overrides.${filamentModifiers ? ` ${filamentModifiers === 1 ? 'One changes' : `${filamentModifiers} change`} the filament of the part of the model ${filamentModifiers === 1 ? 'it overlaps' : 'they overlap'} (a logo or inlay, for example): that colour is planned and exported, but the preview shows the model without it.` : ''}`);
+  if (modifiers) project.warnings.push(`${modifiers} settings modifier${modifiers === 1 ? '' : 's'} retained. These affect slicing and are hidden in the preview. Native Snapmaker, Bambu and Orca exports preserve their infill and shell overrides.${filamentModifiers ? ` ${filamentModifiers === 1 ? 'One changes' : `${filamentModifiers} change`} the filament of the part of the model ${filamentModifiers === 1 ? 'it overlaps' : 'they overlap'} (a logo or inlay, for example): that colour is planned and exported, and the preview shows it on each face whose middle lies inside the modifier, so its edge can look stepped.` : ''}`);
 }
 
 export function hasNegativeVolumes(project, objectIds = null) {
@@ -1512,11 +1513,23 @@ export function previewSoup(project, plateId, objectIds, colours, mapping,
     const object = project.objects.get(objectId);
     if (!object) continue;
     const metaParts = (meta && meta.parts) || [];
+    // Modifiers of this object that name a filament: unpainted faces inside one show its colour.
+    const recolour = [];
+    for (const component of object.components) {
+      const part = metaParts.find((item) => item.id === String(component.objectid));
+      const filament = part && part.subtype === 'modifier_part' ? positive(part.extruder) : null;
+      if (!filament) continue;
+      try {
+        const member = component.path ? component.path.replace(/^\//, "") : MODEL_FILE;
+        const tester = volumeTester(meshTriangles(project.entries, member, String(component.objectid), transformOf(component.transform, itemTransform)));
+        recolour.push({ filament, inside: tester.inside });
+      } catch { /* a modifier that cannot be read leaves the picture as it was */ }
+    }
     for (const component of object.components) {
       const part = metaParts.find((item) => item.id === String(component.objectid));
       if (part && isHiddenPart(part.subtype)) continue;
       allParts.push({ member: component.path ? component.path.replace(/^\//, "") : MODEL_FILE,
-                      id: String(component.objectid),
+                      id: String(component.objectid), recolour,
                       // The part's own filament is what an unpainted facet of it
                       // prints in; the object's only applies where no part says.
                       base: (part && part.extruder) || base,
@@ -1598,6 +1611,24 @@ function transformOf(componentTransform, itemTransform) {
   return matmul(matrixFromText(componentTransform), item);
 }
 
+/** One object's triangles as [a, b, c] points in world space. For small meshes such as modifiers. */
+function meshTriangles(entries, member, id, matrix) {
+  const out = [];
+  for (const match of objectMatches(entries, member, id)) {
+    const points = [];
+    VERTEX_RE.lastIndex = 0;
+    let vertex;
+    while ((vertex = VERTEX_RE.exec(match[2])) !== null) points.push(applyMatrix(matrix, [Number(vertex[1]), Number(vertex[2]), Number(vertex[3])]));
+    TRIANGLE_RE.lastIndex = 0;
+    let triangle;
+    while ((triangle = TRIANGLE_RE.exec(match[2])) !== null) {
+      const ids = [attr(triangle[1], "v1"), attr(triangle[1], "v2"), attr(triangle[1], "v3")].map(Number);
+      if (ids.every((index) => Number.isFinite(index) && index < points.length)) out.push(ids.map((index) => points[index]));
+    }
+  }
+  return out;
+}
+
 function meshSoup(entries, part, base, stride, cursor, stats, emit = null) {
   const blob = text(entries, part.member);
   if (blob === null) throw new ProjectError(`${part.member} is not in the archive`);
@@ -1627,8 +1658,14 @@ function meshSoup(entries, part, base, stride, cursor, stats, emit = null) {
       const paintMatch = PAINT_RE.exec(triangle[1]);
       let state = base;
       if (!paintMatch || !paintMatch[1]) {
-        // Unpainted geometry prints in the part's own filament, not in state 0.
+        // Unpainted geometry prints in the part's own filament, not in state 0,
+        // unless a modifier that names a filament covers it. Paint still wins over both.
         state = base;
+        if (part.recolour && part.recolour.length) {
+          const [a, b, c] = ids.map((index) => points[index]);
+          const middle = [(a[0] + b[0] + c[0]) / 3, (a[1] + b[1] + c[1]) / 3, (a[2] + b[2] + c[2]) / 3];
+          for (const modifier of part.recolour) if (modifier.inside(middle)) state = modifier.filament;
+        }
       } else {
         try {
           const node = paint.decode(paintMatch[1]);
