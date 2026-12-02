@@ -7,7 +7,7 @@ import {connectedParts} from './mesh-cut.js';
 import {cutPaintedPart as cutPart} from './painted-cut.js';
 import {separateColour,separateShape} from './mesh-joint.js';
 import {orientPinUp,turnParts} from './orientation.js';
-import {autoSeparate} from './auto-split.js';
+import {autoSeparate,wholeFaceColours} from './auto-split.js';
 import {autoAssembly,assemblyMeshHealth} from './assembly-split.js';
 import {repairMesh} from './mesh-repair.js';
 import {detectShapeParts} from './shape-parts.js';
@@ -193,6 +193,17 @@ export function editProject(input,{plateId=1,objectIds=[],operation,from='all',c
         let result;
         try{result=operation==='auto-assembly'?autoAssembly(parts,{connector,progress}):autoSeparate(parts.map(p=>({...p,faces:colourFaces(p)})),{connector,progress});}
         catch(error){reports.push({objectId:String(oldId),name:meta.name,strategy:operation==='auto-assembly'?'assembly':'colour',parts:1,separated:[],retained:[{count:1,reason:error.message}]});continue;}
+        // Fine painting can leave no clean boundary to cut along. Try again with one colour per triangle.
+        if(operation==='auto-separate'&&!result.report.separated.length&&!result.report.disconnected){
+          const whole=parts.map(wholeFaceColours);
+          if(whole.some(Boolean)){
+            progress('Tidying fine paint detail before trying again…');
+            try{
+              const retry=autoSeparate(parts.map((p,i)=>whole[i]||{...p,faces:colourFaces(p)}),{connector,progress});
+              if(retry.report.separated.length){retry.report.simplified=true;retry.report.retained.push({count:1,informational:true,reason:'Fine paint detail was tidied to one colour per triangle so the colours could be cut apart.'});result=retry;}
+            }catch{/* keep the first, exact result */}
+          }
+        }
         reports.push({objectId:String(oldId),name:meta.name,...result.report});
         if(result.groups.length<2)continue;
         groups=result.groups;names=result.names;

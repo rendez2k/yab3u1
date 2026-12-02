@@ -1,3 +1,11 @@
+## 2.7.19 — Automatic colour split works on finely painted models
+
+Splitting a painted figure into its colours with Split → Automatic · painted regions found nothing to separate on detailed models, and listed hundreds of reasons.
+
+- **Fine paint is tidied before the split.** Detailed painting leaves thousands of specks smaller than a triangle, and edges that no longer meet, so there was no clean line to cut along. When the exact paint gives no parts, the split now tries again with one colour per triangle (the colour covering most of it) and says so in the result. On a detailed mesh the difference is a fraction of a millimetre.
+- **A part too small for the connector is separated anyway, with a flat join for gluing.** Before, a pin that did not fit meant the colour stayed on the body. The result lists which parts have flat joins.
+- Colours that are only painted on a curved surface, with no shape of their own, still stay on the body. They have no flat base to close, and the result says which ones.
+
 ## 2.7.18 — The preview shows a modifier's colour
 
 - **A logo coloured by a modifier now appears in the preview.** Every unpainted face of the model whose middle lies inside the modifier is drawn in the modifier's filament, and follows your colour choices like any other colour. Paint still takes priority, as it does in the slicer.
