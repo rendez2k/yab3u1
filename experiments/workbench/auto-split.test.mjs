@@ -37,10 +37,10 @@ test('automatic scan detaches multiple colours or same-colour regions, keeps fla
     assert(result.groups[0][0].faces.some(f=>f.colour===4));
   }
 });
-test('automatic connectors are closed; oversized pins retain the affected regions',()=>{
+test('automatic connectors are closed; a pin that does not fit gives a flat join instead',()=>{
   const part=stalks(),good=autoSeparate([part],{connector:{diameter:3,length:3,clearance:.3}});
   assert.equal(good.report.separated.length,2);assert(good.report.separated.every(r=>r.pin));assert(good.groups.every(g=>manifold(g[0].faces)));assert(good.groups.slice(1).every(g=>g[0].pinDirections.length===1));
-  const bad=autoSeparate([part],{connector:{diameter:20,length:3,clearance:.3}});assert.equal(bad.groups.length,1);assert(bad.report.retained.some(r=>/too wide/.test(r.reason)));assert.deepEqual(bad.groups[0][0].faces,part.faces);
+  const bad=autoSeparate([part],{connector:{diameter:20,length:3,clearance:.3}});assert.equal(bad.groups.length,3);assert(bad.report.separated.every(r=>r.flat&&!r.pin));assert(bad.groups.every(g=>manifold(g[0].faces)));assert(bad.groups.slice(1).every(g=>!g[0].pinDirections.length));
 });
 test('many small paint patches do not prevent larger detachable regions being checked',()=>{
   const part=stalks(false,33),before=JSON.stringify(part),messages=[],result=autoSeparate([part],{progress:m=>messages.push(m)});
@@ -72,4 +72,19 @@ test('complete-set filling keeps sibling counts and excluded objects; sequential
   const one=await fitCompleteSets(context,['body','stalk'],fitOnOnePlate);assert(one.sets>1);assert.equal(one.quantities.other,2);assert.equal(one.quantities.body,one.quantities.stalk);
   const seq=await fitCompleteSets({...context,quantities:{other:0}},['body','stalk'],ctx=>preparePlateJobs(ctx,'sequential'));assert.equal(seq.result.length,2);assert.equal(seq.result[0].count,seq.result[1].count);assert.equal(seq.quantities.other,0);
   await assert.rejects(fitCompleteSets({...context,layout:{...layout,width:5,depth:5}},['body'],fitOnOnePlate),/does not fit/);
+});
+
+test('fine paint is tidied to one colour per triangle, and a piece too small for the pin still separates with a flat join',async()=>{
+  const {wholeFaceColours}=await import('./auto-split.js');
+  // A triangle painted three quarters colour 2 and one quarter colour 3 becomes colour 2.
+  const split=encode({kind:'split',sides:3,specialSide:0,children:[{kind:'leaf',state:2},{kind:'leaf',state:2},{kind:'leaf',state:3},{kind:'leaf',state:2}]});
+  const plain={points:[[0,0,0],[1,0,0],[0,1,0]],attrs:' v1="0" v2="1" v3="2"'},fine={points:[[1,0,0],[1,1,0],[0,1,0]],attrs:` v1="1" v2="3" v3="2" paint_color="${split}"`};
+  assert.equal(wholeFaceColours({base:1,faces:[plain]}),null);
+  const tidy=wholeFaceColours({base:1,faces:[plain,fine]});
+  assert.deepEqual(tidy.faces.map(f=>f.colour),[1,2]);assert.match(tidy.faces[1].attrs,/v1="1" v2="3" v3="2" paint_color="[0-9a-f]+"$/i);assert.doesNotMatch(tidy.faces[1].attrs,new RegExp(split));
+  // A 20 mm pin cannot fit the stalks, so they come off with flat joins.
+  const result=autoSeparate([stalks()],{connector:{diameter:20,length:3,clearance:.3}});
+  assert.equal(result.report.separated.length,2);assert.ok(result.report.separated.every(p=>p.flat&&!p.pin));
+  assert.equal(result.report.retained.filter(r=>r.informational&&/flat join/.test(r.reason)).length,2);
+  assert.ok(result.groups.every(g=>g.every(p=>signedVolume(p.faces)>0)));
 });

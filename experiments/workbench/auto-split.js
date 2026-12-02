@@ -1,6 +1,7 @@
 import {connectedParts,signedVolume} from './mesh-cut.js';
 import {separateColour,colourBoundary} from './mesh-joint.js';
 import {decode,encode} from '../../web/shared/paint.js';
+import {leafTriangles} from '../../web/shared/standard.js';
 
 const paint=c=>` paint_color="${encode({kind:'leaf',state:c})}"`;
 const area=f=>{const a=f.points[1].map((v,i)=>v-f.points[0][i]),b=f.points[2].map((v,i)=>v-f.points[0][i]);return Math.hypot(a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]);};
@@ -12,6 +13,22 @@ function closed(faces){
   return [...edges.values()].every(([count,direction])=>count===2&&direction===0)&&signedVolume(faces)>.01;
 }
 function resolvedCaps(faces,base){return faces.map(f=>{if(f.colour!==undefined)return f;const code=/(?:slic3rpe:)?(?:mmu_segmentation|paint_color)="([0-9a-f]*)"/i.exec(f.attrs)?.[1];return {...f,colour:code?decode(code).state||base:base};});}
+
+/** One colour per original triangle: the colour covering most of it. Finely painted
+ * models carry thousands of sub-triangle specks and edges that no longer meet, which
+ * leave no boundary a part can be cut along. Returns null when nothing is subdivided. */
+export function wholeFaceColours(part){
+  let subdivided=0;
+  const faces=part.faces.map(f=>{
+    const code=/(?:slic3rpe:)?(?:mmu_segmentation|paint_color)="([0-9a-f]*)"/i.exec(f.attrs)?.[1],node=code?decode(code):null;
+    if(!node||node.kind==='leaf')return {...f,colour:node?.state||part.base};
+    subdivided++;const share=new Map();
+    for(const leaf of leafTriangles(f.points,node)){const c=leaf.state||part.base;share.set(c,(share.get(c)||0)+area({points:leaf.triangle}));}
+    const colour=[...share].sort((a,b)=>b[1]-a[1]||a[0]-b[0])[0][0];
+    return {...f,attrs:f.attrs.replace(/\s*(?:slic3rpe:)?(?:mmu_segmentation|paint_color)="[^"]*"/g,'')+paint(colour),colour};
+  });
+  return subdivided?{...part,faces}:null;
+}
 
 /** Conservative auto mode: keep the largest painted area as the body, and
  * test every other connected colour region independently. No guessed cuts. */
@@ -48,7 +65,13 @@ export function autoSeparate(parts,{connector=null,progress=()=>{}}={}){
           // Reject malformed small patches before scanning the full model again.
           colourBoundary(current[at]);
           const alreadySeparate=closed(region);
-          const result=separateColour(remaining,colour,{region:at,connector:alreadySeparate?null:connector,capAttributes:paint});
+          let result,flat=false;
+          try{result=separateColour(remaining,colour,{region:at,connector:alreadySeparate?null:connector,capAttributes:paint});}
+          catch(error){
+            // No room for the connector is not a reason to keep the colour attached: separate it with a plain flat join.
+            if(!connector||alreadySeparate||!/\b(pin|connector|sockets?|dowel)\b/i.test(error.message))throw error;
+            result=separateColour(remaining,colour,{region:at,connector:null,capAttributes:paint});flat=true;
+          }
           if(!result.remaining.length)continue;
           const piece=result.parts[0],joint=result.joints[0];
           detached.push([{...part,base:colour,faces:piece,pinDirections:joint?.kind==='pin'?[joint.normal.map(v=>-v)]:[]}]);
@@ -56,7 +79,8 @@ export function autoSeparate(parts,{connector=null,progress=()=>{}}={}){
           dowels.push(...(result.loose||[]).map(({faces,joint})=>[{name:'Separate dowel',base:colour,faces,settings:{},subtype:'normal_part',dowel:true,pinDirections:[joint.normal]}]));
           remaining=resolvedCaps(result.remaining,part.base);
           current=null;
-          report.separated.push({colour,part:partIndex,region:index,pin:joint?.kind==='pin',connector:joint?.kind||null});
+          report.separated.push({colour,part:partIndex,region:index,pin:joint?.kind==='pin',connector:joint?.kind||null,...(flat?{flat:true}:{})});
+          if(flat)report.retained.push({colour,count:1,informational:true,reason:'Separated with a flat join for gluing: the connector does not fit this small piece.'});
         }catch(error){report.retained.push({colour,count:1,reason:error.message.includes('already a disconnected part')?'This small or reversed shell stays with the body to preserve its shape.':error.message});}
       }
     }
