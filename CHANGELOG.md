@@ -1,3 +1,9 @@
+## 2.7.21 — Fewer, bigger parts from an automatic split
+
+- **Smallest part to separate.** Automatic · painted regions now has a size limit, set to 100 mm² (about a 10 mm square) to begin with. Colours smaller than that stay painted on the body instead of becoming tiny parts to print and glue. On the nine-colour test figure this takes the split from 22 objects to 12. Choose "Any size" to get every piece as before.
+- **Inlays lie flat.** An inlay part is now placed with its shown surface upwards rather than standing on its edge.
+- The notes after a split say how many small colours were left painted, and at which size.
+
 ## 2.7.20 — Inlays: surface colours become parts of their own
 
 Split → Automatic · painted regions could only separate colours that stick out from the model, such as ears or a nose. Colours that are only painted on a curved surface stayed on the body.

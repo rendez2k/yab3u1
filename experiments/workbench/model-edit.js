@@ -120,9 +120,10 @@ function meshXml(part,id){
 }
 const settingsXml=settings=>Object.entries(settings||{}).map(([k,v])=>`<metadata key="${esc(k)}" value="${esc(v)}"/>`).join('');
 
-export function editProject(input,{plateId=1,objectIds=[],operation,from='all',colour,axis=2,position=50,connector=null,region=null,orientPins=true,shapeIds=[],detail='coarse',boundary=null,turn=null,inlay=null,previewOnly=false,includeAssembly=false}={},progress=()=>{}){
+export function editProject(input,{plateId=1,objectIds=[],operation,from='all',colour,axis=2,position=50,connector=null,region=null,orientPins=true,shapeIds=[],detail='coarse',boundary=null,turn=null,inlay=null,minArea=0,previewOnly=false,includeAssembly=false}={},progress=()=>{}){
   const entries=new Map(input),project=readProject(entries,{allowNegative:true,allowModifiers:true});
   if(!objectIds.length)throw Error('Select an object first.');
+  if(!Number.isFinite(minArea)||minArea<0||minArea>10000)throw Error('Choose a smallest part size between 0 and 10,000 mm².');
   if(inlay&&(!Number.isFinite(inlay.depth)||inlay.depth<.4||inlay.depth>2))throw Error('Use an inlay depth between 0.4 and 2 mm.');
   if(!['colour','cut','separate','separate-colour','remove-colour','auto-separate','auto-assembly','shape-colour','shape-separate','boundary-separate','repair','orient'].includes(operation))throw Error('Choose Colour, Split or Repair mesh.');
   const repairing=operation==='repair',turning=operation==='orient';
@@ -192,7 +193,7 @@ export function editProject(input,{plateId=1,objectIds=[],operation,from='all',c
       }
       if(automatic){
         let result;
-        try{result=operation==='auto-assembly'?autoAssembly(parts,{connector,progress}):autoSeparate(parts.map(p=>({...p,faces:colourFaces(p)})),{connector,inlay,progress});}
+        try{result=operation==='auto-assembly'?autoAssembly(parts,{connector,progress}):autoSeparate(parts.map(p=>({...p,faces:colourFaces(p)})),{connector,inlay,minArea,progress});}
         catch(error){reports.push({objectId:String(oldId),name:meta.name,strategy:operation==='auto-assembly'?'assembly':'colour',parts:1,separated:[],retained:[{count:1,reason:error.message}]});continue;}
         // Fine painting can leave no clean boundary to cut along. Try again with one colour per triangle.
         if(operation==='auto-separate'&&(inlay||(!result.report.separated.length&&!result.report.disconnected))){
@@ -200,7 +201,7 @@ export function editProject(input,{plateId=1,objectIds=[],operation,from='all',c
           if(whole.some(Boolean)){
             progress('Tidying fine paint detail before trying again…');
             try{
-              const retry=autoSeparate(parts.map((p,i)=>whole[i]||{...p,faces:colourFaces(p)}),{connector,inlay,progress});
+              const retry=autoSeparate(parts.map((p,i)=>whole[i]||{...p,faces:colourFaces(p)}),{connector,inlay,minArea,progress});
               if(retry.report.separated.length>result.report.separated.length){retry.report.simplified=true;retry.report.retained.push({count:1,informational:true,reason:'Fine paint detail was tidied to one colour per triangle so the colours could be cut apart.'});result=retry;}
             }catch{/* keep the first, exact result */}
           }
@@ -243,6 +244,8 @@ export function editProject(input,{plateId=1,objectIds=[],operation,from='all',c
       let group=groups[g];
       if(!painting&&!repairing){
         if((connector&&orientPins)||group.some(p=>p.dowel))group=orientPinUp(group,group.flatMap(p=>p.pinDirections||[]));
+        // Inlays lie with their shown surface upwards, not standing on edge.
+        const faceUp=group.find(p=>p.faceUp)?.faceUp;if(faceUp&&Math.hypot(...faceUp)>1e-9)group=orientPinUp(group,[faceUp]).map(({faceUp:_,...p})=>p);
         let floor=Infinity;for(const p of group)for(const f of p.faces)for(const v of f.points)floor=Math.min(floor,v[2]);
         group=group.map(p=>({...p,faces:p.faces.map(f=>({...f,points:f.points.map(v=>[v[0],v[1],v[2]-floor])}))}));
       }

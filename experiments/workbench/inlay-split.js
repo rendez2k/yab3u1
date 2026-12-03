@@ -67,7 +67,7 @@ export function inlayRegions(faces,body,{depth=INLAY_DEPTH,minArea=3,maxRegions=
     return found.filter(r=>r.dropped);
   }
   const small=relabel();
-  if(small.length)kept.push({count:small.length,informational:true,reason:`Patches smaller than ${minArea} mm² stay painted on the body.`});
+  if(small.length)kept.push({count:small.length,informational:true,reason:`Smaller than ${minArea} mm², so it stays painted on the body.`});
   if(!regions.length)return none();
 
   // A rim may pass through a vertex only once, or its wall would fold onto itself.
@@ -172,10 +172,12 @@ export function inlayRegions(faces,body,{depth=INLAY_DEPTH,minArea=3,maxRegions=
   const low=new Map(),down=v=>{let p=low.get(v);if(!p){p=sunk(v);low.set(v,p);}return p;};
   // A wall whose top edge runs b→a; both neighbours pick the same diagonal.
   const wall=(a,b)=>a<b?[[pos[b],pos[a],down(b)],[pos[a],down(a),down(b)]]:[[pos[b],pos[a],down(a)],[pos[b],down(a),down(b)]];
-  const bodyAttrs=attributes(body),out=[],pieces=regions.map(r=>({colour:r.colour,faces:[],attrs:attributes(r.colour)}));
+  const bodyAttrs=attributes(body),out=[],pieces=regions.map(r=>({colour:r.colour,faces:[],up:[0,0,0],attrs:attributes(r.colour)}));
   for(let f=0;f<F;f++){
     const r=label[f];if(r<0){out.push(faces[f]);continue;}
     const piece=pieces[r],[a,b,c]=[fv[f*3],fv[f*3+1],fv[f*3+2]];
+    // The shown surface decides which way up the part is laid on the plate.
+    {const [p,q,s]=faces[f].points,u=q.map((v,i)=>v-p[i]),w=s.map((v,i)=>v-p[i]);piece.up[0]+=u[1]*w[2]-u[2]*w[1];piece.up[1]+=u[2]*w[0]-u[0]*w[2];piece.up[2]+=u[0]*w[1]-u[1]*w[0];}
     piece.faces.push(faces[f],{points:[down(a),down(c),down(b)],attrs:piece.attrs,colour:piece.colour});
     out.push({points:[down(a),down(b),down(c)],attrs:bodyAttrs,colour:body});
     for(let i=0;i<3;i++){
@@ -188,5 +190,5 @@ export function inlayRegions(faces,body,{depth=INLAY_DEPTH,minArea=3,maxRegions=
     }
   }
   if(!closed(out)||pieces.some(p=>!closed(p.faces)))return none('The inlays could not be closed cleanly on this model, so the colours stay painted on.');
-  return {body:out,pieces:pieces.map(({colour,faces})=>({colour,faces})),kept};
+  return {body:out,pieces:pieces.map(({colour,faces,up})=>({colour,faces,up})),kept};
 }

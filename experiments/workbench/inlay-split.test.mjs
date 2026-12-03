@@ -26,6 +26,8 @@ test('a painted patch becomes a thin part, and the body keeps a matching pocket'
   const faces=box(10,6,(x,y)=>x>=3&&x<7&&y>=3&&y<7?2:1),result=inlayRegions(faces,1,{depth:.8,attributes:c=>` c="${c}"`});
   assert.equal(result.pieces.length,1);assert.equal(result.pieces[0].colour,2);
   const piece=result.pieces[0].faces;
+  // The shown surface gives the way up: one clear direction, here straight along an axis.
+  {const up=result.pieces[0].up,len=Math.hypot(...up);assert.ok(len>0);assert.ok(Math.max(...up.map(Math.abs))/len>.99);}
   assert.ok(manifold(piece)&&manifold(result.body));
   const volume=signedVolume(piece);assert.ok(volume>16*.8*.85&&volume<=16*.8+1e-6,String(volume));near(signedVolume(result.body)+volume,600);
   // The visible surface is untouched: the original painted faces are the top of the part.
@@ -45,7 +47,7 @@ test('patches that only touch at a corner, tiny patches and thin models are left
   const corner=inlayRegions(box(10,6,(x,y)=>(x>=2&&x<5&&y>=2&&y<5)||(x>=5&&x<8&&y>=5&&y<8)?2:1),1,{depth:.8,minArea:1});
   assert.equal(corner.pieces.length,2);assert.ok(manifold(corner.body)&&corner.pieces.every(p=>manifold(p.faces)));
   const tiny=inlayRegions(box(10,6,(x,y)=>x===4&&y===4?2:1),1,{depth:.8});
-  assert.equal(tiny.pieces.length,0);assert.match(tiny.kept[0].reason,/smaller than 3 mm²/);assert.equal(tiny.body.length,box(10,6).length);
+  assert.equal(tiny.pieces.length,0);assert.match(tiny.kept[0].reason,/Smaller than 3 mm²/);assert.equal(tiny.body.length,box(10,6).length);
   const thin=inlayRegions(box(10,.4,(x,y)=>x>=3&&x<7&&y>=3&&y<7?2:1),1,{depth:.8});
   assert.equal(thin.pieces.length,0);assert.match(thin.kept.map(k=>k.reason).join(' '),/too thin under this colour/);
   // Painted sub-triangles whose edges do not meet are refused, not guessed at.
@@ -59,4 +61,9 @@ test('automatic separation sinks surface colours when asked, and leaves them pai
   assert.deepEqual(sunk.report.separated,[{colour:2,part:0,inlay:true,pin:false,connector:null}]);
   assert.deepEqual(sunk.names,['body','colour 2 · inlay 1']);assert.equal(sunk.groups[1][0].base,2);
   assert.ok(sunk.report.retained.every(r=>r.informational));
+  // 16 mm² of colour is below a 25 mm² limit, so it stays painted and nothing is cut.
+  const small=autoSeparate([part],{inlay:{depth:.8},minArea:25});
+  assert.equal(small.report.separated.length,0);assert.deepEqual(small.names,['body']);
+  assert.ok(small.report.retained.some(r=>/Smaller than 25 mm²/.test(r.reason)&&r.informational));
+  assert.equal(autoSeparate([part],{inlay:{depth:.8},minArea:10}).report.separated.length,1);
 });

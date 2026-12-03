@@ -33,7 +33,7 @@ export function wholeFaceColours(part){
 
 /** Conservative auto mode: keep the largest painted area as the body, and
  * test every other connected colour region independently. No guessed cuts. */
-export function autoSeparate(parts,{connector=null,inlay=null,progress=()=>{}}={}){
+export function autoSeparate(parts,{connector=null,inlay=null,minArea=0,progress=()=>{}}={}){
   const report={separated:[],retained:[]},sources=[];
   for(const part of parts){
     const shells=connectedParts(part.faces),boxes=shells.map(bounds);
@@ -52,8 +52,14 @@ export function autoSeparate(parts,{connector=null,inlay=null,progress=()=>{}}={
     for(const colour of candidates){
       // Keep stable references to each original region as the body changes.
       const regions=connectedParts(remaining.filter(f=>f.colour===colour));
-      const candidates=regions.length>32?regions.map(region=>({region,area:region.reduce((sum,f)=>sum+area(f),0)})).sort((a,b)=>b.area-a.area).slice(0,32).map(r=>r.region):regions;
+      const candidates=regions.length>32?regions.map(region=>({region,area:region.reduce((sum,f)=>sum+area(f),0)})).sort((a,b)=>b.area-a.area).slice(0,32).map(r=>r.region):[...regions];
       if(regions.length>32)report.retained.push({colour,count:regions.length-32,reason:'Automatic separation checks up to 32 large regions per colour; these smaller patches stayed attached.'});
+      // Colours smaller than the chosen size stay painted on the body.
+      if(minArea>0){
+        const big=candidates.filter(region=>region.reduce((sum,f)=>sum+area(f),0)/2>=minArea);
+        if(big.length<candidates.length)report.retained.push({colour,count:candidates.length-big.length,informational:true,reason:`Smaller than ${minArea} mm², so it stays painted on the body.`});
+        candidates.length=0;candidates.push(...big);
+      }
       let current=regions;
       for(const [checked,region]of candidates.entries()){
         const index=regions.indexOf(region);
@@ -87,12 +93,12 @@ export function autoSeparate(parts,{connector=null,inlay=null,progress=()=>{}}={
     }
     // Colours with no flat base of their own: sink them into the body as thin parts.
     if(inlay&&body!==undefined){
-      const sunk=inlayRegions(remaining,body,{depth:inlay.depth,attributes:paint,progress});
+      const sunk=inlayRegions(remaining,body,{depth:inlay.depth,minArea:Math.max(3,minArea),attributes:paint,progress});
       if(sunk.pieces.length){
         remaining=sunk.body;
         const done=new Set(sunk.pieces.map(p=>p.colour));
         report.retained=[...report.retained.slice(0,retainedStart),...report.retained.slice(retainedStart).filter(r=>r.informational||!done.has(r.colour))];
-        for(const piece of sunk.pieces){detached.push([{...part,base:piece.colour,faces:piece.faces,pinDirections:[]}]);report.separated.push({colour:piece.colour,part:partIndex,inlay:true,pin:false,connector:null});}
+        for(const piece of sunk.pieces){detached.push([{...part,base:piece.colour,faces:piece.faces,pinDirections:[],faceUp:piece.up}]);report.separated.push({colour:piece.colour,part:partIndex,inlay:true,pin:false,connector:null});}
       }
       report.retained.push(...sunk.kept);
     }
