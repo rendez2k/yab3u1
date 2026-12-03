@@ -1,3 +1,12 @@
+## 2.7.20 — Inlays: surface colours become parts of their own
+
+Split → Automatic · painted regions could only separate colours that stick out from the model, such as ears or a nose. Colours that are only painted on a curved surface stayed on the body.
+
+- **New option: "Sink surface colours into the body as inlays".** Each painted region is pushed a short way into the model (0.6, 0.8 or 1.2 mm) to make a thin part of its own, and the body keeps a pocket of exactly the same shape. Where two colours meet, they share the wall between them. The visible surface is not moved.
+- Colours that stick out are still separated first with a flat base, and a pin where one fits. Inlays take whatever is left.
+- The push is eased where the surface curves tightly, and a region is left painted on, with the reason, where the model is too thin underneath or the detail is too fine. Patches under 3 mm² stay on the body.
+- **The fit is exact, with no clearance.** Print one inlay and its pocket as a test before a full set; your slicer's hole and contour compensation is the place to loosen it.
+
 ## 2.7.19 — Automatic colour split works on finely painted models
 
 Splitting a painted figure into its colours with Split → Automatic · painted regions found nothing to separate on detailed models, and listed hundreds of reasons.

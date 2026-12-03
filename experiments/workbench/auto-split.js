@@ -1,5 +1,6 @@
 import {connectedParts,signedVolume} from './mesh-cut.js';
 import {separateColour,colourBoundary} from './mesh-joint.js';
+import {inlayRegions} from './inlay-split.js';
 import {decode,encode} from '../../web/shared/paint.js';
 import {leafTriangles} from '../../web/shared/standard.js';
 
@@ -32,7 +33,7 @@ export function wholeFaceColours(part){
 
 /** Conservative auto mode: keep the largest painted area as the body, and
  * test every other connected colour region independently. No guessed cuts. */
-export function autoSeparate(parts,{connector=null,progress=()=>{}}={}){
+export function autoSeparate(parts,{connector=null,inlay=null,progress=()=>{}}={}){
   const report={separated:[],retained:[]},sources=[];
   for(const part of parts){
     const shells=connectedParts(part.faces),boxes=shells.map(bounds);
@@ -44,7 +45,7 @@ export function autoSeparate(parts,{connector=null,progress=()=>{}}={}){
   const separateShells=sources.length>1&&sources.every(p=>closed(p.faces))&&boxes.every((b,i)=>boxes.slice(i+1).every(c=>disjoint(b,c)));
   const anchors=[],detached=[],dowels=[],joints=[];
   for(const [partIndex,part] of sources.entries()){
-    let remaining=part.faces;
+    let remaining=part.faces;const retainedStart=report.retained.length;
     const sizes=new Map();for(const f of remaining)sizes.set(f.colour,(sizes.get(f.colour)||0)+area(f));
     const [body]=[...sizes].sort((a,b)=>b[1]-a[1])[0]||[];
     const candidates=[...sizes.keys()].filter(c=>c!==body).sort((a,b)=>a-b);
@@ -84,10 +85,21 @@ export function autoSeparate(parts,{connector=null,progress=()=>{}}={}){
         }catch(error){report.retained.push({colour,count:1,reason:error.message.includes('already a disconnected part')?'This small or reversed shell stays with the body to preserve its shape.':error.message});}
       }
     }
+    // Colours with no flat base of their own: sink them into the body as thin parts.
+    if(inlay&&body!==undefined){
+      const sunk=inlayRegions(remaining,body,{depth:inlay.depth,attributes:paint,progress});
+      if(sunk.pieces.length){
+        remaining=sunk.body;
+        const done=new Set(sunk.pieces.map(p=>p.colour));
+        report.retained=[...report.retained.slice(0,retainedStart),...report.retained.slice(retainedStart).filter(r=>r.informational||!done.has(r.colour))];
+        for(const piece of sunk.pieces){detached.push([{...part,base:piece.colour,faces:piece.faces,pinDirections:[]}]);report.separated.push({colour:piece.colour,part:partIndex,inlay:true,pin:false,connector:null});}
+      }
+      report.retained.push(...sunk.kept);
+    }
     anchors.push({...part,faces:remaining});
   }
   const groups=[...(separateShells?anchors.map(p=>[p]):[anchors]),...detached,...dowels];
-  const names=[...(separateShells?anchors.map((_,i)=>`part ${i+1}`):['body']),...report.separated.map((p,i)=>`colour ${p.colour} · part ${i+1}`),...dowels.map((_,i)=>`dowel ${i+1}`)];
+  const names=[...(separateShells?anchors.map((_,i)=>`part ${i+1}`):['body']),...report.separated.map((p,i)=>`colour ${p.colour} · ${p.inlay?'inlay':'part'} ${i+1}`),...dowels.map((_,i)=>`dowel ${i+1}`)];
   report.disconnected=separateShells?anchors.length:0;
   report.parts=groups.length;
   return {groups,names,report,joints};
