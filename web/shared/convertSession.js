@@ -83,6 +83,8 @@ export class ConvertSession {
     // support decision follows the source until the user overrides it.
     this.carrySettings = true;
     this.supportMode = "auto";
+    // Widest stray speck to repaint on export, in mm; null leaves the paint as it is.
+    this.speckWidth = null;
     this.supportInterface = false; this.interfaceSlot = 4; this.interfaceColor = "#FFFFFF";
     this.u1Nozzle = "auto";
     this.bambuSetup = null;
@@ -367,6 +369,49 @@ export class ConvertSession {
     this.revision += 1;
     this.dropOutput();
     this.hooks.invalidated?.();
+  }
+
+  /** Repaint stray specks narrower than `width` mm on export; null turns it off. */
+  setSpecks(width) {
+    const next = width === null || width === undefined ? null : Number(width);
+    if (next === this.speckWidth) return false;
+    this.speckWidth = next;
+    this.invalidate();
+    return true;
+  }
+
+  /** The options every conversion of the current state sends, whatever it is for. */
+  conversionOptions(target) {
+    return { removeUnused: true, selectionAware: Boolean(this.selectionAware), ...this.interfaceOptions(),
+      includeUnused: this.state.includeUnused.slice(), layout: this.planningLayout(),
+      preserveSourceSettings: this.preserveSourceSettings, u1Nozzle: this.u1Nozzle,
+      bambuSetup: target === "bambu" ? structuredClone(this.bambuSetup) : null,
+      filamentProfiles: structuredClone(this.filamentProfiles), carrySettings: this.carrySettings,
+      supportMode: this.supportMode, assignmentMode: this.assignmentMode };
+  }
+
+  /**
+   * Look over the paint the export would write, without writing it.  PrusaSlicer
+   * projects store paint differently, so that target is checked as an Orca project:
+   * the colours and patches are the same.
+   */
+  async checkPaint(width) {
+    if (!this.state || this.busy || this.closed || !this.worker) return null;
+    const token = this.epoch, revision = this.revision;
+    const target = this.target === "prusa" ? "orca" : this.target;
+    this.busy = true;
+    if (this.hooks.busy) this.hooks.busy(true);
+    try {
+      const reply = await this.worker.convert(this.state.plateId, null, target, { ...this.rule },
+        this.state.title, { ...this.conversionOptions(target), check: { width: Number(width) } });
+      if (token !== this.epoch) return null;
+      return { ...reply.report, revision, removable: this.target !== "prusa" };
+    } catch (error) {
+      return token === this.epoch ? { error: error.message || String(error), revision } : null;
+    } finally {
+      this.busy = false;
+      if (this.hooks.busy) this.hooks.busy(false);
+    }
   }
 
   setTarget(target) {
@@ -930,6 +975,7 @@ export class ConvertSession {
       preserveSourceSettings: this.preserveSourceSettings,
       carrySettings: this.carrySettings,
       supportMode: this.supportMode,
+      specks: this.speckWidth && String(target) !== "prusa" ? { width: this.speckWidth } : null,
       ...this.interfaceOptions(),
       u1Nozzle: this.u1Nozzle,
       bambuSetup: structuredClone(this.bambuSetup),
@@ -965,6 +1011,7 @@ export class ConvertSession {
                                                   snapshot.target, snapshot.mapping,
                                                   snapshot.title,
                                                   { thumbnails,
+                                                    specks: snapshot.specks,
                                                     removeUnused: true,
                                                     selectionAware: snapshot.selectionAware,
                                                     supportInterface:snapshot.supportInterface,
@@ -1005,6 +1052,7 @@ export class ConvertSession {
         // reports it instead of claiming "your settings came across".
         settings: built.settings || null,
         layers: built.layers || null,
+        specks: built.specks || null,
         capacity: snapshot.capacity,
       };
       if (collect) return entry;

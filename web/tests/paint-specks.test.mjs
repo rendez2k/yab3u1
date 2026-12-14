@@ -75,3 +75,16 @@ test('the export rewrite repaints the speck and nothing else, and leaves geometr
   assert.equal(applySpeckCleanup(guarded).facesRepainted, 0);
   assert.match(speckProblem({ width: 9 }), /0.2 to 2 mm/); assert.throws(() => applySpeckCleanup(new Map()), /native slicer project/);
 });
+
+test('the paint check reports colours, heights and specks without changing the project', async () => {
+  const { inspectPaint } = await import('../shared/paintSpecks.js');
+  const sample = () => project((x, y) => x === 2 && y === 2 ? 3 : 6);
+  const before = sample(), entries = sample();
+  const report = inspectPaint(entries, { width: 0.5 });
+  assert.equal(report.specks, 1);
+  assert.equal(report.faces, 50);
+  assert.deepEqual(report.colours.map((c) => [c.filament, c.patches, c.specks]), [[3, 1, 1], [6, 1, 0]]);
+  assert.ok(report.colours[1].share > 0.9);
+  for (const [name, data] of before) assert.deepEqual(entries.get(name), data);
+  assert.equal(entries.size, before.size);
+});

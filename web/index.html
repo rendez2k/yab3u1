@@ -313,6 +313,14 @@
     border: 1px solid var(--line); border-radius: 20px;
     padding: 14px 16px 16px; margin: 18px 0 0;
   }
+  .paint-check { border: 1px solid var(--line); border-radius: 20px; padding: 12px 16px; margin: 18px 0 0; }
+  .paint-check summary { cursor: pointer; font-weight: 600; }
+  .paint-check .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin: 10px 0; }
+  .paint-check input[type=number] { width: 96px; }
+  .paint-check ul.paint-colours { list-style: none; padding: 0; margin: 8px 0; font-size: 14px; }
+  .paint-check ul.paint-colours li { padding: 5px 0; border-bottom: 1px solid var(--line); }
+  .paint-check .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 1px solid var(--line); margin-right: 6px; vertical-align: -1px; }
+  .paint-check .verdict { font-weight: 600; margin: 8px 0 4px; }
   fieldset.layout legend, fieldset.settings legend, fieldset.preview legend, fieldset.also-targets legend {
     font-size: 12px; text-transform: uppercase; letter-spacing: .06em;
     color: var(--dim); padding: 0 6px;
@@ -708,6 +716,16 @@
 
     <details id="printersetup" class="settings"></details>
     <p class="hint" id="convertplan" role="status" aria-live="polite"></p>
+    <details id="paintcheck" class="paint-check" hidden>
+      <summary>Paint check</summary>
+      <p class="hint">Looks over the painted colours before you print: how much of the surface each filament covers, in how many patches, and whether there are stray specks too small to print cleanly. Useful for a model painted by someone else, or by an AI.</p>
+      <div class="row">
+        <label class="field">Smallest patch worth printing (mm)<input id="paintcheckwidth" type="number" min="0.2" max="2" step="0.1" value="0.5"></label>
+        <button type="button" id="paintcheckgo">Check the paint</button>
+      </div>
+      <div id="paintcheckout" role="status" aria-live="polite"></div>
+      <label class="check" id="paintcheckfix" hidden><input type="checkbox" id="paintcheckremove"><span id="paintcheckfixlabel"></span></label>
+    </details>
 
 
 
