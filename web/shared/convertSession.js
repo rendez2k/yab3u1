@@ -25,6 +25,7 @@ import {selectionUsage} from './selectionUsage.js';
 import {bambuDefaultInputs,bambuInputLimit} from './bambuProfiles.js';
 import {colourLimit} from './targets.js';
 import {PlateCollection} from './plateCollection.js';
+import { writeZip } from '../zip.js';
 export const TYPED_3MF = "application/vnd.ms-package.3dmanufacturing-3dmodel+xml";
 
 export { identityRule };
@@ -823,12 +824,66 @@ export class ConvertSession {
   }
 
   /** Write the loaded project to the chosen target, or drop the reply as stale. */
-  async convert(target, plateId) {
-    if (!this.state || this.busy || this.closed || this.layoutProblem || this.boundsPending) return null;
+  /**
+   * One project per slicer, in a single zip.  Each target is written exactly as
+   * choosing it alone would write it; a target whose own checks fail is skipped
+   * with its reason instead of stopping the rest.
+   */
+  async convertMany(targets, plateId) {
+    const wanted = [...new Set(targets.map(String))].filter((t) => ["snapmaker", "bambu", "orca", "prusa"].includes(t));
+    if (!this.state || this.busy || this.closed || this.exportingMany || wanted.length < 2) return null;
+    const token = this.epoch, home = this.target;
+    const saved = { layout: structuredClone(this.layout), genericArea: this.genericArea && { ...this.genericArea },
+      rules: structuredClone(this.rules), supportInterface: this.supportInterface };
+    const files = [], results = [];
+    this.exportingMany = true;
+    try {
+      for (const target of wanted) {
+        const collect = { error: "" };
+        const entry = await this.convert(target, plateId, { collect });
+        if (token !== this.epoch || this.closed) return null;
+        if (entry) { files.push({ name: entry.name, data: entry.data }); results.push({ target, name: entry.name, bytes: entry.bytes, settings: entry.settings }); }
+        else results.push({ target, skipped: collect.error || "its own settings need checking: choose it as the format to see what is missing" });
+      }
+    } finally {
+      this.exportingMany = false;
+      if (token === this.epoch && !this.closed) {
+        // Back to the slicer the page is showing, with the user's own layout and slots.
+        this.setTarget(home);
+        Object.assign(this, { layout: saved.layout, genericArea: saved.genericArea, rules: saved.rules, supportInterface: saved.supportInterface });
+        this.invalidate();
+        if (this.hooks.layout) this.hooks.layout(this.layout);
+        if (this.hooks.rule) this.hooks.rule(this.rule);
+      }
+    }
+    if (!files.length) {
+      if (this.hooks.error) this.hooks.error(`No project could be written. ${results.map((r) => `${r.target}: ${r.skipped}`).join("; ")}`);
+      return null;
+    }
+    const report = ["YAB3D: one project per slicer", "", ...results.map((r) => r.skipped
+      ? `SKIPPED ${r.target}: ${r.skipped}` : `${r.target}: ${r.name}`)].join("\n");
+    const bytes = await writeZip([...files, { name: "export-report.txt", data: new TextEncoder().encode(report) }], { compress: false });
+    if (token !== this.epoch || this.closed) return null;
+    const entry = { url: this.urls.create(new Blob([bytes], { type: "application/zip" })),
+      name: `${safeName(this.state.title)}-${files.length}-slicers.zip`, target: home, plateId, bytes: bytes.length,
+      multi: results };
+    this.dropOutput();
+    this.output = entry;
+    if (this.hooks.output) this.hooks.output(entry);
+    return entry;
+  }
+
+  async convert(target, plateId, { collect = null } = {}) {
+    if (!this.state || this.busy || this.closed || (this.exportingMany && !collect)) return null;
+    if (!collect && (this.layoutProblem || this.boundsPending)) return null;
     this.setTarget(String(target));
-    if (this.capacityStatus().blocked) return null;
-    if (this.target === "bambu" && (this.bambuError || (this.bambuRequired && !this.bambuSetup))) return null;
-    if (this.state.bounds && planLayout(this.state.bounds, this.planningLayout()).blocked) return null;
+    if (this.layoutProblem) { if (collect) collect.error = this.layoutProblem; return null; }
+    if (this.boundsPending) await this.refreshBounds();
+    if (this.boundsPending) { if (collect) collect.error = "the model's size is still being measured"; return null; }
+    const status = this.capacityStatus();
+    if (status.blocked) { if (collect) collect.error = status.problem || this.capacityError || "it needs more filament inputs than the printer has"; return null; }
+    if (this.target === "bambu" && (this.bambuError || (this.bambuRequired && !this.bambuSetup))) { if (collect) collect.error = this.bambuError || "choose a Bambu printer first"; return null; }
+    if (this.state.bounds && planLayout(this.state.bounds, this.planningLayout()).blocked) { if (collect) collect.error = "the layout does not fit its plate"; return null; }
     const snapshot = {
       revision: this.revision,
       token: this.epoch,
@@ -907,9 +962,9 @@ export class ConvertSession {
       if(snapshot.supportInterface && !built.settings?.supportInterface) throw new Error('Refresh this page: the export worker did not include PETG interface settings.');
       const bytes = built.bytes instanceof Uint8Array ? built.bytes
         : new Uint8Array(built.bytes);
-      const blob = new Blob([bytes], { type: TYPED_3MF });
+      const blob = collect ? null : new Blob([bytes], { type: TYPED_3MF });
       const entry = {
-        url: this.urls.create(blob),
+        ...(collect ? { data: bytes } : { url: this.urls.create(blob) }),
         name: `${safeName(snapshot.title)}-${snapshot.target}${snapshot.supportInterface?'-petg-interface':''}${snapshot.capacity.unresolved ? '-setup-required' : ''}.3mf`,
         target: snapshot.target,
         plateId: snapshot.plateId,
@@ -923,12 +978,14 @@ export class ConvertSession {
         settings: built.settings || null,
         capacity: snapshot.capacity,
       };
+      if (collect) return entry;
       this.dropOutput();
       this.output = entry;
       if (this.hooks.output) this.hooks.output(entry);
       return entry;
     } catch (error) {
-      if (snapshot.token === this.epoch && snapshot.revision === this.revision
+      if (collect) collect.error = error.message || String(error);
+      else if (snapshot.token === this.epoch && snapshot.revision === this.revision
           && this.hooks.error) {
         this.hooks.error(error.message || String(error));
       }
