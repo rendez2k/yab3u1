@@ -12,10 +12,14 @@ const projectId=f=>{if(!f)return null;if(!projects.has(f))projects.set(f,++nextP
 let active=document.body.dataset.initial||'converter',panel='project',file=null,theme='light',changing=false;
 let workspaceMode='studio';const chosen=true;
 // Earlier builds stored a Quick/Full choice; honour it as the Simple view preference.
-try{if(localStorage.getItem('yab3d-view')==='simple'||(localStorage.getItem('yab3d-view')===null&&localStorage.getItem('yab3d-workspace-choice')==='quick'))workspaceMode='quick';}catch{}
+// A first visit starts in Easy; anyone who chose a view keeps it.
+try{const view=localStorage.getItem('yab3d-view'),legacy=localStorage.getItem('yab3d-workspace-choice');if(view==='simple'||(view===null&&legacy!=='studio'))workspaceMode='quick';}catch{}
 if(active==='spectrum')workspaceMode='studio';
-const simpleView=document.createElement('button');simpleView.type='button';simpleView.id='simple-view';menu.querySelector('div').append(simpleView);
-function showWorkspace(){document.body.dataset.workspaceMode=workspaceMode;const on=workspaceMode==='quick';simpleView.textContent=on?'Show all tools':'Simple view';simpleView.title=on?'Bring back the tool rail and every panel':'Hide the tool rail and show only destination and export settings';simpleView.setAttribute('aria-pressed',String(on));}
+// Easy shows only what a straight conversion needs; Advanced shows every tool and setting.
+const simpleView=document.createElement('div');simpleView.id='view-switch';simpleView.className='view-switch';simpleView.setAttribute('role','group');simpleView.setAttribute('aria-label','How much to show');
+simpleView.innerHTML='<button type="button" data-view="quick" title="Pick your slicer and download. Colours are fitted to your printer for you.">Easy</button><button type="button" data-view="studio" title="Every tool and setting: blends, painting, splitting, layout and print settings.">Advanced</button>';
+menu.before(simpleView);
+function showWorkspace(){document.body.dataset.workspaceMode=workspaceMode;for(const b of simpleView.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.view===workspaceMode));}
 showWorkspace();
 const dropOverlay=document.createElement('div');dropOverlay.className='workspace-drop-overlay';dropOverlay.hidden=true;dropOverlay.setAttribute('role','status');dropOverlay.innerHTML='<div><strong>Drop to open your model</strong><span>3MF · GLB · OBJ + textures in a ZIP</span></div>';document.body.append(dropOverlay);
 const dropError=document.createElement('div');dropError.className='workspace-drop-error';dropError.hidden=true;dropError.innerHTML='<p role="alert"></p><button type="button" aria-label="Dismiss file import message">Dismiss</button>';document.body.append(dropError);
@@ -37,7 +41,7 @@ function drawExport(){
 }
 function showReport(r){
   if(r.kind!==active)return;$('project-title').textContent=r.title;$('workspace-status').textContent=r.status;$('workspace-status').title=r.status;// Before a model is open, the header button opens one instead of sitting disabled.
-  const idle=!r.loaded&&!r.busy&&!r.batch;$('primary').dataset.idle=String(idle);$('primary').textContent=idle?'Open a model':r.action;$('primary').disabled=idle?false:r.disabled;simpleView.disabled=Boolean(r.busy||r.pending);
+  const idle=!r.loaded&&!r.busy&&!r.batch;$('primary').dataset.idle=String(idle);$('primary').textContent=idle?'Open a model':r.action;$('primary').disabled=idle?false:r.disabled;for(const b of simpleView.querySelectorAll('button'))b.disabled=Boolean(r.busy||r.pending);
   const serial=JSON.stringify(r.exports||[]),menu=(r.exports||[]).length>1;
   if(menu){$('primary').setAttribute('aria-haspopup','menu');$('primary').setAttribute('aria-controls','export-menu');if(!$('primary').hasAttribute('aria-expanded'))$('primary').setAttribute('aria-expanded','false');}
   else{closeExport();for(const name of ['aria-haspopup','aria-controls','aria-expanded'])$('primary').removeAttribute(name);}
@@ -140,7 +144,7 @@ window.workbench={
 for(const b of document.querySelectorAll('[data-panel]'))b.addEventListener('click',()=>guard(async()=>{nav(b.dataset.panel);(await ensure(active)).setPanel(panel);}));
 for(const b of document.querySelectorAll('[data-engine]'))b.addEventListener('click',()=>window.workbench.switchMode(b.dataset.engine));
 $('open').addEventListener('click',()=>guard(async()=>(await ensure(active)).open()));
-simpleView.onclick=()=>guard(()=>window.workbench.chooseWorkspace(workspaceMode==='quick'?'studio':'quick'));
+simpleView.onclick=event=>{const b=event.target.closest('[data-view]');if(b&&b.dataset.view!==workspaceMode)guard(()=>window.workbench.chooseWorkspace(b.dataset.view));};
 
 $('batch').addEventListener('click',()=>guard(async()=>{await window.workbench.switchMode('converter');if(active!=='converter')return;(await ensure('converter')).batch();$('primary').disabled=true;}));
 $('primary').addEventListener('click',()=>{

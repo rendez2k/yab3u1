@@ -18,7 +18,10 @@ export function composeView(doc,kind) {
     move('#sourcepreview',stage);
     move('#convertdrop',panels.project);move('#importtools',panels.project);
     panels.project.append($('convertplate').closest('.row'));
+    move('#convertalso',panels.project);$('convertalso').setAttribute('data-requires-model','');
     move('#bambuprinter',panels.project);move('#printercapacity',panels.project);
+    // Easy view: one button fits the colours to the printer instead of offering three methods.
+    panels.project.append(make('div',{class:'easy-merge','data-requires-model':''},'<button type="button" class="primary" data-auto-merge hidden>Fit the colours to my printer</button><p class="hint" data-auto-merge-status role="status" aria-live="polite"></p>'));
     move('#petgsupport',panels.colours);move('fieldset.repaint',panels.colours);
     move('#platelayout',panels.layout);
     const conversionSettings=make('details',{class:'conversion-settings'},'<summary>Print settings · advanced</summary>');
