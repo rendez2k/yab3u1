@@ -1,18 +1,27 @@
 // Inspector and temporary highlighting for geometric part selection.
 const cache=new WeakMap();
 export function mountShapeTool({root,make,state,source,context,ids,preview,changed,message,palette,busy=()=>false}){
-  root.innerHTML='<p class="hint">Find regions from the shape, even when they share a colour. Review the highlight before changing the model.</p><div class="shape-detection"><label class="studio-field">Detection detail<select data-shape-detail><option value="coarse">Fewer parts</option><option value="balanced">Balanced</option><option value="fine">More parts</option></select></label><button data-shape-detect>Detect parts</button></div><div data-shape-result hidden><div class="shape-selection-heading"><strong data-shape-count></strong><button data-shape-clear>Clear</button></div><p class="hint">Click a region on the model. Shift/Ctrl adds or removes it; the buttons below work with touch too.</p><div class="shape-region-list" aria-label="Detected shape regions" data-shape-list></div><button data-shape-undo>Undo selection</button><label class="studio-field">With the selected regions<select data-shape-action><option value="shape-separate">Separate from the body</option><option value="shape-colour">Recolour selection</option></select></label><div data-shape-paint hidden><label class="studio-field">Filament colour<input type="color" data-shape-colour aria-label="Shape filament colour"></label><div class="studio-swatches" data-shape-swatches></div></div><p class="hint" data-shape-help>Selected regions are combined for the edit. A curved or flat surface patch may be suitable for colouring only.</p></div>';
-  const q=s=>root.querySelector(s);let result=null,chosen=new Set(),history=[],pending=false,request=0,worker=null,positions=null,range=null,previousPick=null,attachedPreview=null,dead=false;
-  const detail=()=>q('[data-shape-detail]').value;
+  root.innerHTML='<p class="hint">Find regions from the shape, even when they share a colour. Review the highlight before changing the model. Raised detail suits sculpted models; on sharp-cornered ones the corners can be picked up too.</p><label class="studio-field">Look for<select data-shape-kind><option value="">Parts divided by creases</option><option value="raised">Raised detail · flames, horns, lettering</option></select></label><div class="shape-detection"><label class="studio-field">Detection detail<select data-shape-detail><option value="coarse">Fewer parts</option><option value="balanced">Balanced</option><option value="fine">More parts</option></select></label><button data-shape-detect>Detect parts</button></div><div data-shape-result hidden><div class="shape-selection-heading"><strong data-shape-count></strong><button data-shape-clear>Clear</button></div><p class="hint" data-shape-how>Click a region on the model. Shift/Ctrl adds or removes it; the buttons below work with touch too.</p><div class="shape-region-list" aria-label="Detected shape regions" data-shape-list></div><button data-shape-undo>Undo selection</button><label class="studio-field">With the selected regions<select data-shape-action><option value="shape-separate">Separate from the body</option><option value="shape-colour">Recolour selection</option><option value="shape-number">Colour by number</option></select></label><div data-shape-paint hidden><label class="studio-field">Filament colour<input type="color" data-shape-colour aria-label="Shape filament colour"></label><div class="studio-swatches" data-shape-swatches></div></div><p class="hint" data-shape-help>Selected regions are combined for the edit. A curved or flat surface patch may be suitable for colouring only.</p></div>';
+  const q=s=>root.querySelector(s);let result=null,chosen=new Set(),assigned=new Map(),numbers=null,history=[],pending=false,request=0,worker=null,positions=null,range=null,previousPick=null,attachedPreview=null,dead=false;
+  const detail=()=>(q('[data-shape-kind]').value?'raised:':'')+q('[data-shape-detail]').value;
+  const numbering=()=>action()==='shape-number';
   const action=()=>q('[data-shape-action]').value;
-  q('[data-shape-list]').before(q('[data-shape-action]').closest('label'));
+  q('[data-shape-list]').before(q('[data-shape-action]').closest('label'));q('[data-shape-list]').before(q('[data-shape-paint]'));
   q('[data-shape-colour]').value=palette()[0]||'#246B50';
   for(const c of palette()){const b=make('button',{'data-shape-swatch':c,'aria-label':`Use ${c}`});b.style.setProperty('--swatch',c);q('[data-shape-swatches]').append(b);}
-  function select(next){history.push([...chosen]);if(history.length>30)history.shift();chosen=next;sync();preview();changed();}
+  const remember=()=>{history.push({chosen:[...chosen],assigned:[...assigned]});if(history.length>30)history.shift();};
+  function select(next){remember();chosen=next;sync();preview();changed();}
+  // Colour by number: a click gives the region the current colour; the same colour again clears it.
+  function assign(label){
+    const colour=q('[data-shape-colour]').value.toUpperCase();remember();
+    if(assigned.get(label)===colour)assigned.delete(label);else assigned.set(label,colour);
+    sync();preview();changed();
+  }
   function pick({triangle,event}){
     if(dead||busy()||pending||!result||!range)return true;
     const index=triangle-range.start/3,label=result.previewRegions[index];
     if(label===undefined||label<0)return true;
+    if(numbering()){assign(label);return true;}
     const next=event.shiftKey||event.ctrlKey||event.metaKey?new Set(chosen):new Set();
     if(next.has(label))next.delete(label);else next.add(label);select(next);return true;
   }
@@ -22,7 +31,8 @@ export function mountShapeTool({root,make,state,source,context,ids,preview,chang
     const p=s.preview;range=p?.pickRanges?.find(r=>String(r.objectId)===objectIds[0]);
     if(!range||!p.lastPositions){message.textContent='Wait for the model preview, then detect again.';return;}
     const hints=result?[...chosen].map(label=>result.previewRegions.indexOf(label)).filter(i=>i>=0):[];
-    const stamp=++request;worker?.terminate();pending=true;result=null;chosen.clear();history=[];positions=p.lastPositions;sync();changed();preview();
+    const kept=result?[...assigned].map(([label,colour])=>[result.previewRegions.indexOf(label),colour]).filter(([i])=>i>=0):[];
+    const stamp=++request;worker?.terminate();pending=true;result=null;chosen.clear();assigned.clear();history=[];positions=p.lastPositions;sync();changed();preview();
     message.textContent='Finding shape regions… You can cancel while this runs.';
     const key=`${context().plateId}|${objectIds[0]}|${detail()}`;
     try{
@@ -41,45 +51,129 @@ export function mountShapeTool({root,make,state,source,context,ids,preview,chang
       }
       if(stamp!==request)return;
       for(const i of hints){const label=result.previewRegions[i];if(label>=0)chosen.add(label);}
+      for(const [i,colour] of kept){const label=result.previewRegions[i];if(label>=0&&!assigned.has(label))assigned.set(label,colour);}
       if(!attachedPreview){previousPick=p.onRegionPick;attachedPreview=p;}p.onRegionPick=pick;
+      numbers?.destroy();numbers=mountNumbers(p,()=>result&&range&&!dead?{labels:result.previewRegions,start:range.start,count:result.regions.length,chosen:numbering()?new Set(assigned.keys()):chosen}:null);
       message.textContent=result.regions.length===1?'One region found. Try More parts or a plane cut.':'Choose regions, then separate or recolour. Your model is unchanged until Apply.';
       const list=q('[data-shape-list]');list.replaceChildren();
-      result.regions.forEach((r,i)=>{const b=make('button',{'data-shape-region':String(i),'aria-pressed':'false'});b.append(make('span',{},`Region ${i+1}`),make('span',{class:'shape-size'},r.size.map(n=>n.toFixed(1)).join(' × ')+' mm'));list.append(b);});
+      result.regions.forEach((r,i)=>{const b=make('button',{'data-shape-region':String(i),'aria-pressed':'false'});b.append(make('span',{class:'shape-chip','data-shape-chip':''}),make('span',{class:'shape-name'},`Region ${i+1}`),make('span',{class:'shape-size'},r.size.map(n=>n.toFixed(1)).join(' × ')+' mm'));list.append(b);});
     }catch(e){if(stamp===request)message.textContent=e.message;}
     finally{if(stamp===request){worker?.terminate();worker=null;pending=false;sync();preview();changed();}}
   }
   function sync(){
     if(dead)return;
-    if(result&&state().preview?.lastPositions!==positions){result=null;chosen.clear();history=[];if(attachedPreview?.onRegionPick===pick)attachedPreview.onRegionPick=previousPick;attachedPreview=null;message.textContent='The preview changed. Detect parts again to update the selection.';}
+    if(result&&state().preview?.lastPositions!==positions){result=null;chosen.clear();assigned.clear();history=[];numbers?.destroy();numbers=null;if(attachedPreview?.onRegionPick===pick)attachedPreview.onRegionPick=previousPick;attachedPreview=null;message.textContent='The preview changed. Detect parts again to update the selection.';}
     const locked=pending||state().busy||busy();
     q('[data-shape-result]').hidden=!result;
-    q('[data-shape-count]').textContent=`${chosen.size} of ${result?.regions.length||0} selected`;
-    for(const b of root.querySelectorAll('[data-shape-region]')){b.setAttribute('aria-pressed',String(chosen.has(Number(b.dataset.shapeRegion))));b.disabled=locked;}
-    q('[data-shape-undo]').disabled=locked||!history.length;q('[data-shape-clear]').disabled=locked||!chosen.size;
+    const byNumber=numbering();
+    q('[data-shape-count]').textContent=byNumber?`${assigned.size} of ${result?.regions.length||0} coloured`:`${chosen.size} of ${result?.regions.length||0} selected`;
+    q('[data-shape-how]').textContent=byNumber?'Pick a colour below, then click each region that should use it, on the model or in this list. Click again to clear it.':'Click a region on the model. Shift/Ctrl adds or removes it; the buttons below work with touch too.';
+    for(const b of root.querySelectorAll('[data-shape-region]')){
+      const label=Number(b.dataset.shapeRegion),colour=byNumber?assigned.get(label):null,chip=b.querySelector('[data-shape-chip]');
+      b.setAttribute('aria-pressed',String(byNumber?Boolean(colour):chosen.has(label)));b.disabled=locked;
+      if(chip){chip.hidden=!colour;if(colour)chip.style.setProperty('--swatch',colour);}
+      b.setAttribute('aria-label',`Region ${label+1}${colour?`, ${colour}`:''}`);
+    }
+    numbers?.refresh();
+    q('[data-shape-undo]').disabled=locked||!history.length;q('[data-shape-clear]').disabled=locked||!(byNumber?assigned.size:chosen.size);
     q('[data-shape-detect]').disabled=locked;q('[data-shape-detect]').textContent=pending?'Detecting…':result?'Detect again':'Detect parts';
     q('[data-shape-detail]').disabled=locked;q('[data-shape-action]').disabled=locked;
-    q('[data-shape-paint]').hidden=action()!=='shape-colour';
-    q('[data-shape-help]').textContent=action()==='shape-colour'?'Preview only until Apply. The selected regions will use this filament; Undo restores their original paint.':'Selected regions are combined for the edit. The join is checked before separation; curved seams and flat patches may need a plane cut. Highlighting follows the simplified preview.';
+    q('[data-shape-paint]').hidden=action()==='shape-separate';
+    q('[data-shape-help]').textContent=byNumber?'Preview only until Apply. Every coloured region is painted in one go; regions left without a colour keep their paint. Undo restores the original.':action()==='shape-colour'?'Preview only until Apply. The selected regions will use this filament; Undo restores their original paint.':'Selected regions are combined for the edit. The join is checked before separation; curved seams and flat patches may need a plane cut. Highlighting follows the simplified preview.';
   }
   function paint(colours,source){
     if(!result||!range||!colours||dead)return;
-    const hex=q('[data-shape-colour]').value,rgb=action()==='shape-colour'?[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255):[.12,.62,.41];
+    const unit=hex=>[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255);
+    if(numbering()){
+      // Uncoloured regions get a pale tint each, so their outlines show before any colour is chosen.
+      const shades=new Map([...assigned].map(([label,colour])=>[label,unit(colour)]));
+      for(let f=0;f<result.previewRegions.length;f++){
+        const label=result.previewRegions[f],shade=shades.get(label)||tint(label);
+        for(let v=0;v<9;v++)colours[range.start*3+f*9+v]=label<0?source[range.start*3+f*9+v]*.3+.5:shade[v%3];
+      }
+      return;
+    }
+    const hex=q('[data-shape-colour]').value,rgb=action()==='shape-colour'?unit(hex):[.12,.62,.41];
     for(let f=0;f<result.previewRegions.length;f++)for(let v=0;v<9;v++){
       const at=range.start*3+f*9+v;
       colours[at]=chosen.has(result.previewRegions[f])?rgb[v%3]:source[at]*.3+.5;
     }
   }
-  function destroy(){if(dead)return;dead=true;request++;worker?.terminate();worker=null;pending=false;if(attachedPreview?.onRegionPick===pick)attachedPreview.onRegionPick=previousPick;root.removeEventListener('click',onClick);root.removeEventListener('change',onChange);root.removeEventListener('input',onInput);}
-  function undo(){if(history.length&&!pending&&!busy()&&!dead){chosen=new Set(history.pop());sync();preview();changed();}}
+  function destroy(){if(dead)return;dead=true;numbers?.destroy();numbers=null;request++;worker?.terminate();worker=null;pending=false;if(attachedPreview?.onRegionPick===pick)attachedPreview.onRegionPick=previousPick;root.removeEventListener('click',onClick);root.removeEventListener('change',onChange);root.removeEventListener('input',onInput);}
+  function undo(){if(history.length&&!pending&&!busy()&&!dead){const back=history.pop();chosen=new Set(back.chosen);assigned=new Map(back.assigned);sync();preview();changed();}}
   function onClick(e){const b=e.target.closest('button');if(!b||pending||dead||busy())return;
     if(b.matches('[data-shape-detect]'))detect();
+    if(b.dataset.shapeRegion!==undefined&&numbering()){assign(Number(b.dataset.shapeRegion));return;}
     if(b.dataset.shapeRegion!==undefined){const i=Number(b.dataset.shapeRegion),next=new Set(chosen);next.has(i)?next.delete(i):next.add(i);select(next);}
-    if(b.matches('[data-shape-clear]'))select(new Set());
+    if(b.matches('[data-shape-clear]')){if(numbering()){remember();assigned.clear();sync();preview();changed();}else select(new Set());}
     if(b.matches('[data-shape-undo]'))undo();
     if(b.dataset.shapeSwatch){q('[data-shape-colour]').value=b.dataset.shapeSwatch;preview();}
   }
-  function onChange(e){if(dead)return;if(e.target.matches('[data-shape-detail]'))detect();else{sync();preview();changed();}}
+  function onChange(e){if(dead)return;if(e.target.matches('[data-shape-detail],[data-shape-kind]'))detect();else{sync();preview();changed();}}
   function onInput(e){if(!dead&&e.target.matches('[data-shape-colour]'))preview();}
   root.addEventListener('click',onClick);root.addEventListener('change',onChange);root.addEventListener('input',onInput);
-  return {destroy,sync,paint,undo,get canUndo(){return !dead&&!pending&&history.length>0;},get pending(){return pending;},get ready(){return !dead&&!pending&&Boolean(result)&&chosen.size>0;},get painting(){return action()==='shape-colour';},get label(){return action()==='shape-colour'?'Apply colour':'Separate selection';},options(){return {operation:action(),detail:detail(),shapeIds:[...chosen].map(i=>result.regions[i].id),colour:q('[data-shape-colour]').value};}};
+  return {destroy,sync,paint,undo,get canUndo(){return !dead&&!pending&&history.length>0;},get pending(){return pending;},get ready(){return !dead&&!pending&&Boolean(result)&&(numbering()?assigned.size>0:chosen.size>0);},get painting(){return action()!=='shape-separate';},get label(){return numbering()?'Apply colours':action()==='shape-colour'?'Apply colour':'Separate selection';},
+    /** Give regions their colours from outside, as [region number from 1, '#RRGGBB'] pairs. Returns how many were set. */
+    number(pairs){
+      if(dead||pending||!result)return 0;
+      remember();q('[data-shape-action]').value='shape-number';let set=0;
+      for(const [n,colour] of pairs){const label=Number(n)-1;if(Number.isInteger(label)&&label>=0&&label<result.regions.length&&/^#[0-9a-f]{6}$/i.test(colour)){assigned.set(label,colour.toUpperCase());set++;}}
+      sync();preview();changed();return set;
+    },
+    get regions(){return result?result.regions.map((r,i)=>({number:i+1,size:r.size,colour:assigned.get(i)||null})):[];},
+    options(){
+      if(numbering())return {operation:'shape-colour',detail:detail(),assignments:[...assigned].sort((a,b)=>a[0]-b[0]).map(([i,colour])=>({id:result.regions[i].id,colour})),colour:q('[data-shape-colour]').value};
+      return {operation:action(),detail:detail(),shapeIds:[...chosen].map(i=>result.regions[i].id),colour:q('[data-shape-colour]').value};
+    }};
+}
+
+/** A pale colour for region `label`, different from its neighbours in the list. */
+export function tint(label){
+  const hue=(label*137.508)%360,c=.22,x=c*(1-Math.abs((hue/60)%2-1)),m=.62;
+  const [r,g,b]=hue<60?[c,x,0]:hue<120?[x,c,0]:hue<180?[0,c,x]:hue<240?[0,x,c]:hue<300?[x,0,c]:[c,0,x];
+  return [r+m,g+m,b+m];
+}
+
+/**
+ * Where each region's number belongs on screen: the middle of the part of it the
+ * camera can see. `labels` gives a region per triangle from `start`; other
+ * triangles still hide what is behind them. Returns [{label,x,y}] with x, y from 0 to 1.
+ */
+export function numberPlaces(positions,matrix,labels,start,grid=72){
+  const depth=new Float32Array(grid*grid).fill(Infinity),owner=new Int32Array(grid*grid).fill(-1),first=start/3,last=first+labels.length;
+  for(let t=0,i=0;i<positions.length;i+=9,t++){
+    const x=(positions[i]+positions[i+3]+positions[i+6])/3,y=(positions[i+1]+positions[i+4]+positions[i+7])/3,z=(positions[i+2]+positions[i+5]+positions[i+8])/3;
+    const w=matrix[3]*x+matrix[7]*y+matrix[11]*z+matrix[15];if(w<=0)continue;
+    const sx=((matrix[0]*x+matrix[4]*y+matrix[8]*z+matrix[12])/w+1)/2,sy=(1-(matrix[1]*x+matrix[5]*y+matrix[9]*z+matrix[13])/w)/2,sz=(matrix[2]*x+matrix[6]*y+matrix[10]*z+matrix[14])/w;
+    if(sx<0||sx>=1||sy<0||sy>=1||sz<-1||sz>1)continue;
+    const cell=Math.floor(sy*grid)*grid+Math.floor(sx*grid);
+    if(sz<depth[cell]){depth[cell]=sz;owner[cell]=t>=first&&t<last?labels[t-first]:-1;}
+  }
+  const seen=new Map();
+  for(let cell=0;cell<owner.length;cell++)if(owner[cell]>=0){const s=seen.get(owner[cell])||{x:0,y:0,cells:[]};s.x+=cell%grid;s.y+=Math.floor(cell/grid);s.cells.push(cell);seen.set(owner[cell],s);}
+  const out=[];
+  for(const [label,s] of seen){
+    if(s.cells.length<2)continue;
+    const mx=s.x/s.cells.length,my=s.y/s.cells.length;let best=s.cells[0],near=Infinity;
+    for(const cell of s.cells){const d=(cell%grid-mx)**2+(Math.floor(cell/grid)-my)**2;if(d<near){near=d;best=cell;}}
+    out.push({label,x:(best%grid+.5)/grid,y:(Math.floor(best/grid)+.5)/grid});
+  }
+  return out.sort((a,b)=>a.label-b.label);
+}
+
+// Region numbers drawn over the model, following the camera.
+function mountNumbers(p,current){
+  const canvas=p.canvas,host=canvas?.parentElement;if(!host||typeof document==='undefined')return null;
+  const layer=document.createElement('div');layer.className='shape-numbers';layer.setAttribute('aria-hidden','true');host.append(layer);
+  const before=p.onDraw;let timer=0,gone=false;
+  const draw=()=>{
+    timer=0;if(gone)return;const now=current();
+    if(!now||!p.lastPositions||!p.viewProjection){layer.replaceChildren();return;}
+    const width=canvas.clientWidth,height=canvas.clientHeight,places=numberPlaces(p.lastPositions,p.viewProjection,now.labels,now.start*3);
+    layer.style.cssText=`left:${canvas.offsetLeft}px;top:${canvas.offsetTop}px;width:${width}px;height:${height}px`;
+    layer.replaceChildren(...places.map(({label,x,y})=>{const n=document.createElement('span');n.textContent=String(label+1);n.style.left=`${(x*width).toFixed(1)}px`;n.style.top=`${(y*height).toFixed(1)}px`;if(now.chosen.has(label))n.dataset.chosen='';return n;}));
+  };
+  const refresh=()=>{if(!timer&&!gone)timer=setTimeout(draw,60);};
+  p.onDraw=()=>{before?.();refresh();};refresh();
+  return {refresh,destroy(){gone=true;clearTimeout(timer);layer.remove();p.onDraw=before;}};
 }

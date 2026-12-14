@@ -11,6 +11,7 @@ import {autoSeparate,wholeFaceColours} from './auto-split.js';
 import {autoAssembly,assemblyMeshHealth} from './assembly-split.js';
 import {repairMesh} from './mesh-repair.js';
 import {detectShapeParts} from './shape-parts.js';
+import {detectRaisedParts} from './raised-parts.js';
 import {mapShapePreview} from './shape-preview.js';
 import {surfaceGraph,traceBoundary} from './surface-boundary.js';
 import {inspectionSoup} from './split-inspection.js';
@@ -93,7 +94,8 @@ export function shapeRegions(parts,detail,progress=()=>{}){
   const regions=[];
   for(const [part,p] of parts.entries()){
     progress(`Finding shape regions in part ${part+1} of ${parts.length}…`);
-    const groups=detectShapeParts(p.faces,{detail});
+    // 'raised:balanced' looks for detail standing proud of the body instead of following creases.
+    const groups=String(detail).startsWith('raised:')?detectRaisedParts(p.faces,{detail:detail.slice(7)}):detectShapeParts(p.faces,{detail});
     for(const [i,faces] of groups.entries()){
       const min=[Infinity,Infinity,Infinity],max=min.map(()=>-Infinity);
       for(const f of faces)for(const v of p.faces[f].points)for(let a=0;a<3;a++){min[a]=Math.min(min[a],v[a]);max[a]=Math.max(max[a],v[a]);}
@@ -120,7 +122,7 @@ function meshXml(part,id){
 }
 const settingsXml=settings=>Object.entries(settings||{}).map(([k,v])=>`<metadata key="${esc(k)}" value="${esc(v)}"/>`).join('');
 
-export function editProject(input,{plateId=1,objectIds=[],operation,from='all',colour,axis=2,position=50,connector=null,region=null,orientPins=true,shapeIds=[],detail='coarse',boundary=null,turn=null,inlay=null,minArea=0,previewOnly=false,includeAssembly=false}={},progress=()=>{}){
+export function editProject(input,{plateId=1,objectIds=[],operation,from='all',colour,axis=2,position=50,connector=null,region=null,orientPins=true,shapeIds=[],detail='coarse',assignments=[],boundary=null,turn=null,inlay=null,minArea=0,previewOnly=false,includeAssembly=false}={},progress=()=>{}){
   const entries=new Map(input),project=readProject(entries,{allowNegative:true,allowModifiers:true});
   if(!objectIds.length)throw Error('Select an object first.');
   if(!Number.isFinite(minArea)||minArea<0||minArea>10000)throw Error('Choose a smallest part size between 0 and 10,000 mm².');
@@ -133,11 +135,18 @@ export function editProject(input,{plateId=1,objectIds=[],operation,from='all',c
   if(automatic&&connector&&connector.side==='base')throw Error('Automatic separation places pins on the detached pieces.');
   if(['separate-colour','remove-colour'].includes(operation)&&(!Number.isInteger(Number(from))||Number(from)<1||Number(from)>project.colors.length))throw Error('Choose a source colour to separate.');
   const colours=project.colors.slice();let target=0;
-  if(painting){
-    if(!/^#[0-9a-f]{6}$/i.test(colour||''))throw Error('Choose a valid filament colour.');
-    target=colours.findIndex(c=>c.toUpperCase()===colour.toUpperCase())+1;
-    if(!target){if(colours.length>=MAX_SOURCE_COLOURS)throw Error(`This file already contains ${MAX_SOURCE_COLOURS} colours. Choose an existing filament.`);colours.push(colour.toUpperCase());target=colours.length;}
-  }
+  const filamentFor=hex=>{
+    if(!/^#[0-9a-f]{6}$/i.test(hex||''))throw Error('Choose a valid filament colour.');
+    let at=colours.findIndex(c=>c.toUpperCase()===hex.toUpperCase())+1;
+    if(!at){if(colours.length>=MAX_SOURCE_COLOURS)throw Error(`This file already contains ${MAX_SOURCE_COLOURS} colours. Choose an existing filament.`);colours.push(hex.toUpperCase());at=colours.length;}
+    return at;
+  };
+  // Colour by number: each shape region can carry its own filament.
+  const numbered=operation==='shape-colour'&&Array.isArray(assignments)&&assignments.length>0,regionFilament=new Map();
+  if(numbered){
+    for(const a of assignments){if(regionFilament.has(String(a?.id)))throw Error('A region is listed twice. Choose its colour again.');regionFilament.set(String(a?.id),filamentFor(a?.colour));}
+    shapeIds=[...regionFilament.keys()];
+  }else if(painting)target=filamentFor(colour);
   let next=Math.max(1,...[...project.objects.keys()].map(Number))+1;
   const resources=[],newItems=[],newMeta=[],changes=[],reports=[],joins=[],assemblyGroups=[],assemblyNames=[];
   for(const oldId of objectIds){
@@ -168,9 +177,12 @@ export function editProject(input,{plateId=1,objectIds=[],operation,from='all',c
       }
       const rest=[],detached=[];
       for(const [partIndex,part] of parts.entries()){
-        const ids=chosen.filter(r=>r.part===partIndex).flatMap(r=>r.faces),wanted=new Set(ids);
+        const mine=chosen.filter(r=>r.part===partIndex),ids=mine.flatMap(r=>r.faces);
         if(!ids.length){rest.push(part);continue;}
-        if(painting){rest.push({...part,faces:part.faces.map((f,i)=>wanted.has(i)?{...f,attrs:stripPaint(f.attrs)+paintLeaf(target)}:f)});continue;}
+        if(painting){
+          const wanted=new Map();for(const r of mine)for(const f of r.faces)wanted.set(f,numbered?regionFilament.get(r.id):target);
+          rest.push({...part,faces:part.faces.map((f,i)=>wanted.has(i)?{...f,attrs:stripPaint(f.attrs)+paintLeaf(wanted.get(i))}:f)});continue;
+        }
         if(ids.length===part.faces.length){if(connector)throw Error('This is an existing complete part. Turn off the locating pin.');detached.push([part]);continue;}
         progress('Checking and closing the selected join…');
         // Give the new cap/pin the selected surface's dominant colour. Keep the
