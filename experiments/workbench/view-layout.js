@@ -26,7 +26,7 @@ export function composeView(doc,kind) {
     move('#platelayout',panels.layout);
     const conversionSettings=make('details',{class:'conversion-settings'},'<summary>Print settings · advanced</summary>');
     // The check comes first: what will be written. Settings follow for those who want them.
-    move('#convertplan',panels.output);panels.output.append(conversionSettings);move('#settingsbox',conversionSettings);move('#convertgo',panels.output);move('#convertout',panels.output);move('#printersetup',panels.output);
+    move('#convertplan',panels.output);$('convertplan').before(make('div',{class:'turn-to-fit',hidden:''},'<p>This model is too wide for the plate as it sits, but it fits when turned a quarter turn.</p><button type="button" class="primary" data-turn-to-fit>Turn 90° to fit</button>'));panels.output.append(conversionSettings);move('#settingsbox',conversionSettings);move('#convertgo',panels.output);move('#convertout',panels.output);move('#printersetup',panels.output);
     move('#loaderror',feedback);move('#convertstatus',feedback);
     const batch=move('#batchpanel',workspace);batch.prepend(make('button',{'data-close-batch':''},'Back to model'));
     $('convertpick').classList.add('hidden');

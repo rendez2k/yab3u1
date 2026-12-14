@@ -1,3 +1,9 @@
+## 2.7.26 — Turn to fit, and more slicers in one download
+
+- **Turn 90° to fit.** When a single object is too long for the plate one way but fits the other, the Workbench offers one button that turns it a quarter turn. Undo puts it back.
+- **Fixed: a turned object was still measured with its old outline.** After Spin Z, the size shown and the fit check counted the original that is kept only for Undo, so a model that fitted once turned could still be refused.
+- **More names in "Also write a project for".** Creality Print, Orca-Flashforge, QIDI Studio, ElegooSlicer and Anycubic Slicer Next can be ticked. Each gets a copy of the OrcaSlicer project under its own name, since these slicers are built on OrcaSlicer. These copies have not been opened in those slicers yet.
+
 ## 2.7.25 — Filament swaps become tool changes on the U1
 
 - **No more waiting at the printer.** When a single-colour print has filament swaps at set layers (PrusaSlicer's M600, or Orca's colour change) and the U1 has free tools, each new colour is given its own slot and the swap is written as a tool change. A swap back to an earlier colour returns to that colour's slot.

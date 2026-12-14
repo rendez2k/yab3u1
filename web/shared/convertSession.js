@@ -23,7 +23,7 @@ import { REPAINT, SLOTS, identityRule, normaliseMode, conversionPalette } from "
 import { planningAllowance } from "./printSettings.js";
 import {selectionUsage} from './selectionUsage.js';
 import {bambuDefaultInputs,bambuInputLimit} from './bambuProfiles.js';
-import {colourLimit} from './targets.js';
+import {colourLimit,ORCA_FAMILY,engineTarget} from './targets.js';
 import {PlateCollection} from './plateCollection.js';
 import { writeZip } from '../zip.js';
 export const TYPED_3MF = "application/vnd.ms-package.3dmanufacturing-3dmodel+xml";
@@ -482,6 +482,25 @@ export class ConvertSession {
     return true;
   }
 
+  /**
+   * The bounds of what will print.  An edit keeps its original for Undo at
+   * quantity zero; where that original sits differently (a turned object), the
+   * measured selection would otherwise include a shape nobody is printing.
+   */
+  printBounds() {
+    const bounds = this.state?.bounds;
+    if (!bounds) return null;
+    const quantities = this.layout.quantities || {};
+    const prints = (this.state.footprints || []).filter(f => (quantities[f.objectId] ?? 1) > 0);
+    if (!prints.length || prints.length === (this.state.footprints || []).length
+        || prints.some(f => !f.bounds)) return bounds;
+    const min = [Infinity, Infinity, Infinity], max = [-Infinity, -Infinity, -Infinity];
+    for (const f of prints) for (let i = 0; i < 3; i++) {
+      min[i] = Math.min(min[i], f.bounds.min[i]); max[i] = Math.max(max[i], f.bounds.max[i]);
+    }
+    return { min, max, size: max.map((n, i) => n - min[i]) };
+  }
+
   /** Refresh the selection's bounds after a plate change. */
   async refreshBounds() {
     if (!this.state || !this.worker || !this.worker.bounds) return null;
@@ -830,7 +849,7 @@ export class ConvertSession {
    * with its reason instead of stopping the rest.
    */
   async convertMany(targets, plateId) {
-    const wanted = [...new Set(targets.map(String))].filter((t) => ["snapmaker", "bambu", "orca", "prusa"].includes(t));
+    const wanted = [...new Set(targets.map(String))].filter((t) => ["snapmaker", "bambu", "orca", "prusa"].includes(engineTarget(t)));
     if (!this.state || this.busy || this.closed || this.exportingMany || wanted.length < 2) return null;
     const token = this.epoch, home = this.target;
     const saved = { layout: structuredClone(this.layout), genericArea: this.genericArea && { ...this.genericArea },
@@ -838,12 +857,21 @@ export class ConvertSession {
     const files = [], results = [];
     this.exportingMany = true;
     try {
+      const written = new Map();
       for (const target of wanted) {
-        const collect = { error: "" };
-        const entry = await this.convert(target, plateId, { collect });
-        if (token !== this.epoch || this.closed) return null;
-        if (entry) { files.push({ name: entry.name, data: entry.data }); results.push({ target, name: entry.name, bytes: entry.bytes, settings: entry.settings, layers: entry.layers }); }
-        else results.push({ target, skipped: collect.error || "its own settings need checking: choose it as the format to see what is missing" });
+        // An Orca-family slicer takes the OrcaSlicer project, written once and named for it.
+        const engine = engineTarget(target);
+        if (!written.has(engine)) {
+          const collect = { error: "" };
+          const entry = await this.convert(engine, plateId, { collect });
+          if (token !== this.epoch || this.closed) return null;
+          written.set(engine, entry || { skipped: collect.error || "its own settings need checking: choose it as the format to see what is missing" });
+        }
+        const entry = written.get(engine);
+        if (entry.skipped) { results.push({ target, skipped: entry.skipped }); continue; }
+        const name = engine === target ? entry.name : entry.name.replace(`-${engine}`, `-${target}`);
+        files.push({ name, data: entry.data });
+        results.push({ target, name, bytes: entry.bytes, settings: entry.settings, layers: entry.layers, ...(engine === target ? {} : { sameAs: engine }) });
       }
     } finally {
       this.exportingMany = false;
@@ -861,7 +889,7 @@ export class ConvertSession {
       return null;
     }
     const report = ["YAB3D: one project per slicer", "", ...results.map((r) => r.skipped
-      ? `SKIPPED ${r.target}: ${r.skipped}` : `${r.target}: ${r.name}`)].join("\n");
+      ? `SKIPPED ${r.target}: ${r.skipped}` : `${r.target}: ${r.name}${r.sameAs ? ` (the OrcaSlicer project, for ${ORCA_FAMILY[r.target]})` : ""}`)].join("\n");
     const bytes = await writeZip([...files, { name: "export-report.txt", data: new TextEncoder().encode(report) }], { compress: false });
     if (token !== this.epoch || this.closed) return null;
     const entry = { url: this.urls.create(new Blob([bytes], { type: "application/zip" })),
@@ -883,7 +911,7 @@ export class ConvertSession {
     const status = this.capacityStatus();
     if (status.blocked) { if (collect) collect.error = status.problem || this.capacityError || "it needs more filament inputs than the printer has"; return null; }
     if (this.target === "bambu" && (this.bambuError || (this.bambuRequired && !this.bambuSetup))) { if (collect) collect.error = this.bambuError || "choose a Bambu printer first"; return null; }
-    if (this.state.bounds && planLayout(this.state.bounds, this.planningLayout()).blocked) { if (collect) collect.error = "the layout does not fit its plate"; return null; }
+    if (this.state.bounds && planLayout(this.printBounds(), this.planningLayout()).blocked) { if (collect) collect.error = "the layout does not fit its plate"; return null; }
     const snapshot = {
       revision: this.revision,
       token: this.epoch,

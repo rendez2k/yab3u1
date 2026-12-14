@@ -10,6 +10,7 @@ import {mountModelColours,modelColours,mountSourceTags} from './model-colours.js
 import {mountFeatureToolbox,STEPS} from './feature-toolbox.js';
 import {inspectPlates,trimProject,PICKER_THRESHOLD_BYTES} from './project-trim.js';
 import {distance} from './shared/colour.js';
+import {planLayout} from './shared/layout.js';
 import {colourName} from './shared/assignment.js';
 const kind=document.body.dataset.engine,$=id=>document.getElementById(id);
 const view=composeView(document,kind);
@@ -112,6 +113,7 @@ document.addEventListener('click',event=>{
   }
   if(b.matches('[data-close-batch]'))setPanel('project');
   if(b.matches('[data-auto-merge]'))autoMerge();
+  if(b.matches('[data-turn-to-fit]')){const ids=(engine.session.state?.footprints||[]).map(f=>String(f.objectId));studio?.turnObjects(ids,{axis:2,degrees:90});}
   if(b.dataset.preset){try{engine.workbenchApplyPreset(b.dataset.preset);}catch(error){reportError(error);}presetKey='';
     // A quick setup is a deliberate choice about the tops, so the flat-top suggestion stays out of the way.
     interweaveSkipped=true;stepKey='';}
@@ -327,6 +329,14 @@ function syncSteps(loaded,busy,batch,report){
       :count<=cap?`Your model uses ${count} colour${count===1?'':'s'} and your printer holds ${cap}, so they all fit. Carry on to Check, or change how they print below.`
       :`Your model uses ${count} colours. Your printer holds ${cap} at once. Choose how to print the other ${count-cap}.`;
     recommend=cap!=null&&count>cap;}
+  // One long object that only fits the plate turned: offer the quarter turn.
+  const turnBox=document.querySelector('.turn-to-fit');
+  if(turnBox){let offer=false;
+    if(kind==='converter'&&loaded){try{const s=engine.session,b=s.printBounds(),prints=(s.state?.footprints||[]).filter(f=>(s.layout.quantities?.[f.objectId]??1)>0);
+      if(b&&prints.length===1&&!s.boundsPending){const layout={...s.planningLayout(),arrangement:'group',copies:1,footprints:undefined};
+        if(planLayout(b,layout).blocked){const turned={min:[...b.min],max:[b.min[0]+(b.max[1]-b.min[1]),b.min[1]+(b.max[0]-b.min[0]),b.max[2]]};offer=!planLayout(turned,layout).blocked;}}
+    }catch{offer=false;}}
+    turnBox.hidden=!offer;}
   let keepShown=false,plain='';
   if(kind==='converter'&&loaded){try{
     const check=engine.session.capacityStatus();keepShown=check.unresolved||$('capacitykeep').checked;

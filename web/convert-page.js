@@ -14,7 +14,7 @@ import {receiveModel, sendModel} from './shared/modelHandoff.js';
 // stale export) is resolved there rather than in half-applied DOM state.
 
 import { RecolourWorker } from "./shared/workerClient.js";
-import { TARGETS } from "./shared/targets.js";
+import { TARGETS, ORCA_FAMILY } from "./shared/targets.js";
 import { ConvertSession } from "./shared/convertSession.js";
 import { REPAINT, SLOTS, assignmentPlan, colourName } from "./shared/assignment.js";
 import { Preview, mountPlateControls } from "./shared/preview.js";
@@ -26,8 +26,9 @@ import { buildU1Profile, profileDescription, constrainLayers } from './shared/u1
 import { initBatch } from "./batch-page.js";
 import {createTextureImport} from './shared/textureImport.js';
 
-const VERSION = "2.7.25";
-const LABELS = {snapmaker:"Snapmaker Orca (U1)", bambu:"Bambu Studio", orca:"OrcaSlicer", prusa:"PrusaSlicer"};
+const VERSION = "2.7.26";
+const LABELS = {snapmaker:"Snapmaker Orca (U1)", bambu:"Bambu Studio", orca:"OrcaSlicer", prusa:"PrusaSlicer", ...ORCA_FAMILY};
+const ALSO = [...TARGETS, ...Object.keys(ORCA_FAMILY)];
 const $ = (id) => document.getElementById(id);
 const esc = (value) => String(value).replace(/[&<>"]/g,
   (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -161,10 +162,10 @@ function renderAlsoTargets() {
   const list = $("convertalsolist");
   if (!list) return;
   alsoTargets.delete(session.target);
-  list.innerHTML = TARGETS.filter((id) => id !== session.target).map((id) =>
+  list.innerHTML = ALSO.filter((id) => id !== session.target).map((id) =>
     `<label class="check"><input type="checkbox" data-also-target="${esc(id)}"${alsoTargets.has(id) ? " checked" : ""}>${esc(LABELS[id])}</label>`).join("");
 }
-const exportTargets = () => [session.target, ...TARGETS.filter((id) => alsoTargets.has(id) && id !== session.target)];
+const exportTargets = () => [session.target, ...ALSO.filter((id) => alsoTargets.has(id) && id !== session.target)];
 
 // What happened to the source's layer changes and height ranges, in plain words.
 function layerSummary(layers) {
@@ -194,7 +195,7 @@ function renderOutput(entry) {
     for (const result of entry.multi) {
       const item = document.createElement("li");
       item.textContent = result.skipped ? `${LABELS[result.target]}: not written. ${cap(result.skipped)}.`
-        : [`${LABELS[result.target]}: ${result.name}`, ...layerSummary(result.layers)].join(' '); 
+        : [`${LABELS[result.target]}: ${result.name}${result.sameAs ? ' (the OrcaSlicer project)' : ''}`, ...(result.sameAs ? [] : layerSummary(result.layers))].join(' ');
       list.appendChild(item);
     }
     out.appendChild(list);
@@ -581,7 +582,7 @@ function syncSettings() {
  *  The capacity comes from the *shared* plan the export uses, so the page can
  *  never promise a copy the file will not write. */
 function layoutPlanNow() {
-  const bounds = (session.state && session.state.bounds) || null;
+  const bounds = session.printBounds();
   if (!bounds || !bounds.size) return null;
   const box = { min: bounds.min, max: bounds.max };
   return planLayout(box, session.planningLayout());
@@ -620,7 +621,7 @@ function syncLayout() {
     $(id).disabled = session.target === "snapmaker" || (session.target === "bambu" && Boolean(session.bambuSetup));
   }
   if ($("layouttower")) $("layouttower").checked = Boolean(layout.tower);
-  const bounds = session.state && session.state.bounds;
+  const bounds = session.printBounds();
   const plan = layoutPlanNow();
   const note = [];
   if (bounds && bounds.size) {
@@ -1121,7 +1122,7 @@ $("supportmode").addEventListener("change", () => {
 function fillPlate(arrangement) {
   if (!session.state?.bounds || session.boundsPending || session.layoutProblem || session.busy) return;
   const previous = structuredClone(session.layout);
-  const result = fillLayout(session.state.bounds,{...session.planningLayout(),...(arrangement?{arrangement}:{})});
+  const result = fillLayout(session.printBounds(),{...session.planningLayout(),...(arrangement?{arrangement}:{})});
   let message, undo = null;
   if (!result.copies) message = result.plan?.problem || 'No complete set fits with these clearances. Reduce quantities or spacing, or arrange the parts in your slicer.';
   else {
@@ -1232,7 +1233,7 @@ export async function workbenchSourceColours(){const s=session.state;if(!s)retur
 export function workbenchObjects() {
   return {key:`${session.epoch}:${session.state?.plateId}`,objects:session.state?.footprints||[],
     quantities:session.layout.quantities||{},copies:session.layout.copies,arrangement:session.layout.arrangement,
-    bounds:session.state?.bounds,layout:session.planningLayout(),preview,
+    bounds:session.printBounds(),layout:session.planningLayout(),preview,
     busy:session.busy||session.boundsPending,apply:patch=>session.setLayout(patch)};
 }
 export function workbenchPreview() {
