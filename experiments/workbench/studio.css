@@ -134,6 +134,8 @@ body[data-engine=spectrum] [data-task=colours] .task-heading{margin-bottom:12px}
 .shape-selection-heading{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .shape-region-list{display:grid;gap:6px;max-height:260px;overflow:auto;margin:12px 0}
 #inspector .shape-region-list button{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;text-align:left;padding:10px 12px}
+.shape-name{flex:1}.shape-chip{flex:none;width:16px;height:16px;border-radius:50%;background:var(--swatch);box-shadow:0 0 0 1px var(--line)}
+.shape-numbers{position:absolute;pointer-events:none;overflow:hidden;z-index:2}.shape-numbers span{position:absolute;transform:translate(-50%,-50%);min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#1d241fdd;color:#fff;font:600 11px/20px Plex,'Segoe UI',sans-serif;text-align:center;font-variant-numeric:tabular-nums}.shape-numbers span[data-chosen]{background:#fff;color:#1d241f;box-shadow:0 0 0 2px var(--accent)}
 .shape-size{font-size:11px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
 #inspector .shape-region-list button[aria-pressed=true]{background:var(--soft);box-shadow:inset 0 0 0 1px var(--accent);color:var(--accent)}
 .shape-region-list button[aria-pressed=true] .shape-size{color:var(--accent)}

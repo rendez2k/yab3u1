@@ -1,3 +1,10 @@
+## 2.7.29 — Numbered regions and colour by number
+
+- **Find raised detail.** In the Workbench, Split → By shape has a new "Look for" choice: Raised detail. It picks out what stands proud of the body (flames on an egg, horns, wings, lettering), one region each, by wearing away everything slim and seeing what was lost. The existing crease-based finder is still the default.
+- **Regions are numbered on the model.** After detection every region shows its number where you can see it, matching the list, and the numbers follow as you turn the view.
+- **Colour by number.** A new action gives each region its own filament: pick a colour, click the regions that should use it, repeat, then apply once. Regions left without a colour keep their paint, and Undo restores the original.
+- Raised detail suits sculpted models. On models with sharp corners the corners themselves can be picked up as a region; leave those uncoloured. Up to 63 raised regions are kept, largest first, and the 750,000-triangle limit of shape detection applies.
+
 ## 2.7.28 — Open plain STL files
 
 - **STL files now open.** Drop or pick an `.stl` in the converter, the Workbench or Full Spectrum and it opens as a one-colour project, ready to paint, split, arrange and download for your slicer. Binary and text STL both work.
