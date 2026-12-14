@@ -1,3 +1,9 @@
+## 2.7.28 — Open plain STL files
+
+- **STL files now open.** Drop or pick an `.stl` in the converter, the Workbench or Full Spectrum and it opens as a one-colour project, ready to paint, split, arrange and download for your slicer. Binary and text STL both work.
+- An STL has no units, colours or plate. It is read as millimetres, placed flat on the plate where its lowest point sits, and given one grey filament. Repeated corners are joined into a single mesh and triangles with no area are dropped; nothing else about the shape changes.
+- Batch conversion still takes 3MF files only. Files above three million triangles are refused with a message.
+
 ## 2.7.27 — Paint check
 
 - **Check the paint before you print.** A new Paint check, beside the download in the converter and in the Workbench's Advanced view, looks over a painted model and lists each filament: how much of the surface it covers, in how many patches, and between which heights it is used.

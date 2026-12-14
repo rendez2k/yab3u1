@@ -12,7 +12,7 @@ export function composeView(doc,kind) {
   // The three step panels say where they sit in the four steps.
   ['project','colours','output'].forEach((key,index)=>panels[key].querySelector('.task-heading').prepend(make('span',{class:'step-eyebrow'},`Step ${index+1} of 4`)));
   const move=(selector,to)=>{const n=doc.querySelector(selector);if(!n)throw Error(`Workbench feature missing: ${selector}`);to.append(n);return n;};
-  const empty=make('div',{id:'stage-empty'},'<div><h1>Your next print starts here.</h1><p>Bring your model, its colours and its parts into one workspace.</p><button class="primary" data-open-model>Open a model</button><button data-open-sample>Try a sample project</button><button class="joint-sample-link" data-open-sample="joint">Try separating a green stalk</button><p class="empty-formats">3MF · GLB · OBJ with textures in a ZIP<br>Processed in this browser. Nothing uploaded.</p></div>');stage.append(empty);
+  const empty=make('div',{id:'stage-empty'},'<div><h1>Your next print starts here.</h1><p>Bring your model, its colours and its parts into one workspace.</p><button class="primary" data-open-model>Open a model</button><button data-open-sample>Try a sample project</button><button class="joint-sample-link" data-open-sample="joint">Try separating a green stalk</button><p class="empty-formats">3MF · STL · GLB · OBJ with textures in a ZIP<br>Processed in this browser. Nothing uploaded.</p></div>');stage.append(empty);
   const feedback=make('div',{id:'stage-feedback','aria-live':'polite'});stage.append(feedback);
   if(kind==='converter') {
     move('#sourcepreview',stage);

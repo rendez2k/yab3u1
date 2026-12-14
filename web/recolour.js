@@ -47,10 +47,11 @@ import { collectSettings, readSettings, applySettings, describeSettings, SETTING
 import { FINE_BLEND_TARGETS, FINE_BLEND } from './shared/fineBlend.js';
 import { INNER_WALL } from './shared/innerWallMix.js';
 import { speckProblem } from './shared/paintSpecks.js';
+import { isStl, projectFileFor } from './shared/stlImport.js';
 import { INTERWEAVE_TARGETS, INTERWEAVE_MIN_UP, interweaveProblem } from './shared/topInterweave.js';
 import { setHueFidelity, hueFidelity } from './shared/mix.js';
 
-const VERSION = "2.7.27";
+const VERSION = "2.7.28";
 
 const $ = (id) => document.getElementById(id);
 const esc = (value) => String(value).replace(/[&<>"]/g, (c) => ({
@@ -752,6 +753,12 @@ function setBusy(text) {
 const textureImporter=createTextureImport({buttonHost:document.getElementById('printeroptions'),onAccept:file=>load(file)});
 async function load(file, context={}) {
   if(/\.(glb|zip)$/i.test(file.name)){textureImporter.open(file);return;}
+  // A plain STL becomes a one-colour project first.
+  if(isStl(file)){
+    $("loaderror").textContent="";
+    try{file=await projectFileFor(file);}
+    catch(error){$("loaderror").textContent=`This STL could not be opened: ${error.message}.`;return;}
+  }
   retainedModel = {file, context};
   $('loadretry').classList.add('hidden');
   if (context.target) {

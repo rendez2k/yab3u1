@@ -14,7 +14,7 @@ export function installModelDrop(doc,{load,show=()=>{},error=()=>{},delegate=()=
       const incoming=Array.from(event.dataTransfer.files || []);
       if(incoming.length!==1){error('Drop one model at a time. Use App menu → Batch for several 3MF files.');return;}
       const file=incoming[0];
-      if(!/\.(3mf|glb|zip)$/i.test(file.name)){error('Open a 3MF, GLB or ZIP containing your OBJ and textures.');return;}
+      if(!/\.(3mf|stl|glb|zip)$/i.test(file.name)){error('Open a 3MF, STL, GLB or ZIP containing your OBJ and textures.');return;}
       Promise.resolve().then(()=>load(file)).catch(error);
     },
     keydown(event){if(event.key==='Escape')clear();}
