@@ -589,3 +589,14 @@ button.test-label[data-fresh]::after{content:"";position:absolute;top:-3px;right
 @media(max-width:760px){.quick-blend-ramp button{height:40px}}
 .explore-blends{display:block;margin:8px 0 2px;font:inherit;font-size:12px;padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--fg);cursor:pointer}
 .explore-blends:hover{border-color:var(--accent)}
+
+/* Easy / Advanced switch, and what each view shows. */
+.view-switch{display:inline-flex;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--panel);gap:2px}
+.view-switch button{min-height:32px;padding:5px 12px;border:0;border-radius:7px;background:transparent;color:var(--muted,var(--text));font-size:12px;font-weight:600;cursor:pointer}
+.view-switch button[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
+.view-switch button:disabled{opacity:.5;cursor:default}
+[data-launch=true] .view-switch{visibility:hidden}
+[data-workspace-mode=quick] #capacityoptions,[data-workspace-mode=quick] #convertalso{display:none!important}
+body:not([data-workspace-mode=quick]) .easy-merge{display:none}
+.easy-merge{margin-top:12px}.easy-merge button{width:100%}
+@media(max-width:700px){.view-switch button{padding:5px 8px;font-size:11px}}

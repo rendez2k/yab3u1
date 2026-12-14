@@ -244,7 +244,7 @@ stepBar.querySelector('[data-step-back]').onclick=()=>setPanel(stepPanels[Math.m
 stepBar.querySelector('.step-downloads').addEventListener('click',event=>{const b=event.target.closest('[data-export]');if(!b)return;stepBar.querySelector('.step-downloads').hidden=true;api.export(b.dataset.export);});
 // Merge similar colours, done for the user: the two closest colours share a filament, until the model fits the printer.
 async function autoMerge(){
-  const say=text=>{document.querySelector('[data-auto-merge-status]').textContent=text;},session=engine.session,pause=()=>new Promise(resolve=>setTimeout(resolve,60));
+  const say=text=>{for(const node of document.querySelectorAll('[data-auto-merge-status]'))node.textContent=text;},session=engine.session,pause=()=>new Promise(resolve=>setTimeout(resolve,60));
   try{
     const repaint=document.querySelector('.repaint .modes input[value=repaint]');if(!repaint.checked){repaint.click();await pause();}
     const done=[];
@@ -342,6 +342,7 @@ function syncSteps(loaded,busy,batch,report){
   for(const b of document.querySelectorAll('[data-colour-purpose="reel-changes"]'))b.hidden=target!=='snapmaker';
   const keep=document.querySelector('.keep-all-colours');if(keep)keep.hidden=!keepShown;
   // Once a method is in use the three cards shrink to one line; Change brings them back.
+  const easy=document.querySelector('.easy-merge button');if(easy)easy.hidden=!keepShown||$('capacitykeep').checked;
   const merge=document.querySelector('.auto-merge');if(merge){merge.hidden=false;merge.querySelector('button').hidden=!keepShown||$('capacitykeep').checked;}
   const flow=document.querySelector('.colour-workflow');
   if(flow){const settled=kind==='spectrum'||(loaded&&!keepShown),folded=settled&&!methodOpen;flow.dataset.folded=String(folded);

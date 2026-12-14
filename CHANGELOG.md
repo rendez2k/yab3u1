@@ -1,3 +1,10 @@
+## 2.7.24 — Easy and Advanced
+
+- **A switch at the top of the Workbench: Easy or Advanced.** It replaces the Simple view item that was tucked away in the App menu.
+- **Easy** shows only your slicer and the download. Blends, reel changes, painting, splitting, layout and print settings are out of the way. If the model has more colours than your printer has inputs, one button, *Fit the colours to my printer*, merges the closest colours until it fits and tells you which ones it merged.
+- **Advanced** is the full Workbench, with everything configurable, including Full Spectrum blends and the new option to write a project for several slicers at once.
+- A first visit now starts in Easy. If you had already chosen a view, it is kept.
+
 ## 2.7.23 — One click, a project for every slicer
 
 - **Also write a project for.** Under the format menu you can now tick any of the other slicers. The download becomes one zip holding a project for each: Snapmaker Orca, Bambu Studio, OrcaSlicer and PrusaSlicer, each written exactly as it would be on its own.
