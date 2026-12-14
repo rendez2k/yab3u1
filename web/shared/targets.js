@@ -22,6 +22,11 @@ export const TARGETS = ["snapmaker", "bambu", "orca", "prusa"];
 // OrcaSlicer 2.5 uses native Bambu-family mixture arrays. Older Orca versions
 // remain unsuitable for these blends; Snapmaker Orca keeps its own pair schema.
 export const RECOLOUR_TARGETS = ["snapmaker", "bambu", "orca", "prusa"];
+// Slicers built on OrcaSlicer open its project file as it is.  They are offered by
+// name so the file is easy to find; what is written is the OrcaSlicer project.
+export const ORCA_FAMILY = { creality: "Creality Print", flashforge: "Orca-Flashforge", qidi: "QIDI Studio",
+  elegoo: "ElegooSlicer", anycubic: "Anycubic Slicer Next" };
+export const engineTarget = (id) => (id in ORCA_FAMILY ? "orca" : id);
 export const MAX_VISIBLE = 16;
 export const MAX_BAMBU_VISIBLE = 24;
 export const colourLimit = target => target === 'bambu' ? MAX_BAMBU_VISIBLE : MAX_VISIBLE;

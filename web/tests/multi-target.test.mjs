@@ -64,3 +64,28 @@ test('one slicer is not a multi-export, and a single export still works afterwar
   const single = await s.convert('orca', 1);
   assert.equal(single.name, 'Pumpkin-orca.3mf'); assert.ok(single.url); assert.equal(single.multi, undefined);
 });
+
+test('Orca-family slicers get the OrcaSlicer project under their own name, written once', async () => {
+  const worker = new Worker(), seen = { output: [], error: [] };
+  const { s, blobs } = await session(worker, seen);
+  const entry = await s.convertMany(['snapmaker', 'creality', 'orca', 'elegoo'], 1);
+  assert.deepEqual(worker.calls.map((c) => c.target), ['snapmaker', 'orca']);
+  assert.equal(entry.name, 'Pumpkin-4-slicers.zip');
+  assert.deepEqual(entry.multi.map((r) => [r.target, r.name, r.sameAs]), [['snapmaker', 'Pumpkin-snapmaker.3mf', undefined], ['creality', 'Pumpkin-creality.3mf', 'orca'], ['orca', 'Pumpkin-orca.3mf', undefined], ['elegoo', 'Pumpkin-elegoo.3mf', 'orca']]);
+  const files = await readZip(new Uint8Array(await blobs.at(-1).arrayBuffer()));
+  assert.equal(new TextDecoder().decode(files.get('Pumpkin-creality.3mf')), 'project for orca');
+  assert.match(new TextDecoder().decode(files.get('export-report.txt')), /creality: Pumpkin-creality\.3mf \(the OrcaSlicer project, for Creality Print\)/);
+  assert.equal(s.target, 'snapmaker');
+});
+
+test("the measured size leaves out an original kept only for Undo", () => {
+  const box = (min, max) => ({ min, max });
+  const fake = { state: { bounds: { min: [0, 0, 0], max: [262, 262, 10], size: [262, 262, 10] },
+    footprints: [{ objectId: "1", bounds: box([0, 31, 0], [262, 231, 10]) },
+                 { objectId: "2", bounds: box([31, 0, 0], [231, 262, 10]) }] },
+    layout: { quantities: { 1: 0 } } };
+  const print = ConvertSession.prototype.printBounds.call(fake);
+  assert.deepEqual(print.size, [200, 262, 10]);
+  fake.layout.quantities = {};
+  assert.deepEqual(ConvertSession.prototype.printBounds.call(fake).size, [262, 262, 10]);
+});
