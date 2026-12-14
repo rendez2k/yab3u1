@@ -26,6 +26,7 @@ import {bambuDefaultInputs,bambuInputLimit} from './bambuProfiles.js';
 import {colourLimit,ORCA_FAMILY,engineTarget} from './targets.js';
 import {PlateCollection} from './plateCollection.js';
 import { writeZip } from '../zip.js';
+import { isStl, projectFileFor } from './stlImport.js';
 export const TYPED_3MF = "application/vnd.ms-package.3dmanufacturing-3dmodel+xml";
 
 export { identityRule };
@@ -627,6 +628,12 @@ export class ConvertSession {
 
   /** Read a new file.  Every older load, export and download is abandoned first. */
   async load(file) {
+    // A plain STL becomes a one-colour project first; everything after is unchanged.
+    if (isStl(file)) {
+      this.setStatus(`Reading ${file.name}…`);
+      try { file = await projectFileFor(file); }
+      catch (error) { this.setStatus(""); if (this.hooks.error) this.hooks.error(error.message || String(error), null); return null; }
+    }
     this.exportingPlates=false;
     this.plateCollection.reset();
     this.selectionSlotsKey=null;

@@ -26,7 +26,7 @@ import { buildU1Profile, profileDescription, constrainLayers } from './shared/u1
 import { initBatch } from "./batch-page.js";
 import {createTextureImport} from './shared/textureImport.js';
 
-const VERSION = "2.7.27";
+const VERSION = "2.7.28";
 const LABELS = {snapmaker:"Snapmaker Orca (U1)", bambu:"Bambu Studio", orca:"OrcaSlicer", prusa:"PrusaSlicer", ...ORCA_FAMILY};
 const ALSO = [...TARGETS, ...Object.keys(ORCA_FAMILY)];
 const $ = (id) => document.getElementById(id);
@@ -299,7 +299,7 @@ const session = new ConvertSession(() => new RecolourWorker(), {
     document.body.classList.remove('has-model');
     $("sourcepreview").classList.add('hidden');
     $("convertreplace").classList.add('hidden');
-    $("dropheading").textContent='Drop a .3mf, GLB or ZIP bundle here';
+    $("dropheading").textContent='Drop a .3mf, STL, GLB or ZIP bundle here';
   },
   loaded: (state) => {
     const firstLoad=!document.body.classList.contains('has-model');

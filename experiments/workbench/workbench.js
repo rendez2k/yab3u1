@@ -21,7 +21,7 @@ simpleView.innerHTML='<button type="button" data-view="quick" title="Pick your s
 menu.before(simpleView);
 function showWorkspace(){document.body.dataset.workspaceMode=workspaceMode;for(const b of simpleView.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.view===workspaceMode));}
 showWorkspace();
-const dropOverlay=document.createElement('div');dropOverlay.className='workspace-drop-overlay';dropOverlay.hidden=true;dropOverlay.setAttribute('role','status');dropOverlay.innerHTML='<div><strong>Drop to open your model</strong><span>3MF · GLB · OBJ + textures in a ZIP</span></div>';document.body.append(dropOverlay);
+const dropOverlay=document.createElement('div');dropOverlay.className='workspace-drop-overlay';dropOverlay.hidden=true;dropOverlay.setAttribute('role','status');dropOverlay.innerHTML='<div><strong>Drop to open your model</strong><span>3MF · STL · GLB · OBJ + textures in a ZIP</span></div>';document.body.append(dropOverlay);
 const dropError=document.createElement('div');dropError.className='workspace-drop-error';dropError.hidden=true;dropError.innerHTML='<p role="alert"></p><button type="button" aria-label="Dismiss file import message">Dismiss</button>';document.body.append(dropError);
 const clearDropError=()=>{dropError.hidden=true;dropError.querySelector('p').textContent='';};
 dropError.querySelector('button').onclick=clearDropError;
