@@ -3,10 +3,13 @@
 // should be. Everything here is plain data in, plain data out; kit-panel.js
 // puts it on screen.
 
-/** The six pictures in a kit: where the camera sits, as a turn about the model and a height, in degrees. */
+/**
+ * The six pictures in a kit: where the camera sits, as a turn about the model and a height, in degrees.
+ * The sides are numbered, not called front or back, because a model can sit on the plate facing any way.
+ */
 export const KIT_VIEWS=[
-  {name:'Front',turn:-90,rise:18},{name:'Right',turn:0,rise:18},{name:'Back',turn:90,rise:18},
-  {name:'Left',turn:180,rise:18},{name:'Top',turn:-90,rise:80},{name:'Underneath',turn:-90,rise:-80},
+  {name:'Side 1',turn:-90,rise:18},{name:'Side 2',turn:0,rise:18},{name:'Side 3',turn:90,rise:18},
+  {name:'Side 4',turn:180,rise:18},{name:'Top',turn:-90,rise:80},{name:'Underneath',turn:-90,rise:-80},
 ];
 
 /** A clear, distinct colour for region `label` in the kit pictures. Region 0 is light grey. */

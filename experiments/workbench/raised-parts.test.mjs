@@ -22,6 +22,14 @@ test('a small block standing on a large body is found as its own raised region',
   assert.equal(JSON.stringify(faces),before,'the model is left alone');
   assert.equal(new Set(groups.flat()).size,faces.length);
 });
+test('raised detail first, then the body divided along its creases',async()=>{
+  // A block with a small knob standing on it.
+  const faces=[...box(0,0,0,40,40,40),...box(17,17,38,6,6,10)],parts=[{faces,subtype:'normal_part'}];
+  const raised=shapeRegions(parts,'raised:balanced'),both=shapeRegions(parts,'both:balanced');
+  assert.equal(raised.length,2);assert(both.length>=2);
+  assert.deepEqual(both.at(-1).faces,raised[1].faces,'the raised knob is kept as found');
+  assert.equal(new Set(both.flatMap(r=>r.faces)).size,faces.length);assert.equal(both.flatMap(r=>r.faces).length,faces.length);
+});
 test('a model with no body left after wearing away is one region; bad requests are refused',()=>{
   const plate=box(0,0,0,60,60,1.2);
   assert.deepEqual(detectRaisedParts(plate),[plate.map((_,i)=>i)]);
@@ -44,6 +52,9 @@ test('colour by number paints each listed region with its own filament in one ed
   assert.throws(()=>editProject(entries,{objectIds:['1'],operation:'shape-colour',detail:'coarse',assignments:[{id:'0:99',colour:'#246BA0'}]}),/selection|regions/);
   // The raised-detail finder is reachable through the same door.
   assert(shapeRegions(parts,'raised:balanced').length>=1);
+  // With nothing raised, 'both' falls back to the crease finder; every face is still in exactly one region.
+  const both=shapeRegions(parts,'both:balanced');
+  assert.equal(both.length,2);assert.equal(new Set(both.flatMap(r=>r.faces)).size,parts[0].faces.length);
 });
 test('numbers sit on the part of each region the camera can see',()=>{
   // Two triangles side by side facing the camera, and one hidden behind the first.
