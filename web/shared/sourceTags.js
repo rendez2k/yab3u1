@@ -35,7 +35,7 @@ export function sourceTags(source = {}) {
   if (walls) add('walls', `${walls} wall${walls === 1 ? '' : 's'}`, 'The number of walls the file was saved with.');
   if (s.ironing_type && !/^no /i.test(String(s.ironing_type))) add('ironing', 'Ironing', 'Top surfaces are ironed smooth.', 'alert');
   if (s.fuzzy_skin && String(s.fuzzy_skin).toLowerCase() !== 'none') add('fuzzy', 'Fuzzy skin', 'The surface is given a rough texture.', 'alert');
-  if (source.customLayerActions) add('pauses', 'Pauses or layer actions', 'The file carries pauses, colour changes or custom commands at set heights.', 'alert');
+  if (source.customLayerActions) add('pauses', 'Pauses or layer actions', 'The file carries pauses, colour changes or custom commands at set heights. Pauses, colour changes and tool changes are carried over; custom G-code is left out.', 'alert');
   if (source.filamentModifiers > 0) add('modifier', 'Colour set by a modifier', 'Part of the model, such as a logo, takes its colour from a modifier volume instead of paint. The preview shows it face by face, so its edge can look stepped; the slicer draws the exact boundary.');
   if (source.negativeVolumes) add('cutouts', 'Cut-out parts', 'Some parts subtract from the model instead of adding to it.', 'alert');
   const own = (source.objectSettings || []).length;

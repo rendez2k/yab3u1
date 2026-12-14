@@ -38,6 +38,8 @@ import { BASE_SETTINGS } from "../base_settings.js";
 import {selectionUsage} from './selectionUsage.js';
 import { placePrimeTower } from './primeTower.js';
 import { volumeTester } from './modifierVolumes.js';
+import { BBL_LAYER_ACTIONS, BBL_LAYER_RANGES, PRUSA_LAYER_ACTIONS, PRUSA_LAYER_RANGES, layerFeatureFilaments,
+  planLayerActions, planLayerRanges, readLayerFeatures, writeLayerActions, writeLayerRanges } from './layerFeatures.js';
 
 export const SNAPMAKER_SPECTRUM_APPLICATION = "BambuStudio-2.3.5";
 // The agnostic colour model is written by this tool and says so: no Bambu Studio
@@ -193,6 +195,12 @@ export function readProject(entries, options = {}) {
   readMixtures(entries, project);
   guessKind(project);
   if (project.kind === "prusa") refusePrusaVolumeRanges(project);
+  // PrusaSlicer numbers objects as their resources appear, Bambu's family as
+  // build items first name them; height ranges are keyed by that number.
+  const numbered = project.kind === "prusa"
+    ? [...main.matchAll(/<object\b[^>]*\bid="([^"]+)"/g)].map((m) => m[1])
+    : [...new Set(project.items.map((item) => item.objectid))];
+  project.layerFeatures = readLayerFeatures(entries, numbered);
   refuseHiddenRoles(project, options.allowNegative === true, options.allowModifiers === true);
   project.colourPlan=readColourExportPlan(entries.get(EXPORT_PLAN_PATH));
   if(project.colourPlan && project.colourPlan.reels.some((r,i)=>norm(project.colors[i])!==r.color))project.colourPlan=null;
@@ -2082,6 +2090,8 @@ export function conversionUsage(project) {
     }
     // Also retain the writer's fallback for unassigned parts.
     used.add(1);
+    // A filament named only by a layer change or a height range is still in use.
+    for (const id of layerFeatureFilaments(project.layerFeatures)) if (id <= count) used.add(id);
     const selector = /(?:support(?:_material)?(?:_interface)?|wall|sparse_infill|solid_infill|perimeter|infill)_(?:extruder|filament)/;
     for (const [name, bytes] of project.entries) {
       if (!/\.(?:config|xml)$/i.test(name)) continue;
@@ -2092,8 +2102,6 @@ export function conversionUsage(project) {
         ...blob.matchAll(/key="(\w+)"\s+value="(\d+)"/g),
       ];
       for (const match of refs) if (selector.test(match[1])) reservedThrough = Math.max(reservedThrough, Number(match[2]));
-      // Custom tool-change sequences cannot safely be renumbered here.
-      if (/custom_gcode_per_print_z/i.test(name) && /<code\b/.test(blob)) uncertain = true;
     }
   } catch (error) { uncertain = true; }
   for (let id = 1; id <= Math.min(count, reservedThrough); id++) used.add(id);
@@ -2790,6 +2798,9 @@ export function exportProject(project, plateId, objectIds, options) {
     + "\n</Relationships>\n"));
 
   const problemsOut = [...problems];
+  const layers = writeLayerFeatures(members, project, plateId, {
+    target, standard, mapping, physical: reels.length, itemsXml, model, rootObjects,
+    merged: Boolean(options.mergeGroups?.length) });
   members.set(EXPORT_PLAN_PATH,encoder.encode(JSON.stringify(colourExportPlan({...options,target,reels,recipes,mapping}))));
   if (standard) {
     // The agnostic colour model must not smuggle a project in with it.
@@ -2820,8 +2831,49 @@ export function exportProject(project, plateId, objectIds, options) {
     });
   }
   return { entries: members, problems: problemsOut, target, colours, mapping,
-           recipes, table, settings: settingNotes,
+           recipes, table, settings: settingNotes, layers,
            thumbnails: plan ? { main: plan.main, small: plan.small } : null };
+}
+
+// Carries the source's layer changes and height ranges into the output, and says
+// what it did so the page can report it.
+function writeLayerFeatures(members, project, plateId, { target, standard, mapping, physical, itemsXml, model, rootObjects, merged }) {
+  const features = project.layerFeatures;
+  const source = features?.actions.get(project.kind === "prusa" ? 1 : Number(plateId));
+  const wanted = rootObjects.filter((root) => features?.ranges.has(String(root.objectId)));
+  const report = { colourChanges: 0, pauses: 0, toolChanges: 0, ranges: 0, notes: [] };
+  if (!source && !wanted.length) return report;
+  if (standard) {
+    report.notes.push("Layer changes and height ranges were left out: a colour-only model has no project to hold them.");
+    return report;
+  }
+  const prusa = target === "prusa";
+  if (source) {
+    const plan = planLayerActions(source, { mapping, physical });
+    Object.assign(report, { colourChanges: plan.counts.colourChanges, pauses: plan.counts.pauses, toolChanges: plan.counts.toolChanges });
+    report.notes.push(...plan.notes);
+    if (plan.plate) members.set(prusa ? PRUSA_LAYER_ACTIONS : BBL_LAYER_ACTIONS, encoder.encode(writeLayerActions(target, plan.plate)));
+  }
+  if (wanted.length && merged) {
+    report.notes.push("Height ranges were left out: the parts were merged into one object.");
+  } else if (wanted.length) {
+    const ids = new Set(rootObjects.map((root) => String(root.id)));
+    const order = [...new Set([...(prusa ? model.matchAll(/<object\b[^>]*\bid="(\d+)"/g) : itemsXml.matchAll(/<item\b[^>]*\bobjectid="(\d+)"/g))]
+      .map((m) => m[1]).filter((id) => ids.has(id)))];
+    const objects = [], left = new Set();
+    for (const root of wanted) {
+      const index = order.indexOf(String(root.id)) + 1;
+      if (!index) continue;
+      const plan = planLayerRanges(features.ranges.get(String(root.objectId)), { mapping, sourceKind: project.kind, target });
+      plan.left.forEach((key) => left.add(key));
+      objects.push({ index, ranges: plan.ranges });
+      report.ranges += plan.ranges.length;
+    }
+    if (objects.length) members.set(prusa ? PRUSA_LAYER_RANGES : BBL_LAYER_RANGES,
+      encoder.encode(writeLayerRanges(objects.sort((a, b) => a.index - b.index))));
+    if (left.size) report.notes.push(`These height-range settings are named differently in the destination slicer and were left out: ${[...left].join(", ")}.`);
+  }
+  return report;
 }
 
 function prusaModelConfig(roots, project, options) {

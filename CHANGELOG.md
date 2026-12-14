@@ -1,3 +1,11 @@
+## 2.7.22 — Colour changes and height ranges survive conversion
+
+- A colour change, pause or tool change set at a layer in the source project is now written into the converted project for Snapmaker Orca, Orca, Bambu Studio and PrusaSlicer, with its filament number following the colour mapping. Before, these were dropped and had to be recreated by hand.
+- Height-range modifiers (settings that apply between two heights of one object) are carried too. The range's filament and layer height always travel; other settings travel between slicers of the same family and are listed as left out when the destination names them differently.
+- Custom G-code typed for the source printer is still left out, and the export says how many entries that was.
+- A filament used only by a layer change or a height range is no longer treated as unused.
+- File layouts were taken from the Bambu Studio and PrusaSlicer sources. They have not yet been opened in a real slicer from here, so check the layer slider after the first conversion.
+
 ## 2.7.21 — Fewer, bigger parts from an automatic split
 
 - **Smallest part to separate.** Automatic · painted regions now has a size limit, set to 100 mm² (about a 10 mm square) to begin with. Colours smaller than that stay painted on the body instead of becoming tiny parts to print and glue. On the nine-colour test figure this takes the split from 22 objects to 12. Choose "Any size" to get every piece as before.
