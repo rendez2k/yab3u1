@@ -1,3 +1,9 @@
+## 2.7.25 — Filament swaps become tool changes on the U1
+
+- **No more waiting at the printer.** When a single-colour print has filament swaps at set layers (PrusaSlicer's M600, or Orca's colour change) and the U1 has free tools, each new colour is given its own slot and the swap is written as a tool change. A swap back to an earlier colour returns to that colour's slot.
+- If there are more colours than free tools, or the plate already prints in several colours, the swaps stay as pauses, exactly as before.
+- **The download now says what happened to layer changes.** After an export the page lists the swaps turned into tool changes and which colour to load in which slot, plus any colour changes, pauses and height ranges carried over, and anything left out.
+
 ## 2.7.24 — Easy and Advanced
 
 - **A switch at the top of the Workbench: Easy or Advanced.** It replaces the Simple view item that was tucked away in the App menu.

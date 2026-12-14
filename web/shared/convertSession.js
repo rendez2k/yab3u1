@@ -842,7 +842,7 @@ export class ConvertSession {
         const collect = { error: "" };
         const entry = await this.convert(target, plateId, { collect });
         if (token !== this.epoch || this.closed) return null;
-        if (entry) { files.push({ name: entry.name, data: entry.data }); results.push({ target, name: entry.name, bytes: entry.bytes, settings: entry.settings }); }
+        if (entry) { files.push({ name: entry.name, data: entry.data }); results.push({ target, name: entry.name, bytes: entry.bytes, settings: entry.settings, layers: entry.layers }); }
         else results.push({ target, skipped: collect.error || "its own settings need checking: choose it as the format to see what is missing" });
       }
     } finally {
@@ -976,6 +976,7 @@ export class ConvertSession {
         // What the export really did with the source's print intent: the page
         // reports it instead of claiming "your settings came across".
         settings: built.settings || null,
+        layers: built.layers || null,
         capacity: snapshot.capacity,
       };
       if (collect) return entry;

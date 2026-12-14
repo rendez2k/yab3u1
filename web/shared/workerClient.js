@@ -118,7 +118,7 @@ export class RecolourWorker {
                                      thumbnails: options.thumbnails || null })
       .then((reply) => ({ bytes: reply.bytes, ms: reply.ms,
                           thumbnails: reply.thumbnails || null,
-                          settings: reply.settings || null,
+                          settings: reply.settings || null, layers: reply.layers || null,
                           colours: reply.colours || null }));
   }
 

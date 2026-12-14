@@ -569,7 +569,7 @@ self.onmessage = async (event) => {
       const bytes = await writeZip([...built.entries].map(([name, data]) =>
         ({ name, data })));
       post({ type: "converted", id, bytes, ms: Date.now() - started,
-             thumbnails: built.thumbnails, settings: built.settings || null,
+             thumbnails: built.thumbnails, settings: built.settings || null, layers: built.layers || null,
              colours: Object.values(built.colours) },
            [bytes.buffer]);
       return;
