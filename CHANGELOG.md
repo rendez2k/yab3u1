@@ -1,3 +1,11 @@
+## 2.7.30 — Colour kit: ask an AI for the colours
+
+- **Download a colour kit.** After detecting regions in the Workbench (Split → By shape), open "Ask an AI for the colours". Download kit gives you a zip with `regions.png` (the model from six sides, every region numbered and tinted so they can be told apart), `request.txt` (a ready-written request that lists the regions and asks for one `number: colour` line each) and your photos. Copy the request puts the same words on the clipboard.
+- **Attach reference photos.** Add up to two photos of the model already printed or painted the way you want. They go in the kit, and the request tells the assistant to match them.
+- **Say which colours are allowed.** Type hex codes, load your saved Full Spectrum reels, or pick the main colours out of the photos. The request then asks for those colours only.
+- **Paste the answer back.** Paste the assistant's reply and the regions are filled in under Colour by number, moved to the nearest allowed colour if you gave a list. Check the model, then Apply colours.
+- Nothing is sent anywhere by YAB3D: you carry the kit to the assistant yourself. Colours picked from photos include the background, so check that list before using it.
+
 ## 2.7.29 — Numbered regions and colour by number
 
 - **Find raised detail.** In the Workbench, Split → By shape has a new "Look for" choice: Raised detail. It picks out what stands proud of the body (flames on an egg, horns, wings, lettering), one region each, by wearing away everything slim and seeing what was lost. The existing crease-based finder is still the default.

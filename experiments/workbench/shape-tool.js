@@ -1,8 +1,9 @@
 // Inspector and temporary highlighting for geometric part selection.
+import {mountKit} from './kit-panel.js';
 const cache=new WeakMap();
 export function mountShapeTool({root,make,state,source,context,ids,preview,changed,message,palette,busy=()=>false}){
-  root.innerHTML='<p class="hint">Find regions from the shape, even when they share a colour. Review the highlight before changing the model. Raised detail suits sculpted models; on sharp-cornered ones the corners can be picked up too.</p><label class="studio-field">Look for<select data-shape-kind><option value="">Parts divided by creases</option><option value="raised">Raised detail · flames, horns, lettering</option></select></label><div class="shape-detection"><label class="studio-field">Detection detail<select data-shape-detail><option value="coarse">Fewer parts</option><option value="balanced">Balanced</option><option value="fine">More parts</option></select></label><button data-shape-detect>Detect parts</button></div><div data-shape-result hidden><div class="shape-selection-heading"><strong data-shape-count></strong><button data-shape-clear>Clear</button></div><p class="hint" data-shape-how>Click a region on the model. Shift/Ctrl adds or removes it; the buttons below work with touch too.</p><div class="shape-region-list" aria-label="Detected shape regions" data-shape-list></div><button data-shape-undo>Undo selection</button><label class="studio-field">With the selected regions<select data-shape-action><option value="shape-separate">Separate from the body</option><option value="shape-colour">Recolour selection</option><option value="shape-number">Colour by number</option></select></label><div data-shape-paint hidden><label class="studio-field">Filament colour<input type="color" data-shape-colour aria-label="Shape filament colour"></label><div class="studio-swatches" data-shape-swatches></div></div><p class="hint" data-shape-help>Selected regions are combined for the edit. A curved or flat surface patch may be suitable for colouring only.</p></div>';
-  const q=s=>root.querySelector(s);let result=null,chosen=new Set(),assigned=new Map(),numbers=null,history=[],pending=false,request=0,worker=null,positions=null,range=null,previousPick=null,attachedPreview=null,dead=false;
+  root.innerHTML='<p class="hint">Find regions from the shape, even when they share a colour. Review the highlight before changing the model. Raised detail suits sculpted models; on sharp-cornered ones the corners can be picked up too.</p><label class="studio-field">Look for<select data-shape-kind><option value="">Parts divided by creases</option><option value="raised">Raised detail · flames, horns, lettering</option></select></label><div class="shape-detection"><label class="studio-field">Detection detail<select data-shape-detail><option value="coarse">Fewer parts</option><option value="balanced">Balanced</option><option value="fine">More parts</option></select></label><button data-shape-detect>Detect parts</button></div><div data-shape-result hidden><div class="shape-selection-heading"><strong data-shape-count></strong><button data-shape-clear>Clear</button></div><p class="hint" data-shape-how>Click a region on the model. Shift/Ctrl adds or removes it; the buttons below work with touch too.</p><div class="shape-region-list" aria-label="Detected shape regions" data-shape-list></div><button data-shape-undo>Undo selection</button><label class="studio-field">With the selected regions<select data-shape-action><option value="shape-separate">Separate from the body</option><option value="shape-colour">Recolour selection</option><option value="shape-number">Colour by number</option></select></label><div data-shape-paint hidden><label class="studio-field">Filament colour<input type="color" data-shape-colour aria-label="Shape filament colour"></label><div class="studio-swatches" data-shape-swatches></div></div><p class="hint" data-shape-help>Selected regions are combined for the edit. A curved or flat surface patch may be suitable for colouring only.</p><div data-shape-kit></div></div>';
+  const q=s=>root.querySelector(s);let result=null,chosen=new Set(),assigned=new Map(),numbers=null,kit=null,history=[],pending=false,request=0,worker=null,positions=null,range=null,previousPick=null,attachedPreview=null,dead=false;
   const detail=()=>(q('[data-shape-kind]').value?'raised:':'')+q('[data-shape-detail]').value;
   const numbering=()=>action()==='shape-number';
   const action=()=>q('[data-shape-action]').value;
@@ -10,6 +11,7 @@ export function mountShapeTool({root,make,state,source,context,ids,preview,chang
   q('[data-shape-colour]').value=palette()[0]||'#246B50';
   for(const c of palette()){const b=make('button',{'data-shape-swatch':c,'aria-label':`Use ${c}`});b.style.setProperty('--swatch',c);q('[data-shape-swatches]').append(b);}
   const remember=()=>{history.push({chosen:[...chosen],assigned:[...assigned]});if(history.length>30)history.shift();};
+  const kitData=()=>result&&range&&positions&&!dead?{positions:positions.subarray(range.start*3,(range.start+range.count)*3),labels:result.previewRegions,regions:result.regions.map((r,i)=>({number:i+1,size:r.size})),name:source()?.yab3dDisplayName||source()?.name||'model'}:null;
   function select(next){remember();chosen=next;sync();preview();changed();}
   // Colour by number: a click gives the region the current colour; the same colour again clears it.
   function assign(label){
@@ -99,7 +101,7 @@ export function mountShapeTool({root,make,state,source,context,ids,preview,chang
       colours[at]=chosen.has(result.previewRegions[f])?rgb[v%3]:source[at]*.3+.5;
     }
   }
-  function destroy(){if(dead)return;dead=true;numbers?.destroy();numbers=null;request++;worker?.terminate();worker=null;pending=false;if(attachedPreview?.onRegionPick===pick)attachedPreview.onRegionPick=previousPick;root.removeEventListener('click',onClick);root.removeEventListener('change',onChange);root.removeEventListener('input',onInput);}
+  function destroy(){if(dead)return;dead=true;numbers?.destroy();numbers=null;kit?.destroy();kit=null;request++;worker?.terminate();worker=null;pending=false;if(attachedPreview?.onRegionPick===pick)attachedPreview.onRegionPick=previousPick;root.removeEventListener('click',onClick);root.removeEventListener('change',onChange);root.removeEventListener('input',onInput);}
   function undo(){if(history.length&&!pending&&!busy()&&!dead){const back=history.pop();chosen=new Set(back.chosen);assigned=new Map(back.assigned);sync();preview();changed();}}
   function onClick(e){const b=e.target.closest('button');if(!b||pending||dead||busy())return;
     if(b.matches('[data-shape-detect]'))detect();
@@ -112,7 +114,7 @@ export function mountShapeTool({root,make,state,source,context,ids,preview,chang
   function onChange(e){if(dead)return;if(e.target.matches('[data-shape-detail],[data-shape-kind]'))detect();else{sync();preview();changed();}}
   function onInput(e){if(!dead&&e.target.matches('[data-shape-colour]'))preview();}
   root.addEventListener('click',onClick);root.addEventListener('change',onChange);root.addEventListener('input',onInput);
-  return {destroy,sync,paint,undo,get canUndo(){return !dead&&!pending&&history.length>0;},get pending(){return pending;},get ready(){return !dead&&!pending&&Boolean(result)&&(numbering()?assigned.size>0:chosen.size>0);},get painting(){return action()!=='shape-separate';},get label(){return numbering()?'Apply colours':action()==='shape-colour'?'Apply colour':'Separate selection';},
+  const api={destroy,sync,paint,undo,get canUndo(){return !dead&&!pending&&history.length>0;},get pending(){return pending;},get ready(){return !dead&&!pending&&Boolean(result)&&(numbering()?assigned.size>0:chosen.size>0);},get painting(){return action()!=='shape-separate';},get label(){return numbering()?'Apply colours':action()==='shape-colour'?'Apply colour':'Separate selection';},
     /** Give regions their colours from outside, as [region number from 1, '#RRGGBB'] pairs. Returns how many were set. */
     number(pairs){
       if(dead||pending||!result)return 0;
@@ -125,6 +127,8 @@ export function mountShapeTool({root,make,state,source,context,ids,preview,chang
       if(numbering())return {operation:'shape-colour',detail:detail(),assignments:[...assigned].sort((a,b)=>a[0]-b[0]).map(([i,colour])=>({id:result.regions[i].id,colour})),colour:q('[data-shape-colour]').value};
       return {operation:action(),detail:detail(),shapeIds:[...chosen].map(i=>result.regions[i].id),colour:q('[data-shape-colour]').value};
     }};
+  kit=mountKit({root:q('[data-shape-kit]'),data:kitData,number:pairs=>api.number(pairs)});
+  return api;
 }
 
 /** A pale colour for region `label`, different from its neighbours in the list. */
