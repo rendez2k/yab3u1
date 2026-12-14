@@ -115,8 +115,11 @@ export class RecolourWorker {
                                      removeUnused: options.removeUnused === true,
                                      selectionAware:options.selectionAware === true,
                                      includeUnused: options.includeUnused || [],
+                                     check: options.check || null,
+                                     specks: options.specks || null,
                                      thumbnails: options.thumbnails || null })
-      .then((reply) => ({ bytes: reply.bytes, ms: reply.ms,
+      .then((reply) => reply.type === "paint-check" ? { report: reply.report, ms: reply.ms } : ({ bytes: reply.bytes, ms: reply.ms,
+                          specks: reply.specks || null,
                           thumbnails: reply.thumbnails || null,
                           settings: reply.settings || null, layers: reply.layers || null,
                           colours: reply.colours || null }));

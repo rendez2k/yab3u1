@@ -18,7 +18,7 @@ import { applyDualWall } from "./dualWall.js";
 import { applyTopInterweave } from "./topInterweave.js";
 import { applyFineBlend } from "./fineBlend.js";
 import { applyInnerWallMix } from "./innerWallMix.js";
-import { applySpeckCleanup } from "./paintSpecks.js";
+import { applySpeckCleanup, inspectPaint } from "./paintSpecks.js";
 import { layoutOffsets, planLayout } from "./layout.js";
 import { surfaceAreas } from './surfaceWeights.js';
 import {exportComparisonJob} from './comparisonExport.js';
@@ -566,9 +566,16 @@ self.onmessage = async (event) => {
         post({ type: "error", id, message: built.problems[0] });
         return;
       }
+      // The paint check reads the project that would be written and writes nothing.
+      if (message.check) {
+        post({ type: "paint-check", id, report: inspectPaint(built.entries, { width: message.check.width }), ms: Date.now() - started });
+        return;
+      }
+      const specks = message.specks && built.entries.has("Metadata/model_settings.config")
+        ? applySpeckCleanup(built.entries, { width: message.specks.width }) : null;
       const bytes = await writeZip([...built.entries].map(([name, data]) =>
         ({ name, data })));
-      post({ type: "converted", id, bytes, ms: Date.now() - started,
+      post({ type: "converted", id, bytes, ms: Date.now() - started, specks,
              thumbnails: built.thumbnails, settings: built.settings || null, layers: built.layers || null,
              colours: Object.values(built.colours) },
            [bytes.buffer]);

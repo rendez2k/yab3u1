@@ -26,7 +26,7 @@ import { buildU1Profile, profileDescription, constrainLayers } from './shared/u1
 import { initBatch } from "./batch-page.js";
 import {createTextureImport} from './shared/textureImport.js';
 
-const VERSION = "2.7.26";
+const VERSION = "2.7.27";
 const LABELS = {snapmaker:"Snapmaker Orca (U1)", bambu:"Bambu Studio", orca:"OrcaSlicer", prusa:"PrusaSlicer", ...ORCA_FAMILY};
 const ALSO = [...TARGETS, ...Object.keys(ORCA_FAMILY)];
 const $ = (id) => document.getElementById(id);
@@ -217,6 +217,13 @@ function renderOutput(entry) {
       ? 'Printer capacity was not specified. Assign these project filaments to your printer in the slicer.'
       : 'Filament count fits the selected capacity. Check the printer, material assignments and sliced result before printing.';
   out.appendChild(capacityNote);
+  if (entry.specks) {
+    const note = document.createElement('p'); note.className = 'hint'; note.id = 'specksdone';
+    note.textContent = entry.specks.specks
+      ? `${entry.specks.specks} stray speck${entry.specks.specks === 1 ? ' was' : 's were'} repainted to match the colour around ${entry.specks.specks === 1 ? 'it' : 'them'} (${entry.specks.facesRepainted} faces).`
+      : 'No stray specks were found, so the paint is unchanged.';
+    out.appendChild(note);
+  }
   const carried = layerSummary(entry.layers);
   if (carried.length) {
     const box = document.createElement('div'); box.className = 'hint'; box.id = 'layercarried';
@@ -276,10 +283,11 @@ let printerPanel = null;
 let printOptimiser = null;
 let cancelModelTransfer = () => {};
 const session = new ConvertSession(() => new RecolourWorker(), {
-  invalidated:()=>printOptimiser?.invalidate(),
+  invalidated:()=>{printOptimiser?.invalidate();stalePaintCheck();},
   status: (text) => setStatus(text),
   cleared: () => {
     printOptimiser?.invalidate();
+    resetPaintCheck();
     $('convertstatus').dataset.busy='true';
     cancelModelTransfer();
     $('transferstatus').textContent = '';
@@ -295,6 +303,7 @@ const session = new ConvertSession(() => new RecolourWorker(), {
   },
   loaded: (state) => {
     const firstLoad=!document.body.classList.contains('has-model');
+    if (firstLoad) resetPaintCheck();
     renderChoices(state);
     document.body.classList.add('has-model');
     $("sourcepreview").classList.remove('hidden');
@@ -328,12 +337,69 @@ const session = new ConvertSession(() => new RecolourWorker(), {
   },
   busy: (busy) => {
     $('convertstatus').dataset.busy=String(busy);
+    $('paintcheckgo').disabled = busy;
     syncLayout();
   },
   settled: () => { $('convertstatus').dataset.busy='false'; },
   progress: (progress) => {
     window.__convertProgress = { stage: progress.stage, ms: progress.ms };
   },
+});
+
+/* ---------- the paint check ----------
+ * Reads the project the export would write and reports on its paint. It changes
+ * nothing; the tick box below the result asks the export to repaint the specks.
+ */
+let paintReport = null;
+function stalePaintCheck() {
+  if (!paintReport || paintReport.stale) return;
+  paintReport.stale = true;
+  renderPaintCheck();
+}
+function resetPaintCheck() {
+  paintReport = null; session.speckWidth = null;
+  $('paintcheckremove').checked = false; $('paintcheck').open = false;
+  queueMicrotask(renderPaintCheck);
+}
+function renderPaintCheck() {
+  const out = $('paintcheckout'), fix = $('paintcheckfix'), report = paintReport;
+  $('paintcheck').hidden = !session.state;
+  if (!report) { out.innerHTML = ''; fix.hidden = true; return; }
+  if (report.error) { out.innerHTML = `<p class="hint">The paint could not be checked: ${esc(report.error)}.</p>`; fix.hidden = true; return; }
+  const mm = (n) => n === null ? '' : `${n.toFixed(1)} mm`;
+  const span = (c) => c.lowest === null ? '' : ` \u00b7 ${c.lowest.toFixed(0)}\u2013${c.highest.toFixed(0)} mm up`;
+  const rows = report.colours.map((c) => `<li><span class="dot" style="background:${esc(String(c.colour || '#888').slice(0, 7))}"></span><strong>Slot ${c.filament}${c.colour ? ` \u00b7 ${esc(colourName(c.colour))}` : ''}</strong> `
+    + `${c.share >= 0.0995 ? (c.share * 100).toFixed(0) : (c.share * 100).toFixed(1)}% of the surface \u00b7 ${c.patches} patch${c.patches === 1 ? '' : 'es'}${span(c)}`
+    + `${c.specks ? ` \u00b7 <strong>${c.specks} speck${c.specks === 1 ? '' : 's'}</strong>` : ''}</li>`).join('');
+  const verdict = report.specks
+    ? `${report.specks} stray speck${report.specks === 1 ? '' : 's'} narrower than ${report.maxWidthMm} mm, each wholly inside another colour.`
+    : `No stray specks: no patch is narrower than ${report.maxWidthMm} mm and wholly inside another colour.`;
+  const where = report.examples.length ? `<p>Found at ${[...new Set(report.examples.map((e) => `${e.heightMm.toFixed(1)} mm`))].slice(0, 6).join(', ')} above the plate.</p>` : '';
+  const fine = report.fineFaces ? ` ${report.fineFaces.toLocaleString()} faces carry fine brush detail and are not judged.` : '';
+  out.innerHTML = (report.stale ? '<p><strong>Settings have changed since this check.</strong> Check again to be sure.</p>' : '')
+    + `<p class="verdict">${esc(verdict)}</p>${where}<ul class="paint-colours">${rows}</ul>`
+    + `<p class="hint">A filament is needed on every layer between its two heights, so a colour used only in a short band costs few tool changes.${esc(fine)} This is measured on the model's surface and has not been compared with a slice.</p>`;
+  fix.hidden = !(report.specks && report.removable) && !$('paintcheckremove').checked;
+  $('paintcheckfixlabel').textContent = report.specks ? `Repaint ${report.specks === 1 ? 'this speck' : `these ${report.specks} specks`} to match the colour around ${report.specks === 1 ? 'it' : 'them'} when I download` : 'Repaint stray specks when I download';
+}
+$('paintcheckgo').addEventListener('click', async () => {
+  const width = Number($('paintcheckwidth').value);
+  if (!(width >= 0.2 && width <= 2)) { paintReport = { error: 'choose a width from 0.2 to 2 mm' }; renderPaintCheck(); return; }
+  $('paintcheckout').innerHTML = '<p class="hint">Checking the paint…</p>';
+  const report = await session.checkPaint(width);
+  if (!report) return;
+  paintReport = { ...report, stale: report.revision !== session.revision };
+  window.__paintCheck = paintReport;
+  if ($('paintcheckremove').checked) session.setSpecks(report.specks && report.removable ? width : null), paintReport.stale = false;
+  renderPaintCheck();
+});
+$('paintcheckremove').addEventListener('change', () => {
+  const on = $('paintcheckremove').checked && paintReport && !paintReport.error;
+  const stale = paintReport?.stale;
+  session.setSpecks(on ? paintReport.maxWidthMm : null);
+  // Ticking the box does not change what the check found.
+  if (paintReport) paintReport.stale = stale;
+  renderPaintCheck();
 });
 
 printerPanel = mountPrinter($('printersetup'),()=>session.printerPalette(),{converter:true});

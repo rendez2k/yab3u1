@@ -1,3 +1,9 @@
+## 2.7.27 — Paint check
+
+- **Check the paint before you print.** A new Paint check, beside the download in the converter and in the Workbench's Advanced view, looks over a painted model and lists each filament: how much of the surface it covers, in how many patches, and between which heights it is used.
+- **Stray specks are counted and can be removed.** Patches narrower than a width you choose (0.5 mm to start) that sit wholly inside another colour are reported, with the heights they are at. Tick one box and the download repaints them to match their surroundings; the result says how many were changed.
+- It reads the project the download would write, so merges and slot changes are included. Faces with fine brush detail are not judged, and PrusaSlicer downloads can be checked but not cleaned. The check is made on the model's surface and has not been compared with a slice.
+
 ## 2.7.26 — Turn to fit, and more slicers in one download
 
 - **Turn 90° to fit.** When a single object is too long for the plate one way but fits the other, the Workbench offers one button that turns it a quarter turn. Undo puts it back.
