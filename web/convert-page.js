@@ -26,7 +26,7 @@ import { buildU1Profile, profileDescription, constrainLayers } from './shared/u1
 import { initBatch } from "./batch-page.js";
 import {createTextureImport} from './shared/textureImport.js';
 
-const VERSION = "2.7.24";
+const VERSION = "2.7.25";
 const LABELS = {snapmaker:"Snapmaker Orca (U1)", bambu:"Bambu Studio", orca:"OrcaSlicer", prusa:"PrusaSlicer"};
 const $ = (id) => document.getElementById(id);
 const esc = (value) => String(value).replace(/[&<>"]/g,
@@ -166,6 +166,19 @@ function renderAlsoTargets() {
 }
 const exportTargets = () => [session.target, ...TARGETS.filter((id) => alsoTargets.has(id) && id !== session.target)];
 
+// What happened to the source's layer changes and height ranges, in plain words.
+function layerSummary(layers) {
+  if (!layers) return [];
+  const n = (count, one, many) => `${count} ${count === 1 ? one : many}`, lines = [];
+  if (layers.swapsAsTools) lines.push(`${n(layers.swapsAsTools, "filament swap is", "filament swaps are")} now ${layers.swapsAsTools === 1 ? "a tool change" : "tool changes"}, so the print will not pause. Load ${layers.swapSlots.map((s) => `${s.color} in slot ${s.slot}`).join(", ")}.`);
+  if (layers.colourChanges) lines.push(`${n(layers.colourChanges, "colour change", "colour changes")} carried over: the printer will pause for you to swap filament.`);
+  const tools = layers.toolChanges - (layers.swapsAsTools || 0);
+  if (tools > 0) lines.push(`${n(tools, "tool change", "tool changes")} at set layers carried over.`);
+  if (layers.pauses) lines.push(`${n(layers.pauses, "pause", "pauses")} carried over.`);
+  if (layers.ranges) lines.push(`${n(layers.ranges, "height range", "height ranges")} carried over.`);
+  return [...lines, ...layers.notes];
+}
+
 function renderOutput(entry) {
   const out = $("convertout");
   if (!out) return;
@@ -181,7 +194,7 @@ function renderOutput(entry) {
     for (const result of entry.multi) {
       const item = document.createElement("li");
       item.textContent = result.skipped ? `${LABELS[result.target]}: not written. ${cap(result.skipped)}.`
-        : `${LABELS[result.target]}: ${result.name}`;
+        : [`${LABELS[result.target]}: ${result.name}`, ...layerSummary(result.layers)].join(' '); 
       list.appendChild(item);
     }
     out.appendChild(list);
@@ -203,6 +216,12 @@ function renderOutput(entry) {
       ? 'Printer capacity was not specified. Assign these project filaments to your printer in the slicer.'
       : 'Filament count fits the selected capacity. Check the printer, material assignments and sliced result before printing.';
   out.appendChild(capacityNote);
+  const carried = layerSummary(entry.layers);
+  if (carried.length) {
+    const box = document.createElement('div'); box.className = 'hint'; box.id = 'layercarried';
+    box.innerHTML = '<strong>Layer changes</strong><ul>' + carried.map((line) => `<li>${esc(line)}</li>`).join('') + '</ul><p>Check them on the slicer\u2019s layer slider before printing.</p>';
+    out.appendChild(box);
+  }
   const guide = bambuImportGuide(entry);
   if (guide) out.insertAdjacentHTML('beforeend', guide);
   // Start the download as well: the link stays for a second attempt, but the

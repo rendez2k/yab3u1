@@ -39,7 +39,7 @@ import {selectionUsage} from './selectionUsage.js';
 import { placePrimeTower } from './primeTower.js';
 import { volumeTester } from './modifierVolumes.js';
 import { BBL_LAYER_ACTIONS, BBL_LAYER_RANGES, PRUSA_LAYER_ACTIONS, PRUSA_LAYER_RANGES, layerFeatureFilaments,
-  planLayerActions, planLayerRanges, readLayerFeatures, writeLayerActions, writeLayerRanges } from './layerFeatures.js';
+  planLayerActions, planToolSwaps, planLayerRanges, readLayerFeatures, writeLayerActions, writeLayerRanges } from './layerFeatures.js';
 
 export const SNAPMAKER_SPECTRUM_APPLICATION = "BambuStudio-2.3.5";
 // The agnostic colour model is written by this tool and says so: no Bambu Studio
@@ -2127,7 +2127,20 @@ export function conversionPlanForPlate(project, plateId, objectIds, options = {}
 export function convertProject(project, plateId, objectIds, options = {}) {
   const plan=conversionPlanForPlate(project,plateId,objectIds,options);
   const {physical,mapping,slots}=plan;objectIds=plan.objectIds;
+  // The U1 has four tools: a filament swap at a layer becomes a tool change when a tool is free.
+  let toolSwaps=null;
+  if(options.target==='snapmaker' && options.swapsToTools!==false && !options.supportInterface){
+    const source=project.layerFeatures?.actions.get(project.kind==='prusa'?1:Number(plateId));
+    const used=[...new Set(analyse(project,plateId,objectIds).used.map(id=>Number(mapping[id]??id)))];
+    const reserved=(source?.items||[]).filter(i=>i.type===2).map(i=>Number(mapping[i.extruder]??i.extruder));
+    const swap=source&&planToolSwaps(source,{physical,used,reserved,capacity:4});
+    if(swap){
+      for(const [slot,reel] of Object.entries(swap.added)){while(physical.length<Number(slot))physical.push({...physical[used[0]-1]});physical[Number(slot)-1]=reel;}
+      toolSwaps=swap.slots;
+    }
+  }
   return exportProject(project, plateId, objectIds, {
+    toolSwaps,
     target: options.target,
     bambuSetup: options.bambuSetup || null,
     physical,
@@ -2799,7 +2812,7 @@ export function exportProject(project, plateId, objectIds, options) {
 
   const problemsOut = [...problems];
   const layers = writeLayerFeatures(members, project, plateId, {
-    target, standard, mapping, physical: reels.length, itemsXml, model, rootObjects,
+    target, standard, mapping, physical: reels.length, itemsXml, model, rootObjects, toolSwaps: options.toolSwaps || null,
     merged: Boolean(options.mergeGroups?.length) });
   members.set(EXPORT_PLAN_PATH,encoder.encode(JSON.stringify(colourExportPlan({...options,target,reels,recipes,mapping}))));
   if (standard) {
@@ -2837,11 +2850,11 @@ export function exportProject(project, plateId, objectIds, options) {
 
 // Carries the source's layer changes and height ranges into the output, and says
 // what it did so the page can report it.
-function writeLayerFeatures(members, project, plateId, { target, standard, mapping, physical, itemsXml, model, rootObjects, merged }) {
+function writeLayerFeatures(members, project, plateId, { target, standard, mapping, physical, itemsXml, model, rootObjects, merged, toolSwaps }) {
   const features = project.layerFeatures;
   const source = features?.actions.get(project.kind === "prusa" ? 1 : Number(plateId));
   const wanted = rootObjects.filter((root) => features?.ranges.has(String(root.objectId)));
-  const report = { colourChanges: 0, pauses: 0, toolChanges: 0, ranges: 0, notes: [] };
+  const report = { colourChanges: 0, pauses: 0, toolChanges: 0, swapsAsTools: 0, ranges: 0, notes: [] };
   if (!source && !wanted.length) return report;
   if (standard) {
     report.notes.push("Layer changes and height ranges were left out: a colour-only model has no project to hold them.");
@@ -2849,8 +2862,9 @@ function writeLayerFeatures(members, project, plateId, { target, standard, mappi
   }
   const prusa = target === "prusa";
   if (source) {
-    const plan = planLayerActions(source, { mapping, physical });
-    Object.assign(report, { colourChanges: plan.counts.colourChanges, pauses: plan.counts.pauses, toolChanges: plan.counts.toolChanges });
+    const plan = planLayerActions(source, { mapping, physical, toolSwaps });
+    Object.assign(report, { colourChanges: plan.counts.colourChanges, pauses: plan.counts.pauses, toolChanges: plan.counts.toolChanges, swapsAsTools: plan.counts.swapsAsTools });
+    if (plan.counts.swapsAsTools) report.swapSlots = Object.entries(toolSwaps).map(([color, slot]) => ({ color, slot }));
     report.notes.push(...plan.notes);
     if (plan.plate) members.set(prusa ? PRUSA_LAYER_ACTIONS : BBL_LAYER_ACTIONS, encoder.encode(writeLayerActions(target, plan.plate)));
   }

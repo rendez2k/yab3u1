@@ -130,12 +130,43 @@ const family = (kind) => kind === "prusa" ? "prusa" : "bambu";
 
 // What the destination should be told.  `mapping` is source filament -> output
 // filament; `physical` is how many real reels the output has.
-export function planLayerActions(plate, { mapping = {}, physical = 1 } = {}) {
+const hex = (value) => /^#[0-9a-f]{6}/i.test(value || "") ? value.slice(0, 7).toUpperCase() : null;
+
+// A printer with spare tools need not stop for a filament swap: when everything
+// on the plate prints from one filament, each new colour can sit in a free tool
+// and the swap becomes a tool change.  Returns {colour: slot} and the reels to
+// add, or null when it cannot be done for every change.
+export function planToolSwaps(plate, { physical = [], used = [], reserved = [], capacity = 4 } = {}) {
+  const changes = (plate?.items || []).filter((item) => item.type === COLOUR_CHANGE);
+  if (!changes.length || plate.mode === "MultiExtruder" || new Set(used).size !== 1) return null;
+  const slots = {}, added = {}, taken = new Set([...used, ...reserved]);
+  const base = physical[used[0] - 1];
+  for (const item of changes) {
+    const colour = hex(item.color);
+    if (!colour) return null;
+    if (slots[colour]) continue;
+    let slot = physical.findIndex((reel, i) => hex(reel?.color) === colour && (i + 1 === used[0] || !taken.has(i + 1))) + 1;
+    if (!slot) {
+      for (let i = 1; i <= capacity; i++) if (!taken.has(i)) { slot = i; break; }
+      if (!slot) return null;
+      added[slot] = { ...(base || {}), color: colour };
+    }
+    taken.add(slot); slots[colour] = slot;
+  }
+  return { slots, added };
+}
+
+export function planLayerActions(plate, { mapping = {}, physical = 1, toolSwaps = null } = {}) {
   const out = [], notes = [];
-  const counts = { colourChanges: 0, pauses: 0, toolChanges: 0, dropped: 0 };
+  const counts = { colourChanges: 0, pauses: 0, toolChanges: 0, dropped: 0, swapsAsTools: 0 };
   for (const item of plate?.items || []) {
     if (item.type === CUSTOM) { counts.dropped++; continue; }
     const next = { ...item };
+    if (item.type === COLOUR_CHANGE && toolSwaps?.[hex(item.color)]) {
+      out.push({ ...item, type: TOOL_CHANGE, extruder: toolSwaps[hex(item.color)], extra: "" });
+      counts.swapsAsTools++; counts.toolChanges++;
+      continue;
+    }
     if (item.type === COLOUR_CHANGE || item.type === TOOL_CHANGE) {
       const mapped = Number(mapping[item.extruder] ?? item.extruder);
       if (!Number.isInteger(mapped) || mapped < 1) { counts.dropped++; continue; }
@@ -148,7 +179,7 @@ export function planLayerActions(plate, { mapping = {}, physical = 1 } = {}) {
   }
   if (counts.dropped) notes.push(`${counts.dropped} custom G-code ${counts.dropped === 1 ? "entry was" : "entries were"} left out: it was written for the source printer.`);
   if (!out.length) return { plate: null, counts, notes };
-  const mode = plate.mode === "MultiExtruder" ? "MultiExtruder" : physical > 1 ? "MultiAsSingle" : "SingleExtruder";
+  const mode = plate.mode === "MultiExtruder" ? "MultiExtruder" : physical > 1 || counts.swapsAsTools ? "MultiAsSingle" : "SingleExtruder";
   return { plate: { mode, items: out }, counts, notes };
 }
 
