@@ -105,7 +105,7 @@ export function initBatch({onTextureBundle}={}) {
       catch(error){text+=`Needs attention: ${error.message}`;}
     } else text+=`Convert to ${target}; choose your printer and nozzle in the destination slicer. `;
     if(meta.negativeVolumes) text+=' Contains negative cutouts; Prusa export is unsupported. ';
-    if(meta.customLayerActions) text+=' Recreate source pauses/custom G-code in the destination slicer. ';
+    if(meta.customLayerActions) text+=' Pauses and colour changes at set heights are carried over; custom G-code is left out. ';
     for(const plate of meta.plates) {
       const measured=plate.measurement;
       const plateName=plate.name || `Plate ${meta.plates.indexOf(plate)+1}`;
