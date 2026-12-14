@@ -1,3 +1,9 @@
+## 2.7.23 — One click, a project for every slicer
+
+- **Also write a project for.** Under the format menu you can now tick any of the other slicers. The download becomes one zip holding a project for each: Snapmaker Orca, Bambu Studio, OrcaSlicer and PrusaSlicer, each written exactly as it would be on its own.
+- If one slicer cannot take the project (too many colours for it, say, or no Bambu printer chosen yet), the others are still written and the result lists which was skipped and why. The zip carries the same list as a text file.
+- The page stays on the format you were looking at, with your layout and slot choices untouched.
+
 ## 2.7.22 — Colour changes and height ranges survive conversion
 
 - A colour change, pause or tool change set at a layer in the source project is now written into the converted project for Snapmaker Orca, Orca, Bambu Studio and PrusaSlicer, with its filament number following the colour mapping. Before, these were dropped and had to be recreated by hand.

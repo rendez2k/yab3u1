@@ -309,11 +309,11 @@
     border: 1px solid var(--line); border-radius: 20px;
     padding: 14px 16px 16px; margin: 18px 0 0;
   }
-  fieldset.layout, fieldset.settings {
+  fieldset.layout, fieldset.settings, fieldset.also-targets {
     border: 1px solid var(--line); border-radius: 20px;
     padding: 14px 16px 16px; margin: 18px 0 0;
   }
-  fieldset.layout legend, fieldset.settings legend, fieldset.preview legend {
+  fieldset.layout legend, fieldset.settings legend, fieldset.preview legend, fieldset.also-targets legend {
     font-size: 12px; text-transform: uppercase; letter-spacing: .06em;
     color: var(--dim); padding: 0 6px;
   }
@@ -549,6 +549,11 @@
         <select id="converttarget"></select>
       </div>
     </div>
+    <fieldset id="convertalso" class="also-targets">
+      <legend>Also write a project for</legend>
+      <div id="convertalsolist" class="row"></div>
+      <p class="hint">Tick any other slicers to get one zip with a project for each. Every project uses the colours and layout shown here; settings that belong to one slicer are checked when you choose it as the format.</p>
+    </fieldset>
 
     <section id="bambuprinter" hidden aria-label="Bambu printer setup">
       <div class="row">

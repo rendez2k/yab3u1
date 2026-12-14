@@ -26,7 +26,7 @@ import { buildU1Profile, profileDescription, constrainLayers } from './shared/u1
 import { initBatch } from "./batch-page.js";
 import {createTextureImport} from './shared/textureImport.js';
 
-const VERSION = "2.7.22";
+const VERSION = "2.7.23";
 const LABELS = {snapmaker:"Snapmaker Orca (U1)", bambu:"Bambu Studio", orca:"OrcaSlicer", prusa:"PrusaSlicer"};
 const $ = (id) => document.getElementById(id);
 const esc = (value) => String(value).replace(/[&<>"]/g,
@@ -155,11 +155,40 @@ function setStatus(text) {
   if (node) node.textContent = text || "";
 }
 
+// The other slicers a project is also written for, kept across file changes.
+const alsoTargets = new Set();
+function renderAlsoTargets() {
+  const list = $("convertalsolist");
+  if (!list) return;
+  alsoTargets.delete(session.target);
+  list.innerHTML = TARGETS.filter((id) => id !== session.target).map((id) =>
+    `<label class="check"><input type="checkbox" data-also-target="${esc(id)}"${alsoTargets.has(id) ? " checked" : ""}>${esc(LABELS[id])}</label>`).join("");
+}
+const exportTargets = () => [session.target, ...TARGETS.filter((id) => alsoTargets.has(id) && id !== session.target)];
+
 function renderOutput(entry) {
   const out = $("convertout");
   if (!out) return;
   out.innerHTML = "";
   if (!entry) return;
+  if (entry.multi) {
+    const link = document.createElement("a");
+    link.href = entry.url; link.download = entry.name; link.className = "save";
+    link.textContent = `Save ${entry.name} (${(entry.bytes / 1048576).toFixed(2)} MB)`;
+    out.appendChild(link);
+    const list = document.createElement("ul");
+    list.className = "hint";
+    for (const result of entry.multi) {
+      const item = document.createElement("li");
+      item.textContent = result.skipped ? `${LABELS[result.target]}: not written. ${cap(result.skipped)}.`
+        : `${LABELS[result.target]}: ${result.name}`;
+      list.appendChild(item);
+    }
+    out.appendChild(list);
+    const auto = link.cloneNode(true);
+    document.body.appendChild(auto); auto.click(); auto.remove();
+    return;
+  }
   const link = document.createElement("a");
   link.href = entry.url;
   link.download = entry.name;
@@ -372,6 +401,7 @@ function renderChoices(state) {
   target.innerHTML = TARGETS.map((id) =>
     `<option value="${esc(id)}">${esc(LABELS[id])}</option>`).join("");
   target.value = session.target;
+  renderAlsoTargets();
 
   // One label shape everywhere a filament is chosen or shown: the slot number,
   // the plain name, then the hex that tells two similar shades apart.
@@ -609,7 +639,8 @@ function syncLayout() {
   const go = $("convertgo");
   if (go) {
     go.disabled = Boolean(problem) || Boolean(session.profileError) || (session.target === "bambu" && (session.bambuError || (session.bambuRequired && !session.bambuSetup))) || session.busy || !session.state || session.capacityStatus().blocked;
-    go.textContent = session.capacityStatus().acknowledged ? 'Download project for further setup' : 'Download the project';
+    const several = exportTargets().length;
+    go.textContent = several > 1 ? `Download ${several} projects (zip)` : session.capacityStatus().acknowledged ? 'Download project for further setup' : 'Download the project';
   }
   if ($("layoutfill")) $("layoutfill").disabled = Boolean(session.layoutProblem) || session.boundsPending || session.busy || !session.state?.bounds;
   const currentFill = fillFeedback?.epoch === session.epoch && fillFeedback?.revision === session.revision;
@@ -1101,12 +1132,22 @@ $("converttarget").addEventListener("change", () => {
   // A different target writes different bytes (and a different layout origin);
   // the old download does not apply, and the preview/note must follow.
   session.setTarget($("converttarget").value);
+  renderAlsoTargets();
   syncSettings();
   refreshPreview();
 });
 $("convertgo").addEventListener("click", () => {
   if (!session.state || $("convertgo").disabled) return;
-  session.convert($("converttarget").value, session.state.plateId);
+  const targets = exportTargets();
+  if (targets.length > 1) session.convertMany(targets, session.state.plateId);
+  else session.convert($("converttarget").value, session.state.plateId);
+});
+$("convertalsolist").addEventListener("change", (event) => {
+  const id = event.target?.dataset?.alsoTarget;
+  if (!id) return;
+  if (event.target.checked) alsoTargets.add(id); else alsoTargets.delete(id);
+  session.dropOutput();
+  syncSettings();
 });
 $("convertagain").addEventListener("click", () => {
   // Clearing the value lets the *same* file be chosen again.
@@ -1145,7 +1186,7 @@ $('converterprimary').addEventListener('click',()=>{
   if($('convertgo').disabled){const target=$('convertplan');target.tabIndex=-1;target.scrollIntoView({block:'center'});target.focus({preventScroll:true});}
   else $('convertgo').click();
 });
-const syncPrimary=()=>{ $('converterprimary').textContent=session.busy?'Preparing project…':$('convertgo').disabled?'Check export settings':'Download project';$('converterprimary').disabled=session.busy; };
+const syncPrimary=()=>{ $('converterprimary').textContent=session.busy?'Preparing project…':$('convertgo').disabled?'Check export settings':exportTargets().length>1?`Download ${exportTargets().length} projects`:'Download project';$('converterprimary').disabled=session.busy; };
 new MutationObserver(syncPrimary).observe($('convertgo'),{attributes:true,childList:true});
 new ResizeObserver(()=>document.documentElement.style.setProperty('--workspace-action-height',`${$('converteractions').getBoundingClientRect().height}px`)).observe($('converteractions'));
 syncPrimary();
