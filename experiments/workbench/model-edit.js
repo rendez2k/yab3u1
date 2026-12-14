@@ -88,14 +88,27 @@ export function inspectRegions(input,{plateId=1,objectIds=[],from}={},progress=(
   return regions;
 }
 
+// 'raised:balanced' looks for detail standing proud of the body instead of following creases;
+// 'both:balanced' does that and then divides the body that is left along its creases.
+function proposals(faces,detail){
+  if(detail.startsWith('raised:'))return detectRaisedParts(faces,{detail:detail.slice(7)});
+  if(!detail.startsWith('both:'))return detectShapeParts(faces,{detail});
+  const [body,...raised]=detectRaisedParts(faces,{detail:detail.slice(5)});
+  if(!raised.length)return detectShapeParts(faces,{detail:'coarse'});
+  // Faces with no area cannot be judged by their creases; they ride along with the largest body piece.
+  const flat=f=>{const [a,b,c]=f.points,u=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],v=[c[0]-a[0],c[1]-a[1],c[2]-a[2]];return !(Math.hypot(u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0])>=1e-12);};
+  const sound=body.filter(i=>!flat(faces[i])),spare=body.filter(i=>flat(faces[i]));
+  const pieces=sound.length?detectShapeParts(sound.map(i=>faces[i]),{detail:'coarse'}).map(g=>g.map(i=>sound[i])):[[]];
+  pieces[0]=[...pieces[0],...spare].sort((a,b)=>a-b);
+  return [...pieces.filter(g=>g.length),...raised];
+}
 export function shapeRegions(parts,detail,progress=()=>{}){
   if(parts.some(p=>isHiddenPart(p.subtype)))throw Error('This object contains a modifier or negative volume. Use your slicer to preserve its role.');
   if(parts.reduce((n,p)=>n+p.faces.length,0)>750000)throw Error('Select an object with fewer than 750,000 triangles for shape detection.');
   const regions=[];
   for(const [part,p] of parts.entries()){
     progress(`Finding shape regions in part ${part+1} of ${parts.length}…`);
-    // 'raised:balanced' looks for detail standing proud of the body instead of following creases.
-    const groups=String(detail).startsWith('raised:')?detectRaisedParts(p.faces,{detail:detail.slice(7)}):detectShapeParts(p.faces,{detail});
+    const groups=proposals(p.faces,String(detail));
     for(const [i,faces] of groups.entries()){
       const min=[Infinity,Infinity,Infinity],max=min.map(()=>-Infinity);
       for(const f of faces)for(const v of p.faces[f].points)for(let a=0;a<3;a++){min[a]=Math.min(min[a],v[a]);max[a]=Math.max(max[a],v[a]);}

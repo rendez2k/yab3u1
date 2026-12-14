@@ -3,11 +3,13 @@
 import {KIT_VIEWS,renderView,kitPrompt,photoPalette,snapToReels,readColours,readAnswer} from './colour-kit.js';
 import {writeZip} from '../../web/zip.js';
 
-const REEL_KEY='yab3u1-web-reels',VIEW=480;
+const REEL_KEY='yab3u1-web-reels';
 const safe=name=>String(name||'model').replace(/\.(3mf|stl)$/i,'').replace(/[^\w.-]+/g,'-').replace(/^-+|-+$/g,'')||'model';
 
 /** One PNG with every view, each region's number drawn on it. */
-async function sheet(positions,labels){
+async function sheet(positions,labels,regions){
+  // Many regions need more room and smaller labels to stay apart.
+  const crowded=regions>24,VIEW=crowded?640:480,font=crowded?13:15,tall=crowded?20:24;
   const columns=3,rows=Math.ceil(KIT_VIEWS.length/columns),caption=34,canvas=document.createElement('canvas');
   canvas.width=columns*VIEW;canvas.height=rows*(VIEW+caption);
   const g=canvas.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,canvas.width,canvas.height);
@@ -16,10 +18,10 @@ async function sheet(positions,labels){
     const {pixels,places}=renderView(positions,labels,{...view,size:VIEW}),ox=(k%columns)*VIEW,oy=Math.floor(k/columns)*(VIEW+caption);
     t.putImageData(new ImageData(pixels,VIEW,VIEW),0,0);g.drawImage(tile,ox,oy+caption);
     g.fillStyle='#111';g.font='600 20px system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(view.name,ox+VIEW/2,oy+caption/2+2);
-    g.font='700 15px system-ui,sans-serif';
+    g.font=`700 ${font}px system-ui,sans-serif`;
     for(const {label,x,y} of places){
-      const text=String(label+1),w=Math.max(24,g.measureText(text).width+12),cx=ox+x,cy=oy+caption+y;
-      g.beginPath();g.roundRect(cx-w/2,cy-12,w,24,12);g.fillStyle='#fff';g.fill();g.lineWidth=2;g.strokeStyle='#111';g.stroke();
+      const text=String(label+1),w=Math.max(tall,g.measureText(text).width+10),cx=ox+x,cy=oy+caption+y;
+      g.beginPath();g.roundRect(cx-w/2,cy-tall/2,w,tall,tall/2);g.fillStyle='#fff';g.fill();g.lineWidth=2;g.strokeStyle='#111';g.stroke();
       g.fillStyle='#111';g.fillText(text,cx,cy+1);
     }
   });
@@ -81,7 +83,7 @@ export function mountKit({root,data,number,changed=()=>{}}){
       busy=true;note('Drawing the numbered views…');
       try{
         await new Promise(r=>setTimeout(r,30));
-        const png=new Uint8Array(await(await sheet(d.positions,d.labels)).arrayBuffer()),files=[{name:'regions.png',data:png},{name:'request.txt',data:new TextEncoder().encode(text)}];
+        const png=new Uint8Array(await(await sheet(d.positions,d.labels,d.regions.length)).arrayBuffer()),files=[{name:'regions.png',data:png},{name:'request.txt',data:new TextEncoder().encode(text)}];
         for(const [i,f] of photos.entries())files.push({name:`photo-${i+1}.${(/\.(\w{2,5})$/.exec(f.name)?.[1]||'jpg').toLowerCase()}`,data:new Uint8Array(await f.arrayBuffer())});
         const zip=await writeZip(files,{compress:false}),url=URL.createObjectURL(new Blob([zip],{type:'application/zip'})),a=document.createElement('a');
         a.href=url;a.download=`${safe(d.name)}-colour-kit.zip`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);

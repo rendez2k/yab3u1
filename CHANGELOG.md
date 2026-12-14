@@ -1,3 +1,9 @@
+## 2.7.31 — Finer regions
+
+- **Raised detail, then the body in pieces.** Split → By shape has a third "Look for" choice. It finds raised detail as before, then divides the body that is left along its creases, so a head, eyes, belly plates and legs can become regions of their own for colouring by number and for the colour kit.
+- **Kit pictures cope with many regions.** With more than 24 regions the kit picture is drawn larger with smaller number labels, and its views are now called Side 1 to Side 4, Top and Underneath, since a model can sit on the plate facing any way.
+- The body pieces follow the shape only. Expect some arbitrary divisions on smooth areas and some features that stay joined; give neighbouring pieces the same colour where that happens.
+
 ## 2.7.30 — Colour kit: ask an AI for the colours
 
 - **Download a colour kit.** After detecting regions in the Workbench (Split → By shape), open "Ask an AI for the colours". Download kit gives you a zip with `regions.png` (the model from six sides, every region numbered and tinted so they can be told apart), `request.txt` (a ready-written request that lists the regions and asks for one `number: colour` line each) and your photos. Copy the request puts the same words on the clipboard.
