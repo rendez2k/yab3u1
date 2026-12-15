@@ -1,3 +1,8 @@
+## 2.7.32 — Other slicers in Easy mode
+
+- **"Also write a project for" now shows in Easy mode** in the Workbench, under Format, so you can tick extra slicers without switching to Advanced.
+- The slicer tick boxes now sit in even columns instead of a ragged row.
+
 ## 2.7.31 — Finer regions
 
 - **Raised detail, then the body in pieces.** Split → By shape has a third "Look for" choice. It finds raised detail as before, then divides the body that is left along its creases, so a head, eyes, belly plates and legs can become regions of their own for colouring by number and for the colour kit.
