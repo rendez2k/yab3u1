@@ -2,8 +2,8 @@
 import {mountKit} from './kit-panel.js';
 const cache=new WeakMap();
 export function mountShapeTool({root,make,state,source,context,ids,preview,changed,message,palette,busy=()=>false}){
-  root.innerHTML='<p class="hint">Find regions from the shape, even when they share a colour. Review the highlight before changing the model. Raised detail suits sculpted models; on sharp-cornered ones the corners can be picked up too.</p><label class="studio-field">Look for<select data-shape-kind><option value="">Parts divided by creases</option><option value="raised">Raised detail · flames, horns, lettering</option><option value="both">Raised detail, then the body in pieces</option></select></label><div class="shape-detection"><label class="studio-field">Detection detail<select data-shape-detail><option value="coarse">Fewer parts</option><option value="balanced">Balanced</option><option value="fine">More parts</option></select></label><button data-shape-detect>Detect parts</button></div><div data-shape-result hidden><div class="shape-selection-heading"><strong data-shape-count></strong><button data-shape-clear>Clear</button></div><label class="studio-field">Clicking a region<select data-shape-click><option value="">Selects it</option><option value="divide">Divides it into smaller regions</option><option value="join">Marks it to join with others</option></select></label><button data-shape-join hidden>Join marked regions</button><p class="hint" data-shape-how>Click a region on the model. Shift/Ctrl adds or removes it; the buttons below work with touch too.</p><div class="shape-region-list" aria-label="Detected shape regions" data-shape-list></div><button data-shape-undo>Undo selection</button><label class="studio-field">With the selected regions<select data-shape-action><option value="shape-separate">Separate from the body</option><option value="shape-colour">Recolour selection</option><option value="shape-number">Colour by number</option></select></label><div data-shape-paint hidden><label class="studio-field">Filament colour<input type="color" data-shape-colour aria-label="Shape filament colour"></label><div class="studio-swatches" data-shape-swatches></div></div><p class="hint" data-shape-help>Selected regions are combined for the edit. A curved or flat surface patch may be suitable for colouring only.</p><div data-shape-kit></div></div>';
-  const q=s=>root.querySelector(s);let result=null,raw=null,joins=[],splits=[],marked=new Set(),chosen=new Set(),assigned=new Map(),numbers=null,kit=null,history=[],pending=false,request=0,worker=null,positions=null,range=null,previousPick=null,attachedPreview=null,dead=false;
+  root.innerHTML='<p class="hint">Find regions from the shape, even when they share a colour. Review the highlight before changing the model. Raised detail suits sculpted models; on sharp-cornered ones the corners can be picked up too.</p><label class="studio-field">Look for<select data-shape-kind><option value="">Parts divided by creases</option><option value="raised">Raised detail · flames, horns, lettering</option><option value="both">Raised detail, then the body in pieces</option></select></label><div class="shape-detection"><label class="studio-field">Detection detail<select data-shape-detail><option value="coarse">Fewer parts</option><option value="balanced">Balanced</option><option value="fine">More parts</option></select></label><button data-shape-detect>Detect parts</button></div><div data-shape-result hidden><div class="shape-selection-heading"><strong data-shape-count></strong><button data-shape-clear>Clear</button></div><label class="studio-field">Clicking a region<select data-shape-click><option value="">Selects it</option><option value="divide">Divides it into smaller regions</option><option value="spot">Cuts a round spot out of it · eyes, buttons</option><option value="join">Marks it to join with others</option></select></label><label class="studio-field" data-shape-spot-field hidden>Spot width (mm)<input type="number" data-shape-spot min="0.5" max="200" step="0.5" value="4"></label><button data-shape-join hidden>Join marked regions</button><p class="hint" data-shape-how>Click a region on the model. Shift/Ctrl adds or removes it; the buttons below work with touch too.</p><div class="shape-region-list" aria-label="Detected shape regions" data-shape-list></div><button data-shape-undo>Undo selection</button><label class="studio-field">With the selected regions<select data-shape-action><option value="shape-separate">Separate from the body</option><option value="shape-colour">Recolour selection</option><option value="shape-number">Colour by number</option></select></label><div data-shape-paint hidden><label class="studio-field">Filament colour<input type="color" data-shape-colour aria-label="Shape filament colour"></label><div class="studio-swatches" data-shape-swatches></div></div><p class="hint" data-shape-help>Selected regions are combined for the edit. A curved or flat surface patch may be suitable for colouring only.</p><div data-shape-kit></div></div>';
+  const q=s=>root.querySelector(s);let result=null,raw=null,joins=[],splits=[],marked=new Set(),chosen=new Set(),assigned=new Map(),numbers=null,kit=null,history=[],pending=false,request=0,worker=null,warm=null,positions=null,range=null,previousPick=null,attachedPreview=null,dead=false;
   const detail=()=>(q('[data-shape-kind]').value?q('[data-shape-kind]').value+':':'')+q('[data-shape-detail]').value;
   const numbering=()=>action()==='shape-number';
   const clicking=()=>q('[data-shape-click]').value;
@@ -24,6 +24,7 @@ export function mountShapeTool({root,make,state,source,context,ids,preview,chang
     if(dead||busy()||pending||!result||!range)return true;
     const index=triangle-range.start/3,label=result.previewRegions[index];
     if(label===undefined||label<0)return true;
+    if(clicking()==='spot'){const at=triangle*9,point=[0,1,2].map(a=>(positions[at+a]+positions[at+3+a]+positions[at+6+a])/3+(raw.offset?.[a]||0));edit(label,point);return true;}
     if(clicking()){edit(label);return true;}
     if(numbering()){assign(label);return true;}
     const next=event.shiftKey||event.ctrlKey||event.metaKey?new Set(chosen):new Set();
@@ -43,8 +44,15 @@ export function mountShapeTool({root,make,state,source,context,ids,preview,chang
     result.regions.forEach((r,i)=>{const b=make('button',{'data-shape-region':String(i),'aria-pressed':'false'});b.append(make('span',{class:'shape-chip','data-shape-chip':''}),make('span',{class:'shape-name'},`Region ${i+1}`),make('span',{class:'shape-size'},r.size.map(n=>n.toFixed(1)).join(' × ')+' mm'));list.append(b);});
   }
   // Divide or join, depending on what a click is set to do.
-  function edit(label){
+  function edit(label,point=null){
     const region=result.regions[label];
+    if(clicking()==='spot'){
+      const width=Number(q('[data-shape-spot]').value);
+      if(!point){message.textContent='Click the spot on the model itself, where its middle should be.';return;}
+      if(!(width>=.5&&width<=200)){message.textContent='Choose a spot width from 0.5 to 200 mm.';return;}
+      if(region.ids.length>1){message.textContent='Take this joined region apart first: set clicking to divide and click it.';return;}
+      splits.push({id:region.id,point:point.map(n=>Number(n.toFixed(4))),radius:width/2});detect({keep:held(),divided:label+1,spot:true});return;
+    }
     if(clicking()==='join'){if(marked.has(label))marked.delete(label);else marked.add(label);sync();preview();return;}
     if(region.ids.length>1){const keep=held();joins=joins.filter(ids=>!ids.includes(region.id));show(keep);message.textContent=`Region ${label+1} is back in the ${region.ids.length} regions it was joined from.`;sync();preview();changed();return;}
     splits.push(region.id);detect({keep:held(),divided:label+1});
@@ -59,7 +67,7 @@ export function mountShapeTool({root,make,state,source,context,ids,preview,chang
     joins=[...joins.filter(old=>!old.some(id=>ids.includes(id))),ids];show(keep);
     message.textContent=`${count} regions joined into one. Set clicking to divide and click it to take them apart again.`;sync();preview();changed();
   }
-  async function detect({keep=null,divided=0}={}){
+  async function detect({keep=null,divided=0,spot=false}={}){
     if(dead||busy())return;
     const s=state(),file=source(),objectIds=ids();if(!file||objectIds.length!==1){message.textContent='Select one object before detecting shape regions.';return;}
     const p=s.preview;range=p?.pickRanges?.find(r=>String(r.objectId)===objectIds[0]);
@@ -67,21 +75,29 @@ export function mountShapeTool({root,make,state,source,context,ids,preview,chang
     const hints=result?[...chosen].map(label=>result.previewRegions.indexOf(label)).filter(i=>i>=0):[];
     const kept=result?[...assigned].map(([label,colour])=>[result.previewRegions.indexOf(label),colour]).filter(([i])=>i>=0):[];
     if(!keep){splits=[];joins=[];}
-    const stamp=++request;worker?.terminate();pending=true;result=null;raw=null;chosen.clear();assigned.clear();marked.clear();history=[];positions=p.lastPositions;sync();changed();preview();
-    message.textContent=divided?`Dividing region ${divided}…`:'Finding shape regions… You can cancel while this runs.';
-    const key=`${context().plateId}|${objectIds[0]}|${detail()}|${splits.join(',')}`;let failed=null;
+    const stamp=++request;if(pending){worker?.terminate();worker=null;}pending=true;result=null;raw=null;chosen.clear();assigned.clear();marked.clear();history=[];positions=p.lastPositions;sync();changed();preview();
+    message.textContent=spot?`Cutting a spot out of region ${divided}…`:divided?`Dividing region ${divided}…`:'Finding shape regions… You can cancel while this runs.';
+    const key=`${context().plateId}|${objectIds[0]}|${detail()}|${JSON.stringify(splits)}`;let failed=null;
     try{
       let saved=cache.get(file);if(!saved){saved=new Map();cache.set(file,saved);}
       const hit=saved.get(key);
       if(hit?.positions===positions)raw=hit.result;
       else{
-        const bytes=await file.arrayBuffer();if(stamp!==request)return;
-        const data=await new Promise((resolve,reject)=>{
-          worker=new Worker(new URL('./model-edit-worker.js',import.meta.url),{type:'module'});
+        const options={operation:'inspect-shapes',plateId:context().plateId,objectIds,detail:detail(),...(splits.length?{splits:splits.map(s=>typeof s==='object'?{...s}:s)}:{})};
+        // The worker is kept while the same model and view are open, so it need not read and search them again.
+        const same=worker&&warm&&warm.file===file&&warm.positions===positions&&warm.plate===context().plateId&&warm.object===objectIds[0];
+        const ask=fresh=>new Promise((resolve,reject)=>{
           worker.onmessage=({data})=>{if(stamp!==request)return;if(data.progress){message.textContent=data.progress;return;}data.error?reject(Error(data.error)):resolve(data);};
-          worker.onerror=()=>reject(Error('Shape detection stopped. Try Fewer parts or a smaller object.'));
-          worker.postMessage({bytes,options:{operation:'inspect-shapes',plateId:context().plateId,objectIds,detail:detail(),previewPositions:positions.slice(range.start*3,(range.start+range.count)*3),...(splits.length?{splits:[...splits]}:{})}},[bytes]);
+          worker.onerror=()=>{worker?.terminate();worker=null;reject(Error('Shape detection stopped. Try Fewer parts or a smaller object.'));};
+          if(fresh)worker.postMessage({bytes:fresh,options:{...options,previewPositions:positions.slice(range.start*3,(range.start+range.count)*3)}},[fresh]);else worker.postMessage({options});
         });
+        let data=same?await ask(null):{stale:true};if(stamp!==request)return;
+        if(data.stale){
+          worker?.terminate();worker=null;warm=null;
+          const bytes=await file.arrayBuffer();if(stamp!==request)return;
+          worker=new Worker(new URL('./model-edit-worker.js',import.meta.url),{type:'module'});warm={file,positions,plate:context().plateId,object:objectIds[0]};
+          data=await ask(bytes);
+        }
         if(stamp!==request)return;raw=data;saved.set(key,{positions,result:raw});if(saved.size>4)saved.delete(saved.keys().next().value);
       }
       if(stamp!==request)return;
@@ -90,22 +106,23 @@ export function mountShapeTool({root,make,state,source,context,ids,preview,chang
       if(!keep)for(const [i,colour] of kept){const label=result.previewRegions[i];if(label>=0&&!assigned.has(label))assigned.set(label,colour);}
       if(!attachedPreview){previousPick=p.onRegionPick;attachedPreview=p;}p.onRegionPick=pick;
       numbers?.destroy();numbers=mountNumbers(p,()=>result&&range&&!dead?{labels:result.previewRegions,start:range.start,count:result.regions.length,chosen:clicking()==='join'?marked:numbering()?new Set(assigned.keys()):chosen}:null);
-      message.textContent=divided?`Region ${divided} divided. The regions are renumbered; join any pieces that belong together.`:result.regions.length===1?'One region found. Try More parts or a plane cut.':'Choose regions, then separate or recolour. Your model is unchanged until Apply.';
+      message.textContent=spot?`Spot cut out as region ${divided}; the rest of it is region ${divided+1}. Both keep the old colour until you change it.`:divided?`Region ${divided} divided. The regions are renumbered; join any pieces that belong together.`:result.regions.length===1?'One region found. Try More parts or a plane cut.':'Choose regions, then separate or recolour. Your model is unchanged until Apply.';
     }catch(e){if(stamp===request){message.textContent=e.message;failed=e.message;}}
-    finally{if(stamp===request){worker?.terminate();worker=null;pending=false;sync();preview();changed();}}
+    finally{if(stamp===request){pending=false;sync();preview();changed();}}
     // A region that would not divide leaves the regions as they were.
     if(failed&&divided&&stamp===request&&!dead){splits.pop();await detect({keep});if(!dead)message.textContent=failed;}
   }
   function sync(){
     if(dead)return;
-    if(result&&state().preview?.lastPositions!==positions){result=null;raw=null;joins=[];splits=[];marked.clear();chosen.clear();assigned.clear();history=[];numbers?.destroy();numbers=null;if(attachedPreview?.onRegionPick===pick)attachedPreview.onRegionPick=previousPick;attachedPreview=null;message.textContent='The preview changed. Detect parts again to update the selection.';}
+    if(result&&state().preview?.lastPositions!==positions){worker?.terminate();worker=null;warm=null;result=null;raw=null;joins=[];splits=[];marked.clear();chosen.clear();assigned.clear();history=[];numbers?.destroy();numbers=null;if(attachedPreview?.onRegionPick===pick)attachedPreview.onRegionPick=previousPick;attachedPreview=null;message.textContent='The preview changed. Detect parts again to update the selection.';}
     const locked=pending||state().busy||busy();
     q('[data-shape-result]').hidden=!result;
     const byNumber=numbering(),how=clicking();
     q('[data-shape-click]').options[0].textContent=byNumber?'Colours it':'Selects it';q('[data-shape-click]').disabled=locked;
+    q('[data-shape-spot-field]').hidden=how!=='spot';q('[data-shape-spot]').disabled=locked;
     q('[data-shape-join]').hidden=how!=='join';q('[data-shape-join]').disabled=locked||marked.size<2;q('[data-shape-join]').textContent=marked.size>1?`Join ${marked.size} marked regions`:'Join marked regions';
     q('[data-shape-count]').textContent=byNumber?`${assigned.size} of ${result?.regions.length||0} coloured`:`${chosen.size} of ${result?.regions.length||0} selected`;
-    q('[data-shape-how]').textContent=how==='divide'?'Click a region to divide it along its creases. A joined region goes back to the regions it was made from. Colours stay with the pieces.':how==='join'?'Click each region that belongs together, then Join marked regions. They become one region with one number.':byNumber?'Pick a colour below, then click each region that should use it, on the model or in this list. Click again to clear it.':'Click a region on the model. Shift/Ctrl adds or removes it; the buttons below work with touch too.';
+    q('[data-shape-how]').textContent=how==='spot'?'Set the spot width, then click the middle of the feature on the model. Everything of that region within the spot becomes a region of its own.':how==='divide'?'Click a region to divide it along its creases. A joined region goes back to the regions it was made from. Colours stay with the pieces.':how==='join'?'Click each region that belongs together, then Join marked regions. They become one region with one number.':byNumber?'Pick a colour below, then click each region that should use it, on the model or in this list. Click again to clear it.':'Click a region on the model. Shift/Ctrl adds or removes it; the buttons below work with touch too.';
     for(const b of root.querySelectorAll('[data-shape-region]')){
       const label=Number(b.dataset.shapeRegion),colour=byNumber?assigned.get(label):null,chip=b.querySelector('[data-shape-chip]');
       b.setAttribute('aria-pressed',String(how==='join'?marked.has(label):byNumber?Boolean(colour):chosen.has(label)));b.disabled=locked;

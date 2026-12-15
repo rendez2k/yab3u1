@@ -12,7 +12,7 @@ import {autoAssembly,assemblyMeshHealth} from './assembly-split.js';
 import {repairMesh} from './mesh-repair.js';
 import {detectShapeParts} from './shape-parts.js';
 import {detectRaisedParts} from './raised-parts.js';
-import {mapShapePreview} from './shape-preview.js';
+import {mapShapePreview,matchPreview} from './shape-preview.js';
 import {surfaceGraph,traceBoundary} from './surface-boundary.js';
 import {inspectionSoup} from './split-inspection.js';
 const decoder=new TextDecoder(),encoder=new TextEncoder();
@@ -134,7 +134,30 @@ function gather(faces,pieces,most){
   for(let k=most;k<pieces.length;k++)whole[root(k)].push(...pieces[k]);
   return whole.map(g=>g.sort((a,b)=>a-b)).sort((a,b)=>b.length-a.length);
 }
-export function shapeRegions(parts,detail,progress=()=>{},splits=[]){
+/**
+ * The part of a region within reach of a point: the faces whose middles are inside
+ * `radius` of `point` and joined to the face nearest it. Returns [spot, rest], or
+ * null when the spot would be nothing or the whole region.
+ */
+export function spotRegion(faces,chosen,point,radius){
+  const middle=i=>[0,1,2].map(a=>(faces[i].points[0][a]+faces[i].points[1][a]+faces[i].points[2][a])/3),gap=i=>Math.hypot(...middle(i).map((v,a)=>v-point[a]));
+  let start=-1,near=Infinity;const inside=[];
+  for(const i of chosen){const d=gap(i);if(d<=radius){inside.push(i);if(d<near){near=d;start=i;}}}
+  if(start<0)return null;
+  const key=p=>p.map(n=>Math.round(n*1e5)).join(','),edges=new Map();
+  for(const i of inside){const points=faces[i].points.map(key);for(let e=0;e<3;e++){const a=points[e],b=points[(e+1)%3],id=a<b?`${a}|${b}`:`${b}|${a}`;if(!edges.has(id))edges.set(id,[]);edges.get(id).push(i);}}
+  const spot=new Set([start]),queue=[start];
+  while(queue.length){const i=queue.pop(),points=faces[i].points.map(key);for(let e=0;e<3;e++){const a=points[e],b=points[(e+1)%3];for(const next of edges.get(a<b?`${a}|${b}`:`${b}|${a}`))if(!spot.has(next)){spot.add(next);queue.push(next);}}}
+  if(spot.size===chosen.length)return null;
+  return [chosen.filter(i=>spot.has(i)),chosen.filter(i=>!spot.has(i))];
+}
+/**
+ * The regions of an object. `splits` lists the regions divided by hand, in the
+ * order they were divided: a region name divides it along its creases, and
+ * {id, point, radius} cuts a round spot out of it. `memo`, an object the caller
+ * keeps, saves finding the same regions twice.
+ */
+export function shapeRegions(parts,detail,progress=()=>{},splits=[],memo=null){
   if(parts.some(p=>isHiddenPart(p.subtype)))throw Error('This object contains a modifier or negative volume. Use your slicer to preserve its role.');
   if(parts.reduce((n,p)=>n+p.faces.length,0)>750000)throw Error('Select an object with fewer than 750,000 triangles for shape detection.');
   const measure=(id,part,faces)=>{
@@ -142,29 +165,50 @@ export function shapeRegions(parts,detail,progress=()=>{},splits=[]){
     for(const f of faces)for(const v of parts[part].faces[f].points)for(let a=0;a<3;a++){min[a]=Math.min(min[a],v[a]);max[a]=Math.max(max[a],v[a]);}
     return {id,part,faces,bounds:{min,max},size:max.map((v,a)=>v-min[a]),triangles:faces.length};
   };
-  const regions=[];
-  for(const [part,p] of parts.entries()){
-    progress(`Finding shape regions in part ${part+1} of ${parts.length}…`);
-    for(const [i,faces] of proposals(p.faces,String(detail)).entries())regions.push(measure(`${part}:${i}`,part,faces));
+  splits=Array.isArray(splits)?splits:[];
+  const steps=splits.map(s=>JSON.stringify(s));let regions,done=0;
+  if(memo?.detail===String(detail)){
+    regions=[...memo.base];
+    // Carry on from the divisions already made, when this list starts with them.
+    if(memo.steps&&memo.steps.length<=steps.length&&memo.steps.every((s,i)=>s===steps[i])){regions=[...memo.regions];done=memo.steps.length;}
+  }else{
+    regions=[];
+    for(const [part,p] of parts.entries()){
+      progress(`Finding shape regions in part ${part+1} of ${parts.length}…`);
+      for(const [i,faces] of proposals(p.faces,String(detail)).entries())regions.push(measure(`${part}:${i}`,part,faces));
+    }
+    if(memo){memo.detail=String(detail);memo.base=[...regions];memo.steps=null;}
   }
-  // Regions divided by hand, in the order they were divided; a piece is named after its parent, so the same list always gives the same regions.
-  for(const id of Array.isArray(splits)?splits:[]){
-    const at=regions.findIndex(r=>r.id===String(id));if(at<0)throw Error('Choose the shape regions again; this selection is no longer available.');
+  // A piece is named after its parent, so the same list always gives the same regions.
+  for(const split of splits.slice(done)){
+    const spot=split&&typeof split==='object',id=String(spot?split.id:split);
+    const at=regions.findIndex(r=>r.id===id);if(at<0)throw Error('Choose the shape regions again; this selection is no longer available.');
     progress('Dividing the region…');
-    const whole=regions[at],pieces=divideRegion(parts[whole.part].faces,whole.faces);
-    if(!pieces)throw Error('This region has no crease to divide along. Try More parts, or paint it by hand.');
+    const whole=regions[at];let pieces;
+    if(spot){
+      const point=(split.point||[]).map(Number),radius=Number(split.radius);
+      if(point.length!==3||point.some(n=>!Number.isFinite(n))||!(radius>0))throw Error('Click the spot on the model again.');
+      pieces=spotRegion(parts[whole.part].faces,whole.faces,point,radius);
+      if(!pieces)throw Error('The spot covers this whole region or misses it. Change the spot width and click again.');
+    }else{
+      pieces=divideRegion(parts[whole.part].faces,whole.faces);
+      if(!pieces)throw Error('This region has no crease to divide along. Cut a round spot out of it instead, or paint it by hand.');
+    }
     regions.splice(at,1,...pieces.map((faces,k)=>measure(`${whole.id}.${k}`,whole.part,faces)));
   }
   if(regions.length>96)throw Error('This detail produces more than 96 regions. Choose Fewer parts and detect again.');
+  if(memo){memo.steps=steps;memo.regions=[...regions];}
   return regions;
 }
-export function inspectShapes(input,{plateId=1,objectIds=[],detail='coarse',previewPositions=[],splits=[]}={},progress=()=>{}){
+export function inspectShapes(input,{plateId=1,objectIds=[],detail='coarse',previewPositions=[],splits=[]}={},progress=()=>{},memo=null){
   if(objectIds.length!==1)throw Error('Select one object to detect its shape regions.');
-  const project=readProject(input,{allowNegative:true,allowModifiers:true}),{parts}=sourceParts(project,plateId,objectIds[0]);
-  const regions=shapeRegions(parts,detail,progress,splits);
-  progress('Matching the highlighted regions to your preview…');
-  const previewRegions=mapShapePreview(parts,regions,previewPositions);
-  return {regions:regions.map(({faces,...r})=>r),previewRegions};
+  // `memo` keeps the read geometry, the regions and the preview match between calls for the same file, object and view.
+  const parts=memo?.parts||sourceParts(readProject(input,{allowNegative:true,allowModifiers:true}),plateId,objectIds[0]).parts;
+  if(memo)memo.parts=parts;
+  const regions=shapeRegions(parts,detail,progress,splits,memo);
+  let match=memo?.match;
+  if(!match){progress('Matching the highlighted regions to your preview…');match=matchPreview(parts,previewPositions);if(memo)memo.match=match;}
+  return {regions:regions.map(({faces,...r})=>r),previewRegions:mapShapePreview(parts,regions,previewPositions,match),offset:match.offset};
 }
 
 function meshXml(part,id){

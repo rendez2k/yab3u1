@@ -69,10 +69,10 @@ export function mountKit({root,data,number,changed=()=>{}}){
     if(b.matches('[data-kit-pick]')&&photos.length){
       busy=true;
       try{
-        const found=[];for(const f of photos)found.push(...photoPalette(await pixelsOf(f),5));
+        const found=[];for(const f of photos)found.push(...photoPalette(await pixelsOf(f),5,{width:72}));
         const have=allowed(),picked=have.length?snapToReels(found,have):snapToReels(found,[]).slice(0,8);
         q('[data-kit-colours]').value=picked.join(', ');chips();
-        note(have.length?`Kept the ${picked.length} of your colours that appear in the photos. Backgrounds count too, so check the list.`:`Picked ${picked.length} main colours from the photos. Backgrounds count too, so remove any that are not the model.`);
+        note(have.length?`Kept the ${picked.length} of your colours that appear in the photos. A plain backdrop is left out; check the list all the same.`:`Picked ${picked.length} main colours from the photos. A plain backdrop is left out; remove anything else that is not the model.`);
       }catch{note('That photo could not be read. Try a JPEG or PNG.');}
       finally{busy=false;}
     }
