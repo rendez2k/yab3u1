@@ -1,3 +1,11 @@
+## 2.7.35 — Undo for region edits, spot preview, quicker Apply
+
+- **Undo covers joins, divisions and spots.** In Split → By shape, Undo now steps back through joined regions, divided regions and cut spots as well as selections and colours.
+- **See the spot before you cut.** With "Cuts a round spot out of it" chosen, a ring follows the pointer over the model at the chosen width.
+- **A spot lands where you click.** The spot is centred on the exact point clicked, not the middle of the nearest preview triangle.
+- **Suggested spot width.** The width starts at about a twentieth of the model's size instead of a fixed 4 mm; a width you type is kept.
+- **Quicker Apply.** Applying a shape edit uses the regions already found instead of searching the model for them again.
+
 ## 2.7.34 — Faster dividing, round spots, cleaner photo colours
 
 - **Dividing a region is quick.** The first detection is kept in memory while the same model is open, so dividing a region or choosing a different detail no longer reads and searches the whole model again.

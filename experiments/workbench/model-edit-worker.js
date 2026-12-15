@@ -1,9 +1,10 @@
 import {readZip,writeZip} from '../../web/zip.js';
-import {editProject,inspectRegions,inspectShapes} from './model-edit.js';
+import {editProject,inspectRegions,inspectShapes,regionFacesFrom} from './model-edit.js';
 // A shape tool keeps its worker, so dividing a region does not read and search the model again.
 let memo=null;
 self.onmessage=async({data})=>{
   try{
+    if(data.options.operation==='shape-faces'){const regionFaces=regionFacesFrom(memo,data.options);self.postMessage({regionFaces},regionFaces?regionFaces.map(r=>r.faces.buffer):[]);return;}
     if(data.options.operation==='inspect-shapes'&&!data.bytes){
       if(!memo?.parts){self.postMessage({stale:true});return;}
       self.postMessage(inspectShapes(null,data.options,progress=>self.postMessage({progress}),memo));return;

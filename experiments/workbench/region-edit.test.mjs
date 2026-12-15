@@ -1,9 +1,12 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {parseHTML} from 'linkedom';
-import {shapeRegions,divideRegion,spotRegion} from './model-edit.js';
+import {shapeRegions,divideRegion,spotRegion,sourceParts,editProject,regionFacesFrom} from './model-edit.js';
+import {jointSampleFile} from './joint-sample.js';
+import {readZip} from '../../web/zip.js';
+import {readProject,MODEL_FILE} from '../../web/shared/project.js';
 import {matchPreview,mapShapePreview} from './shape-preview.js';
-import {joinRegions,mountShapeTool} from './shape-tool.js';
+import {joinRegions,mountShapeTool,screenScale,spotWidth} from './shape-tool.js';
 import {kitPrompt,photoPalette} from './colour-kit.js';
 import {paintSummary} from './studio-tools.js';
 
@@ -46,6 +49,7 @@ test('joining and dividing in the tool: colours stay with the regions, and Apply
   Object.defineProperty(window.HTMLSelectElement.prototype,'value',{configurable:true,get(){return this.querySelector('option[selected]')?.value||this.querySelector('option')?.value;},set(v){for(const o of this.querySelectorAll('option'))o.toggleAttribute('selected',o.value===v);}});
   const asked=[];
   globalThis.Worker=class{postMessage(data){asked.push(data.options);const splits=data.options.splits||[];queueMicrotask(()=>{
+    if(data.options.operation==='shape-faces'){this.onmessage({data:{regionFaces:data.options.ids.map(id=>({id,part:0,faces:Int32Array.from([1])}))}});return;}
     if(splits.includes('0:2')){this.onmessage({data:{error:'This region has no crease to divide along. Try More parts, or paint it by hand.'}});return;}
     const regions=splits.includes('0:0')?[{id:'0:0.0',size:[10,10,6]},{id:'0:0.1',size:[10,10,4]},{id:'0:1',size:[4,4,5]},{id:'0:2',size:[2,2,2]}]:[{id:'0:0',size:[10,10,10]},{id:'0:1',size:[4,4,5]},{id:'0:2',size:[2,2,2]}];
     this.onmessage({data:{regions,offset:[1,1,7],previewRegions:Int32Array.from(splits.includes('0:0')?[0,2,3]:[0,1,2])}});});}terminate(){}};
@@ -92,6 +96,16 @@ test('joining and dividing in the tool: colours stay with the regions, and Apply
     assert.deepEqual(asked.at(-1).splits,['0:0',{id:'0:1',point:[5,2,7],radius:1.5}]);
     assert.equal(asked.at(-1).previewPositions,undefined,'the kept worker is not sent the model or the view again');
     assert.match(message.textContent,/Spot cut out/);
+    // Undo steps back through the spot, the refused divide (which left no step), the divide and the join.
+    assert.equal(tool.options().splits.length,2);assert.equal(tool.canUndo,true);
+    tool.undo();await settle();assert.equal(names(),4);assert.deepEqual(tool.options().splits,['0:0']);assert.match(message.textContent,/undone/);
+    assert.deepEqual(tool.options().assignments.map(a=>a.id),['0:0.0','0:0.1','0:1','0:2']);
+    tool.undo();await settle();assert.equal(names(),3);assert.equal(tool.options().splits,undefined);
+    assert.deepEqual(tool.options().assignments,[{id:'0:0',colour:'#112233'},{id:'0:1',colour:'#AA0000'},{id:'0:2',colour:'#AA0000'}]);
+    tool.undo();assert.equal(names(),2,'the join is back');assert.deepEqual(tool.joined,[1,2]);
+    tool.undo();assert.equal(names(),3);assert.deepEqual(tool.joined,[1,1,1]);
+    // Apply is handed the faces of the regions being coloured.
+    const handed=await tool.faces();assert.deepEqual(handed.map(r=>r.id),['0:0','0:1']);assert.equal(asked.at(-1).operation,'shape-faces');
     // Choosing a different detail starts again from the detected regions.
     q('[data-shape-detail]').value='fine';q('[data-shape-detail]').dispatchEvent(new window.Event('change',{bubbles:true}));await settle();
     assert.equal(asked.at(-1).splits,undefined);assert.equal(names(),3);
@@ -153,4 +167,30 @@ test('a plain backdrop is left out of the colours picked from a photo',()=>{
   // A picture filled by the model keeps its colours.
   const full=new Uint8ClampedArray(width*width*4);for(let i=0;i<full.length;i+=4)full.set([217,45,37,255],i);
   assert.deepEqual(photoPalette(full,5,{width}),['#D92D25']);
+});
+
+test('regions found earlier are used by the edit when they fit the object, and found again when they do not',async()=>{
+  const entries=await readZip(await jointSampleFile()),parts=sourceParts(readProject(entries),1,'1').parts,memo={};
+  const regions=shapeRegions(parts,'coarse',()=>{},[],memo),assignments=[{id:regions[1].id,colour:'#D92D25'}];
+  const plain=editProject(entries,{objectIds:['1'],operation:'shape-colour',detail:'coarse',assignments});
+  const handed=regionFacesFrom(memo,{detail:'coarse',ids:[regions[1].id]});
+  assert.deepEqual([...handed[0].faces],regions[1].faces);
+  assert.equal(regionFacesFrom(memo,{detail:'fine',ids:[regions[1].id]}),null);assert.equal(regionFacesFrom(memo,{detail:'coarse',splits:['0:0'],ids:[regions[1].id]}),null);
+  assert.equal(regionFacesFrom(memo,{detail:'coarse',ids:['0:9']}),null);assert.equal(regionFacesFrom(null,{detail:'coarse',ids:['0:1']}),null);
+  const text=r=>new TextDecoder().decode(r.entries.get(MODEL_FILE));
+  // A detail that would find nothing shows the handed-over faces were used.
+  let looked=0;const quick=editProject(entries,{objectIds:['1'],operation:'shape-colour',detail:'coarse',assignments,regionFaces:handed},()=>{looked++;});
+  assert.equal(text(quick),text(plain));
+  for(const bad of [[{id:'0:1',part:0,faces:[999999]}],[{id:'0:0',part:0,faces:[1]}],[{id:'0:1',part:3,faces:[1]}],[{id:'0:1',part:0,faces:[1,1]}],[{id:'0:1',part:0,faces:[]}]])
+    assert.equal(text(editProject(entries,{objectIds:['1'],operation:'shape-colour',detail:'coarse',assignments,regionFaces:bad})),text(plain),'faces that do not fit are ignored');
+});
+
+test('screen scale: pixels per model unit under a plain view',()=>{
+  // A view that maps 100 units across to the whole width and height.
+  const m=[.02,0,0,0, 0,.02,0,0, 0,0,.02,0, 0,0,0,1];
+  assert(Math.abs(screenScale(m,[3,4,5],800,800)-8)<1e-9);
+  assert.equal(screenScale([1,0,0,0, 0,1,0,0, 0,0,1,-1, 0,0,0,0],[0,0,5],800,800),0,'a point behind the camera has no scale');
+  // The suggested spot width follows the whole model, not its largest region.
+  assert.equal(spotWidth([{size:[40,40,40],bounds:{min:[0,0,0],max:[40,40,40]}},{size:[10,10,53],bounds:{min:[30,0,40],max:[40,10,93]}}]),4.5);
+  assert.equal(spotWidth([{size:[4,4,4]}]),1);assert.equal(spotWidth([{size:[900,4,4]}]),20);assert.equal(spotWidth([]),4);
 });
