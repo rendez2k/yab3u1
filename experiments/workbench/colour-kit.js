@@ -77,21 +77,29 @@ function lab(hex){
 /** How different two colours look; under about 10 is close. */
 export function colourGap(a,b){const p=lab(a),q=lab(b);return Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2]);}
 
-/** The main colours of a picture, most common first, as '#RRGGBB'. `rgba` is its pixels. */
-export function photoPalette(rgba,count=6){
+/**
+ * The main colours of a picture, most common first, as '#RRGGBB'. `rgba` is its
+ * pixels. With `width`, the colour that fills most of the picture's outer frame
+ * is taken to be the backdrop and left out.
+ */
+export function photoPalette(rgba,count=6,{width=0}={}){
   // Sort pixels into coarse boxes of similar colour, then merge boxes that look alike.
-  const boxes=new Map();let total=0;
+  const boxes=new Map(),height=width?rgba.length/4/width:0,frame=Math.max(1,Math.round(width*.05));let total=0,rim=0;
   for(let i=0;i<rgba.length;i+=4){
     if(rgba[i+3]<128)continue;
-    const key=(rgba[i]>>4)<<8|(rgba[i+1]>>4)<<4|rgba[i+2]>>4,b=boxes.get(key)||[0,0,0,0];
-    b[0]+=rgba[i];b[1]+=rgba[i+1];b[2]+=rgba[i+2];b[3]++;boxes.set(key,b);total++;
+    const key=(rgba[i]>>4)<<8|(rgba[i+1]>>4)<<4|rgba[i+2]>>4,b=boxes.get(key)||[0,0,0,0,0];
+    b[0]+=rgba[i];b[1]+=rgba[i+1];b[2]+=rgba[i+2];b[3]++;total++;
+    if(width){const x=(i/4)%width,y=Math.floor(i/4/width);if(x<frame||y<frame||x>=width-frame||y>=height-frame){b[4]++;rim++;}}
+    boxes.set(key,b);
   }
   const picked=[];
   for(const b of [...boxes.values()].sort((p,q)=>q[3]-p[3])){
     const hex=hexOf([b[0]/b[3],b[1]/b[3],b[2]/b[3]]),same=picked.find(p=>colourGap(p.hex,hex)<14);
-    if(same)same.share+=b[3]/total;else picked.push({hex,share:b[3]/total});
+    if(same){same.share+=b[3]/total;same.rim+=b[4];}else picked.push({hex,share:b[3]/total,rim:b[4]});
   }
-  return picked.sort((p,q)=>q.share-p.share).filter(p=>p.share>=.015).slice(0,count).map(p=>p.hex);
+  // A backdrop fills the frame; a model that only touches the edge does not.
+  const back=rim?picked.filter(p=>p.rim/rim>=.4):[],kept=picked.filter(p=>!back.includes(p)&&p.share>=.015);
+  return (kept.length?kept:picked.filter(p=>p.share>=.015)).sort((p,q)=>q.share-p.share).slice(0,count).map(p=>p.hex);
 }
 
 /** Each colour swapped for the closest of `reels` ('#RRGGBB' strings), without repeats. */

@@ -26,7 +26,7 @@ import { buildU1Profile, profileDescription, constrainLayers } from './shared/u1
 import { initBatch } from "./batch-page.js";
 import {createTextureImport} from './shared/textureImport.js';
 
-const VERSION = "2.7.33";
+const VERSION = "2.7.34";
 const LABELS = {snapmaker:"Snapmaker Orca (U1)", bambu:"Bambu Studio", orca:"OrcaSlicer", prusa:"PrusaSlicer", ...ORCA_FAMILY};
 const ALSO = [...TARGETS, ...Object.keys(ORCA_FAMILY)];
 const $ = (id) => document.getElementById(id);

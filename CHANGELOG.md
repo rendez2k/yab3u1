@@ -1,3 +1,9 @@
+## 2.7.34 — Faster dividing, round spots, cleaner photo colours
+
+- **Dividing a region is quick.** The first detection is kept in memory while the same model is open, so dividing a region or choosing a different detail no longer reads and searches the whole model again.
+- **Cut a round spot out of a region.** In Split → By shape, set "Clicking a region" to "Cuts a round spot out of it", set the spot width and click the middle of an eye, button or similar feature. That part becomes a region of its own, even where there is no crease to divide along.
+- **Photo colours without the backdrop.** Colours picked from a reference photo now leave out the colour that fills the edge of the picture.
+
 ## 2.7.33 — Join and divide regions by hand
 
 - **Join regions.** In Split → By shape, set "Clicking a region" to "Marks it to join with others", click the regions that belong together and press Join marked regions. They become one region with one number, for colouring and for the colour kit.
