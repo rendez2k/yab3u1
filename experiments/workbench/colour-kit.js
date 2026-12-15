@@ -104,7 +104,8 @@ export function snapToReels(colours,reels){
 export function readColours(text){return [...new Set([...String(text||'').matchAll(/#?([0-9a-f]{6})\b/gi)].map(m=>'#'+m[1].toUpperCase()))];}
 
 /** The words that go with the pictures. */
-export function kitPrompt({name='this model',regions=[],colours=[],photos=0,views=KIT_VIEWS.map(v=>v.name)}={}){
+export function kitPrompt({name='this model',regions=[],colours=[],names={},photos=0,views=KIT_VIEWS.map(v=>v.name)}={}){
+  const called=c=>{const n=String(names[c]||names[String(c).toUpperCase()]||'').replace(/[\r\n:#]+/g,' ').trim().slice(0,40);return n?`${c} (${n})`:c;};
   const lines=[
     `I am colouring a 3D model for multi-colour printing: ${name}.`,
     '',
@@ -112,7 +113,7 @@ export function kitPrompt({name='this model',regions=[],colours=[],photos=0,view
     '',
     photos?`I have also attached ${photos===1?'a photo':`${photos} photos`} of the same model already printed or painted in the colours I want. Match each region to the colour it has in ${photos===1?'that photo':'those photos'}.`:'Choose colours that suit what each region is (for example flames red and orange, eyes white, claws dark).',
     '',
-    colours.length?`Use only these filament colours: ${colours.join(', ')}.`:'Give every colour as a hex code like #D92D25, and use as few different colours as you can (four or fewer is best).',
+    colours.length?`Use only these filament colours: ${colours.map(called).join(', ')}.${Object.keys(names).length?' The names are only to help you choose; answer with the hex codes.':''}`:'Give every colour as a hex code like #D92D25, and use as few different colours as you can (four or fewer is best).',
     '',
     'Regions and their sizes (width × depth × height in mm):',
     ...regions.map(r=>`${r.number}: ${r.size.map(n=>Number(n).toFixed(0)).join(' × ')}`),

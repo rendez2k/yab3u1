@@ -1,3 +1,10 @@
+## 2.7.33 — Join and divide regions by hand
+
+- **Join regions.** In Split → By shape, set "Clicking a region" to "Marks it to join with others", click the regions that belong together and press Join marked regions. They become one region with one number, for colouring and for the colour kit.
+- **Divide a region.** Set it to "Divides it into smaller regions" and click a region: it is divided along its creases and the pieces keep its colour. A region with no crease cannot be divided this way and says so. Clicking a joined region takes it apart again.
+- **Paint check after colouring by number.** After Apply colours the message adds how many colours are on the model and whether there are stray specks, without a trip to the Check step.
+- **Colour names in the AI request.** The colour kit request now lists each allowed colour with a name, such as "#D92D25 (Red)", using the name saved with a Full Spectrum reel where there is one. The answer is still read by hex code.
+
 ## 2.7.32 — Other slicers in Easy mode
 
 - **"Also write a project for" now shows in Easy mode** in the Workbench, under Format, so you can tick extra slicers without switching to Advanced.
