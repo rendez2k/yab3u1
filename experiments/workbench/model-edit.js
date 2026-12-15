@@ -95,33 +95,73 @@ function proposals(faces,detail){
   if(!detail.startsWith('both:'))return detectShapeParts(faces,{detail});
   const [body,...raised]=detectRaisedParts(faces,{detail:detail.slice(5)});
   if(!raised.length)return detectShapeParts(faces,{detail:'coarse'});
-  // Faces with no area cannot be judged by their creases; they ride along with the largest body piece.
-  const flat=f=>{const [a,b,c]=f.points,u=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],v=[c[0]-a[0],c[1]-a[1],c[2]-a[2]];return !(Math.hypot(u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0])>=1e-12);};
-  const sound=body.filter(i=>!flat(faces[i])),spare=body.filter(i=>flat(faces[i]));
-  const pieces=sound.length?detectShapeParts(sound.map(i=>faces[i]),{detail:'coarse'}).map(g=>g.map(i=>sound[i])):[[]];
-  pieces[0]=[...pieces[0],...spare].sort((a,b)=>a-b);
-  return [...pieces.filter(g=>g.length),...raised];
+  // Faces with no area cannot be judged by their creases; they ride along with the first body piece.
+  return [...creased(faces,body,'coarse'),...raised];
 }
-export function shapeRegions(parts,detail,progress=()=>{}){
+// The crease finder on some of a part's faces, answered in that part's face numbers.
+function creased(faces,chosen,detail){
+  const flat=f=>{const [a,b,c]=f.points,u=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],v=[c[0]-a[0],c[1]-a[1],c[2]-a[2]];return !(Math.hypot(u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0])>=1e-12);};
+  const sound=chosen.filter(i=>!flat(faces[i])),spare=chosen.filter(i=>flat(faces[i]));
+  const pieces=sound.length?detectShapeParts(sound.map(i=>faces[i]),{detail}).map(g=>g.map(i=>sound[i])):[[]];
+  pieces[0]=[...pieces[0],...spare].sort((a,b)=>a-b);
+  return pieces.filter(g=>g.length);
+}
+/** A region's faces in smaller pieces along its creases: at most `most`, largest first, or null when it has no crease to divide along. */
+export function divideRegion(faces,chosen,most=8){
+  for(const detail of ['coarse','balanced','fine']){
+    let pieces;try{pieces=creased(faces,chosen,detail);}catch{continue;}
+    if(pieces.length<2)continue;
+    return gather(faces,pieces.sort((a,b)=>b.length-a.length),most);
+  }
+  return null;
+}
+// Keep the `most` largest pieces; each smaller one joins the piece it shares the most edges with.
+function gather(faces,pieces,most){
+  if(pieces.length<=most)return pieces;
+  const key=p=>p.map(n=>Math.round(n*1e5)).join(','),edges=new Map(),shared=pieces.map(()=>new Map());
+  pieces.forEach((group,k)=>{for(const f of group){const points=faces[f].points.map(key);for(let e=0;e<3;e++){
+    const a=points[e],b=points[(e+1)%3],id=a<b?`${a}|${b}`:`${b}|${a}`,other=edges.get(id);
+    if(other===undefined)edges.set(id,k);
+    else if(other!==k){shared[k].set(other,(shared[k].get(other)||0)+1);shared[other].set(k,(shared[other].get(k)||0)+1);}
+  }}});
+  const into=pieces.map((_,k)=>k),root=k=>{while(into[k]!==k)k=into[k];return k;};
+  for(let k=pieces.length-1;k>=most;k--){
+    const touching=new Map();for(const [other,n] of shared[k]){const r=root(other);if(r!==k)touching.set(r,(touching.get(r)||0)+n);}
+    let best=0,count=0;for(const [r,n] of touching)if(n>count||n===count&&r<best){best=r;count=n;}
+    into[k]=best;for(const [other,n] of shared[k])shared[best].set(other,(shared[best].get(other)||0)+n);
+  }
+  const whole=pieces.slice(0,most).map(g=>[...g]);
+  for(let k=most;k<pieces.length;k++)whole[root(k)].push(...pieces[k]);
+  return whole.map(g=>g.sort((a,b)=>a-b)).sort((a,b)=>b.length-a.length);
+}
+export function shapeRegions(parts,detail,progress=()=>{},splits=[]){
   if(parts.some(p=>isHiddenPart(p.subtype)))throw Error('This object contains a modifier or negative volume. Use your slicer to preserve its role.');
   if(parts.reduce((n,p)=>n+p.faces.length,0)>750000)throw Error('Select an object with fewer than 750,000 triangles for shape detection.');
+  const measure=(id,part,faces)=>{
+    const min=[Infinity,Infinity,Infinity],max=min.map(()=>-Infinity);
+    for(const f of faces)for(const v of parts[part].faces[f].points)for(let a=0;a<3;a++){min[a]=Math.min(min[a],v[a]);max[a]=Math.max(max[a],v[a]);}
+    return {id,part,faces,bounds:{min,max},size:max.map((v,a)=>v-min[a]),triangles:faces.length};
+  };
   const regions=[];
   for(const [part,p] of parts.entries()){
     progress(`Finding shape regions in part ${part+1} of ${parts.length}…`);
-    const groups=proposals(p.faces,String(detail));
-    for(const [i,faces] of groups.entries()){
-      const min=[Infinity,Infinity,Infinity],max=min.map(()=>-Infinity);
-      for(const f of faces)for(const v of p.faces[f].points)for(let a=0;a<3;a++){min[a]=Math.min(min[a],v[a]);max[a]=Math.max(max[a],v[a]);}
-      regions.push({id:`${part}:${i}`,part,faces,bounds:{min,max},size:max.map((v,a)=>v-min[a]),triangles:faces.length});
-    }
+    for(const [i,faces] of proposals(p.faces,String(detail)).entries())regions.push(measure(`${part}:${i}`,part,faces));
+  }
+  // Regions divided by hand, in the order they were divided; a piece is named after its parent, so the same list always gives the same regions.
+  for(const id of Array.isArray(splits)?splits:[]){
+    const at=regions.findIndex(r=>r.id===String(id));if(at<0)throw Error('Choose the shape regions again; this selection is no longer available.');
+    progress('Dividing the region…');
+    const whole=regions[at],pieces=divideRegion(parts[whole.part].faces,whole.faces);
+    if(!pieces)throw Error('This region has no crease to divide along. Try More parts, or paint it by hand.');
+    regions.splice(at,1,...pieces.map((faces,k)=>measure(`${whole.id}.${k}`,whole.part,faces)));
   }
   if(regions.length>96)throw Error('This detail produces more than 96 regions. Choose Fewer parts and detect again.');
   return regions;
 }
-export function inspectShapes(input,{plateId=1,objectIds=[],detail='coarse',previewPositions=[]}={},progress=()=>{}){
+export function inspectShapes(input,{plateId=1,objectIds=[],detail='coarse',previewPositions=[],splits=[]}={},progress=()=>{}){
   if(objectIds.length!==1)throw Error('Select one object to detect its shape regions.');
   const project=readProject(input,{allowNegative:true,allowModifiers:true}),{parts}=sourceParts(project,plateId,objectIds[0]);
-  const regions=shapeRegions(parts,detail,progress);
+  const regions=shapeRegions(parts,detail,progress,splits);
   progress('Matching the highlighted regions to your preview…');
   const previewRegions=mapShapePreview(parts,regions,previewPositions);
   return {regions:regions.map(({faces,...r})=>r),previewRegions};
@@ -135,7 +175,7 @@ function meshXml(part,id){
 }
 const settingsXml=settings=>Object.entries(settings||{}).map(([k,v])=>`<metadata key="${esc(k)}" value="${esc(v)}"/>`).join('');
 
-export function editProject(input,{plateId=1,objectIds=[],operation,from='all',colour,axis=2,position=50,connector=null,region=null,orientPins=true,shapeIds=[],detail='coarse',assignments=[],boundary=null,turn=null,inlay=null,minArea=0,previewOnly=false,includeAssembly=false}={},progress=()=>{}){
+export function editProject(input,{plateId=1,objectIds=[],operation,from='all',colour,axis=2,position=50,connector=null,region=null,orientPins=true,shapeIds=[],detail='coarse',splits=[],assignments=[],boundary=null,turn=null,inlay=null,minArea=0,previewOnly=false,includeAssembly=false}={},progress=()=>{}){
   const entries=new Map(input),project=readProject(entries,{allowNegative:true,allowModifiers:true});
   if(!objectIds.length)throw Error('Select an object first.');
   if(!Number.isFinite(minArea)||minArea<0||minArea>10000)throw Error('Choose a smallest part size between 0 and 10,000 mm².');
@@ -185,7 +225,7 @@ export function editProject(input,{plateId=1,objectIds=[],operation,from='all',c
         const selection=traceBoundary(surfaceGraph(parts[boundary.part].faces),boundary.points,{closed:true,flip:boundary.flip});
         chosen=[{part:boundary.part,faces:selection.indices}];
       }else{
-        const suggestions=shapeRegions(parts,detail,progress);chosen=suggestions.filter(r=>shapeIds.includes(r.id));
+        const suggestions=shapeRegions(parts,detail,progress,splits);chosen=suggestions.filter(r=>shapeIds.includes(r.id));
         if(!chosen.length||chosen.length!==new Set(shapeIds).size)throw Error('Choose the shape regions again; this selection is no longer available.');
       }
       const rest=[],detached=[];

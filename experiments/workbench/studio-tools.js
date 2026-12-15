@@ -298,7 +298,18 @@ export function mountStudio({view,engine,kind,api,objects,setPanel}){
       }
       const jointLabel=options.connector?.kind==='dowel'?'matching sockets and separate upright dowels':options.connector?.kind==='sockets'?'matching sockets for your own pins':`an attached pin and matching socket${options.orientPins?' · pins facing upwards':''}`;
       mode='select';selectionKey='';message.textContent=['colour','shape-colour'].includes(options.operation)?'Colour applied to the selected regions or copies. Undo restores the original paint.':options.operation==='remove-colour'?'Coloured part removed; the remaining surface is closed. Undo restores it.':options.connector?`Parts separated with ${jointLabel}. Use Arrange for printing; Undo restores the original.`:'Parts separated. Use Arrange to prepare colour plates or sequential groups.';render();
+      if(options.operation==='shape-colour'&&options.assignments?.length)paintNote(message.textContent);
     }catch(error){if(stamp===request){message.textContent=error.message;if(turning)showOutcome(extra.turn?.scale?'Not resized':'Not turned',error.message);else if(repairing)showOutcome('Repair not applied',error.message);else if(splitting)showOutcome(applied?'Parts separated; plate setup not completed':'Split not completed',error.message);}}finally{worker?.terminate();worker=null;rejectPending=null;working=false;committing=false;sync();}
+  }
+  // After colouring by number, say how the paint came out without a trip to the Check step.
+  async function paintNote(base){
+    if(kind!=='converter'||!engine.session?.checkPaint)return;
+    for(let tries=0;tries<25;tries++){
+      if(message.textContent!==base)return;
+      const report=await engine.session.checkPaint(.5);
+      if(report){if(message.textContent===base&&!report.error)message.textContent=`${base} ${paintSummary(report)}`;return;}
+      await new Promise(resolve=>setTimeout(resolve,400));
+    }
   }
   async function undoEdit(){if(working||!undo.length)return;working=true;restorePreview();message.textContent='Restoring your previous model…';try{const current=snapshot();await loadSnapshot(undo.at(-1));undo.pop();redo.push(current);redoOrder.push('model');autoResult.hidden=true;outcome.hidden=true;mode='select';selectionKey='';render();message.textContent='Model edit undone.';}catch(e){message.textContent=e.message;}finally{working=false;sync();}}
   async function redoEdit(){if(working||!redo.length)return;working=true;restorePreview();message.textContent='Reapplying your model edit…';try{const current=snapshot();await loadSnapshot(redo.at(-1));redo.pop();undo.push(current);if(undo.length>6)undo.shift();autoResult.hidden=true;outcome.hidden=true;mode='select';selectionKey='';render();message.textContent='Model edit redone.';}catch(e){message.textContent=e.message;}finally{working=false;sync();}}
@@ -373,4 +384,10 @@ export function mountStudio({view,engine,kind,api,objects,setPanel}){
     if(e.target.matches('[data-region-colour]'))loadRegions();if(e.target.matches('[data-region-piece]'))regionFeedback();preview();
   });
   return {sync,show,superseded,turnObjects(ids,turn){if(working||state().busy||!ids.length)return null;return apply('orient',ids.map(String),{turn});},hide(ids){superseded.clear();for(const id of ids||[])superseded.add(String(id));},get mode(){return mode;},get busy(){return working;},get pending(){return ['colour','split'].includes(mode)&&selected().length>0;},leavePanel(){if(!working&&['colour','split'].includes(mode)){restorePreview();mode='select';}},key(e){if(e.target?.closest?.('input,select,textarea,[contenteditable=true]'))return false;if(working){if(['Delete','Escape','z'].includes(e.key)){e.preventDefault();return true;}return false;}if(e.key==='Delete'&&['colour','split'].includes(mode)){e.preventDefault();message.textContent=mode==='split'?'To remove only a colour, choose “Remove this coloured part”. Cancel to delete whole objects.':'Apply or cancel the colour edit before deleting whole objects.';return true;}if(e.key==='Escape'){show('select');return true;}if((e.ctrlKey||e.metaKey)&&(e.shiftKey&&e.key.toLowerCase()==='z'||!e.shiftKey&&e.key.toLowerCase()==='y')){e.preventDefault();redoCurrent();return true;}if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&e.key.toLowerCase()==='z'){e.preventDefault();undoCurrent();return true;}return false;}};
+}
+
+/** One line on a paint check report: how many colours, and whether any stray specks need repainting. */
+export function paintSummary(report){
+  const colours=(report.colours||[]).filter(c=>c.area>0).length,specks=report.specks||0;
+  return `Paint check: ${colours} colour${colours===1?'':'s'} on the model, ${specks?`${specks} stray speck${specks===1?'':'s'} narrower than ${report.maxWidthMm} mm. Open Check to repaint ${specks===1?'it':'them'} when you download.`:'no stray specks.'}`;
 }

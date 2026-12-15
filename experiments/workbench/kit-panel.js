@@ -1,5 +1,6 @@
 // The on-screen half of the hand-off kit: reference photos, allowed colours,
 // the kit download and pasting the answer back.
+import {colourName} from '../../web/shared/assignment.js';
 import {KIT_VIEWS,renderView,kitPrompt,photoPalette,snapToReels,readColours,readAnswer} from './colour-kit.js';
 import {writeZip} from '../../web/zip.js';
 
@@ -43,8 +44,10 @@ export function mountKit({root,data,number,changed=()=>{}}){
   const q=s=>root.querySelector(s),note=text=>{q('[data-kit-note]').textContent=text;};
   let photos=[],urls=[],dead=false,busy=false;
   const allowed=()=>readColours(q('[data-kit-colours]').value);
-  const chips=()=>{const host=q('[data-kit-chips]');host.replaceChildren(...allowed().map(c=>{const s=document.createElement('span');s.style.background=c;s.title=c;return s;}));};
-  const request=()=>{const d=data();if(!d)return null;return kitPrompt({name:safe(d.name).replace(/-/g,' '),regions:d.regions,colours:allowed(),photos:photos.length});};
+  const chips=()=>{const host=q('[data-kit-chips]');host.replaceChildren(...allowed().map(c=>{const s=document.createElement('span');s.style.background=c;s.title=`${c} · ${called(c)}`;return s;}));};
+  // A reel keeps the name it was saved with; any other colour gets a plain colour word.
+  const reelNames=new Map(),called=c=>reelNames.get(c.toUpperCase())||colourName(c);
+  const request=()=>{const d=data();if(!d)return null;const colours=allowed();return kitPrompt({name:safe(d.name).replace(/-/g,' '),regions:d.regions,colours,names:Object.fromEntries(colours.map(c=>[c,called(c)])),photos:photos.length});};
   function showPhotos(){
     for(const u of urls)URL.revokeObjectURL(u);urls=photos.map(f=>URL.createObjectURL(f));
     q('[data-kit-thumbs]').replaceChildren(...urls.map((u,i)=>{const img=document.createElement('img');img.src=u;img.alt=`Reference photo ${i+1}`;return img;}));
@@ -59,7 +62,7 @@ export function mountKit({root,data,number,changed=()=>{}}){
   async function onClick(e){
     const b=e.target.closest('button');if(!b||dead||busy)return;
     if(b.matches('[data-kit-reels]')){
-      let reels=[];try{reels=(JSON.parse(localStorage.getItem(REEL_KEY)||'[]')||[]).map(r=>r?.color).filter(c=>/^#[0-9a-f]{6}$/i.test(c||''));}catch{reels=[];}
+      let reels=[];try{const saved=(JSON.parse(localStorage.getItem(REEL_KEY)||'[]')||[]).filter(r=>/^#[0-9a-f]{6}$/i.test(r?.color||''));reels=saved.map(r=>r.color);for(const r of saved)if(typeof r.name==='string'&&r.name.trim())reelNames.set(r.color.toUpperCase(),r.name.trim());}catch{reels=[];}
       if(!reels.length){note('No saved reels were found in this browser. Set your loaded reels in Full Spectrum, or type the colours here.');return;}
       q('[data-kit-colours]').value=[...new Set(reels.map(c=>c.toUpperCase()))].join(', ');chips();note(`${allowed().length} reel colours from Full Spectrum.`);
     }
