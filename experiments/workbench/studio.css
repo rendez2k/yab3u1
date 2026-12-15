@@ -604,3 +604,5 @@ body:not([data-workspace-mode=quick]) .easy-merge{display:none}
 .easy-merge{margin-top:12px}.easy-merge button{width:100%}
 @media(max-width:700px){.view-switch button{padding:5px 8px;font-size:11px}}
 .turn-to-fit{margin:0 0 14px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel2)}.turn-to-fit p{margin:0 0 10px;font-size:13px}.turn-to-fit button{width:100%}
+.shape-spot-ring{position:absolute;border:2px solid #1a59d9;border-radius:50%;background:rgba(26,89,217,.14);box-shadow:0 0 0 1px rgba(255,255,255,.85);pointer-events:none;z-index:3}
+.shape-spot-ring[hidden]{display:none}

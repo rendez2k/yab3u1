@@ -234,6 +234,8 @@ export function mountStudio({view,engine,kind,api,objects,setPanel}){
     const recolouring=['colour','shape-colour'].includes(options.operation),splitting=!repairing&&!turning&&mode==='split'&&!['shape-colour','remove-colour'].includes(options.operation);let applied=false;
     const stamp=++request;working=true;splitPreview?.invalidate();if(!['by-shape','boundary'].includes(splitMethod()))restorePreview();message.textContent='Preparing your edit…';sync();
     try{
+      // Regions the shape tool has already found are handed over, so the edit does not search for them again.
+      if(String(options.operation).startsWith('shape-')&&shape?.faces){const known=await shape.faces();if(stamp!==request)return;if(known)options.regionFaces=known;}
       const bytes=await before.file.arrayBuffer();
       if(stamp!==request)return;
       const result=await new Promise((resolve,reject)=>{

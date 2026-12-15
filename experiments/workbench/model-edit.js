@@ -200,6 +200,26 @@ export function shapeRegions(parts,detail,progress=()=>{},splits=[],memo=null){
   if(memo){memo.steps=steps;memo.regions=[...regions];}
   return regions;
 }
+// Region faces passed in from an earlier detection, checked against this object: one entry per wanted region, real faces, none shared.
+function knownRegions(parts,regionFaces,shapeIds){
+  if(!Array.isArray(regionFaces)||!regionFaces.length)return null;
+  const wanted=new Set(shapeIds.map(String)),seen=parts.map(()=>new Set()),out=[];
+  if(regionFaces.length!==wanted.size)return null;
+  for(const r of regionFaces){
+    const id=String(r?.id),part=r?.part,faces=r?.faces;
+    if(!wanted.delete(id)||!Number.isInteger(part)||!parts[part]||!faces?.length)return null;
+    const limit=parts[part].faces.length,mine=seen[part];
+    for(const f of faces){if(!Number.isInteger(f)||f<0||f>=limit||mine.has(f))return null;mine.add(f);}
+    out.push({id,part,faces:Array.from(faces)});
+  }
+  return out;
+}
+/** The faces of the named regions from a kept detection, for handing to editProject as `regionFaces`; null when it no longer holds them. */
+export function regionFacesFrom(memo,{detail='coarse',splits=[],ids=[]}={}){
+  if(!memo?.regions||memo.detail!==String(detail)||JSON.stringify((memo.steps||[]))!==JSON.stringify((Array.isArray(splits)?splits:[]).map(s=>JSON.stringify(s))))return null;
+  const out=[];for(const id of ids){const r=memo.regions.find(r=>r.id===String(id));if(!r)return null;out.push({id:r.id,part:r.part,faces:Int32Array.from(r.faces)});}
+  return out;
+}
 export function inspectShapes(input,{plateId=1,objectIds=[],detail='coarse',previewPositions=[],splits=[]}={},progress=()=>{},memo=null){
   if(objectIds.length!==1)throw Error('Select one object to detect its shape regions.');
   // `memo` keeps the read geometry, the regions and the preview match between calls for the same file, object and view.
@@ -219,7 +239,7 @@ function meshXml(part,id){
 }
 const settingsXml=settings=>Object.entries(settings||{}).map(([k,v])=>`<metadata key="${esc(k)}" value="${esc(v)}"/>`).join('');
 
-export function editProject(input,{plateId=1,objectIds=[],operation,from='all',colour,axis=2,position=50,connector=null,region=null,orientPins=true,shapeIds=[],detail='coarse',splits=[],assignments=[],boundary=null,turn=null,inlay=null,minArea=0,previewOnly=false,includeAssembly=false}={},progress=()=>{}){
+export function editProject(input,{plateId=1,objectIds=[],operation,from='all',colour,axis=2,position=50,connector=null,region=null,orientPins=true,shapeIds=[],detail='coarse',splits=[],regionFaces=null,assignments=[],boundary=null,turn=null,inlay=null,minArea=0,previewOnly=false,includeAssembly=false}={},progress=()=>{}){
   const entries=new Map(input),project=readProject(entries,{allowNegative:true,allowModifiers:true});
   if(!objectIds.length)throw Error('Select an object first.');
   if(!Number.isFinite(minArea)||minArea<0||minArea>10000)throw Error('Choose a smallest part size between 0 and 10,000 mm².');
@@ -269,7 +289,9 @@ export function editProject(input,{plateId=1,objectIds=[],operation,from='all',c
         const selection=traceBoundary(surfaceGraph(parts[boundary.part].faces),boundary.points,{closed:true,flip:boundary.flip});
         chosen=[{part:boundary.part,faces:selection.indices}];
       }else{
-        const suggestions=shapeRegions(parts,detail,progress,splits);chosen=suggestions.filter(r=>shapeIds.includes(r.id));
+        // The shape tool can hand over the faces of the regions it already found; anything out of place and they are found again.
+        const known=knownRegions(parts,regionFaces,shapeIds);
+        const suggestions=known||shapeRegions(parts,detail,progress,splits);chosen=suggestions.filter(r=>shapeIds.includes(r.id));
         if(!chosen.length||chosen.length!==new Set(shapeIds).size)throw Error('Choose the shape regions again; this selection is no longer available.');
       }
       const rest=[],detached=[];
