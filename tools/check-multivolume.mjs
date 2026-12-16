@@ -8,10 +8,10 @@ import assert from 'node:assert/strict';
 import {readZip,writeZip} from '../web/zip.js';
 import * as p from '../web/shared/project.js';
 
-const args=process.argv.slice(2), controls=args.includes('--controls');
+const args=process.argv.slice(2), controls=args.includes('--controls'), preserveSettings=!args.includes('--no-source-settings');
 const targets=(args.find(a=>a.startsWith('--targets='))?.slice(10) || 'snapmaker,bambu,orca,prusa').split(',');
-const [directory,...sources]=args.filter(a=>a!=='--controls' && !a.startsWith('--targets='));
-const read=entries=>p.readProject(entries,{allowNegative:controls,allowModifiers:controls});
+const [directory,...sources]=args.filter(a=>a!=='--controls' && a!=='--no-source-settings' && !a.startsWith('--targets='));
+const read=entries=>p.readProject(entries,{allowNegative:controls,allowModifiers:controls,allowSupportControls:controls});
 if(!directory || !sources.length)throw Error('usage: node tools/check-multivolume.mjs <output-directory> <project.3mf> [...]');
 const out=resolve(directory);mkdirSync(out,{recursive:true});
 const sourcePaths=new Set(sources.map(file=>resolve(file)));
@@ -24,7 +24,7 @@ for(const source of sources) {
   for(const plate of parsed.plates) {
     const before=p.analyse(parsed,plate.id,null), plateRow={id:plate.id,triangles:before.counts.triangles,used:before.used,outputs:[]};
     for(const target of targets) {
-      const built=p.convertProject(parsed,plate.id,null,{target,nativeProject:true,preserveSourceSettings:true});
+      const built=p.convertProject(parsed,plate.id,null,{target,nativeProject:true,preserveSourceSettings:preserveSettings,carrySettings:preserveSettings});
       assert.deepEqual(built.problems,[],`${name} ${plate.id} ${target}`);
       const output=await writeZip([...built.entries].map(([name,data])=>({name,data})));
       const again=read(await readZip(output)), after=p.analyse(again,1,null);

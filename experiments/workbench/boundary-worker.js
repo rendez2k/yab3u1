@@ -8,7 +8,7 @@ self.onmessage=async({data})=>{
   const {request}=data;
   try{
     if(data.action==='start'){
-      const entries=await readZip(new Uint8Array(data.bytes)),project=readProject(entries,{allowNegative:true,allowModifiers:true});
+      const entries=await readZip(new Uint8Array(data.bytes)),project=readProject(entries,{allowNegative:true,allowModifiers:true,allowSupportControls:true});
       if(data.objectIds.length!==1)throw Error('Select one object to draw a boundary.');
       parts=sourceParts(project,data.plateId,data.objectIds[0]).parts;graphs.clear();
       if(parts.some(p=>isHiddenPart(p.subtype)))throw Error('This object contains a modifier or negative volume. Use your slicer to preserve its role.');

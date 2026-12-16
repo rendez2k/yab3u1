@@ -12,8 +12,9 @@ index reset to zero. Check tower clearance on the destination printer after
 conversion or layout changes. This does not establish that a tower fits a different bed.
 
 Negative volumes and supported local shell, infill and filament modifiers are now
-covered by [control-volume conversion](prusa-control-volumes.md). Support-control
-volumes and unsupported overrides produce an explicit error. Gaps,
+covered by [control-volume conversion](prusa-control-volumes.md). Support enforcers
+and blockers are covered by [support-control conversion](support-control-volumes.md).
+Unsupported overrides produce an explicit error. Gaps,
 overlaps, fractional indices and ranges outside the mesh are rejected. The legacy
 Python converter still refuses multi-volume Prusa imports; this change is in the
 browser engine used by the production Workbench.

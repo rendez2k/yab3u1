@@ -34,7 +34,8 @@ def volume_properties(node):
     role = ((node.get('subtype') if node is not None else None) or values.get('volume_type')
             or ('ParameterModifier' if values.get('modifier') == '1' else 'ModelPart'))
     role = {'ModelPart':'model','normal_part':'model','NegativeVolume':'negative',
-            'negative_part':'negative','ParameterModifier':'modifier','modifier_part':'modifier'}.get(role,role)
+            'negative_part':'negative','ParameterModifier':'modifier','modifier_part':'modifier',
+            'SupportBlocker':'support_blocker','SupportEnforcer':'support_enforcer'}.get(role,role)
     settings = {('prusa_infill_overlap_mm' if k == 'infill_overlap' and not v.endswith('%')
                  else SETTING_NAMES.get(k,k)):v for k,v in values.items() if k not in DESCRIPTORS}
     if 'infill_wall_overlap' in settings:

@@ -121,3 +121,20 @@ test('legacy Prusa modifier flags without volume_type remain non-printing modifi
   const built=p.convertProject(parsed,1,null,{target:'prusa'});
   assert.match(dec.decode(built.entries.get(p.SRC_PRUSA_MODEL)),/key="volume_type" value="ParameterModifier"/);
 });
+
+for(const inline of [false,true])test(`printable feature filaments survive palette planning and native roundtrips, inline=${inline}`,()=>{
+  const entries=source('ModelPart',meta('perimeter_extruder','2'));
+  if(inline) {
+    let xml=dec.decode(entries.get(p.SRC_PRUSA_MODEL));
+    xml=xml.replace(/<volume firstid="0" lastid="0">[\s\S]*?<\/volume>/,'').replace('firstid="1"','firstid="0"');
+    entries.set(p.SRC_PRUSA_MODEL,enc.encode(xml));
+  }
+  const parsed=p.readProject(entries);
+  assert.deepEqual(p.analyse(parsed,1,null).used,[1,2]);
+  const built=p.convertProject(parsed,1,null,{target:'orca',removeUnused:true});
+  const again=p.readProject(built.entries);
+  assert.deepEqual(p.analyse(again,1,null).used,[1,2]);
+  assert.ok(again.meta.get('1').parts.some(part=>part.settings.outer_wall_filament_id==='2' && part.settings.inner_wall_filament_id==='2'));
+  const back=p.convertProject(again,1,null,{target:'prusa'});
+  assert.match(dec.decode(back.entries.get(p.SRC_PRUSA_MODEL)),/key="perimeter_extruder" value="2"/);
+});

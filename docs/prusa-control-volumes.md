@@ -21,8 +21,9 @@ export rejects different selectors that its single option cannot represent.
 Bambu and Snapmaker export reject nonzero per-feature selectors pending verification
 of their supported versions. Whole-region filament modifiers retain existing support.
 
-Support enforcers, support blockers and unreviewed modifier settings still fail
-explicitly. Feature-specific colors require a slice check; the mesh preview
+Support enforcers and blockers are covered by
+[support-control conversion](support-control-volumes.md). Unreviewed modifier
+settings still fail explicitly. Feature-specific colors require a slice check; the mesh preview
 does not show individual toolpaths. Pattern availability and global process
 translation still depend on the destination slicer. Prusa fuzzy-skin triangle
 attributes retain their namespace and bytes; this does not establish equivalent
