@@ -30,7 +30,7 @@ for(const target of ['snapmaker','bambu','orca']) {
  assert.equal(p.selectionInstances(again,again.plates[0].id,null).length,2);
  console.log('PASS negative role, transform, clone and bounds:',target);
 }
-assert.throws(()=>p.convertProject(source,1,null,{target:'prusa'}),/Prusa multi-volume/);
+assert.equal(p.hasNegativeVolumes(p.readProject(p.convertProject(source,1,null,{target:'prusa'}).entries,{allowNegative:true})),true);
 for (const target of ['snapmaker','bambu','orca']) {
  const output=p.convertProject(source,1,null,{target,layout:{arrangement:'objects',quantities:{9:3},copies:1,spacing:5,width:270,depth:270,tower:true}});
  const again=p.readProject(output.entries,{allowNegative:true});
@@ -123,7 +123,7 @@ for(const target of ['snapmaker','bambu','orca']) {
  assert.ok(!dec.decode(out.entries.get(member)).includes('paint_color="FF"'),'non-printing cutter paint cannot demand a missing reel');
  console.log('PASS recolour cutout, blend/solid mapping, unused cutter slot and clones:',target);
 }
-assert.throws(()=>p.exportProject(source,1,null,{target:'prusa',reels}),/Prusa multi-volume/);
+assert.equal(p.hasNegativeVolumes(p.readProject(p.exportProject(source,1,null,{target:'prusa',reels}).entries,{allowNegative:true})),true);
 if(process.env.TEST_REAL_CUTOUT==='1') for(const filename of ['CATS3D.174 - SuperMan Final Cats3D Studio.3mf','CATS3D.173 - Ghost with heart Final Cats3D STudio.3mf']) {
  const file='C:/Users/rende/Desktop/'+filename;
  if(!existsSync(file))continue;

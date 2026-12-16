@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YAB3D conversion coverage</title>
+<style>
+:root { color-scheme:light dark; font-family:var(--font-sans,system-ui); color:var(--foreground,CanvasText); }
+body { margin:0; }
+#parity-coverage { font-size:14px; line-height:1.5; }
+h2 { font-size:19px; font-weight:600; margin:0 0 8px; }
+p { margin:8px 0; }
+.subtle { color:var(--muted-foreground,var(--foreground,CanvasText)); font-size:12px; }
+.coverage-bar { display:flex; height:38px; margin:16px 0 8px; overflow:hidden; border-radius:var(--radius,6px); }
+.coverage-bar span { display:flex; align-items:center; justify-content:center; font-weight:600; }
+.tested { background:color-mix(in srgb,var(--success,Highlight) 25%,transparent); }
+.alias { background:color-mix(in srgb,var(--warning,Highlight) 25%,transparent); }
+.missing { background:color-mix(in srgb,var(--destructive,CanvasText) 18%,transparent); }
+.table-wrap { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; margin-top:16px; font-size:13px; }
+th,td { text-align:left; vertical-align:top; padding:10px 8px 10px 0; border-bottom:1px solid var(--border,GrayText); }
+th { font-weight:600; }
+td:first-child { width:29%; font-weight:500; }
+td:nth-child(2) { width:20%; }
+a { color:var(--primary,LinkText); }
+footer { margin-top:14px; }
+</style>
+</head>
+<body>
+<section id="parity-coverage" aria-label="YAB3D feature parity assessment">
+<h2>YAB3D conversion coverage</h2>
+<p>The four core slicers have runtime evidence for the tested control volumes and multicolor parts. Broader format and workflow gaps remain.</p>
+<p class="subtle">Coverage of the 12 slicer names listed by 3MF Translator</p>
+<div class="coverage-bar" role="img" aria-label="4 runtime-tested core engines, 5 generic Orca aliases without independent runtime verification, 3 names without dedicated output writers">
+<span class="tested" style="width:33.333333%">4 tested</span>
+<span class="alias" style="width:41.666667%">5 aliases</span>
+<span class="missing" style="width:25%">3 missing</span>
+</div>
+<p class="subtle">Tested engines: Bambu, Snapmaker, Orca and Prusa 2.9. Aliases share generic Orca output. Cura, QIDISlicer and SuperSlicer have no dedicated output. Prusa 3.0's new format is a separate gap. Counts describe targets, not a feature-parity percentage.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Capability</th><th>Current status</th><th>Evidence or remaining work</th></tr></thead>
+<tbody>
+<tr><td>Parts, colors and control roles</td><td>Tested core</td><td>Actual files in all four engines. This follow-up adds 18 Bambu/Snapmaker slices and 8 deliberate control-loss checks.</td></tr>
+<tr><td>Incoming native mixed filaments</td><td>Refused</td><td>YAB3D can create blends, but does not translate existing native blend definitions.</td></tr>
+<tr><td>Printer presets and target groups</td><td>Partial</td><td>Bambu official and U1 profiles exist. Generic installed-preset discovery and saved printer groups need work.</td></tr>
+<tr><td>Painting and local settings</td><td>Partial</td><td>Fuzzy-skin paint and broader height/local-setting translations need validation or implementation.</td></tr>
+<tr><td>Feature-specific filaments</td><td>Partial</td><td>Reviewed Prusa/Orca paths exist. Bambu/Snapmaker selectors remain refused.</td></tr>
+<tr><td>Mirrors and desktop workflow</td><td>Gaps</td><td>Mirrored components are refused on Prusa export. Whole-plate rotation and per-target launch lack an equivalent workflow.</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Next priority:</strong> native mixed-filament import and roundtrips, followed by deliberate native target/profile adapters.</p>
+<footer class="subtle">Based on the contributed branch and <a href="https://support.3mftranslator.com/guides/what-carries-over/">Translator's published feature contract</a>, checked December 16, 2026. The commercial application was not run. Runtime tests do not establish physical print quality or deployment to the public YAB3D site.</footer>
+</section>
+</body>
+</html>

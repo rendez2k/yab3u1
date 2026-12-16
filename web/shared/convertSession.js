@@ -137,7 +137,7 @@ export class ConvertSession {
   }
 
   conversionPlan() {
-    return conversionPalette({colors:this.state.colours,types:this.state.types,filamentUsage:this.effectiveUsage()},
+    return conversionPalette({colors:this.state.colours,types:this.state.types,filamentUsage:this.effectiveUsage(),nativeBlends:this.state.nativeBlends},
       {target:this.target,mapping:this.rule,assignmentMode:this.assignmentMode,filamentProfiles:this.filamentProfiles,
        removeUnused:Boolean(this.state.filamentUsage),includeUnused:this.state.includeUnused,...this.interfaceOptions()});
   }
@@ -188,7 +188,7 @@ export class ConvertSession {
   }
 
   printerPalette() {
-    if (!this.state || this.target !== 'snapmaker' || this.state.mixtures?.length || this.capacityStatus().unresolved) return null;
+    if (!this.state || this.target !== 'snapmaker' || this.capacityStatus().unresolved) return null;
     try {
       const plan = this.conversionPlan();
       if (!plan.occupiedSlots.length || plan.physical.length > 4) return null;
@@ -206,6 +206,14 @@ export class ConvertSession {
   }
 
   capacityStatus() {
+    if(this.state?.nativeBlends?.present) {
+      const capacity=this.inputCapacity(),needed=this.state.nativeBlends.physicalIds.length;
+      let problem='';try{this.conversionPlan();}catch(error){problem=error.message;}
+      const excess=capacity==null?0:Math.max(0,needed-capacity);
+      const unresolved=Boolean(problem||excess);
+      const acknowledged=!problem&&unresolved&&this.keepAllSignature===this.capacitySignature();
+      return {needed,capacity,excess,outsideSlots:false,unresolved,acknowledged,reserved:0,problem,blocked:Boolean(problem)||(unresolved&&!acknowledged)};
+    }
     if(this.supportInterface && this.state) {
       const needed=new Set(this.activeColourIds().map(id=>this.rule[id]||id)).size;
       let problem=''; try { this.conversionPlan(); } catch(error) { problem=error.message; }
@@ -696,6 +704,7 @@ export class ConvertSession {
         negativeVolumes: Boolean(reply.meta.negativeVolumes),
         customLayerActions: Boolean(reply.meta.customLayerActions),
         mixtures: (reply.summary && reply.summary.mixtures) || [],
+        nativeBlends: reply.summary?.nativeBlends || reply.meta.nativeBlends || null,
         plates: reply.meta.plates.map((entry) => ({ id: entry.id, name: entry.name, objectIds:entry.objectIds })),
         plateId: reply.meta.plates.length ? reply.meta.plates[0].id : null,
         coloursUsed: reply.summary ? (reply.summary.triangles || 0) : 0,
@@ -714,6 +723,7 @@ export class ConvertSession {
         summary: reply.summary || null,
       };
       const count = this.state.colours.length;
+      if(this.state.nativeBlends?.present)this.assignmentMode=REPAINT;
       this.rules = { [SLOTS]: identityRule(count), [REPAINT]: identityRule(count) };
       // A fresh file starts from a single copy. Keep the user's generic planning
       // area separately so it can never replace the U1 destination bed.
