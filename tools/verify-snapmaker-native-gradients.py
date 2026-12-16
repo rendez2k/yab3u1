@@ -18,6 +18,8 @@ def verify(directory, stock=None):
         path = root / Path(record['file']).stem / 'plate_1.gcode'
         assert record['exit_code'] == 0 and record['gcode_exists'], 'slice did not complete successfully'
         assert sha256(path.read_bytes()).hexdigest() == record['gcode_sha256'], 'G-code changed after slicing'
+        header='\n'.join(path.read_text(encoding='utf8').splitlines()[:10])
+        assert '2.5.0-native-gradients.1' in header, 'runtime identity is not the qualified native fork'
     gcode = lambda name: root / name / 'plate_1.gcode'
     results = []
     for mode, kind in [('smooth', 'curve'), ('custom', 'custom')]:

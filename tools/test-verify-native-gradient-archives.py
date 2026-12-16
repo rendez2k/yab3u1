@@ -37,6 +37,7 @@ class NativeGradientArchives(unittest.TestCase):
             write(a, source)
             write(b, target)
             self.assertGreater(checker['verify'](a, b)['triangles'], 0)
+            self.assertGreater(checker['verify'](b, a)['triangles'], 0)
             for changed in [row.replace(',rp1', ''), row.replace('0.4:0.35', '0.4:0.5'),
                             row.replace('1,2,1,1,50', '2,1,1,1,50')]:
                 with self.subTest(row=changed):
@@ -45,6 +46,8 @@ class NativeGradientArchives(unittest.TestCase):
                     write(b, cfg)
                     with self.assertRaises(AssertionError):
                         checker['verify'](a, b)
+                    with self.assertRaises(AssertionError):
+                        checker['verify'](b, a)
 
 
 if __name__ == '__main__':

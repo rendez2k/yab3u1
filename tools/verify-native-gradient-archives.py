@@ -57,7 +57,7 @@ def gradients(kind, cfg):
 def verify(source, output):
     kind, before, cfg = _helpers['recipes'](source)
     target, after, converted = _helpers['recipes'](output)
-    assert kind == 'bambu' and target == 'snapmaker'
+    assert {kind, target} == {'bambu', 'snapmaker'}, 'expected one native-array and one Snapmaker archive'
     assert before == after, 'recipe ingredients/order or virtual references changed'
     curves = gradients(kind, cfg)
     assert curves == gradients(target, converted), 'curve anchors, tangents, ranges or part domains changed'
