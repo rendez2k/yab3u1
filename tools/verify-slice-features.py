@@ -36,7 +36,7 @@ def summarize(path):
         value = float(extrusion[1])
         delta = value if relative else value - previous
         previous = value
-        if delta > 0 and re.search(r'\b[XY]-?[\d.]', command) and feature.lower() not in {'custom', 'wipe tower', 'skirt/brim', 'skirt', 'brim'}:
+        if delta > 0 and re.search(r'\b[XY]-?[\d.]', command) and feature.lower() not in {'custom', 'wipe tower', 'prime tower', 'skirt/brim', 'skirt', 'brim'}:
             totals[f'{feature}|T{tool}'] += delta
     if not totals:
         raise ValueError('No model extrusion features found')

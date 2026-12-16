@@ -1,5 +1,8 @@
 # Advanced cross-format mixed filaments
 
+For editable nonlinear curves and per-part execution checks in Bambu and Orca,
+see [nonlinear curves and per-part gradients](nonlinear-part-gradients.md).
+
 Native mixtures can now translate subdivision and supported linear gradients
 between Snapmaker Orca and the Bambu/Orca format. Standard OrcaSlicer 2.5.3 is
 included in the actual-file slicing checks, alongside Bambu Studio 2.9.1.70 and

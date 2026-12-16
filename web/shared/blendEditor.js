@@ -27,16 +27,16 @@ export function mountBlendEditor(host, api) {
     $('[data-blend-fields]').innerHTML=`<div class="blend-ingredients">${parts.map((p,i)=>`<div class="blend-ingredient${draft.gradient?' gradient-ingredient':''}"><label>Filament ${i+1}<select data-ingredient="${i}" aria-label="Filament ${i+1}">${choices().map(r=>`<option value="${r.slot}"${r.slot===p.slot?' selected':''}>${r.slot} · ${esc(r.name||colourName(r.color))}</option>`).join('')}</select></label><label${draft.gradient?' hidden':''}>Share (%)<input aria-label="Filament ${i+1} share (%)" type="number" min="1" max="99" step="1" data-share="${i}" value="${p.percent}"${draft.gradient?' disabled':''}></label></div>`).join('')}</div>
       <button type="button" data-third${!caps.third&&!draft.c?' disabled':''}${draft.gradient?' hidden':''}>${draft.c?'Remove third filament':'Add third filament'}</button>
       <label class="check blend-gradient"><input type="checkbox" data-gradient${draft.gradient?' checked':''}${(!caps.gradient&&!draft.gradient)||draft.c?' disabled':''}>Gradient from bottom to top</label>
-      ${draft.gradient?`<div class="blend-gradient-settings"><p class="hint">Share of slot ${draft.a}; slot ${draft.b} supplies the remainder.</p><div class="blend-endpoints"><label>Bottom (%)<input data-gradient-start type="number" min="10" max="90" value="${draft.gradient.start}"></label><label>Top (%)<input data-gradient-end type="number" min="10" max="90" value="${draft.gradient.end}"></label></div><button type="button" data-reverse>Reverse direction</button><label>Transition<select data-curve><option value="linear"${draft.gradient.curve==='linear'?' selected':''}>Linear</option><option value="smooth"${draft.gradient.curve==='smooth'?' selected':''}>Smooth start and finish</option></select></label><label class="check"><input data-per-part type="checkbox"${draft.gradient.perPart?' checked':''}>Restart for each part</label><p class="hint">Mixed Colour Sublayer will be enabled. The model preview shows the midpoint shade; inspect the vertical transition in OrcaSlicer.</p></div>`:''}
+      ${draft.gradient?`<div class="blend-gradient-settings"><p class="hint">Share of slot ${draft.a}; slot ${draft.b} supplies the remainder.</p><div class="blend-endpoints"><label>Bottom (%)<input data-gradient-start type="number" min="10" max="90" value="${draft.gradient.start}"></label><label>Top (%)<input data-gradient-end type="number" min="10" max="90" value="${draft.gradient.end}"></label></div><button type="button" data-reverse>Reverse direction</button><label>Transition<select data-curve><option value="linear"${draft.gradient.curve==='linear'?' selected':''}>Linear</option><option value="smooth"${draft.gradient.curve==='smooth'?' selected':''}>Smooth start and finish</option><option value="custom"${draft.gradient.curve==='custom'?' selected':''}>Custom smooth stops</option></select></label>${draft.gradient.curve==='custom'?`<label>Stops, one height percentage and filament share per line<textarea data-gradient-stops rows="5">${esc((draft.gradient.points||[]).map(([x,y])=>`${x*100}, ${y}`).join('\n'))}</textarea></label><p class="hint">Example: 0, 80 then 40, 35 then 100, 20 on separate lines. Each stop eases into the next. Match the bottom and top shares above.</p>`:''}<label class="check"><input data-per-part type="checkbox"${draft.gradient.perPart?' checked':''}>Restart for each part</label><p class="hint">Mixed Colour Sublayer will be enabled. The model preview shows the midpoint shade; inspect the vertical transition in the destination slicer. Painted and modifier regions can use the object domain even when restart for each part is enabled.</p></div>`:''}
       <div class="blend-estimate"><span data-blend-swatch></span><div><strong>${draft.gradient?'Estimated transition · bottom → top':'Estimated blend'}</strong><p data-blend-description></p></div></div>
       <p class="hint">Not measured for your reels. Opacity, wall thickness and layer height affect the printed colour.</p>`;
-    $('[data-blend-capability]').textContent=caps.gradient?'OrcaSlicer 2.5 RC: two or three filaments; gradients use two.':caps.third?'Bambu Studio: two or three filaments. Choose OrcaSlicer 2.5 for gradient controls.':'This output supports two-filament recipes. Choose OrcaSlicer 2.5 in Project for three filaments and gradients.';
+    $('[data-blend-capability]').textContent=caps.gradient?'Bambu Studio 2.9.1 and OrcaSlicer 2.5.3: two or three filaments; gradients use two.':caps.third?'Two or three filaments. Choose Bambu Studio or OrcaSlicer for gradient controls.':'This output supports two-filament recipes. Choose OrcaSlicer 2.5 in Project for three filaments and gradients.';
     update();
   }
   function readFields() {
     const slots=[...host.querySelectorAll('[data-ingredient]')].map(el=>Number(el.value));
     const shares=[...host.querySelectorAll('[data-share]')].map(el=>Number(el.value));
-    draft={a:slots[0],b:slots[1],percent:shares[1],model:FDM_MODEL,...(slots.length===3?{c:slots[2],percentC:shares[2]}:{}),...(draft.gradient?{gradient:{start:Number($('[data-gradient-start]').value),end:Number($('[data-gradient-end]').value),curve:$('[data-curve]').value,perPart:$('[data-per-part]').checked}}:{})};
+    draft={a:slots[0],b:slots[1],percent:shares[1],model:FDM_MODEL,...(slots.length===3?{c:slots[2],percentC:shares[2]}:{}),...(draft.gradient?{gradient:{start:Number($('[data-gradient-start]').value),end:Number($('[data-gradient-end]').value),curve:$('[data-curve]').value,perPart:$('[data-per-part]').checked,...($('[data-curve]').value==='custom'?{points:($('[data-gradient-stops]')?.value||'').trim().split(/\n/).map(line=>line.split(',').map(value=>value.trim()===''?NaN:Number(value))).map(p=>[p[0]/100,...p.slice(1)])}:{})}}:{})};
     return shares;
   }
   function update() {
@@ -59,14 +59,20 @@ export function mountBlendEditor(host, api) {
     $('[data-blend-undo]').disabled=Boolean(c.busy)||!c.canUndo;
   }
   host.addEventListener('input',event=>{
-    if(!event.target.matches('[data-share],[data-gradient-start],[data-gradient-end]'))return;
+    if(!event.target.matches('[data-share],[data-gradient-start],[data-gradient-end],[data-gradient-stops]'))return;
     if(event.target.matches('[data-share]')&&!draft.c){const i=Number(event.target.dataset.share);$(`[data-share="${1-i}"]`).value=100-Number(event.target.value);}
     readFields();update();
   });
   host.addEventListener('change',event=>{
     if(event.target.matches('[data-blend-source]')){source=event.target.value;selectSource();}
     else if(event.target.matches('[data-gradient]')){if(event.target.checked)draft.gradient={start:90,end:10,curve:'linear',perPart:true};else delete draft.gradient;draw();}
-    else if(event.target.matches('[data-ingredient],[data-curve],[data-per-part]')){readFields();update();}
+    else if(event.target.matches('[data-curve]')){
+      const curve=event.target.value;
+      if(curve==='custom'&&!draft.gradient.points)draft.gradient.points=[[0,draft.gradient.start],[.5,(draft.gradient.start+draft.gradient.end)/2],[1,draft.gradient.end]];
+      if(curve!=='custom')delete draft.gradient.points;
+      draft.gradient.curve=curve;draw();
+    }
+    else if(event.target.matches('[data-ingredient],[data-per-part]')){readFields();update();}
   });
   host.addEventListener('click',event=>{
     const b=event.target.closest('button');if(!b)return;
@@ -76,7 +82,7 @@ export function mountBlendEditor(host, api) {
         else {const next=choices().find(r=>![draft.a,draft.b].includes(r.slot)&&r.type===context().reels[draft.a-1]?.type);if(!next)throw Error('Add another filament of the same material before creating a three-filament blend.');draft.c=next.slot;draft.percent=33;draft.percentC=33;}
         draw();
       }
-      if(b.matches('[data-reverse]')){[draft.gradient.start,draft.gradient.end]=[draft.gradient.end,draft.gradient.start];draw();}
+      if(b.matches('[data-reverse]')){[draft.gradient.start,draft.gradient.end]=[draft.gradient.end,draft.gradient.start];if(draft.gradient.points)draft.gradient.points=draft.gradient.points.map(([x,y])=>[1-x,y]).reverse();draw();}
       if(b.matches('[data-blend-apply]')){readFields();api.apply(source,draft);$('[data-blend-status]').textContent='Blend applied to this painted colour. Undo restores the previous recipe.';}
       if(b.matches('[data-blend-reset]')){api.apply(source,null);selectSource();$('[data-blend-status]').textContent='Automatic suggestion restored for this colour.';}
       if(b.matches('[data-blend-undo]')){api.undo();selectSource();$('[data-blend-status]').textContent='Previous blend restored.';}
