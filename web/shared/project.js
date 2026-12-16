@@ -279,7 +279,7 @@ function expandPrusaVolumes(project) {
   while(project.entries.has(member))member=`${OBJECTS_DIR}prusa-volumes-${++suffix}.model`;
   const extra=[];
   for (const meta of project.meta.values()) {
-    if (meta.parts.length > 1) {
+    if (meta.parts.length > 1 && meta.parts.some(part=>part.range)) {
       if(meta.parts.some(p=>!isPrintablePart(p.subtype)))
         throw new ProjectError(`${meta.name || 'An object'} has non-printable PrusaSlicer volumes. Negative, modifier and support-control volumes cannot yet be converted.`);
       if(meta.parts.some(p=>Object.keys(p.settings || {}).length))
