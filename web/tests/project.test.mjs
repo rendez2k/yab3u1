@@ -92,8 +92,8 @@ async function main() {
   } catch (error) {
     volumeError = error.message;
   }
-  ok("a Prusa multi-volume object is refused, not flattened",
-     Boolean(volumeError && volumeError.includes("volumes")), String(volumeError));
+  ok("a Prusa negative volume requires explicit preservation opt-in",
+     Boolean(volumeError && volumeError.includes("negative cutout")), String(volumeError));
 
   // A nested assembly (a component that is itself built from components) is more
   // than assess/preview/export resolve, so it is refused rather than drawn wrong.

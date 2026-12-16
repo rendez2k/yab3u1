@@ -24,7 +24,7 @@ const logo = entries => /<part id="2" subtype="modifier_part">([\s\S]*?)<\/part>
 
 test('a modifier that names a filament opens, and that filament counts as used', () => {
   const parsed = open('<metadata key="extruder" value="2"/>'), plate = parsed.plates[0].id;
-  assert.match(parsed.warnings.join(' '), /changes the filament of the part of the model it overlaps/);
+  assert.match(parsed.warnings.join(' '), /changes the filament in overlapping model regions/);
   assert.deepEqual(project.analyse(parsed, plate, null).used, [1, 2]);
   const usage = project.conversionUsage(parsed);
   assert.deepEqual(usage.kept, [1, 2]); assert.deepEqual(usage.unused, [3]);

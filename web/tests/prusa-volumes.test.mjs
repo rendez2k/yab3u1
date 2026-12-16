@@ -71,12 +71,12 @@ test('native Bambu export retains two material volumes',()=>{
   assert.deepEqual(again.meta.get('1').parts.map(p=>p.extruder),[1,2]);
 });
 
-test('volume roles and per-volume settings are refused instead of discarded',()=>{
-  for(const replacement of ['value="NegativeVolume"','value="ParameterModifier"']) {
+test('support-control roles and unsupported per-volume settings are refused instead of discarded',()=>{
+  for(const replacement of ['value="SupportEnforcer"','value="SupportBlocker"']) {
     const entries=source();entries.set(project.SRC_PRUSA_MODEL,encode(decode(entries.get(project.SRC_PRUSA_MODEL)).replace('value="ModelPart"',replacement)));
     assert.throws(()=>project.readProject(entries,{allowNegative:true,allowModifiers:true}),/non-printable.*volumes/);
   }
-  const entries=source();entries.set(project.SRC_PRUSA_MODEL,encode(decode(entries.get(project.SRC_PRUSA_MODEL)).replace('</volume>','<metadata type="volume" key="fill_density" value="50%"/></volume>')));
+  const entries=source();entries.set(project.SRC_PRUSA_MODEL,encode(decode(entries.get(project.SRC_PRUSA_MODEL)).replace('</volume>','<metadata type="volume" key="unknown_option" value="50%"/></volume>')));
   assert.throws(()=>project.readProject(entries),/per-volume print settings/);
 });
 

@@ -14,6 +14,7 @@ import {nativeBambuConfig, validateBambuLayers, applyNativeBambuFilaments,resolv
 import {colourExportPlan,readColourExportPlan,EXPORT_PLAN_PATH} from './exportPlan.js';
 import { norm } from "./colour.js";
 import {splitVolumeMesh, mergeVolumeMeshes} from './prusaVolumes.js';
+import {normaliseVolumeSettings,exportVolumeSettings,modifierFilaments,isFeatureFilament} from './volumeSettings.js';
 import {validateRecipe} from './blendRecipes.js';
 import * as paint from "./paint.js";
 import { SLOTS, arrange, bijectionProblem, completeRule, isIdentity, conversionPalette }
@@ -213,7 +214,7 @@ const MODIFIER_DENSITIES = new Set(['sparse_infill_density', 'skin_infill_densit
 const MODIFIER_COUNTS = new Set(['wall_loops', 'top_shell_layers', 'bottom_shell_layers']);
 // A named pattern, and how far infill lines are tied back into the walls (a length or a share of line width).
 const MODIFIER_PATTERNS = new Set(['sparse_infill_pattern', 'top_surface_pattern', 'bottom_surface_pattern', 'internal_solid_infill_pattern']);
-const MODIFIER_LENGTHS = new Set(['sparse_infill_anchor', 'sparse_infill_anchor_max']);
+const MODIFIER_LENGTHS = new Set(['sparse_infill_anchor', 'sparse_infill_anchor_max','prusa_infill_overlap_mm']);
 const PART_DESCRIPTORS = new Set(['name', 'extruder', 'matrix', 'source_file',
   'source_object_id', 'source_volume_id', 'source_offset_x', 'source_offset_y', 'source_offset_z']);
 
@@ -229,7 +230,8 @@ function modifierProblem(part) {
     const count = MODIFIER_COUNTS.has(key) && /^\d+$/.test(String(value)) && number <= 1000;
     const pattern = MODIFIER_PATTERNS.has(key) && /^[a-z0-9_-]{1,40}$/i.test(String(value));
     const length = MODIFIER_LENGTHS.has(key) && /^\d+(?:\.\d+)?%?$/.test(String(value)) && number <= 10000;
-    if (!density && !count && !pattern && !length) return `${key}=${value}`;
+    const filament=isFeatureFilament(key) && /^\d+$/.test(String(value)) && Number.isSafeInteger(number) && number<=MAX_SOURCE_COLOURS;
+    if (!density && !count && !pattern && !length && !filament) return `${key}=${value}`;
   }
   return '';
 }
@@ -245,7 +247,7 @@ function refuseHiddenRoles(project, allowNegative = false, allowModifiers = fals
           const problem = modifierProblem(part);
           if (problem) throw new ProjectError(`${meta.name || 'This model'} has a settings modifier with ${problem}. This override cannot yet be preserved; open this project in its original slicer.`);
           modifiers += 1;
-          if (positive(part.extruder)) filamentModifiers += 1;
+          if (positive(part.extruder) || modifierFilaments(part.settings).length) filamentModifiers += 1;
           continue;
         }
         if (part.subtype === "negative_part") {
@@ -258,7 +260,7 @@ function refuseHiddenRoles(project, allowNegative = false, allowModifiers = fals
       }
     }
   }
-  if (modifiers) project.warnings.push(`${modifiers} settings modifier${modifiers === 1 ? '' : 's'} retained. These affect slicing and are hidden in the preview. Native Snapmaker, Bambu and Orca exports preserve their infill and shell overrides.${filamentModifiers ? ` ${filamentModifiers === 1 ? 'One changes' : `${filamentModifiers} change`} the filament of the part of the model ${filamentModifiers === 1 ? 'it overlaps' : 'they overlap'} (a logo or inlay, for example): that colour is planned and exported, and the preview shows it on each face whose middle lies inside the modifier, so its edge can look stepped.` : ''}`);
+  if (modifiers) project.warnings.push(`${modifiers} settings modifier${modifiers === 1 ? '' : 's'} retained. These affect slicing and are hidden in the preview. Native exports preserve supported infill and shell overrides.${filamentModifiers ? ` ${filamentModifiers === 1 ? 'One changes' : `${filamentModifiers} change`} the filament in overlapping model regions or individual print features. Those colours are retained for export. Whole-region filament changes appear in the preview; feature-specific wall and infill colours require a slice check.` : ''}`);
 }
 
 export function hasNegativeVolumes(project, objectIds = null) {
@@ -279,11 +281,13 @@ function expandPrusaVolumes(project) {
   while(project.entries.has(member))member=`${OBJECTS_DIR}prusa-volumes-${++suffix}.model`;
   const extra=[];
   for (const meta of project.meta.values()) {
-    if (meta.parts.length > 1) {
-      if(meta.parts.some(p=>!isPrintablePart(p.subtype)))
-        throw new ProjectError(`${meta.name || 'An object'} has non-printable PrusaSlicer volumes. Negative, modifier and support-control volumes cannot yet be converted.`);
-      if(meta.parts.some(p=>Object.keys(p.settings || {}).length))
-        throw new ProjectError(`${meta.name || 'An object'} has PrusaSlicer volumes with per-volume print settings that cannot yet be preserved.`);
+    if (meta.parts.length > 1 || meta.parts.some(p=>isHiddenPart(p.subtype))) {
+      if(meta.parts.some(p=>!isPrintablePart(p.subtype) && !['negative_part','modifier_part'].includes(p.subtype)))
+        throw new ProjectError(`${meta.name || 'An object'} has unsupported non-printable PrusaSlicer volumes.`);
+      for(const part of meta.parts) {
+        const problem=modifierProblem(part);
+        if(problem)throw new ProjectError(`${meta.name || 'An object'} has per-volume print settings that cannot yet be preserved: ${problem}.`);
+      }
       const object=project.objects.get(meta.id);
       const block=objectIndex(project.entries,MODEL_FILE)?.get(meta.id);
       const mesh=block && /<mesh\b[\s\S]*?<\/mesh>/.exec(block[0])?.[0];
@@ -741,8 +745,8 @@ function readMeta(entries, project) {
           extruder: partMetadata.extruder != null ? Number(partMetadata.extruder) : null,
           subtype,
           firstid: null, lastid: null, range: false,
-          settings: Object.fromEntries(Object.entries(partMetadata)
-            .filter(([key])=>subtype === 'modifier_part' ? !PART_DESCRIPTORS.has(key) : SOURCE_KEYS.includes(key))),
+          settings: normaliseVolumeSettings(Object.fromEntries(Object.entries(partMetadata)
+            .filter(([key])=>subtype === 'modifier_part' ? !PART_DESCRIPTORS.has(key) : SOURCE_KEYS.includes(key)))),
         });
       }
       project.meta.set(String(id), entry);
@@ -791,20 +795,21 @@ function readMeta(entries, project) {
         const volumeName = /<metadata(?: type="[^"]*")? key="name" value="([^"]*)"/.exec(volume[2]);
         const volumeExtruder = /<metadata(?: type="[^"]*")? key="extruder" value="([^"]*)"/.exec(volume[2]);
         const volumeType = /<metadata(?: type="[^"]*")? key="volume_type" value="([^"]*)"/.exec(volume[2]);
+        const role=volumeType?.[1] || (/<metadata(?: type="[^"]*")? key="modifier" value="1"/.test(volume[2]) ? 'ParameterModifier' : 'ModelPart');
         const first = attr(volume[1], "firstid");
         const last = attr(volume[1], "lastid");
-        const descriptors=new Set(['name','extruder','volume_type','matrix','source_file','source_object_id','source_volume_id','source_offset_x','source_offset_y','source_offset_z','source_is_builtin_volume','source_in_inches','source_in_meters']);
+        const descriptors=new Set(['name','extruder','volume_type','modifier','matrix','source_file','source_object_id','source_volume_id','source_offset_x','source_offset_y','source_offset_z','source_is_builtin_volume','source_in_inches','source_in_meters']);
         const settings=Object.fromEntries([...volume[2].matchAll(/<metadata\b([^>]*)\/?\s*>/g)]
           .map(m=>[attr(m[1],'key'),attr(m[1],'value')]).filter(([key])=>key && !descriptors.has(key)));
         entry.parts.push({
           id: String(id),
           name: volumeName ? xmlText(volumeName[1]) : "",
           extruder: volumeExtruder ? Number(volumeExtruder[1]) : null,
-          subtype: (volumeType ? volumeType[1] : "ModelPart"),
+          subtype: ({ModelPart:'normal_part',NegativeVolume:'negative_part',ParameterModifier:'modifier_part'})[role] || role,
           firstid: first === null ? null : Number(first),
           lastid: last === null ? null : Number(last),
           range: first !== null && last !== null,
-          settings,
+          settings: normaliseVolumeSettings(settings),
         });
       }
       project.meta.set(String(id), entry);
@@ -1253,12 +1258,12 @@ export function analyse(project, plateId, objectIds) {
           // A negative or modifier volume is not printed geometry and adds no
           // triangles. A modifier that names a filament does add a colour: the model
           // prints in it wherever the modifier overlaps, so it has to be planned for.
-          const override = part.subtype === 'modifier_part' ? positive(part.extruder) : null;
-          if (override) {
+          const overrides = part.subtype === 'modifier_part' ? [...new Set([positive(part.extruder),...modifierFilaments(part.settings)].filter(Boolean))] : [];
+          if (overrides.length) {
             let faces = 0;
             const overlap = scanMember(project.entries, component.path ? component.path.replace(/^\//, "") : MODEL_FILE, new Set([String(component.objectid)]));
             for (const entry of overlap.values()) faces += entry.triangles;
-            detail.set(override, (detail.get(override) || 0) + Math.max(1, faces));
+            for(const override of overrides)detail.set(override, (detail.get(override) || 0) + Math.max(1, faces));
           }
           continue;
         }
@@ -2106,7 +2111,12 @@ export function conversionUsage(project) {
     }
     for (const meta of project.meta.values()) {
       for (const entry of [meta, ...(meta.parts || [])]) {
-        if (entry.subtype === 'modifier_part' && !modifierProblem(entry)) { if (positive(entry.extruder)) used.add(positive(entry.extruder)); continue; }
+        if (entry.subtype === 'negative_part') continue;
+        if (entry.subtype === 'modifier_part' && !modifierProblem(entry)) {
+          if (positive(entry.extruder)) used.add(positive(entry.extruder));
+          modifierFilaments(entry.settings).forEach(id=>used.add(id));
+          continue;
+        }
         if (isHiddenPart(entry.subtype)) uncertain = true;
         if (positive(entry.extruder)) used.add(positive(entry.extruder));
       }
@@ -2210,8 +2220,6 @@ export function exportProject(project, plateId, objectIds, options) {
   const negative = hasNegativeVolumes(project, objectIds || eligibleObjects(project, plateId));
   const modifiers = hasModifierVolumes(project, objectIds || eligibleObjects(project, plateId));
   const standard = convert && !options.nativeProject && target === "bambu" && !options.bambuSetup && !negative && !modifiers && !(options.physical || []).some(r=>r.profile);
-  if (negative && target === 'prusa') throw new ProjectError('This selection contains negative cutout volumes. Prusa multi-volume export is not supported yet; choose Snapmaker Orca, Bambu Studio or OrcaSlicer to preserve them.');
-  if (modifiers && target === 'prusa') throw new ProjectError('This selection contains settings modifiers. Prusa multi-volume export is not supported yet; choose Snapmaker Orca, Bambu Studio or OrcaSlicer to preserve them.');
   const reels = options.physical || options.reels || [];
   if (convert) {
     refuseMixtures(project, "convert");
@@ -2364,7 +2372,7 @@ export function exportProject(project, plateId, objectIds, options) {
                                   { base: innerBase,
                                     paletteSize: table.physical.length }, rename)
       : copyMemberObjects(project, member, keep, mapping, target, rename, highest,
-        new Set([...modifierOnly, ...(convert ? [] : negativeOnly)])));
+        new Set([...modifierOnly, ...negativeOnly])));
   }
 
   let rootObjects = [];
@@ -2405,17 +2413,6 @@ export function exportProject(project, plateId, objectIds, options) {
     }
     for (const component of wanted) {
       const part = metaParts.find((item) => item.id === String(component.objectid));
-      if (part && isHiddenPart(part.subtype)) {
-        if (target === "prusa") {
-          throw new ProjectError(
-            `${meta && meta.name ? meta.name : objectId} carries a `
-            + `${part.subtype} volume, and this tool cannot yet describe PrusaSlicer `
-            + "volume roles faithfully; export it to Snapmaker or Bambu, or remove "
-            + "that volume in a slicer");
-        }
-        // Orca and Bambu keep the role in the part's `subtype`, which is copied
-        // below, so a negative or modifier volume stays exactly that.
-      }
       const member = component.path ? component.path.replace(/^\//, "") : MODEL_FILE;
       if (!localMatrix) localMatrix = matrixFromText(component.transform);
       const world = matmul(matrixFromText(component.transform), matrixFromText(itemTransform));
@@ -2423,15 +2420,18 @@ export function exportProject(project, plateId, objectIds, options) {
         ?? positive(meta && meta.extruder) ?? 1;
       if (part?.subtype === 'modifier_part' && modifierProblem(part))
         throw new ProjectError(`${name}: unsupported modifier override ${modifierProblem(part)}.`);
+      if(part?.subtype!=='negative_part' && Object.keys(part?.settings || {}).length && modifierProblem(part))
+        throw new ProjectError(`${name}: unsupported part-specific volume override ${modifierProblem(part)}.`);
       parts.push({ id: String(component.objectid), name: (part && part.name) || name,
                    // A modifier's own filament goes through the mapping too; one without stays unset.
-                   extruder: part?.subtype === 'modifier_part' && !positive(part.extruder) ? 0 : !convert && part?.subtype === 'negative_part' ? 1 : resolveExtruder(project, mapping, highest, sourceExtruder,
+                   extruder: part?.subtype === 'modifier_part' && !positive(part.extruder) ? 0 : part?.subtype === 'negative_part' ? 1 : resolveExtruder(project, mapping, highest, sourceExtruder,
                                              `${name} (${member} object `
                                              + `${component.objectid})`),
                    // Prusa's ModelPart is the same printable volume as Orca's
                    // normal_part. Native exports must use the destination name.
                    subtype: isPrintablePart(part?.subtype) ? "normal_part" : part.subtype,
-                   modifierSettings: part?.subtype === 'modifier_part' ? {...part.settings} : null });
+                   volumeSettings: part?.subtype !== 'negative_part' ? exportVolumeSettings(part?.settings,target,
+                     id=>resolveExtruder(project,mapping,highest,id,`${name} modifier setting`)) : null });
       if (target === "prusa") {
         // PrusaSlicer wants the mesh in the object, with the volume range in
         // triangle indices. Multiple meshes are combined below in part order.
@@ -2584,7 +2584,7 @@ export function exportProject(project, plateId, objectIds, options) {
         + `subtype="${esc(part.subtype || "normal_part")}">`
         + `<metadata key="name" value="${esc(part.name)}"/>`
         + `${part.subtype === 'modifier_part' && !part.extruder ? '' : extruderOf(part.extruder)}`
-        + Object.entries(part.modifierSettings || {}).map(([key, value]) => `<metadata key="${key}" value="${esc(value)}"/>`).join('')
+        + Object.entries(part.volumeSettings || {}).map(([key, value]) => `<metadata key="${key}" value="${esc(value)}"/>`).join('')
         + '</part>').join("")
       + "</object>");
   }
@@ -2613,6 +2613,7 @@ export function exportProject(project, plateId, objectIds, options) {
     ? 'xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02" '
       + 'xmlns:slic3rpe="http://schemas.slic3r.org/3mf/2017/06"'
     : 'xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02" '
+      + 'xmlns:slic3rpe="http://schemas.slic3r.org/3mf/2017/06" '
       + 'xmlns:BambuStudio="http://schemas.bambulab.com/package/2021" '
       + 'xmlns:p="http://schemas.microsoft.com/3dmanufacturing/production/2015/06" '
       + (standard ? `xmlns:m="${COLOUR_NS}" ` : "")
@@ -2942,8 +2943,12 @@ function prusaModelConfig(roots, project, options) {
       const first = part.firstid ?? (index === 0 ? 0 : last + 1);
       lines.push(`  <volume firstid="${first}" lastid="${last}">\n`);
       lines.push(`   <metadata type="volume" key="name" value="${esc(part.name)}"/>\n`);
-      lines.push('   <metadata type="volume" key="volume_type" value="ModelPart"/>\n');
+      const role={normal_part:'ModelPart',negative_part:'NegativeVolume',modifier_part:'ParameterModifier'}[part.subtype];
+      if(!role)throw new ProjectError(`Unsupported Prusa volume role ${part.subtype}.`);
+      lines.push(`   <metadata type="volume" key="volume_type" value="${role}"/>\n`);
       lines.push(`   <metadata type="volume" key="extruder" value="${part.extruder}"/>\n`);
+      for(const [key,value] of Object.entries(part.volumeSettings || {}))
+        lines.push(`   <metadata type="volume" key="${key}" value="${esc(value)}"/>\n`);
       lines.push("  </volume>\n");
     });
     lines.push(" </object>\n");
