@@ -55,6 +55,7 @@ function metaOf(parsed) {
     paletteSource: parsed.paletteSource,
     colors: parsed.colors.slice(),
     types: parsed.types.slice(),
+    nativeBlends: parsed.mixtures?.present ? parsed.mixtures : null,
     baseExtruder: parsed.baseExtruder,
     warnings: parsed.warnings.slice(),
     negativeVolumes: project.hasNegativeVolumes(parsed),
@@ -356,7 +357,7 @@ self.onmessage = async (event) => {
       const started = Date.now();
       const entries = await readZip(new Uint8Array(message.bytes));
       post({ type: "progress", id, stage: "zip", ms: Date.now() - started });
-      const parsed = project.readProject(entries, {allowNegative: true, allowModifiers: true});
+      const parsed = project.readProject(entries, {allowNegative: true, allowModifiers: true, allowSupportControls: true});
       post({ type: "progress", id, stage: "parse", ms: Date.now() - started });
       loaded = { entries, project: parsed };
       geometry = null;                    // a new file has new geometry

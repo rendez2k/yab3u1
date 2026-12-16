@@ -72,8 +72,8 @@ function colourFaces(part){
 
 export function inspectRegions(input,{plateId=1,objectIds=[],from}={},progress=()=>{}){
   if(objectIds.length!==1)throw Error('Select one object to choose a painted region.');
-  const project=readProject(input,{allowNegative:true,allowModifiers:true}),{parts}=sourceParts(project,plateId,objectIds[0]),regions=[];
-  if(parts.some(p=>isHiddenPart(p.subtype)))throw Error('This object contains a negative or settings modifier. Split it in your slicer to preserve its roles.');
+  const project=readProject(input,{allowNegative:true,allowModifiers:true,allowSupportControls:true}),{parts}=sourceParts(project,plateId,objectIds[0]),regions=[];
+  if(parts.some(p=>isHiddenPart(p.subtype)))throw Error('This object contains a negative, settings modifier or support-control volume. Split it in your slicer to preserve its roles.');
   for(const [partIndex,part] of parts.entries()){
     const faces=colourFaces(part),groups=connectedParts(faces.filter(f=>f.colour===Number(from)));
     if(groups.length>32)throw Error('This colour has more than 32 disconnected patches. Separate it in your slicer or use a plane cut.');
@@ -158,7 +158,7 @@ export function spotRegion(faces,chosen,point,radius){
  * keeps, saves finding the same regions twice.
  */
 export function shapeRegions(parts,detail,progress=()=>{},splits=[],memo=null){
-  if(parts.some(p=>isHiddenPart(p.subtype)))throw Error('This object contains a modifier or negative volume. Use your slicer to preserve its role.');
+  if(parts.some(p=>isHiddenPart(p.subtype)))throw Error('This object contains a modifier, negative volume or support-control volume. Use your slicer to preserve its role.');
   if(parts.reduce((n,p)=>n+p.faces.length,0)>750000)throw Error('Select an object with fewer than 750,000 triangles for shape detection.');
   const measure=(id,part,faces)=>{
     const min=[Infinity,Infinity,Infinity],max=min.map(()=>-Infinity);
@@ -223,7 +223,7 @@ export function regionFacesFrom(memo,{detail='coarse',splits=[],ids=[]}={}){
 export function inspectShapes(input,{plateId=1,objectIds=[],detail='coarse',previewPositions=[],splits=[]}={},progress=()=>{},memo=null){
   if(objectIds.length!==1)throw Error('Select one object to detect its shape regions.');
   // `memo` keeps the read geometry, the regions and the preview match between calls for the same file, object and view.
-  const parts=memo?.parts||sourceParts(readProject(input,{allowNegative:true,allowModifiers:true}),plateId,objectIds[0]).parts;
+  const parts=memo?.parts||sourceParts(readProject(input,{allowNegative:true,allowModifiers:true,allowSupportControls:true}),plateId,objectIds[0]).parts;
   if(memo)memo.parts=parts;
   const regions=shapeRegions(parts,detail,progress,splits,memo);
   let match=memo?.match;
@@ -240,8 +240,12 @@ function meshXml(part,id){
 const settingsXml=settings=>Object.entries(settings||{}).map(([k,v])=>`<metadata key="${esc(k)}" value="${esc(v)}"/>`).join('');
 
 export function editProject(input,{plateId=1,objectIds=[],operation,from='all',colour,axis=2,position=50,connector=null,region=null,orientPins=true,shapeIds=[],detail='coarse',splits=[],regionFaces=null,assignments=[],boundary=null,turn=null,inlay=null,minArea=0,previewOnly=false,includeAssembly=false}={},progress=()=>{}){
-  const entries=new Map(input),project=readProject(entries,{allowNegative:true,allowModifiers:true});
+  const entries=new Map(input),project=readProject(entries,{allowNegative:true,allowModifiers:true,allowSupportControls:true});
   if(!objectIds.length)throw Error('Select an object first.');
+  // Native edit metadata cannot describe untouched inline Prusa volume ranges.
+  // Even editing a different object would make those ranges lose their roles.
+  if(project.kind==='prusa' && [...project.meta.values()].some(meta=>meta.parts.length>1 || meta.parts.some(part=>isHiddenPart(part.subtype))))
+    throw Error('This Prusa project contains volume ranges. Convert it to Orca first, then edit it to preserve every volume and its role.');
   if(!Number.isFinite(minArea)||minArea<0||minArea>10000)throw Error('Choose a smallest part size between 0 and 10,000 mm².');
   if(inlay&&(!Number.isFinite(inlay.depth)||inlay.depth<.4||inlay.depth>2))throw Error('Use an inlay depth between 0.4 and 2 mm.');
   if(!['colour','cut','separate','separate-colour','remove-colour','auto-separate','auto-assembly','shape-colour','shape-separate','boundary-separate','repair','orient'].includes(operation))throw Error('Choose Colour, Split or Repair mesh.');
@@ -272,7 +276,7 @@ export function editProject(input,{plateId=1,objectIds=[],operation,from='all',c
     const {parts,meta}=sourceParts(project,plateId,oldId);let groups=[],names=[];const dowels=[];
     const collect=(result,part)=>{joins.push(...(result.joints||[result.joint]).filter(Boolean).map(j=>({...j,objectId:String(oldId),name:meta.name||`Object ${oldId}`})));dowels.push(...(result.loose||[]).map(piece=>[dowelPart(part,piece)]));};
     if(repairing){
-      if(parts.some(p=>isHiddenPart(p.subtype)))throw Error('This object includes a modifier or negative volume. Repair its solid parts separately in the slicer to preserve those roles.');
+      if(parts.some(p=>isHiddenPart(p.subtype)))throw Error('This object includes a modifier, negative volume or support-control volume. Repair its solid parts separately in the slicer to preserve those roles.');
       const repaired=parts.map(part=>({...repairMesh(part.faces,{progress}),part}));
       reports.push({objectId:String(oldId),name:meta.name||`Object ${oldId}`,strategy:'repair',repairs:repaired.map(r=>r.report)});
       if(!repaired.some(r=>r.changed))continue;
@@ -283,7 +287,7 @@ export function editProject(input,{plateId=1,objectIds=[],operation,from='all',c
     }else if(shaping){
       let chosen;
       if(operation==='boundary-separate'){
-        if(parts.some(p=>isHiddenPart(p.subtype)))throw Error('This object contains a modifier or negative volume. Use your slicer to preserve its role.');
+        if(parts.some(p=>isHiddenPart(p.subtype)))throw Error('This object contains a modifier, negative volume or support-control volume. Use your slicer to preserve its role.');
         if(!boundary||!Number.isInteger(boundary.part)||!parts[boundary.part])throw Error('Draw a closed boundary on one part first.');
         progress('Following the boundary on the original mesh…');
         const selection=traceBoundary(surfaceGraph(parts[boundary.part].faces),boundary.points,{closed:true,flip:boundary.flip});
@@ -400,7 +404,7 @@ export function editProject(input,{plateId=1,objectIds=[],operation,from='all',c
   entries.set(SRC_BBL_MODEL,encoder.encode(config));
   const cfg={...project.sourceSettings,...JSON.parse(text(entries,SRC_BBL_PROJECT)||'{}')};cfg.filament_colour=colours;cfg.filament_type=colours.map((_,i)=>project.types[i]||'PLA');entries.set(SRC_BBL_PROJECT,encoder.encode(JSON.stringify(cfg)));
   // Generated source is re-read before it can replace the live workspace.
-  const checked=readProject(entries,{allowNegative:true,allowModifiers:true});for(const c of changes)for(const n of c.created){
+  const checked=readProject(entries,{allowNegative:true,allowModifiers:true,allowSupportControls:true});for(const c of changes)for(const n of c.created){
     if(!checked.objects.has(n.id))throw Error('The edit could not be validated.');
     if(repairing&&sourceParts(checked,plateId,n.id).parts.some(p=>!assemblyMeshHealth(p.faces).ok))throw Error('The saved repair did not pass its edge checks. Your original model is unchanged.');
   }

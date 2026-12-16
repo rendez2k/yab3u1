@@ -254,7 +254,7 @@ export function palette(physicalColors, physicalTypes, recipes) {
   const physical = physicalColors.map((c) => norm(c) || "#FFFFFF");
   const virtual = recipes.map((recipe, index) => ({
     id: virtualId(physical.length, index),
-    color: recipe.c||recipe.gradient ? recipeColour(recipe,physical) : (recipe.model===FDM_MODEL && norm(recipe.measuredColor)) || (recipe.model===FDM_MODEL ? mixFdmHex : mixHex)(physical[recipe.a - 1], physical[recipe.b - 1], recipe.percent),
+    color: norm(recipe.nativeColor) || (recipe.c||recipe.gradient ? recipeColour(recipe,physical) : (recipe.model===FDM_MODEL && norm(recipe.measuredColor)) || (recipe.model===FDM_MODEL ? mixFdmHex : mixHex)(physical[recipe.a - 1], physical[recipe.b - 1], recipe.percent)),
     a: recipe.a, b: recipe.b, percent: recipe.percent,
     type: physicalTypes[recipe.a - 1] || "PLA",
   }));
@@ -354,12 +354,9 @@ export function prusaSpectrumJson(physicalColors, physicalTypes, recipes) {
       id: index + 1, color: colour, kind: "physical",
       type: physicalTypes[index] || "PLA",
     })),
-    virtual_extruders: table.virtual.map((v) => ({
+    virtual_extruders: table.virtual.map((v,index) => ({
       id: v.id, color: v.color, kind: "fullspectrum",
-      components: [
-        { extruder: v.a, ratio: Math.round((1 - v.percent / 100) * 1000) / 1000 },
-        { extruder: v.b, ratio: Math.round((v.percent / 100) * 1000) / 1000 },
-      ],
+      components: recipeParts(recipes[index]).map(p=>({extruder:p.slot,ratio:p.percent/100})),
     })),
   }, null, 2);
 }

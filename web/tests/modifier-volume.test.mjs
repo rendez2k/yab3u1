@@ -28,12 +28,12 @@ test('native modifier opening is explicit and validates every override', () => {
     assert.throws(()=>read(fixture(override)), /cannot yet be preserved/);
   // A modifier may name a filament (a logo or inlay): it opens, and is announced.
   const logo=read(fixture({extruder:'1'}));
-  assert.match(logo.warnings.join(' '),/changes the filament of the part of the model it overlaps/);
+  assert.match(logo.warnings.join(' '),/changes the filament in overlapping model regions/);
   // Attribute order cannot hide a filament override: it is still read as one.
   const reordered=fixture({extruder:'1'});
   reordered.set(p.SRC_BBL_MODEL,enc.encode(dec.decode(reordered.get(p.SRC_BBL_MODEL))
     .replace('<metadata key="extruder" value="1"/>','<metadata value="1" key="extruder"></metadata>')));
-  assert.match(read(reordered).warnings.join(' '),/changes the filament of the part of the model it overlaps/,'attribute order cannot hide a filament override');
+  assert.match(read(reordered).warnings.join(' '),/changes the filament in overlapping model regions/,'attribute order cannot hide a filament override');
 });
 
 test('modifiers do not add visible geometry, bounds, colours or separate objects', () => {
@@ -70,9 +70,10 @@ for(const target of ['snapmaker','bambu','orca']) for(const convert of [true,fal
   });
 }
 
-test('unsupported export and geometry edits stop without removing modifiers', () => {
+test('Prusa export retains modifiers while unsupported geometry edits stop', () => {
   const input=fixture(), model=read(input), before=dec.decode(input.get(p.SRC_BBL_MODEL));
-  assert.throws(()=>p.convertProject(model,1,null,{target:'prusa'}),/settings modifiers/);
+  const prusa=read(p.convertProject(model,1,null,{target:'prusa'}).entries);
+  assert.deepEqual(prusa.meta.get('1').parts.find(part=>part.subtype==='modifier_part').settings,{sparse_infill_density:'12%',wall_loops:'3'});
   assert.throws(()=>editProject(input,{plateId:1,objectIds:['9'],operation:'colour',colour:'#FF0000'}),/settings modifier/);
   assert.throws(()=>editProject(input,{plateId:1,objectIds:['9'],operation:'cut'}),/modifier/);
   assert.equal(dec.decode(input.get(p.SRC_BBL_MODEL)),before);
