@@ -318,16 +318,19 @@ function readPalette(entries, project) {
     // PrusaSlicer writes its config commented out (`; key = value`); a reader that
     // insists on the bare form sees a palette-less project.
     const read = (key) => {
-      const match = new RegExp(`^\\s*;?\\s*${key}\\s*=\\s*(.*)$`, "m").exec(prusa);
+      const match = new RegExp(`^[ \\t]*;?[ \\t]*${key}[ \\t]*=[ \\t]*(.*)$`, "m").exec(prusa);
       return match ? match[1].split(";").map((s) => s.trim()) : [];
     };
-    const extruder = read("extruder_colour");
-    const filament = read("filament_colour");
-    const colours = extruder.length ? extruder : filament;
+    // PrusaSlicer writes an empty tool override as `""`. It does not replace
+    // the filament's colour. Keep slot positions when a tool palette is used.
+    const extruder = read("extruder_colour").map((c) => norm(c));
+    const filament = read("filament_colour").map((c) => norm(c));
+    const hasToolColours = extruder.some(Boolean);
+    const colours = hasToolColours ? extruder : filament;
     if (colours.length) {
       project.colors = colours.map((c) => norm(c));
       project.types = read("filament_type").map((t) => t || "PLA");
-      project.paletteSource = extruder.length ? "extruder_colour" : "filament_colour";
+      project.paletteSource = hasToolColours ? "extruder_colour" : "filament_colour";
       project.paletteCount = project.colors.length;
       project.sourceSettings = picklePrusaSettings(read);
       project.sourcePrinter = read('printer_settings_id').join(';').slice(0,200);
