@@ -92,8 +92,8 @@ async function main() {
   } catch (error) {
     volumeError = error.message;
   }
-  ok("a Prusa multi-volume object is refused, not flattened",
-     Boolean(volumeError && volumeError.includes("volumes")), String(volumeError));
+  ok("a Prusa negative volume requires explicit preservation opt-in",
+     Boolean(volumeError && volumeError.includes("negative cutout")), String(volumeError));
 
   // A nested assembly (a component that is itself built from components) is more
   // than assess/preview/export resolve, so it is refused rather than drawn wrong.
@@ -163,31 +163,17 @@ async function main() {
 
   const recipes = plan.recipes.map((recipe) => ({ a: recipe.a, b: recipe.b,
                                                   percent: recipe.percent }));
-  // The five-colour fixture has a three-volume object, which the PrusaSlicer
-  // writer refuses by design (it cannot describe per-volume triangle ranges
-  // faithfully), so the target loop covers the two it can write and the refusal
-  // is checked separately below.
+  // The five-colour fixture includes a three-volume object. Prusa stores those
+  // parts as consecutive triangle ranges rather than external mesh members.
   for (const target of ["snapmaker", "bambu", "prusa"]) {
-    if (target === "prusa") {
-      let refused = null;
-      try {
-        project.exportProject(five, plate.id, null,
-                              { target, reels: REELS, mapping, recipes });
-      } catch (error) {
-        refused = error.message;
-      }
-      ok("the prusa export refuses a multi-volume object", Boolean(refused
-        && refused.includes("triangle ranges")), String(refused));
-      continue;
-    }
     const built = project.exportProject(five, plate.id, null,
                                         { target, reels: REELS, mapping, recipes,
                                           title: "five" });
     ok(`${target} export reports no problems`, built.problems.length === 0,
        built.problems.join("; "));
     ok(`${target} export has a model`, built.entries.has(project.MODEL_FILE));
-    ok(`${target} export writes member files`,
-       [...built.entries.keys()].some((name) => name.startsWith(project.OBJECTS_DIR)));
+    ok(`${target} export uses the expected mesh storage`,
+       [...built.entries.keys()].some((name) => name.startsWith(project.OBJECTS_DIR)) === (target !== 'prusa'));
     const size = await save(`web/tests/out-${target}.3mf`, built.entries);
     ok(`${target} export writes an archive`, size > 1000, `${size} bytes`);
   }
@@ -228,10 +214,7 @@ async function main() {
   ok("a mapping onto a recipe that is not written is refused",
      Boolean(outOfRange && outOfRange.includes("filaments 1..")), String(outOfRange));
 
-  // A one-volume object is what the PrusaSlicer writer supports: the mesh goes
-  // into the object and the volume range is in triangle indices.  The single-object
-  // fixture is exactly that shape (the five-colour one is three volumes, and the
-  // refusal for it is checked above).
+  // Keep the one-volume Prusa roundtrip alongside the multi-volume export.
   {
     const { project: solo } = await load("web/tests/single-object.3mf");
     const one = project.analyse(solo, 1, null);

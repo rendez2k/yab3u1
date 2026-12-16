@@ -616,6 +616,10 @@ def read_prusa_palette(zf: zipfile.ZipFile) -> Source:
     src.source_settings = cfg
     tool_colors = [norm_color(c) for c in split_list(cfg.get("extruder_colour", ""))]
     fil_colors = [norm_color(c) for c in split_list(cfg.get("filament_colour", ""))]
+    # An all-empty tool override (including Prusa's `""`) leaves the filament
+    # colours in use. Do not compact a populated palette: ids are slot indices.
+    if not any(tool_colors):
+        tool_colors = []
     types = [t.strip().upper() for t in split_list(cfg.get("filament_type", ""))]
 
     def uniform(cols):
