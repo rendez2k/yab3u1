@@ -1,5 +1,10 @@
 # Incoming native mixed filaments
 
+Follow-up: [advanced cross-format blends](advanced-cross-format-blends.md) adds
+bounded subdivision and linear-gradient translations with actual runtime checks
+in standard OrcaSlicer, Bambu Studio and Snapmaker Orca. The refusal descriptions
+below record the initial import implementation.
+
 The converter can now read incoming native recipes instead of treating virtual
 filaments as physical reels or refusing every mixed project. Physical ingredients,
 virtual IDs and recipe references have separate representations. Conversion keeps

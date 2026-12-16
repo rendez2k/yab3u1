@@ -96,14 +96,14 @@ test('three-ingredient native recipes keep exact component order and shares in B
     const again=p.readProject(out.entries);
     assert.deepEqual(again.mixtures.recipes[0].nativeParts,[{slot:3,percent:25},{slot:1,percent:35},{slot:4,percent:40}]);
   }
-  assert.throws(()=>p.convertProject(project,1,null,{target:'snapmaker'}),/layer-pattern/);
+  assert.throws(()=>p.convertProject(project,1,null,{target:'snapmaker'}),/requires subdivision/);
 });
 test('advanced Snapmaker rows survive unchanged and refuse a lossy cross-dialect export',async()=>{
   const definitions='1,2,1,1,50,0,g12,w50/50,m0,z2,xa0,xb0,d0,o0,u9,cm3,r1/0.8000/0.2000';
   const project=await source({mixed_filament_definitions:definitions});
   const out=p.convertProject(project,1,null,{target:'snapmaker'});
   assert.equal(JSON.parse(dec.decode(out.entries.get(p.SRC_BBL_PROJECT))).mixed_filament_definitions,definitions);
-  assert.throws(()=>p.convertProject(project,1,null,{target:'bambu'}),/patterns, gradients/);
+  assert.throws(()=>p.convertProject(project,1,null,{target:'bambu'}),/Full domain/);
 });
 test('active or unknown Snapmaker global mixing controls cannot disappear across dialects',async()=>{
   for(const key of ['mixed_filament_gradient_mode','mixed_color_layer_height_a','dithering_z_step_size','mixed_future_mode']) {

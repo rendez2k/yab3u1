@@ -2169,7 +2169,7 @@ export function convertProject(project, plateId, objectIds, options = {}) {
     mapping,
     recipes: plan.recipes || [],
     nativeBlends: plan.nativeBlends || null,
-    subdivideMixLayer: plan.nativeBlends?.dialect==='bambu' && String(plan.nativeBlends.settings.enable_mixed_color_sublayer)==='1',
+    subdivideMixLayer: plan.subdivideMixLayer ?? false,
     convert: true,
     nativeProject: options.nativeProject === true,
     supportInterface: Boolean(options.supportInterface),
@@ -2830,6 +2830,8 @@ export function exportProject(project, plateId, objectIds, options) {
     + "\n</Relationships>\n"));
 
   const problemsOut = [...problems];
+  if(options.nativeBlends?.translation?.subdivide)settingNotes={...settingNotes,notes:[...(settingNotes?.notes||[]),
+    'Native subdivision and linear-gradient intent translated. The destination controls first-layer treatment, gradient runs and pass ordering. Recheck sublayer bounds if you change the layer height.']};
   if(options.nativeBlends?.dialect==='snapmaker' && target!=='snapmaker'
     && options.nativeBlends.settings.mixed_filament_region_collapse!==undefined) {
     settingNotes={...settingNotes,notes:[...(settingNotes?.notes||[]),

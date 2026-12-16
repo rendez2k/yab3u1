@@ -3,16 +3,12 @@
 import {norm} from './colour.js';
 import {mixFdmHex} from './fdmMix.js';
 import {recipeColour} from './blendRecipes.js';
+import {translateNativeMixing,validateMixingHeight} from './nativeMixing.js';
 
 const fail=message=>{throw Error(`Native blends: ${message}`);};
 const on=value=>value===true || String(value)==='1';
 const copy=value=>JSON.parse(JSON.stringify(value));
 const mixKeys=key=>/^(mixed_|dithering_|enable_mixed_color_sublayer$|adaptive_layer_height$)/.test(key);
-const snapInertKeys=new Set(['mixed_filament_height_lower_bound','mixed_filament_height_upper_bound',
-  'dithering_step_painted_zones_only','dithering_local_z_direct_multicolor','dithering_local_z_infill','dithering_local_z_whole_objects']);
-const snapZeroKeys=new Set(['mixed_color_layer_height_a','mixed_color_layer_height_b','mixed_filament_gradient_mode',
-  'mixed_filament_advanced_dithering','dithering_z_step_size','dithering_local_z_mode','adaptive_layer_height',
-  'mixed_filament_component_bias_enabled','mixed_filament_pointillism_line_gap','mixed_filament_pointillism_pixel_size','mixed_filament_surface_indentation']);
 const arrayKeys=['filament_is_mixed','filament_mixed_components','filament_mixed_sublayer_ratios',
   'filament_mixed_gradient','filament_mixed_gradient_per_part','filament_mixed_gradient_range','filament_mixed_gradient_curve'];
 function parts(slots,ratios,physical) {
@@ -34,7 +30,7 @@ export function readNativeBlends(cfg,spectrum,colours,types) {
   const active=rows.filter(row=>{const t=row.split(',').map(s=>s.trim());return Number(t[2])!==0 && !t.some(s=>/^d[1-9]\d*$/i.test(s));});
   if(active.length)sources.push('mixed_filament_definitions');
   if(spectrum?.virtual_extruders?.length)sources.push('virtual_extruders');
-  const info={present:sources.length>0,sources,recipes:[],physicalIds:[],virtualIds:[],settings:{}};
+  const info={present:sources.length>0,sources,recipes:[],physicalIds:[],virtualIds:[],settings:{},adaptiveLayers:on(cfg?.adaptive_layer_height)};
   if(!info.present)return info;
   try {
     if([sources.includes('mixed_filament_definitions'),sources.includes('virtual_extruders'),sources.some(s=>s.startsWith('filament_'))].filter(Boolean).length!==1)
@@ -50,7 +46,7 @@ export function readNativeBlends(cfg,spectrum,colours,types) {
         const ingredients=ids&&weights ? parts(ids,weights.map(n=>n/100),info.physicalIds)
           : parts(pair,[1-percent/100,percent/100],info.physicalIds);
         const simple=t.length===4 || t.slice(5).every(s=>/^(?:0|g|w|m2|z0|xa0|xb0|d0|o[01]|u\d+|cm0)$/.test(s));
-        const r=recipe(ingredients,null,{nativeSimple:simple});
+        const r=recipe(ingredients,null,{nativeSimple:simple,nativeRow:row});
         info.virtualIds.push(colours.length+index+1);return r;
       });
     } else if(sources.includes('virtual_extruders')) {
@@ -96,26 +92,36 @@ export function nativeBlendPlan(project,options={}) {
     fail('preserve incoming recipes without rearranging or merging slots. Edit blends in the source slicer first.');
   const {dialect,settings}=info,target=options.target||'snapmaker';
   if(target==='prusa')fail('Prusa 2.9 output cannot realize incoming native blends. Choose Bambu, Orca or Snapmaker output.');
-  if(dialect==='snapmaker' && target!=='snapmaker' && (info.recipes.some(r=>!r.nativeSimple)
-    || Object.entries(settings).some(([k,v])=>k!=='mixed_filament_definitions' && !snapInertKeys.has(k)
-      && !(k==='mixed_filament_region_collapse'&&['0','1'].includes(String(v))) && !(snapZeroKeys.has(k)&&String(v)==='0'))))
-    fail('Snapmaker patterns, gradients or local-Z mixing cannot yet be translated to this target. Keep Snapmaker output.');
-  const gradient=info.recipes.some(r=>on(r.nativeFields?.filament_mixed_gradient)
-    || String(r.nativeFields?.filament_mixed_gradient_curve||'').trim()
-    || String(r.nativeFields?.filament_mixed_gradient_range||'').trim());
-  if(target==='snapmaker' && dialect!=='snapmaker' && info.recipes.some(r=>r.nativeParts.length!==2||!Number.isInteger(r.percent)))
-    fail('this recipe needs a Snapmaker layer-pattern translation that is not yet supported.');
-  if(dialect==='bambu' && !['bambu','orca'].includes(target) && (gradient||on(settings.enable_mixed_color_sublayer)))
-    fail('Bambu gradients or mixed sublayers cannot yet be translated to this target. Keep Bambu/Orca output.');
+  const translation=dialect==='snapmaker'&&target!=='snapmaker'||dialect==='bambu'&&target==='snapmaker'
+    ? translateNativeMixing(info,target) : null;
+  if(translation?.subdivide&&(info.adaptiveLayers||[...project.entries||[]].some(([name,bytes])=>/layer_heights_profile\.txt$/.test(name)&&bytes.length>0)
+    ||[...project.layerFeatures?.ranges?.values()||[]].some(ranges=>ranges.some(r=>'layer_height' in r.options))))
+    fail('variable layer-height profiles and ranges require source-format output for advanced mixing.');
+  if(translation)translation.localHeights=[...project.meta?.values()||[]].flatMap(meta=>[meta,...meta.parts||[]])
+    .map(entry=>entry.settings?.layer_height).filter(value=>value!==undefined).map(Number);
   const physical=info.physicalIds.map(id=>({color:project.colors[id-1],type:project.types[id-1]||'PLA',profile:options.filamentProfiles?.[id-1]||null}));
   if(target==='snapmaker' && physical.length>4)fail('Snapmaker output supports at most four physical reels.');
   const mapping=Object.fromEntries([...info.physicalIds,...info.virtualIds].map((id,i)=>[id,i+1]));
   const recipes=info.recipes.map(r=>({...copy(r),nativeParts:r.nativeParts.map(p=>({...p,slot:mapping[p.slot]})),
     a:mapping[r.a],b:mapping[r.b],...(r.c?{c:mapping[r.c]}:{})}));
-  return {physical,mapping,recipes,slots:false,occupiedSlots:physical.map((_,i)=>i+1),nativeBlends:info};
+  return {physical,mapping,recipes,slots:false,occupiedSlots:physical.map((_,i)=>i+1),
+    subdivideMixLayer:translation?.subdivide ?? (dialect==='bambu'&&on(settings.enable_mixed_color_sublayer)),
+    nativeBlends:translation?{...info,translation,requestedLayerHeight:options.layerHeight?.mode==='custom'?options.layerHeight.value:project.sourceSettings?.layer_height}:info};
 }
 
 export function applyIncomingBlendSettings(cfg,info,target) {
+  if(info.translation) {
+    if(info.translation.subdivide&&cfg.layer_height===undefined)cfg.layer_height=String(info.requestedLayerHeight||'');
+    validateMixingHeight(info.translation,info.recipes,cfg);
+    Object.assign(cfg,info.translation.patch);
+    if(target==='snapmaker'&&info.translation.subdivide) {
+      cfg.mixed_filament_height_upper_bound=String(cfg.layer_height);
+      if(info.recipes.some((r,i)=>(info.translation.gradients[i]
+        ? [info.translation.gradients[i].start,1-info.translation.gradients[i].start,info.translation.gradients[i].end,1-info.translation.gradients[i].end]
+        :r.nativeParts.map(p=>p.percent/100)).some(v=>Number(cfg.layer_height)*v<.01-1e-8)))
+        fail('Snapmaker cannot represent a requested sublayer thinner than 0.01 mm.');
+    }
+  }
   if(info.dialect==='snapmaker' && target==='snapmaker')Object.assign(cfg,copy(info.settings));
   if(info.dialect==='bambu' && ['bambu','orca'].includes(target)) {
     Object.assign(cfg,copy(info.settings));
@@ -128,6 +134,6 @@ export function applyIncomingBlendSettings(cfg,info,target) {
   }
   if(Array.isArray(cfg.different_settings_to_system))cfg.different_settings_to_system[0]=[...new Set([
     ...String(cfg.different_settings_to_system[0]||'').split(';').filter(Boolean),
-    ...Object.keys(info.dialect===target || info.dialect==='bambu'&&target==='orca'?info.settings:{})
+    ...Object.keys(info.translation?.patch || (info.dialect===target || info.dialect==='bambu'&&target==='orca'?info.settings:{}))
   ])].join(';');
 }
