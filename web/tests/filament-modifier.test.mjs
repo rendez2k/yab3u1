@@ -24,7 +24,7 @@ const logo = entries => /<part id="2" subtype="modifier_part">([\s\S]*?)<\/part>
 
 test('a modifier that names a filament opens, and that filament counts as used', () => {
   const parsed = open('<metadata key="extruder" value="2"/>'), plate = parsed.plates[0].id;
-  assert.match(parsed.warnings.join(' '), /changes the filament of the part of the model it overlaps/);
+  assert.match(parsed.warnings.join(' '), /changes the filament in overlapping model regions/);
   assert.deepEqual(project.analyse(parsed, plate, null).used, [1, 2]);
   const usage = project.conversionUsage(parsed);
   assert.deepEqual(usage.kept, [1, 2]); assert.deepEqual(usage.unused, [3]);
@@ -45,7 +45,7 @@ test('a modifier without a filament stays without one, and its reviewed settings
   assert.deepEqual(project.analyse(parsed, parsed.plates[0].id, null).used, [1]);
   const built = project.convertProject(parsed, parsed.plates[0].id, parsed.plates[0].objectIds.map(String), { target: 'snapmaker' }), text = logo(built.entries);
   assert.doesNotMatch(text, /key="extruder"/);
-  for (const key of ['wall_loops', 'sparse_infill_density', 'sparse_infill_pattern', 'sparse_infill_anchor', 'sparse_infill_anchor_max', 'infill_wall_overlap']) assert.match(text, new RegExp(`key="${key}"`), key);
+  for (const key of ['wall_loops', 'sparse_infill_density', 'sparse_infill_pattern', 'infill_anchor', 'infill_anchor_max', 'infill_wall_overlap']) assert.match(text, new RegExp(`key="${key}"`), key);
 });
 test('settings that have not been reviewed are still refused, by name', () => {
   assert.throws(() => open('<metadata key="outer_wall_speed" value="20"/>'), /settings modifier with outer_wall_speed=20/);

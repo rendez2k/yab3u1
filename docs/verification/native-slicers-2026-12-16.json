@@ -1,0 +1,414 @@
+{
+  "date": "2026-12-16",
+  "engine_source_commit": "b8d06e1028530e0bb771b3769dcb6ef60900be34",
+  "boundary": "Workbench conversion engine exports consumed by actual slicer CLIs; no commercial Translator binary, browser UI or physical print tested",
+  "runtimes": {
+    "bambu": {
+      "version": "2.9.1.70",
+      "binary_sha256": "159143038f5e71f8de0d08e19419b2f4495a8783c82ea4dfcc36f9d77934675d",
+      "printer": "Bambu Lab X1 Carbon 0.4 nozzle",
+      "layer_height_mm": 0.2
+    },
+    "snapmaker": {
+      "version": "2.4.2",
+      "binary_sha256": "35181a58f49f765eae126639a399f1961117f126f69fca2a2897e20c23a38f57",
+      "printer": "Snapmaker U1 (0.4 nozzle)",
+      "layer_height_mm": 0.2,
+      "download": "https://github.com/Snapmaker/OrcaSlicer/releases/download/v2.4.2/Snapmaker_Orca_Windows_Installer_V2.4.2.exe",
+      "installer_sha256": "a4f369dad32b9f27bc586ac62a8060d63eeb855868e4a090b533537f4fe7ef9e"
+    }
+  },
+  "control_checks": [
+    {
+      "slicer": "bambu",
+      "case": "manual",
+      "variants": {
+        "present": {
+          "project_sha256": "332e41ca379f77fc9e925b11afab66dba7540434f839dee2a7b4478925d03bf0",
+          "gcode_sha256": "459caf5b58fe19e6092a86ca11530fb9e4fa7f83b0b0e12b2d9e2dfb6e1bfa7b",
+          "gcode_bytes": 18434289,
+          "exit_code": 0,
+          "support_extrusion_mm": 99.93425000000008,
+          "model_extrusion_mm": 56419.96803999671
+        },
+        "disabled": {
+          "project_sha256": "b322620d2ebd6243d0159783a40bb3b470072ad6f12767cdc902d4fda435c4c4",
+          "gcode_sha256": "8fd3818e47c287335c491b228002f6d7439c8886c645a1be39ec31a514f830f9",
+          "gcode_bytes": 18381829,
+          "exit_code": 0,
+          "support_extrusion_mm": 64.72151,
+          "model_extrusion_mm": 56419.90502999671
+        }
+      },
+      "metric": "support_extrusion_mm",
+      "disabled_minus_present_mm": -35.21274000000008
+    },
+    {
+      "slicer": "bambu",
+      "case": "automatic",
+      "variants": {
+        "present": {
+          "project_sha256": "24b59c5db24e3e867af569ffec5fa4ebfb3e949a9660aa7c372e9b7753249009",
+          "gcode_sha256": "c75921586d507a143f3c4604ae351a0f292e69a6bdc73bbb48fceee7423ea676",
+          "gcode_bytes": 19546270,
+          "exit_code": 0,
+          "support_extrusion_mm": 2603.6885399999924,
+          "model_extrusion_mm": 56419.90502999671
+        },
+        "disabled": {
+          "project_sha256": "dcb292ef863f105b0b77e76b6dd650b989727be33f72442e8fd7925461611247",
+          "gcode_sha256": "d0e0a23ceb49778fef1c433c7b332607737e3f092ab8044ff71d415f695d8e91",
+          "gcode_bytes": 20136802,
+          "exit_code": 0,
+          "support_extrusion_mm": 3591.7039900000054,
+          "model_extrusion_mm": 56419.96803999671
+        }
+      },
+      "metric": "support_extrusion_mm",
+      "disabled_minus_present_mm": 988.0154500000131
+    },
+    {
+      "slicer": "bambu",
+      "case": "cube-negative",
+      "variants": {
+        "present": {
+          "project_sha256": "068da36eda846dea40a3345225b59aa61b85c8a2d81dc63b76ced2c1b00414ab",
+          "gcode_sha256": "43458c52cd9c41f3b0558010a2e7738296f7a5d17404a5bcaf1d7e8151a05505",
+          "gcode_bytes": 1834562,
+          "exit_code": 0,
+          "support_extrusion_mm": 0,
+          "model_extrusion_mm": 4011.0837799999267
+        },
+        "disabled": {
+          "project_sha256": "5f900e35e24b0ec192f8330d170306e873759e778e81173fca68f49e647b9c90",
+          "gcode_sha256": "8fde5df73e7c500209f51c383cef6488e8379984353071e0cf2f9eab38e2d6f8",
+          "gcode_bytes": 2411484,
+          "exit_code": 0,
+          "support_extrusion_mm": 0,
+          "model_extrusion_mm": 4404.9865199999895
+        }
+      },
+      "metric": "model_extrusion_mm",
+      "disabled_minus_present_mm": 393.90274000006275
+    },
+    {
+      "slicer": "bambu",
+      "case": "cube-modifier",
+      "variants": {
+        "present": {
+          "project_sha256": "068da36eda846dea40a3345225b59aa61b85c8a2d81dc63b76ced2c1b00414ab",
+          "gcode_sha256": "43458c52cd9c41f3b0558010a2e7738296f7a5d17404a5bcaf1d7e8151a05505",
+          "gcode_bytes": 1834562,
+          "exit_code": 0,
+          "support_extrusion_mm": 0,
+          "model_extrusion_mm": 4011.0837799999267
+        },
+        "disabled": {
+          "project_sha256": "7c6135ac7b320ce3ed962f096db5eb42ecdf5d8ecdf242ff5dc977de30ac836e",
+          "gcode_sha256": "5edf74a4c0b37b0baa5c3449456037503d419a3d1d41a136307b83634f248386",
+          "gcode_bytes": 3561427,
+          "exit_code": 0,
+          "support_extrusion_mm": 0,
+          "model_extrusion_mm": 4305.74980999996
+        }
+      },
+      "metric": "model_extrusion_mm",
+      "disabled_minus_present_mm": 294.6660300000335
+    },
+    {
+      "slicer": "snapmaker",
+      "case": "manual",
+      "variants": {
+        "present": {
+          "project_sha256": "e0520007ef3495243c09f1ccafdd82313fb7530baa009a4b0d529d62e5b5f71d",
+          "gcode_sha256": "ddaddb0b24f04f615cf74187aa85002289c37108fc98ea2d92a70c492de63986",
+          "gcode_bytes": 21789817,
+          "exit_code": 0,
+          "support_extrusion_mm": 112.03406999999994,
+          "model_extrusion_mm": 56106.174879995604
+        },
+        "disabled": {
+          "project_sha256": "3034f5fe4cbe744d33599648c79dadfd386034b4e0abd40e23268d87a61c8d60",
+          "gcode_sha256": "484520b92aab0b8b950666797365d136cd9443faf788665fa95d14339f25043e",
+          "gcode_bytes": 21732701,
+          "exit_code": 0,
+          "support_extrusion_mm": 70.60989999999994,
+          "model_extrusion_mm": 56107.60682999558
+        }
+      },
+      "metric": "support_extrusion_mm",
+      "disabled_minus_present_mm": -41.424170000000004
+    },
+    {
+      "slicer": "snapmaker",
+      "case": "automatic",
+      "variants": {
+        "present": {
+          "project_sha256": "32ebd70a78813621eb8dfd545a4f2211c759eccc55b28f4b709b0eea826d957e",
+          "gcode_sha256": "884c6c0fe30fbaf6c320b3d94f4bc55c213bb2950e7effc269d9fdc9283043ed",
+          "gcode_bytes": 23611247,
+          "exit_code": 0,
+          "support_extrusion_mm": 4564.114240000001,
+          "model_extrusion_mm": 56107.60682999558
+        },
+        "disabled": {
+          "project_sha256": "d2643fb4cf6e02aa0a2f591c38aea0b0e104e5273d4750b9e49629079691f6bb",
+          "gcode_sha256": "dbe012fe53d89512990e4d2998f97c6506cdc164aa18035b45897ad307d1ef52",
+          "gcode_bytes": 25022014,
+          "exit_code": 0,
+          "support_extrusion_mm": 6458.317409999877,
+          "model_extrusion_mm": 56106.7767799956
+        }
+      },
+      "metric": "support_extrusion_mm",
+      "disabled_minus_present_mm": 1894.203169999876
+    },
+    {
+      "slicer": "snapmaker",
+      "case": "cube-negative",
+      "variants": {
+        "present": {
+          "project_sha256": "013c3fb61ddd9b0182b6f0c177c8cb3bf26dc8ae06fe74352742372db2052323",
+          "gcode_sha256": "b1fe8859184bc7d366efeed93a8b3839bfe70890b7453086f40539454daa1113",
+          "gcode_bytes": 2321032,
+          "exit_code": 0,
+          "support_extrusion_mm": 0,
+          "model_extrusion_mm": 4019.0349999997698
+        },
+        "disabled": {
+          "project_sha256": "14f2f9793297d12de477e123361623f4ee8f08b6c7558b7ff2064bf861ec7400",
+          "gcode_sha256": "0dbb43835b315b45385972d25b91566937de0b888ce7ff0a423b2c68c1d498f6",
+          "gcode_bytes": 3206538,
+          "exit_code": 0,
+          "support_extrusion_mm": 0,
+          "model_extrusion_mm": 4417.507230000112
+        }
+      },
+      "metric": "model_extrusion_mm",
+      "disabled_minus_present_mm": 398.4722300003423
+    },
+    {
+      "slicer": "snapmaker",
+      "case": "cube-modifier",
+      "variants": {
+        "present": {
+          "project_sha256": "013c3fb61ddd9b0182b6f0c177c8cb3bf26dc8ae06fe74352742372db2052323",
+          "gcode_sha256": "ccabdb3c84c444605727d6f90cf14bb40ca4ff415e89072e44fc25c827048ffb",
+          "gcode_bytes": 2321032,
+          "exit_code": 0,
+          "support_extrusion_mm": 0,
+          "model_extrusion_mm": 4019.0349999997698
+        },
+        "disabled": {
+          "project_sha256": "07c963f61e2b2f2400b47339ad57e4075e085f6f93891795594f22ef3df11625",
+          "gcode_sha256": "a3bf6bac243cc3ec7510e4f717d11354f8bca6253887c8450b72427cb06ffc3c",
+          "gcode_bytes": 5018853,
+          "exit_code": 0,
+          "support_extrusion_mm": 0,
+          "model_extrusion_mm": 4306.326939999592
+        }
+      },
+      "metric": "model_extrusion_mm",
+      "disabled_minus_present_mm": 287.2919399998218
+    }
+  ],
+  "multicolor": {
+    "bambu": {
+      "tools": [
+        0,
+        1,
+        2
+      ],
+      "model_features": {
+        "Bottom surface|T0": 42.95207000000002,
+        "Gap infill|T0": 0.00194,
+        "Gap infill|T1": 0.00194,
+        "Inner wall|T0": 391.58244000000263,
+        "Inner wall|T1": 388.1154300000026,
+        "Inner wall|T2": 388.1154300000026,
+        "Internal solid infill|T0": 225.02016999999904,
+        "Internal solid infill|T1": 225.02026999999904,
+        "Internal solid infill|T2": 225.02036999999908,
+        "Outer wall|T0": 377.99144000000115,
+        "Outer wall|T1": 374.3894800000025,
+        "Outer wall|T2": 374.3894800000025,
+        "Overhang wall|T1": 6.41486,
+        "Overhang wall|T2": 6.41486,
+        "Sparse infill|T0": 864.1509200000054,
+        "Sparse infill|T1": 864.1509300000054,
+        "Sparse infill|T2": 848.6533699999854,
+        "Top surface|T0": 47.56940000000001,
+        "Top surface|T1": 47.56949000000001,
+        "Top surface|T2": 47.5842
+      }
+    },
+    "snapmaker": {
+      "tools": [
+        0,
+        1,
+        2
+      ],
+      "model_features": {
+        "Bottom surface|T0": 54.24899999999998,
+        "Inner wall|T0": 392.35134000000266,
+        "Inner wall|T1": 388.1154300000026,
+        "Inner wall|T2": 388.1154300000026,
+        "Internal solid infill|T0": 227.51647999999892,
+        "Internal solid infill|T1": 227.51662999999886,
+        "Internal solid infill|T2": 227.51649999999893,
+        "Outer wall|T0": 378.78402999999827,
+        "Outer wall|T1": 374.3857599999983,
+        "Outer wall|T2": 374.3857599999983,
+        "Overhang wall|T1": 5.131459999999996,
+        "Overhang wall|T2": 5.131459999999996,
+        "Sparse infill|T0": 864.1521600000092,
+        "Sparse infill|T1": 864.1521600000092,
+        "Sparse infill|T2": 865.3852999999872,
+        "Top surface|T0": 48.31626,
+        "Top surface|T1": 48.316269999999996,
+        "Top surface|T2": 48.31627999999999
+      }
+    }
+  },
+  "archive_checks": [
+    {
+      "target": "bambu",
+      "case": "manual",
+      "triangles": 14048,
+      "filament_leaves": {
+        "1": 12596
+      },
+      "max_coordinate_error_mm": 1.964858142855519e-08,
+      "translation_mm": [
+        2.9999919999999918,
+        22.999977,
+        0
+      ],
+      "source_sha256": "769491001aa459e9478480d936750cd9bb7ecf62fb0a55a46c0164a73e0c55e3",
+      "output_sha256": "a8c4d3cc7d4c1b090e59039c917671420f9d596cef8ee8ae922db2f55f4312fd"
+    },
+    {
+      "target": "bambu",
+      "case": "automatic",
+      "triangles": 14048,
+      "filament_leaves": {
+        "1": 12596
+      },
+      "max_coordinate_error_mm": 1.964858142855519e-08,
+      "translation_mm": [
+        2.9999919999999918,
+        22.999977,
+        0
+      ],
+      "source_sha256": "54e3e464fa6862eaf9c4d83b12f283d0af7b7d4b2cafe048ea83fdf93614af1d",
+      "output_sha256": "9b80437837e9d97f444eb2ed1167a021494e32f644fe0273b59efb2df53b3a8f"
+    },
+    {
+      "target": "bambu",
+      "case": "cube",
+      "triangles": 36,
+      "filament_leaves": {
+        "1": 12
+      },
+      "max_coordinate_error_mm": 2.162500578606341e-08,
+      "translation_mm": [
+        8.000000008223651e-06,
+        8.000000008223651e-06,
+        0
+      ],
+      "source_sha256": "764f3aec0f76f1dee44c0dfddf235cbce242aa462c61a8492dff0b6613ec47ad",
+      "output_sha256": "d41f105e52b36f0dc0a90861b0daec521e07749ba9ec202bee24f5344d9bb049"
+    },
+    {
+      "target": "bambu",
+      "case": "multicolor",
+      "triangles": 36,
+      "filament_leaves": {
+        "1": 12,
+        "2": 12,
+        "3": 12
+      },
+      "max_coordinate_error_mm": 0,
+      "translation_mm": [
+        -48.099998,
+        23.0,
+        0
+      ],
+      "source_sha256": "e29ae5594879dd90388aa4db40b42867c9cb6ceaf6d93270f9c1cff19ce3a072",
+      "output_sha256": "ffc318ce22e2738233c0c5fe939d187ca55d2be538b4dbd5a8ce093ec2afea1e"
+    },
+    {
+      "target": "snapmaker",
+      "case": "manual",
+      "triangles": 14048,
+      "filament_leaves": {
+        "1": 12596
+      },
+      "max_coordinate_error_mm": 0,
+      "translation_mm": [
+        0,
+        0,
+        0
+      ],
+      "source_sha256": "769491001aa459e9478480d936750cd9bb7ecf62fb0a55a46c0164a73e0c55e3",
+      "output_sha256": "4b77dd237ffa12d537fdee6c73b8ddee5d13a0680f08dc65f94ad985c99046cb"
+    },
+    {
+      "target": "snapmaker",
+      "case": "automatic",
+      "triangles": 14048,
+      "filament_leaves": {
+        "1": 12596
+      },
+      "max_coordinate_error_mm": 0,
+      "translation_mm": [
+        0,
+        0,
+        0
+      ],
+      "source_sha256": "54e3e464fa6862eaf9c4d83b12f283d0af7b7d4b2cafe048ea83fdf93614af1d",
+      "output_sha256": "6a4c5c7a0fa4acca7e03409ec67f4f2d898a3ca535f985b2dfb2682a4f55802f"
+    },
+    {
+      "target": "snapmaker",
+      "case": "cube",
+      "triangles": 36,
+      "filament_leaves": {
+        "1": 12
+      },
+      "max_coordinate_error_mm": 0,
+      "translation_mm": [
+        0,
+        0,
+        0
+      ],
+      "source_sha256": "764f3aec0f76f1dee44c0dfddf235cbce242aa462c61a8492dff0b6613ec47ad",
+      "output_sha256": "1dac4b07726ff9e99b986e80c9e122c6a513757a7f64d5c2ae9b12be66532e86"
+    },
+    {
+      "target": "snapmaker",
+      "case": "multicolor",
+      "triangles": 36,
+      "filament_leaves": {
+        "1": 12,
+        "2": 12,
+        "3": 12
+      },
+      "max_coordinate_error_mm": 0,
+      "translation_mm": [
+        0,
+        0,
+        0
+      ],
+      "source_sha256": "e29ae5594879dd90388aa4db40b42867c9cb6ceaf6d93270f9c1cff19ce3a072",
+      "output_sha256": "8096315bccdc876aef0a7058b53d8c47ada3dba7c6db0f3f2f78f034064ad5b7"
+    }
+  ],
+  "known_diagnostic": "Snapmaker emitted calc_exclude_triangles:Unable to create exclude triangles on all tested native projects; each exited 0 and exported complete G-code. Bed-exclusion behavior is not established.",
+  "reference_documentation": [
+    "https://shop.3mftranslator.com/products/3mf-translator",
+    "https://support.3mftranslator.com/guides/what-carries-over/",
+    "https://support.3mftranslator.com/getting-started/targets/"
+  ],
+  "reference_snapshot_sha256": "34e2dd72cdfdd4dc1cb363de8ab650a5200a76984e803ced65d3c717c9e9f327"
+}

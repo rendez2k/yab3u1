@@ -572,7 +572,7 @@ await ok("a part whose default extruder is outside the palette is refused", () =
                 "filament 1 must not be substituted for an unreadable base");
 });
 
-/* ---------- incoming virtual blends are refused, not flattened ---------- */
+/* ---------- incoming virtual blends are preserved or explicitly refused ---------- */
 
 const BAMBU_BLEND = () => {
   const entries = source(FIVE);
@@ -615,16 +615,18 @@ const PRUSA_BLEND = () => {
 for (const [label, build] of [["Bambu mixed arrays", BAMBU_BLEND],
                               ["Snapmaker mixed_filament_definitions", SNAPMAKER_BLEND],
                               ["Prusa virtual_extruders", PRUSA_BLEND]]) {
-  await ok(`an incoming ${label} project is refused, not flattened`, () => {
+  await ok(`an incoming ${label} project is preserved or refused when incomplete`, () => {
     const entries = build();
     const parsed = project.readProject(entries);
     assert.equal(parsed.mixtures.present, true,
                  "the blend is detected whichever palette source wins");
-    let built = null;
-    assert.throws(() => {
-      built = project.convertProject(parsed, 1, null, { target: "bambu" });
-    }, /blends/);
-    assert.equal(built, null, "no archive is produced");
+    if(build===BAMBU_BLEND) {
+      assert.throws(()=>project.convertProject(parsed,1,null,{target:'bambu'}),/blends/i,'missing ratios remain a refusal');
+    } else {
+      const built=project.convertProject(parsed,1,null,{target:'bambu'});
+      assert.equal(built.recipes.length,1);
+      assert.equal(project.readProject(built.entries).mixtures.present,true);
+    }
   });
 }
 

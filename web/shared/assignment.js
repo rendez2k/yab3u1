@@ -1,4 +1,5 @@
 import {interfaceConversion} from './supportInterface.js';
+import {nativeBlendPlan} from './nativeBlends.js';
 // Filament assignment: "arrange slots" (keep every colour) and "repaint"
 // (change colours), shared by the homepage page, the worker and the writer.
 //
@@ -190,6 +191,7 @@ export function colourLabel(value) {
 
 /** Shared final palette: export and printer review must agree after cleanup. */
 export function conversionPalette(project, options = {}) {
+  if(project.mixtures?.present || project.nativeBlends?.present)return nativeBlendPlan(project,options);
   const size = Math.max(project.paletteCount || 0, project.colors.length);
   const palette = [];
   for (let index = 1; index <= size; index += 1) {
