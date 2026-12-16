@@ -21,7 +21,9 @@ def main():
         assert set(args.only)<=set(r['file'] for r in records if 'target' in r),'unknown slice case'
         records=[r for r in records if r['file'] in args.only]
     engines={target:{'path':str(getattr(args,target).resolve()),
-                     'sha256':sha256(getattr(args,target).read_bytes()).hexdigest()}
+                     'sha256':sha256(getattr(args,target).read_bytes()).hexdigest(),
+                     'dll_sha256':{p.name:sha256(p.read_bytes()).hexdigest()
+                                   for p in sorted(getattr(args,target).resolve().parent.glob('*.dll'))}}
              for target in ['bambu','orca','snapmaker']}
     for record in records:
         if 'target' not in record:continue

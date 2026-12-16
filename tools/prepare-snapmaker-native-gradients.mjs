@@ -33,6 +33,15 @@ for(const record of manifest.records.filter(r=>r.source&&!r.version_labels_only&
       legacy.set(path,enc.encode(dec.decode(data).replaceAll('Snapmaker_Orca-2.5.0-native-gradients.1','Snapmaker_Orca-2.4.2')));
     await save(name+'-stock-control',legacy,{kind:record.kind,curve:'linear',target:'snapmaker',stock_control:true});
   }
+  if(record.kind==='parts'&&record.curve==='custom') {
+    const walls=new Map(result.entries),settingsPath='Metadata/model_settings.config';
+    const xml=dec.decode(walls.get(settingsPath));
+    assert.equal((xml.match(/key="extruder" value="5"/g)||[]).length,4);
+    walls.set(settingsPath,enc.encode(xml.replaceAll('<metadata key="extruder" value="5"/>',
+      '<metadata key="extruder" value="1"/><metadata key="wall_filament" value="5"/>')));
+    await save(name+'-walls',walls,{kind:'parts',curve:'custom',perPart:record.perPart,target:'snapmaker',
+      controlled_feature_assignment:true,derived_from:name+'.3mf'});
+  }
   // A separate control disables the nonlinear function, retaining its stored
   // anchors and the 50/50 recipe. Part-domain controls are the object variants.
   if(record.kind==='cube'&&record.curve!=='linear') {

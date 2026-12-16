@@ -1,0 +1,61 @@
+"""Check the prepared native-fork slices with physical-tool G-code measurements."""
+import argparse
+from hashlib import sha256
+import json
+from pathlib import Path
+import runpy
+
+HERE = Path(__file__).parent
+curve = runpy.run_path(str(HERE / 'verify-gradient-curves.py'))
+features = runpy.run_path(str(HERE / 'verify-slice-features.py'))
+
+
+def verify(directory, stock=None):
+    root = Path(directory)
+    runs = json.loads((root / 'runs.json').read_text())
+    assert len(runs['runs']) == 18, 'expected the complete prepared corpus'
+    for record in runs['runs']:
+        path = root / Path(record['file']).stem / 'plate_1.gcode'
+        assert record['exit_code'] == 0 and record['gcode_exists'], 'slice did not complete successfully'
+        assert sha256(path.read_bytes()).hexdigest() == record['gcode_sha256'], 'G-code changed after slicing'
+    gcode = lambda name: root / name / 'plate_1.gcode'
+    results = []
+    for mode, kind in [('smooth', 'curve'), ('custom', 'custom')]:
+        results.append(curve['compare'](gcode('cube-' + mode + '-object'), gcode('cube-linear-object'), kind))
+        control = curve['shares'](gcode('cube-' + mode + '-object-disabled'), 'cube')['cube']
+        assert abs(control - .5) < .01, 'disabled custom curve changed the static 50/50 recipe'
+        results.append({'disabled_curve': mode, 'first_ingredient_share': control})
+    for mode in ['linear', 'smooth', 'custom']:
+        results.append(curve['compare'](gcode('parts-' + mode + '-part'), gcode('parts-' + mode + '-object'), 'parts'))
+    results.append(curve['compare'](gcode('parts-custom-part-walls'), gcode('parts-custom-object-walls'), 'parts'))
+    normal = curve['shares'](gcode('cube-custom-object'), 'cube')['cube']
+    reversed_share = curve['shares'](gcode('cube-custom-reversed'), 'cube')['cube']
+    assert abs(normal + reversed_share - 1.) < .01, 'curve share did not follow the ordered first ingredient'
+    results.append({'normal_tool_0_share': normal, 'reversed_tool_0_share': reversed_share})
+    totals = []
+    for name in ['painted-custom', 'painted-custom-linear-control']:
+        raw = features['summarize'](gcode(name))
+        outer = {key: value for key, value in raw.items() if key.split('|')[0].lower() in ['outer wall', 'external perimeter']}
+        assert outer, 'no painted-model outer walls'
+        total = sum(outer.values())
+        totals.append({key: value / total for key, value in outer.items()})
+    assert totals[0].keys() == totals[1].keys(), 'painted-model physical tools changed'
+    difference = max(abs(totals[0][key] - totals[1][key]) for key in totals[0])
+    assert difference > .01, 'painted-model nonlinear curve did not change physical extrusion shares'
+    results.append({'painted_outer_wall_shares': totals, 'maximum_share_change': difference})
+    if stock:
+        for name, kind in [('cube-linear-object-stock-control', 'cube'), ('parts-linear-object-stock-control', 'parts')]:
+            before = curve['shares'](Path(stock) / name / 'plate_1.gcode', kind)
+            after = curve['shares'](gcode(name), kind)
+            maximum = max(abs(before[key] - after[key]) for key in before)
+            assert maximum < .015, 'legacy linear material shares changed'
+            results.append({'legacy_linear': name, 'stock': before, 'fork': after, 'maximum_share_change': maximum})
+    return {'runtime': runs['engines']['snapmaker'], 'accepted_slices': len(runs['runs']), 'comparisons': results}
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('directory')
+    parser.add_argument('--stock')
+    args = parser.parse_args()
+    print(json.dumps(verify(args.directory, args.stock), indent=2))
