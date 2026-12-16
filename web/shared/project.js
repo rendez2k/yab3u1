@@ -300,7 +300,7 @@ function expandPrusaVolumes(project) {
   while(project.entries.has(member))member=`${OBJECTS_DIR}prusa-volumes-${++suffix}.model`;
   const extra=[];
   for (const meta of project.meta.values()) {
-    if (meta.parts.length > 1 || meta.parts.some(p=>isHiddenPart(p.subtype))) {
+    if ((meta.parts.length > 1 || meta.parts.some(p=>isHiddenPart(p.subtype))) && meta.parts.some(part=>part.range)) {
       if(meta.parts.some(p=>!isPrintablePart(p.subtype) && !['negative_part','modifier_part'].includes(p.subtype) && !isSupportControl(p.subtype)))
         throw new ProjectError(`${meta.name || 'An object'} has unsupported non-printable PrusaSlicer volumes.`);
       for(const part of meta.parts) {
@@ -765,7 +765,7 @@ function readMeta(entries, project) {
           subtype,
           firstid: null, lastid: null, range: false,
           settings: normaliseVolumeSettings(Object.fromEntries(Object.entries(partMetadata)
-            .filter(([key])=>subtype === 'modifier_part' || isSupportControl(subtype) ? !PART_DESCRIPTORS.has(key) : SOURCE_KEYS.includes(key) || isFeatureFilament(key)))),
+            .filter(([key])=>subtype === 'modifier_part' || isSupportControl(subtype) ? !PART_DESCRIPTORS.has(key) : SOURCE_KEYS.includes(key)||isFeatureFilament(key)||MODIFIER_DENSITIES.has(key)||MODIFIER_COUNTS.has(key)||MODIFIER_PATTERNS.has(key)||MODIFIER_LENGTHS.has(key)))),
         });
       }
       project.meta.set(String(id), entry);
@@ -1292,6 +1292,7 @@ export function analyse(project, plateId, objectIds) {
         const member = component.path ? component.path.replace(/^\//, "") : MODEL_FILE;
         const scanned = scanMember(project.entries, member,
                                    new Set([String(component.objectid)]));
+        for(const filament of modifierFilaments(part?.settings))detail.set(filament,(detail.get(filament)||0)+1);
         // Whatever this part's facets leave unpainted becomes the part's own
         // filament.  It is only a colour this selection uses if there really is
         // such geometry: a fully painted part does not need its base at all.
@@ -1314,15 +1315,15 @@ export function analyse(project, plateId, objectIds) {
         if (defaulted) detail.set(base, (detail.get(base) || 0) + defaulted);
       }
       if (root.hasMesh) {
-        const whole = meta && meta.parts && meta.parts.length === 0 ? null
-          : meta;
+        const whole = meta?.parts?.find(part=>part.id===id) || meta;
         if (whole && isHiddenPart(whole.subtype)) {
           // Hidden whole object: nothing visible to assess or preview.
         } else {
         const inlinePart=meta?.parts?.find(part=>part.id===id);
         modifierFilaments(inlinePart?.settings).forEach(id=>featureUsed.add(id));
         const scanned = scanMember(project.entries, MODEL_FILE, new Set([id]));
-        const base = (meta && meta.extruder) || 1;
+        for(const filament of modifierFilaments(whole?.settings))detail.set(filament,(detail.get(filament)||0)+1);
+        const base = whole?.extruder || meta?.extruder || 1;
         let defaulted = 0;
         for (const entry of scanned.values()) {
           triangles += entry.triangles;

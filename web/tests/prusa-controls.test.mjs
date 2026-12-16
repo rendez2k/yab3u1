@@ -15,6 +15,24 @@ function source(role='NegativeVolume',settings='') {
 }
 const meta=(key,value)=>`<metadata type="volume" key="${key}" value="${value}"/>`;
 
+test('whole-mesh printable parts include feature selectors in palette analysis',()=>{
+  const entries=source('ModelPart');
+  entries.set(p.SRC_BBL_MODEL,enc.encode('<config><object id="1"><metadata key="extruder" value="1"/><part id="1" subtype="normal_part"><metadata key="perimeter_extruder" value="2"/></part></object></config>'));
+  assert.deepEqual(p.analyse(p.readProject(entries,flags),1,null).used,[1,2]);
+});
+
+for(const target of ['prusa','orca'])test(`printable feature filaments survive native ${target} reopening and palette analysis`,()=>{
+  const parsed=p.readProject(source('ModelPart',meta('perimeter_extruder','2')),flags);
+  // Make the second printable volume use tool 1 for its base, while its walls
+  // alone require tool 2. The palette must retain that otherwise unused tool.
+  parsed.meta.get('1').parts[1].extruder=1;
+  assert.deepEqual(p.analyse(parsed,1,null).used,[1,2]);
+  const built=p.convertProject(parsed,1,null,{target,removeUnused:true});
+  const again=p.readProject(built.entries,flags);
+  assert.deepEqual(p.analyse(again,1,null).used,[1,2]);
+  assert.equal(again.meta.get('1').parts[1].settings[target==='prusa'?'perimeter_extruder':'outer_wall_filament_id'],'2');
+});
+
 for(const target of ['prusa','orca','bambu','snapmaker']) {
   test(`Prusa negative volume stays a cutout in ${target}`,()=>{
     const parsed=p.readProject(source(),flags);

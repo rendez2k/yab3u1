@@ -239,6 +239,26 @@ function meshXml(part,id){
 }
 const settingsXml=settings=>Object.entries(settings||{}).map(([k,v])=>`<metadata key="${esc(k)}" value="${esc(v)}"/>`).join('');
 
+// Prusa range expansion creates virtual mesh members. Native edit metadata must
+// reference those same members so untouched objects keep their volume identity.
+function preserveExpandedVolumes(entries,project){
+  for(const [name,data] of project.entries)if(!entries.has(name))entries.set(name,data);
+  let root=text(entries,MODEL_FILE),external=false;
+  root=root.replace(/<object\b([^>]*)>([\s\S]*?)<\/object>/g,(full,attributes,body)=>{
+    const object=project.objects.get(attr(attributes,'id'));
+    if(!object||object.hasMesh||!body.includes('<mesh'))return full;
+    const components=object.components.map(c=>{
+      if(c.path)external=true;
+      return `<component objectid="${esc(c.objectid)}"${c.path?` p:path="${esc(c.path)}"`:''}${c.transform?` transform="${esc(c.transform)}"`:''}/>`;
+    }).join('');
+    return `<object${attributes}>${body.replace(/<mesh\b[\s\S]*?<\/mesh>/,`<components>${components}</components>`)}</object>`;
+  });
+  if(external&&!/xmlns:p=/.test(root))root=root.replace('<model ','<model xmlns:p="http://schemas.microsoft.com/3dmanufacturing/production/2015/06" ');
+  entries.set(MODEL_FILE,encoder.encode(root));
+}
+
+const originalMetaXml=m=>`<object id="${esc(m.id)}"><metadata key="name" value="${esc(m.name)}"/><metadata key="extruder" value="${m.extruder??1}"/>${settingsXml(m.settings)}${(m.parts||[]).map(p=>`<part id="${esc(p.id)}" subtype="${esc(p.subtype||'normal_part')}"><metadata key="name" value="${esc(p.name)}"/>${p.extruder!=null?`<metadata key="extruder" value="${p.extruder}"/>`:''}${settingsXml(p.settings)}</part>`).join('')}</object>`;
+
 export function editProject(input,{plateId=1,objectIds=[],operation,from='all',colour,axis=2,position=50,connector=null,region=null,orientPins=true,shapeIds=[],detail='coarse',splits=[],regionFaces=null,assignments=[],boundary=null,turn=null,inlay=null,minArea=0,previewOnly=false,includeAssembly=false}={},progress=()=>{}){
   const entries=new Map(input),project=readProject(entries,{allowNegative:true,allowModifiers:true,allowSupportControls:true});
   if(!objectIds.length)throw Error('Select an object first.');
@@ -395,10 +415,11 @@ export function editProject(input,{plateId=1,objectIds=[],operation,from='all',c
     changes.push({oldId:String(oldId),created});
   }
   if(!changes.length)return {entries,changes,colours,reports,joins,...(includeAssembly?{assembly:inspectionSoup(assemblyGroups,colours,assemblyNames)}:{})};
+  if(!entries.has(SRC_BBL_MODEL))preserveExpandedVolumes(entries,project);
   const root=text(entries,MODEL_FILE).replace('</resources>',resources.join('')+'</resources>').replace('</build>',newItems.join('')+'</build>');
   entries.set(MODEL_FILE,encoder.encode(root));
   let config=text(entries,SRC_BBL_MODEL);
-  if(!config){config='<config>'+[...project.meta.values()].map(m=>`<object id="${m.id}"><metadata key="name" value="${esc(m.name)}"/><metadata key="extruder" value="${m.extruder||1}"/>${settingsXml(m.settings)}</object>`).join('')+project.plates.map(p=>`<plate><metadata key="plater_name" value="${esc(p.name)}"/>${p.objectIds.map(id=>`<model_instance><metadata key="object_id" value="${id}"/><metadata key="instance_id" value="0"/></model_instance>`).join('')}</plate>`).join('')+'</config>';}
+  if(!config){config='<config>'+[...project.meta.values()].map(originalMetaXml).join('')+project.plates.map(p=>`<plate><metadata key="plater_name" value="${esc(p.name)}"/>${p.objectIds.map(id=>`<model_instance><metadata key="object_id" value="${id}"/><metadata key="instance_id" value="0"/></model_instance>`).join('')}</plate>`).join('')+'</config>';}
   let plateIndex=0;
   config=config.replace(/<plate>([\s\S]*?)<\/plate>/g,(full,body)=>++plateIndex===Number(plateId)?`<plate>${body}${changes.flatMap(c=>c.created).map(c=>`<model_instance><metadata key="object_id" value="${c.id}"/><metadata key="instance_id" value="0"/></model_instance>`).join('')}</plate>`:full).replace('</config>',newMeta.join('')+'</config>');
   entries.set(SRC_BBL_MODEL,encoder.encode(config));
