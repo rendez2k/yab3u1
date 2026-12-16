@@ -81,15 +81,20 @@ def point(p, transforms):
 
 class Archive:
     def __init__(self, path):
+        self.model = lru_cache(maxsize=None)(self.model)
         self.zip = zipfile.ZipFile(path)
         self.main = self.model('3D/3dmodel.model')
         names = set(self.zip.namelist())
         config = ('Metadata/model_settings.config' if 'Metadata/model_settings.config' in names
                   else 'Metadata/Slic3r_PE_model.config')
-        self.config = ET.fromstring(self.zip.read(config))
+        config_bytes = self.zip.read(config)
+        # Some saved Orca projects use this known prefix for text/shape metadata
+        # without declaring it. Bind it for XML inspection; never rewrite input.
+        if b'slic3rpe:' in config_bytes and b'xmlns:slic3rpe=' not in config_bytes:
+            config_bytes = config_bytes.replace(b'<config>', b'<config xmlns:slic3rpe="http://schemas.slic3r.org/3mf/2017/06">', 1)
+        self.config = ET.fromstring(config_bytes)
         self.objects = {n.get('id'): n for n in self.config.findall('object')}
 
-    @lru_cache(maxsize=None)
     def model(self, member):
         return ET.fromstring(self.zip.read(member))
 
@@ -174,7 +179,8 @@ def compare(source, converted, plate=1, allow_xy_translation=False):
     finally:
         original.zip.close()
         output.zip.close()
-        Archive.model.cache_clear()
+        original.model.cache_clear()
+        output.model.cache_clear()
 
 
 if __name__ == '__main__':

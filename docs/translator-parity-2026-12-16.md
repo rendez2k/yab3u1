@@ -1,5 +1,10 @@
 # Feature parity with 3MF Translator
 
+Follow-up: [incoming native blends](incoming-native-blends.md) now has bounded
+preservation and real-file slice evidence. The table below records the earlier
+baseline; native mixed-filament import is no longer a blanket refusal. Advanced
+cross-dialect mixing and Prusa mixed output remain gaps.
+
 The tested four-slicer conversion core now preserves multicolor parts and the
 reviewed control volumes through actual slicing. Full product parity still needs
 several substantial capabilities, especially native mixed-filament input,

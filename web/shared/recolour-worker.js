@@ -55,6 +55,7 @@ function metaOf(parsed) {
     paletteSource: parsed.paletteSource,
     colors: parsed.colors.slice(),
     types: parsed.types.slice(),
+    nativeBlends: parsed.mixtures?.present ? parsed.mixtures : null,
     baseExtruder: parsed.baseExtruder,
     warnings: parsed.warnings.slice(),
     negativeVolumes: project.hasNegativeVolumes(parsed),

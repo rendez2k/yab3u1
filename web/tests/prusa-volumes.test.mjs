@@ -23,6 +23,16 @@ test('Prusa triangle ranges retain their individual filaments and object placeme
   assert.deepEqual([...soup.positions],[10,30,0,11,30,0,10,31,0,30,30,0,31,30,0,30,31,0]);
 });
 
+test('a native single-part default filament remains assigned after Prusa export',()=>{
+  const entries=source([[0,1]]);
+  entries.delete(project.SRC_PRUSA_MODEL);
+  entries.set(project.SRC_BBL_MODEL,encode('<config><object id="1"><metadata key="name" value="Single part"/><metadata key="extruder" value="2"/></object></config>'));
+  const parsed=project.readProject(entries);
+  assert.deepEqual(project.analyse(parsed,1,null).used,[2]);
+  const out=project.convertProject(parsed,1,null,{target:'prusa'});
+  assert.deepEqual(project.analyse(project.readProject(out.entries),1,null).used,[2]);
+});
+
 for(const target of ['snapmaker','bambu','orca','prusa']) {
   test(`multi-volume conversion to ${target} keeps colours, geometry and seam paint`, async () => {
     const parsed = project.readProject(source());

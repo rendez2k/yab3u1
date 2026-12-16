@@ -1,0 +1,567 @@
+{
+  "date": "2026-12-16",
+  "base_commit": "c112d76994abcd7a0c1f32824972d0e07494230f",
+  "scope": "Engine exports, independent archive inspection and actual slicer CLIs. No browser automation, commercial Translator execution or physical prints.",
+  "engine_files_sha256": {
+    "web\\shared\\nativeBlends.js": "eb2637bd13b62fcc25a70295a6aababcc8cd11eb4be2aca8235046559bb42c07",
+    "web\\shared\\project.js": "f0a0e7afb620b567dabe658b63c6328489099dc0c077627b1b6c4537f02199bd",
+    "web\\shared\\targets.js": "241abcac09c15fbefdaacecee75320711f77c446f2cc65941486c84d7d7b03fb",
+    "web\\shared\\blendRecipes.js": "e654a96f7ef7adb56011442294e995137c5ee41b4a6a02392562fe8df0ccab22",
+    "web\\shared\\assignment.js": "d2f7027d19d4d579ea96012698da4ac7e027a4694948580965293699977049a2",
+    "web\\shared\\convertSession.js": "1e04783e1124ed473838f03ac4dc0eb9640e37d3ce54367c69ae2164bf21303c"
+  },
+  "sources": [
+    {
+      "source": "snapmaker-CubeLines.3mf",
+      "sha256": "798cc5f64268426829419bfd9473f181cbbb6a8bcf97be7201e9bca8a3cf0c1f",
+      "dialect": "snapmaker",
+      "physical": 4,
+      "recipes": 3,
+      "outputs": [
+        {
+          "plate": 1,
+          "target": "snapmaker",
+          "file": "snapmaker-CubeLines-plate1-snapmaker.3mf",
+          "sha256": "35f8511388e5ef4c68a38482cc3041462267024a5df12e644e558e6a4d2bf96f",
+          "used": [
+            1,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "plate": 1,
+          "target": "bambu",
+          "refused": "Native blends: Snapmaker patterns, gradients or local-Z mixing cannot yet be translated to this target. Keep Snapmaker output."
+        },
+        {
+          "plate": 1,
+          "target": "orca",
+          "refused": "Native blends: Snapmaker patterns, gradients or local-Z mixing cannot yet be translated to this target. Keep Snapmaker output."
+        },
+        {
+          "plate": 1,
+          "target": "prusa",
+          "refused": "Native blends: Prusa 2.9 output cannot realize incoming native blends. Choose Bambu, Orca or Snapmaker output."
+        }
+      ]
+    },
+    {
+      "source": "parrot.3mf",
+      "sha256": "500aa9b63761f8f942126932e9bd0ac29441034471d04f4a4b429e5fc6693a60",
+      "dialect": "snapmaker",
+      "physical": 4,
+      "recipes": 5,
+      "outputs": [
+        {
+          "plate": 1,
+          "target": "snapmaker",
+          "file": "parrot-plate1-snapmaker.3mf",
+          "sha256": "865edebac29b3df612b25068c4c4e33ffe57b0decf4aa4bed235a560d391f608",
+          "used": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9
+          ]
+        },
+        {
+          "plate": 1,
+          "target": "bambu",
+          "file": "parrot-plate1-bambu.3mf",
+          "sha256": "0850d20bae47915cd550fa87e3227e9b38727a1e329e5c8313b6338dce5d48bb",
+          "used": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9
+          ]
+        },
+        {
+          "plate": 1,
+          "target": "orca",
+          "file": "parrot-plate1-orca.3mf",
+          "sha256": "455d9a4d2dffc880de8ec59f8e445476b64afc88d51730e81bd32dd71fd13b1b",
+          "used": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9
+          ]
+        },
+        {
+          "plate": 1,
+          "target": "prusa",
+          "refused": "Native blends: Prusa 2.9 output cannot realize incoming native blends. Choose Bambu, Orca or Snapmaker output."
+        },
+        {
+          "plate": 2,
+          "target": "snapmaker",
+          "file": "parrot-plate2-snapmaker.3mf",
+          "sha256": "24e4494bf37f258307d20e0067eb649a77ba0f138c0996b3044630bf3bbfe787",
+          "used": [
+            3
+          ]
+        },
+        {
+          "plate": 2,
+          "target": "bambu",
+          "file": "parrot-plate2-bambu.3mf",
+          "sha256": "e169c953f19f7b123a005fbe7222542b7e92d98c5015fff609e87957817d896b",
+          "used": [
+            3
+          ]
+        },
+        {
+          "plate": 2,
+          "target": "orca",
+          "file": "parrot-plate2-orca.3mf",
+          "sha256": "eb5630b25b6ee5c30c98ad7cf24d563f1f77ef03c079f57c1275a076c6d80ad9",
+          "used": [
+            3
+          ]
+        },
+        {
+          "plate": 2,
+          "target": "prusa",
+          "refused": "Native blends: Prusa 2.9 output cannot realize incoming native blends. Choose Bambu, Orca or Snapmaker output."
+        }
+      ]
+    },
+    {
+      "source": "sea-slug.3mf",
+      "sha256": "01258c57d0e5cd47cdd5f4aa7f36ff1654d36c731bccb5c561de11b6dcde5dc4",
+      "dialect": "snapmaker",
+      "physical": 4,
+      "recipes": 11,
+      "outputs": [
+        {
+          "plate": 1,
+          "target": "snapmaker",
+          "file": "sea-slug-plate1-snapmaker.3mf",
+          "sha256": "5d385a26569582506974a03757cca9b0821715aee13e0c9ac7012603c13b6311",
+          "used": [
+            1,
+            2,
+            3,
+            5,
+            6,
+            7,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        },
+        {
+          "plate": 1,
+          "target": "bambu",
+          "refused": "Native blends: Snapmaker patterns, gradients or local-Z mixing cannot yet be translated to this target. Keep Snapmaker output."
+        },
+        {
+          "plate": 1,
+          "target": "orca",
+          "refused": "Native blends: Snapmaker patterns, gradients or local-Z mixing cannot yet be translated to this target. Keep Snapmaker output."
+        },
+        {
+          "plate": 1,
+          "target": "prusa",
+          "refused": "Native blends: Prusa 2.9 output cannot realize incoming native blends. Choose Bambu, Orca or Snapmaker output."
+        }
+      ]
+    },
+    {
+      "source": "orca-17350.3mf",
+      "sha256": "bc2fbec0d2e3420ed822244bef68a5218021d5b32d93e3d649d2965932aa7c8a",
+      "dialect": "bambu",
+      "physical": 4,
+      "recipes": 1,
+      "outputs": [
+        {
+          "plate": 1,
+          "target": "snapmaker",
+          "refused": "Native blends: Bambu gradients or mixed sublayers cannot yet be translated to this target. Keep Bambu/Orca output."
+        },
+        {
+          "plate": 1,
+          "target": "bambu",
+          "file": "orca-17350-plate1-bambu.3mf",
+          "sha256": "91630e4c3685f9abe218f37eb8de959d3cfdc8c3d6203f7eb836bd10a1c7419d",
+          "used": [
+            3
+          ]
+        },
+        {
+          "plate": 1,
+          "target": "orca",
+          "file": "orca-17350-plate1-orca.3mf",
+          "sha256": "86ceee7232d37ef85815b6198f3293b1ddf98c71adc3035effcc706e8bd47dbc",
+          "used": [
+            3
+          ]
+        },
+        {
+          "plate": 1,
+          "target": "prusa",
+          "refused": "Native blends: Prusa 2.9 output cannot realize incoming native blends. Choose Bambu, Orca or Snapmaker output."
+        }
+      ]
+    }
+  ],
+  "archive_checks": [
+    {
+      "source": "snapmaker-CubeLines.3mf",
+      "output": "snapmaker-CubeLines-plate1-snapmaker.3mf",
+      "triangles": 12,
+      "max_coordinate_error_mm": 0,
+      "recipes": 3,
+      "local_setting_changes": []
+    },
+    {
+      "source": "sea-slug.3mf",
+      "output": "sea-slug-plate1-snapmaker.3mf",
+      "triangles": 165034,
+      "max_coordinate_error_mm": 0,
+      "recipes": 11,
+      "local_setting_changes": []
+    },
+    {
+      "source": "orca-17350.3mf",
+      "output": "orca-17350-plate1-bambu.3mf",
+      "triangles": 1830986,
+      "max_coordinate_error_mm": 0,
+      "recipes": 1,
+      "local_setting_changes": []
+    },
+    {
+      "source": "orca-17350.3mf",
+      "output": "orca-17350-plate1-orca.3mf",
+      "triangles": 1830986,
+      "max_coordinate_error_mm": 0,
+      "recipes": 1,
+      "local_setting_changes": []
+    },
+    {
+      "source": "parrot.3mf",
+      "output": "parrot-plate1-snapmaker.3mf",
+      "triangles": 81686,
+      "max_coordinate_error_mm": 0,
+      "recipes": 5,
+      "local_setting_changes": []
+    },
+    {
+      "source": "parrot.3mf",
+      "output": "parrot-plate1-bambu.3mf",
+      "triangles": 81686,
+      "max_coordinate_error_mm": 0,
+      "recipes": 5,
+      "local_setting_changes": []
+    },
+    {
+      "source": "parrot.3mf",
+      "output": "parrot-plate1-orca.3mf",
+      "triangles": 81686,
+      "max_coordinate_error_mm": 0,
+      "recipes": 5,
+      "local_setting_changes": []
+    },
+    {
+      "source": "parrot.3mf",
+      "output": "parrot-plate2-snapmaker.3mf",
+      "triangles": 54,
+      "max_coordinate_error_mm": 0,
+      "recipes": 5,
+      "local_setting_changes": []
+    },
+    {
+      "source": "parrot.3mf",
+      "output": "parrot-plate2-bambu.3mf",
+      "triangles": 54,
+      "max_coordinate_error_mm": 0,
+      "recipes": 5,
+      "local_setting_changes": []
+    },
+    {
+      "source": "parrot.3mf",
+      "output": "parrot-plate2-orca.3mf",
+      "triangles": 54,
+      "max_coordinate_error_mm": 0,
+      "recipes": 5,
+      "local_setting_changes": []
+    }
+  ],
+  "selected_slice_runs": [
+    {
+      "project": "snapmaker-CubeLines-plate1-snapmaker.3mf",
+      "project_sha256": "537e28b6ec9a277b67fcff2189ed361f4802691d98afc0eba5235c6e156ded2d",
+      "gcode_sha256": "922bf26b0e0740a2dcc089861913f23c982b7cc0cd719b59de7f2f256ad96932",
+      "gcode_bytes": 8685582,
+      "exit_code": 0
+    },
+    {
+      "project": "snapmaker-CubeLines-plate1-snapmaker-flattened.3mf",
+      "project_sha256": "7d6ce5820a063eba51d4471b1c20121129510f378c66b86f55b9ac5e6456aa98",
+      "gcode_sha256": "a5092a113c80e3efb79dd94ebf8d7a02d7e727709e88766a4629dd837532ead0",
+      "gcode_bytes": 363163,
+      "exit_code": 0
+    },
+    {
+      "project": "sea-slug-plate1-snapmaker.3mf",
+      "project_sha256": "4f75f80648f9c619436e9e995b1ecc89546d4048593f0b14d2a28121a1a3111b",
+      "gcode_sha256": "c9080ffe85e6bfb43e21956b3b80467ffbc00b0dab7a4355ace7a7688a0f2ad7",
+      "gcode_bytes": 61194125,
+      "exit_code": 0
+    },
+    {
+      "project": "parrot-plate1-snapmaker.3mf",
+      "project_sha256": "587a588d8d38393f1e64e107b9c6fe32868c56c57ea09b9e14cb0829b9c84cc1",
+      "gcode_sha256": "785a3b237c660bde896a6ed14ea0f13a5f55ec581f27755d5fcdfd63541f1a10",
+      "gcode_bytes": 132357768,
+      "exit_code": 0
+    },
+    {
+      "project": "parrot-plate1-snapmaker-flattened.3mf",
+      "project_sha256": "74c637ae5cc1294a9eae0505280079b5a51208f0700dca07a7784625be0e0763",
+      "gcode_sha256": "6e3698736b92dc475ba2ae1201289480b340a808fd749182fba161b1dca22a95",
+      "gcode_bytes": 64875850,
+      "exit_code": 0
+    },
+    {
+      "project": "parrot-plate1-bambu-tower-inside.3mf",
+      "project_sha256": "e197af94b0bf2f72ce0d01b8674c399cdbb594ed9c67b3f28bf6ec017f4e39aa",
+      "gcode_sha256": "1e2be5e2383de285425b9351d27617b617f3da7bb6ec67d021039087d1ecdc57",
+      "gcode_bytes": 36285482,
+      "exit_code": 0
+    },
+    {
+      "project": "parrot-plate1-bambu-flattened-tower-inside.3mf",
+      "project_sha256": "f5d1f29218b5e768e7289c7dcdb334c941b9d311b784d60388fcf7a946893e6a",
+      "gcode_sha256": "6b1f0726e3c0dc5c0e533b8d32ef2ca988ab8f4e1d775c5f5dfa5d3bb4386da5",
+      "gcode_bytes": 34518504,
+      "exit_code": 0
+    },
+    {
+      "project": "parrot-plate1-bambu-tower-inside-plate1-bambu-tower-inside.3mf",
+      "project_sha256": "b9ddd77b1d443369e792b83412cdf30fb3a12b104bd226e7ac43156ecd9f3f4e",
+      "gcode_sha256": "71a43a5701891321e0b74374b19453336a4078c633be5febb39c17a577f3a8f4",
+      "gcode_bytes": 36283554,
+      "exit_code": 0
+    }
+  ],
+  "control_comparisons": [
+    {
+      "blend_case": "snapmaker-CubeLines-plate1-snapmaker",
+      "flattened_case": "snapmaker-CubeLines-plate1-snapmaker-flattened",
+      "model_extrusion_mm_by_tool": [
+        {
+          "T0": 2801.956740000021,
+          "T1": 297.02405999999934
+        },
+        {
+          "T0": 2522.451290000021
+        }
+      ],
+      "maximum_tool_difference_mm": 297.02405999999934,
+      "loss_detected": true
+    },
+    {
+      "blend_case": "parrot-plate1-snapmaker",
+      "flattened_case": "parrot-plate1-snapmaker-flattened",
+      "model_extrusion_mm_by_tool": [
+        {
+          "T1": 8051.47566000074,
+          "T2": 13907.736720000075,
+          "T0": 2673.6630199999404,
+          "T3": 3914.9328300003267
+        },
+        {
+          "T0": 7110.020999999942,
+          "T1": 8911.142750000188,
+          "T2": 8743.103789999837,
+          "T3": 3864.092839999901
+        }
+      ],
+      "maximum_tool_difference_mm": 5164.632930000238,
+      "loss_detected": true
+    },
+    {
+      "blend_case": "parrot-plate1-bambu-tower-inside",
+      "flattened_case": "parrot-plate1-bambu-flattened-tower-inside",
+      "model_extrusion_mm_by_tool": [
+        {
+          "T0": 5487.282239999809,
+          "T1": 9369.413180000105,
+          "T2": 8952.790249999809,
+          "T3": 6167.102189999798
+        },
+        {
+          "T0": 7262.030869999831,
+          "T1": 9041.174850000014,
+          "T2": 8677.049999999843,
+          "T3": 3886.9785399999405
+        }
+      ],
+      "maximum_tool_difference_mm": 2280.123649999857,
+      "loss_detected": true
+    }
+  ],
+  "bambu_native_reimport_comparison": {
+    "reference_sha256": "1e2be5e2383de285425b9351d27617b617f3da7bb6ec67d021039087d1ecdc57",
+    "converted_sha256": "71a43a5701891321e0b74374b19453336a4078c633be5febb39c17a577f3a8f4",
+    "tolerance_mm": 0.25,
+    "maximum_extrusion_difference_mm": 0.24850000000310501,
+    "reference": {
+      "Bridge|T0": 19.705059999999996,
+      "Bridge|T1": 40.653499999999994,
+      "Bridge|T2": 306.4133799999999,
+      "Bridge|T3": 19.620879999999985,
+      "Floating vertical shell|T0": 521.5894699999996,
+      "Floating vertical shell|T1": 1396.1859700000311,
+      "Floating vertical shell|T2": 756.8914699999964,
+      "Floating vertical shell|T3": 449.40353999999917,
+      "Gap infill|T0": 39.19961000000005,
+      "Gap infill|T1": 34.84795999999994,
+      "Gap infill|T2": 9.035879999999999,
+      "Gap infill|T3": 22.560910000000003,
+      "Inner wall|T0": 1676.9030899999932,
+      "Inner wall|T1": 2747.3563999999906,
+      "Inner wall|T2": 1509.702439999999,
+      "Inner wall|T3": 2001.1456299999957,
+      "Internal solid infill|T0": 532.3877199999982,
+      "Internal solid infill|T1": 743.1815100000288,
+      "Internal solid infill|T2": 650.7053800000014,
+      "Internal solid infill|T3": 175.66861999999972,
+      "Outer wall|T0": 1740.2470999998336,
+      "Outer wall|T1": 2725.137870000021,
+      "Outer wall|T2": 1491.8783799999208,
+      "Outer wall|T3": 2021.1228699997932,
+      "Overhang wall|T0": 6.456930000000003,
+      "Overhang wall|T1": 24.64647999999997,
+      "Overhang wall|T2": 18.191829999999996,
+      "Overhang wall|T3": 13.648910000000011,
+      "Prime tower|T0": 5401.876499999835,
+      "Prime tower|T1": 15202.455900001587,
+      "Prime tower|T2": 5118.82419999984,
+      "Prime tower|T3": 5530.6621999997615,
+      "Sparse infill|T0": 945.6018999999833,
+      "Sparse infill|T1": 1629.8526900000338,
+      "Sparse infill|T2": 4168.365399999892,
+      "Sparse infill|T3": 1460.4006600000105,
+      "Top surface|T0": 5.191360000000003,
+      "Top surface|T1": 27.550799999999988,
+      "Top surface|T2": 41.606089999999995,
+      "Top surface|T3": 3.5301700000000014
+    },
+    "converted": {
+      "Bridge|T0": 19.705059999999996,
+      "Bridge|T1": 40.653499999999994,
+      "Bridge|T2": 306.4133799999998,
+      "Bridge|T3": 19.620879999999985,
+      "Floating vertical shell|T0": 521.5894699999996,
+      "Floating vertical shell|T1": 1396.1859700000311,
+      "Floating vertical shell|T2": 756.8914699999963,
+      "Floating vertical shell|T3": 449.40353999999917,
+      "Gap infill|T0": 39.19961000000005,
+      "Gap infill|T1": 34.84795999999994,
+      "Gap infill|T2": 9.035879999999999,
+      "Gap infill|T3": 22.560910000000003,
+      "Inner wall|T0": 1676.9030699999932,
+      "Inner wall|T1": 2747.3563599999907,
+      "Inner wall|T2": 1509.7022999999974,
+      "Inner wall|T3": 2001.1456299999957,
+      "Internal solid infill|T0": 532.3877199999982,
+      "Internal solid infill|T1": 743.1815100000288,
+      "Internal solid infill|T2": 650.7053800000003,
+      "Internal solid infill|T3": 175.66861999999972,
+      "Outer wall|T0": 1740.2035999998336,
+      "Outer wall|T1": 2725.0754800000223,
+      "Outer wall|T2": 1492.1268799999239,
+      "Outer wall|T3": 2021.1228699997932,
+      "Overhang wall|T0": 6.456930000000003,
+      "Overhang wall|T1": 24.64647999999997,
+      "Overhang wall|T2": 18.186980000000002,
+      "Overhang wall|T3": 13.648910000000011,
+      "Prime tower|T0": 5401.876499999835,
+      "Prime tower|T1": 15202.455900001587,
+      "Prime tower|T2": 5118.82419999984,
+      "Prime tower|T3": 5530.6621999997615,
+      "Sparse infill|T0": 945.6018999999833,
+      "Sparse infill|T1": 1629.8526900000338,
+      "Sparse infill|T2": 4168.365399999892,
+      "Sparse infill|T3": 1460.4006600000105,
+      "Top surface|T0": 5.191360000000003,
+      "Top surface|T1": 27.550799999999988,
+      "Top surface|T2": 41.606089999999995,
+      "Top surface|T3": 3.5301700000000014
+    },
+    "exit_code": 0
+  },
+  "runtimes": {
+    "bambu": {
+      "version": "2.9.1.70",
+      "binary_sha256": "159143038f5e71f8de0d08e19419b2f4495a8783c82ea4dfcc36f9d77934675d",
+      "printer": "Bambu Lab X1 Carbon 0.4 nozzle",
+      "layer_height_mm": 0.2
+    },
+    "snapmaker": {
+      "version": "2.4.2",
+      "binary_sha256": "35181a58f49f765eae126639a399f1961117f126f69fca2a2897e20c23a38f57",
+      "printer": "Snapmaker U1 (0.4 nozzle)",
+      "layer_height_mm": 0.2,
+      "download": "https://github.com/Snapmaker/OrcaSlicer/releases/download/v2.4.2/Snapmaker_Orca_Windows_Installer_V2.4.2.exe",
+      "installer_sha256": "a4f369dad32b9f27bc586ac62a8060d63eeb855868e4a090b533537f4fe7ef9e"
+    }
+  },
+  "initial_failed_attempts": [
+    {
+      "case": "Bambu parrot mixed",
+      "exit_code": -104,
+      "reason": "G-code outside printable area; tower moved to X50 Y180 for final cases."
+    },
+    {
+      "case": "Bambu parrot flattened",
+      "exit_code": -104,
+      "reason": "Same tower placement failure."
+    },
+    {
+      "case": "Unmodified official Snapmaker CubeLines",
+      "exit_code": 3221225477,
+      "reason": "Source project crashed before G-code; no source/export extrusion-equivalence claim."
+    }
+  ],
+  "diagnostics": [
+    "Snapmaker bed-exclusion diagnostic remains.",
+    "Snapmaker sea-slug emitted Error: Potentially lost branch!, critical: 1 despite exit 0 and G-code."
+  ],
+  "validation": {
+    "engine_tests": 363,
+    "workbench_tests": 142,
+    "python_tool_tests": 8,
+    "workbench_build": "pass",
+    "python_suite": {
+      "run": 178,
+      "skipped": 12,
+      "pre_existing_site_build_failures": 4
+    }
+  },
+  "limits": [
+    "Advanced cross-dialect modes are refused.",
+    "Prusa 2.9 native mixed output is refused.",
+    "Snapmaker region-collapse switch is not transferred across dialects; destination policy is reported.",
+    "No claim of printed color accuracy, print readiness, complete source process settings, or Prusa 3.0 support."
+  ]
+}

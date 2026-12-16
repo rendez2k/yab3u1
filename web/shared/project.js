@@ -16,6 +16,7 @@ import { norm } from "./colour.js";
 import {splitVolumeMesh, mergeVolumeMeshes} from './prusaVolumes.js';
 import {normaliseVolumeSettings,exportVolumeSettings,modifierFilaments,isFeatureFilament} from './volumeSettings.js';
 import {validateRecipe} from './blendRecipes.js';
+import {readNativeBlends,applyIncomingBlendSettings} from './nativeBlends.js';
 import * as paint from "./paint.js";
 import { SLOTS, arrange, bijectionProblem, completeRule, isIdentity, conversionPalette }
   from "./assignment.js";
@@ -233,7 +234,8 @@ function modifierProblem(part) {
     const pattern = MODIFIER_PATTERNS.has(key) && /^[a-z0-9_-]{1,40}$/i.test(String(value));
     const length = MODIFIER_LENGTHS.has(key) && /^\d+(?:\.\d+)?%?$/.test(String(value)) && number <= 10000;
     const filament=isFeatureFilament(key) && /^\d+$/.test(String(value)) && Number.isSafeInteger(number) && number<=MAX_SOURCE_COLOURS;
-    if (!density && !count && !pattern && !length && !filament) return `${key}=${value}`;
+    const fuzzy=key==='fuzzy_skin' && ['none','external','all'].includes(value);
+    if (!density && !count && !pattern && !length && !filament && !fuzzy) return `${key}=${value}`;
   }
   return '';
 }
@@ -651,47 +653,10 @@ function triangleColour(attrs, defaultIndex, member) {
  * blend is caught even when (say) a Prusa print config supplied the colours.
  */
 function readMixtures(entries, project) {
-  const found = new Set();
-  const blob = text(entries, SRC_BBL_PROJECT);
-  if (blob) {
-    let cfg = null;
-    try {
-      cfg = JSON.parse(blob);
-    } catch (error) {
-      cfg = null;
-    }
-    if (cfg) {
-      if (Array.isArray(cfg.filament_is_mixed)
-          && cfg.filament_is_mixed.some((value) => value === true || String(value) === "1")) {
-        found.add("filament_is_mixed");
-      }
-      if (Array.isArray(cfg.filament_mixed_components)
-          && cfg.filament_mixed_components.some((value) => String(value || "").trim())) {
-        found.add("filament_mixed_components");
-      }
-      const rows = String(cfg.mixed_filament_definitions || "").split(";")
-        .map((line) => line.split(","));
-      // A stock U1 profile lists all six automatic pairs tombstoned (`d1`); only
-      // an *enabled* row is a mixture someone actually asked for.
-      if (rows.some((tokens) => tokens.length >= 5 && tokens[2] === "1"
-                                 && !tokens.includes("d1"))) {
-        found.add("mixed_filament_definitions");
-      }
-    }
-  }
-  const spectrum = text(entries, SRC_PRUSA_SPECTRUM);
-  if (spectrum) {
-    let data = null;
-    try {
-      data = JSON.parse(spectrum);
-    } catch (error) {
-      data = null;
-    }
-    if (data && Array.isArray(data.virtual_extruders) && data.virtual_extruders.length) {
-      found.add("virtual_extruders");
-    }
-  }
-  project.mixtures = { present: found.size > 0, sources: [...found].sort() };
+  const json=name=>{try{return JSON.parse(text(entries,name));}catch{return null;}};
+  project.mixtures=readNativeBlends(json(SRC_BBL_PROJECT),json(SRC_PRUSA_SPECTRUM),project.colors,project.types);
+  project.paletteCount=project.colors.length;
+  if(project.mixtures.present)project.warnings.push(project.mixtures.problem || 'Native blend recipes retain all physical ingredients. Slot rearrangement and merging require editing the source slicer project.');
 }
 
 /** Refuse a project whose virtual blends this writer cannot translate faithfully. */
@@ -765,7 +730,7 @@ function readMeta(entries, project) {
           subtype,
           firstid: null, lastid: null, range: false,
           settings: normaliseVolumeSettings(Object.fromEntries(Object.entries(partMetadata)
-            .filter(([key])=>subtype === 'modifier_part' || isSupportControl(subtype) ? !PART_DESCRIPTORS.has(key) : SOURCE_KEYS.includes(key) || isFeatureFilament(key)))),
+            .filter(([key])=>subtype === 'modifier_part' || isSupportControl(subtype) ? !PART_DESCRIPTORS.has(key) : SOURCE_KEYS.includes(key) || isFeatureFilament(key) || key==='fuzzy_skin'))),
         });
       }
       project.meta.set(String(id), entry);
@@ -1431,6 +1396,7 @@ export function summary(project, plateId) {
     triangles,
     plate: chosen ? { id: chosen.id, name: chosen.name, objects: ids.length } : null,
     mixtures: project.mixtures ? project.mixtures.sources.slice() : [],
+    nativeBlends: project.mixtures?.present ? project.mixtures : null,
     bounds,
     // The paint travels with the geometry whatever the print settings say, so the
     // page has to know when a "supports off" export would still carry enforcers.
@@ -2169,16 +2135,15 @@ export function conversionUsage(project) {
 }
 
 export function conversionPlanForPlate(project, plateId, objectIds, options = {}) {
-  // A virtual blend is not one more solid reel: refuse before anything is built.
-  refuseMixtures(project, "convert");
+  // Incoming recipes are planned separately from physical reels.
   if(options.selectionAware){
     objectIds=(objectIds?.length?objectIds:eligibleObjects(project,plateId)).filter(id=>(options.layout?.quantities?.[id]??1)>0);
     if(!objectIds.length)throw new ProjectError('Keep at least one object on the plate before exporting.');
   }
   let usage=options.removeUnused?conversionUsage(project):null;
   if(options.selectionAware&&usage)usage=selectionUsage(selectionFootprints(project,plateId,objectIds),options.layout?.quantities,usage,project.colors.length);
-  const {physical,mapping,slots} = conversionPalette({...project,filamentUsage:usage},options);
-  return {physical,mapping,slots,objectIds,usage};
+  const palettePlan = conversionPalette({...project,filamentUsage:usage},options);
+  return {...palettePlan,objectIds,usage};
 }
 
 export function convertProject(project, plateId, objectIds, options = {}) {
@@ -2186,7 +2151,7 @@ export function convertProject(project, plateId, objectIds, options = {}) {
   const {physical,mapping,slots}=plan;objectIds=plan.objectIds;
   // The U1 has four tools: a filament swap at a layer becomes a tool change when a tool is free.
   let toolSwaps=null;
-  if(options.target==='snapmaker' && options.swapsToTools!==false && !options.supportInterface){
+  if(options.target==='snapmaker' && !plan.nativeBlends && options.swapsToTools!==false && !options.supportInterface){
     const source=project.layerFeatures?.actions.get(project.kind==='prusa'?1:Number(plateId));
     const used=[...new Set(analyse(project,plateId,objectIds).used.map(id=>Number(mapping[id]??id)))];
     const reserved=(source?.items||[]).filter(i=>i.type===2).map(i=>Number(mapping[i.extruder]??i.extruder));
@@ -2202,7 +2167,9 @@ export function convertProject(project, plateId, objectIds, options = {}) {
     bambuSetup: options.bambuSetup || null,
     physical,
     mapping,
-    recipes: [],
+    recipes: plan.recipes || [],
+    nativeBlends: plan.nativeBlends || null,
+    subdivideMixLayer: plan.nativeBlends?.dialect==='bambu' && String(plan.nativeBlends.settings.enable_mixed_color_sublayer)==='1',
     convert: true,
     nativeProject: options.nativeProject === true,
     supportInterface: Boolean(options.supportInterface),
@@ -2244,10 +2211,10 @@ export function exportProject(project, plateId, objectIds, options) {
   const negative = hasNegativeVolumes(project, objectIds || eligibleObjects(project, plateId));
   const modifiers = hasModifierVolumes(project, objectIds || eligibleObjects(project, plateId));
   const supportControls = hasSupportControlVolumes(project, objectIds || eligibleObjects(project, plateId));
-  const standard = convert && !options.nativeProject && target === "bambu" && !options.bambuSetup && !negative && !modifiers && !supportControls && !(options.physical || []).some(r=>r.profile);
+  const standard = convert && !options.nativeBlends && !options.nativeProject && target === "bambu" && !options.bambuSetup && !negative && !modifiers && !supportControls && !(options.physical || []).some(r=>r.profile);
   const reels = options.physical || options.reels || [];
   if (convert) {
-    refuseMixtures(project, "convert");
+    if(project.mixtures?.present && !options.nativeBlends)refuseMixtures(project, "convert");
     if (reels.length < 1 || reels.length > colourLimit(target)) {
       throw new ProjectError(`this ${target} conversion writes 1..${colourLimit(target)} `
         + "logical filaments; this file has " + reels.length);
@@ -2272,7 +2239,7 @@ export function exportProject(project, plateId, objectIds, options) {
     } catch (error) {
       throw new ProjectError(error.message);
     }
-  } else if (recipes.length) {
+  } else if (recipes.length && !options.nativeBlends) {
     throw new ProjectError("conversion preserves the source's own filaments; it "
       + "does not create mixtures");
   }
@@ -2749,6 +2716,7 @@ export function exportProject(project, plateId, objectIds, options) {
     cfg.different_settings_to_system[reelTypes.length+1] = 'nozzle_diameter;min_layer_height;max_layer_height';
     settingNotes = { carry, supportMode: mode, carried, subdivideMixLayer:Boolean(options.subdivideMixLayer), support: options.supportInterface ? `supports enabled; PETG interface in slot ${interfaceSlot(reels)}` : supportNote, supportInterface:Boolean(options.supportInterface),
                      supportsPainted: painted, overrides: cfg.different_settings_to_system[0].split(";"), profile: u1Profile.match.process.name, nozzle: u1Profile.match.nozzle, materials: cfg.filament_settings_id.slice(), notes: [...u1Profile.match.notes, ...speed.notes, ...supportSpeedNotes, ...layerNotes, ...filamentReport.notes] };
+    if(options.nativeBlends)applyIncomingBlendSettings(cfg,options.nativeBlends,target);
     members.set(SRC_BBL_PROJECT, encoder.encode(JSON.stringify(cfg, null, 4)));
   } else if (target === "bambu" || target === "orca") {
     if (standard) {
@@ -2786,6 +2754,7 @@ export function exportProject(project, plateId, objectIds, options) {
           for(let i=0;i<reels.length;i++) cfg.different_settings_to_system[i+1] += ';'+key;
         });
       }
+      if(options.nativeBlends)applyIncomingBlendSettings(cfg,options.nativeBlends,target);
       members.set(SRC_BBL_PROJECT, encoder.encode(JSON.stringify(cfg, null, 4)));
       spec = { cfg };
     }
@@ -2861,10 +2830,15 @@ export function exportProject(project, plateId, objectIds, options) {
     + "\n</Relationships>\n"));
 
   const problemsOut = [...problems];
+  if(options.nativeBlends?.dialect==='snapmaker' && target!=='snapmaker'
+    && options.nativeBlends.settings.mixed_filament_region_collapse!==undefined) {
+    settingNotes={...settingNotes,notes:[...(settingNotes?.notes||[]),
+      'Snapmaker region-collapse policy is not transferred. The destination slicer determines how adjacent regions using the same physical filament are joined.']};
+  }
   const layers = writeLayerFeatures(members, project, plateId, {
     target, standard, mapping, physical: reels.length, itemsXml, model, rootObjects, toolSwaps: options.toolSwaps || null,
     merged: Boolean(options.mergeGroups?.length) });
-  members.set(EXPORT_PLAN_PATH,encoder.encode(JSON.stringify(colourExportPlan({...options,target,reels,recipes,mapping}))));
+  if(!options.nativeBlends)members.set(EXPORT_PLAN_PATH,encoder.encode(JSON.stringify(colourExportPlan({...options,target,reels,recipes,mapping}))));
   if (standard) {
     // The agnostic colour model must not smuggle a project in with it.
     if (members.has(SRC_BBL_PROJECT)) {
@@ -2963,6 +2937,7 @@ function prusaModelConfig(roots, project, options) {
   for (const root of roots) {
     lines.push(` <object id="${root.id}">\n`);
     lines.push(`  <metadata type="object" key="name" value="${esc(root.name)}"/>\n`);
+    lines.push(`  <metadata type="object" key="extruder" value="${root.parts.find(part=>isPrintablePart(part.subtype))?.extruder || 1}"/>\n`);
     if (options.preserveSourceSettings) lines.push(sourceSettingMetadata(project, root.objectId, "prusa", options));
     root.parts.forEach((part, index) => {
       const triangles = Number(root.triangles || 0);

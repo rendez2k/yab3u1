@@ -5,6 +5,7 @@ import {mixFilaments} from './vendor/prusa-fdm/prusa-fdm-mixer.js';
 
 export const blendCapabilities = target => ({third:['bambu','orca','snapmaker'].includes(target), gradient:target==='orca'});
 export function recipeParts(r) {
+  if(r.nativeParts)return r.nativeParts.map(p=>({...p}));
   return [{slot:r.a,percent:100-r.percent-(r.c ? r.percentC : 0)},
     {slot:r.b,percent:r.percent},...(r.c ? [{slot:r.c,percent:r.percentC}] : [])];
 }
@@ -12,6 +13,12 @@ export function validateRecipe(r, physical, target) {
   const parts=recipeParts(r), slots=parts.map(p=>p.slot);
   if(parts.some(p=>!Number.isInteger(p.slot)||p.slot<1||p.slot>physical)||new Set(slots).size!==slots.length)
     throw Error('Choose different physical filaments for each ingredient.');
+  if(r.nativeParts) {
+    if(parts.length<2||parts.length>3||parts.some(p=>!Number.isFinite(p.percent)||p.percent<=0||p.percent>=100)
+      ||Math.abs(parts.reduce((sum,p)=>sum+p.percent,0)-100)>1e-6)
+      throw Error('Native blends require positive ingredient shares totaling 100%.');
+    return r;
+  }
   if(parts.some(p=>!Number.isInteger(p.percent)||p.percent<1||p.percent>99))
     throw Error('Use whole percentages above zero that add up to 100%.');
   if(r.c && target && !blendCapabilities(target).third)
