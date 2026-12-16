@@ -155,7 +155,11 @@ and fuzzing were considered. The finite role/target matrix and transform/copy
 cases provide direct boundary coverage; Bombadil would not verify downstream
 slicer support generation.
 
-Validation has 348 passing browser-engine test-runner entries and 142 Workbench
+The [Bambu/Snapmaker follow-up](native-slicer-acceptance-2026-12-16.md) adds actual
+runtime checks for both support roles, cutouts, modifiers and multicolor parts.
+Its [parity assessment](translator-parity-2026-12-16.md) records remaining gaps.
+
+Initial validation had 348 passing browser-engine test-runner entries and 142 Workbench
 tests, plus two preparation-tool tests. The Workbench build passes. The manual
 `real_file.test.mjs` command requires a path and is excluded from the test glob.
 Python still has four pre-existing site-build failures, with 178 tests run and

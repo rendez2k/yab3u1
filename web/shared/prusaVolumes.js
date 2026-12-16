@@ -48,8 +48,12 @@ export function mergeVolumeMeshes(parts) {
   const vertices=[],triangles=[],ranges=[];
   for(const part of parts) {
     const data=meshData(part.mesh), offset=vertices.length, firstid=triangles.length;
+    const m=part.localTransform;
+    const determinant=m ? m[0][0]*(m[1][1]*m[2][2]-m[1][2]*m[2][1])
+      -m[0][1]*(m[1][0]*m[2][2]-m[1][2]*m[2][0])
+      +m[0][2]*(m[1][0]*m[2][1]-m[1][1]*m[2][0]) : 1;
+    if(determinant<0)throw Error('Reflected component transforms cannot yet be baked into Prusa volumes without reversing mesh winding and paint. Keep a native project or remove the reflection in the source slicer.');
     for(const p of data.vertices) {
-      const m=part.localTransform;
       const point=m ? [0,1,2].map(i=>p[0]*m[0][i]+p[1]*m[1][i]+p[2]*m[2][i]+m[3][i]) : p;
       if(!point.every(Number.isFinite))throw Error('a transformed volume vertex is not finite');
       vertices.push(vertex(point));

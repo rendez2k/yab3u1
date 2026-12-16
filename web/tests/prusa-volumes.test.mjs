@@ -117,3 +117,16 @@ test('Prusa volume names roundtrip XML escapes once',()=>{
   const built=project.convertProject(project.readProject(entries),1,null,{target:'prusa'});
   assert.equal(project.readProject(built.entries).meta.get('1').parts[0].name,'Part & one');
 });
+
+test('reflected components are refused before Prusa baking reverses winding',()=>{
+  for(const scale of [[-1,1,1],[-1,-1,1],[-1,-1,-1]]) {
+    const native=project.convertProject(project.readProject(source()),1,null,{target:'orca'}).entries;
+    const xml=decode(native.get(project.MODEL_FILE));
+    native.set(project.MODEL_FILE,encode(xml.replace(/(<component\b[^>]*transform=")[^"]*"/,`$1${scale[0]} 0 0 0 ${scale[1]} 0 0 0 ${scale[2]} 0 0 0"`)));
+    const parsed=project.readProject(native);
+    assert.doesNotThrow(()=>project.convertProject(parsed,1,null,{target:'orca'}));
+    if(scale.reduce((a,b)=>a*b)<0)assert.throws(()=>project.convertProject(parsed,1,null,{target:'prusa'}),/Reflected component/);
+    else assert.doesNotThrow(()=>project.convertProject(parsed,1,null,{target:'prusa'}));
+    assert.equal(decode(native.get(project.MODEL_FILE)),xml.replace(/(<component\b[^>]*transform=")[^"]*"/,`$1${scale[0]} 0 0 0 ${scale[1]} 0 0 0 ${scale[2]} 0 0 0"`));
+  }
+});

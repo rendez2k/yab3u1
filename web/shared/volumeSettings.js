@@ -9,12 +9,21 @@ const prusaNames=Object.fromEntries(Object.entries(aliases).map(([a,b])=>[b,a]))
 const featureKeys=['perimeter_extruder','infill_extruder','solid_infill_extruder',
   'outer_wall_filament_id','inner_wall_filament_id','sparse_infill_filament_id',
   'internal_solid_filament_id','top_surface_filament_id','bottom_surface_filament_id'];
+// Values exposed by PrusaSlicer 2.9.7 --help-fff. Its internal solid infill
+// has no configurable pattern, unlike the Bambu-family setting.
+const prusaSparsePatterns=new Set(['rectilinear','alignedrectilinear','grid','triangles','stars','cubic','line',
+  'concentric','honeycomb','3dhoneycomb','gyroid','hilbertcurve','archimedeanchords','octagramspiral',
+  'adaptivecubic','supportcubic','lightning','zigzag']);
+const prusaSurfacePatterns=new Set(['rectilinear','monotonic','monotoniclines','alignedrectilinear',
+  'concentric','hilbertcurve','archimedeanchords','octagramspiral']);
 export function normaliseVolumeSettings(settings) {
   const out={};
   for(const [key,value] of Object.entries(settings || {})) {
     const name=key==='infill_overlap' && !String(value).endsWith('%') ? 'prusa_infill_overlap_mm' : aliases[key] || key;
-    if(name in out && String(out[name])!==String(value))throw Error(`Conflicting volume setting ${name}.`);
-    out[name]=value;
+    const normalised=['top_surface_pattern','bottom_surface_pattern','internal_solid_infill_pattern'].includes(name)
+      && value==='monotoniclines' ? 'monotonicline' : value;
+    if(name in out && String(out[name])!==String(normalised))throw Error(`Conflicting volume setting ${name}.`);
+    out[name]=normalised;
   }
   return out;
 }
@@ -44,12 +53,21 @@ export function exportVolumeSettings(settings,target,remap=id=>id) {
       if(target!=='prusa')throw Error(`${target} cannot preserve absolute Prusa infill overlap without a line-width conversion.`);
       put('infill_overlap',value); continue;
     }
+    if(target==='prusa' && key.endsWith('_pattern')) {
+      const mapped=value==='monotonicline' ? 'monotoniclines' : value;
+      const choices=key==='sparse_infill_pattern' ? prusaSparsePatterns
+        : key==='internal_solid_infill_pattern' ? new Set(['rectilinear']) : prusaSurfacePatterns;
+      if(!choices.has(mapped))throw Error(`PrusaSlicer cannot preserve ${key}=${value}. Choose a supported pattern in the source slicer.`);
+      if(key!=='internal_solid_infill_pattern')put(prusaNames[key] || key,mapped);
+      continue;
+    }
     if(target==='prusa' && ['skin_infill_density','skeleton_infill_density'].includes(key)) {
       if(settings.sparse_infill_density===undefined || Number(String(value).replace('%',''))!==Number(String(settings.sparse_infill_density).replace('%','')))
         throw Error(`PrusaSlicer cannot preserve separate ${key}; match it to sparse infill density first.`);
       continue;
     }
-    const name=target==='prusa' ? prusaNames[key] || key : key;
+    const name=target==='prusa' ? prusaNames[key] || key
+      : target!=='bambu' && ['sparse_infill_anchor','sparse_infill_anchor_max'].includes(key) ? key.slice(7) : key;
     put(name,target==='prusa' && key==='infill_wall_overlap' && !String(value).endsWith('%') ? `${value}%` : value);
   }
   // Prusa has one selector for both walls, and one for all solid infill.

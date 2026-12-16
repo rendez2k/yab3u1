@@ -40,6 +40,8 @@ def volume_properties(node):
                  else SETTING_NAMES.get(k,k)):v for k,v in values.items() if k not in DESCRIPTORS}
     if 'infill_wall_overlap' in settings:
         settings['infill_wall_overlap'] = settings['infill_wall_overlap'].rstrip('%')
+    for key in ['top_surface_pattern','bottom_surface_pattern','internal_solid_infill_pattern']:
+        if settings.get(key) == 'monotoniclines':settings[key] = 'monotonicline'
     for key in ['skin_infill_density','skeleton_infill_density']:
         if key in settings and settings[key].rstrip('%') == settings.get('sparse_infill_density','').rstrip('%'):
             del settings[key]
@@ -148,20 +150,25 @@ class Archive:
                              attribute(t, 'paint_seam', 'custom_seam'), properties)
 
 
-def compare(source, converted, plate=1):
+def compare(source, converted, plate=1, allow_xy_translation=False):
     original, output = Archive(source), Archive(converted)
     counts = Counter()
     try:
         expected, actual = list(original.triangles(plate)), list(output.triangles(1))
         assert len(expected) == len(actual), (len(expected), len(actual))
+        assert expected, 'No triangles found'
+        translation = tuple(actual[0][0][0][i] - expected[0][0][0][i]
+                            if allow_xy_translation and i < 2 else 0 for i in range(3))
         maximum = 0
         for index, ((a, colours), (b, result)) in enumerate(zip(expected, actual)):
             assert colours == result, f'triangle {index} changed filament, paint, control role or local overrides'
-            error = max(abs(x-y) for p,q in zip(a,b) for x,y in zip(p,q))
+            error = max(abs(x + translation[i] - y) for p,q in zip(a,b)
+                        for i,(x,y) in enumerate(zip(p,q)))
             maximum = max(maximum, error)
             assert error <= 1e-6, f'triangle {index} moved by {error} mm'
             counts.update(colours[1])
         return {'triangles': len(expected), 'filament_leaves': dict(counts), 'max_coordinate_error_mm': maximum,
+                'translation_mm': translation,
                 'source_sha256': sha256(Path(source).read_bytes()).hexdigest(),
                 'output_sha256': sha256(Path(converted).read_bytes()).hexdigest()}
     finally:
@@ -175,5 +182,7 @@ if __name__ == '__main__':
     parser.add_argument('source')
     parser.add_argument('converted')
     parser.add_argument('--plate', type=int, default=1)
+    parser.add_argument('--allow-xy-translation', action='store_true',
+                        help='Allow one recorded XY plate offset; relative placement and all Z values must still match')
     args = parser.parse_args()
-    print(compare(args.source, args.converted, args.plate))
+    print(compare(args.source, args.converted, args.plate, args.allow_xy_translation))

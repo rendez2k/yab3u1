@@ -138,3 +138,19 @@ for(const inline of [false,true])test(`printable feature filaments survive palet
   const back=p.convertProject(again,1,null,{target:'prusa'});
   assert.match(dec.decode(back.entries.get(p.SRC_PRUSA_MODEL)),/key="perimeter_extruder" value="2"/);
 });
+
+test('local infill anchors use each destination native setting names',()=>{
+  const settings=normaliseVolumeSettings({infill_anchor:'0',infill_anchor_max:'5'});
+  for(const target of ['snapmaker','orca','prusa'])
+    assert.deepEqual(exportVolumeSettings(settings,target),{infill_anchor:'0',infill_anchor_max:'5'});
+  assert.deepEqual(exportVolumeSettings(settings,'bambu'),{sparse_infill_anchor:'0',sparse_infill_anchor_max:'5'});
+});
+
+test('Prusa local patterns are representable or explicitly refused',()=>{
+  assert.throws(()=>exportVolumeSettings({sparse_infill_pattern:'crosshatch'},'prusa'),/cannot preserve.*crosshatch/);
+  assert.throws(()=>exportVolumeSettings({top_surface_pattern:'grid'},'prusa'),/cannot preserve.*grid/);
+  assert.deepEqual(exportVolumeSettings({top_surface_pattern:'monotonicline'},'prusa'),{top_fill_pattern:'monotoniclines'});
+  assert.deepEqual(normaliseVolumeSettings({top_fill_pattern:'monotoniclines'}),{top_surface_pattern:'monotonicline'});
+  assert.deepEqual(exportVolumeSettings({internal_solid_infill_pattern:'rectilinear'},'prusa'),{});
+  assert.throws(()=>exportVolumeSettings({internal_solid_infill_pattern:'monotonic'},'prusa'),/cannot preserve.*monotonic/);
+});

@@ -45,7 +45,7 @@ test('a modifier without a filament stays without one, and its reviewed settings
   assert.deepEqual(project.analyse(parsed, parsed.plates[0].id, null).used, [1]);
   const built = project.convertProject(parsed, parsed.plates[0].id, parsed.plates[0].objectIds.map(String), { target: 'snapmaker' }), text = logo(built.entries);
   assert.doesNotMatch(text, /key="extruder"/);
-  for (const key of ['wall_loops', 'sparse_infill_density', 'sparse_infill_pattern', 'sparse_infill_anchor', 'sparse_infill_anchor_max', 'infill_wall_overlap']) assert.match(text, new RegExp(`key="${key}"`), key);
+  for (const key of ['wall_loops', 'sparse_infill_density', 'sparse_infill_pattern', 'infill_anchor', 'infill_anchor_max', 'infill_wall_overlap']) assert.match(text, new RegExp(`key="${key}"`), key);
 });
 test('settings that have not been reviewed are still refused, by name', () => {
   assert.throws(() => open('<metadata key="outer_wall_speed" value="20"/>'), /settings modifier with outer_wall_speed=20/);
