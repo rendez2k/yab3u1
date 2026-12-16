@@ -66,3 +66,15 @@ test('native curves retain equal endpoints and refuse malformed anchors',async()
     assert.throws(()=>p.convertProject(p.readProject(entries),1,null,{target:'snapmaker',nativeGradientFork:true}),/native gradient/);
   }
 });
+
+
+test('native curve extrema include steep interior overshoot when checking height bounds',async()=>{
+  const project=await source(),entries=new Map(project.entries);
+  const settings=JSON.parse(dec.decode(entries.get(p.SRC_BBL_PROJECT)));
+  settings.filament_mixed_gradient_curve[4]='0,0.5,0,1e200|1,0.5,-1e200,0';
+  entries.set(p.SRC_BBL_PROJECT,enc.encode(JSON.stringify(settings)));
+  // Endpoints would fit 0.05 mm layers. The clamped interior reaches 90%,
+  // leaving a 0.005 mm sublayer, below the converter's 0.01 mm minimum.
+  assert.throws(()=>p.convertProject(p.readProject(entries),1,null,{target:'snapmaker',nativeGradientFork:true,
+    layerHeight:{mode:'custom',value:.05}}),/0.01|sublayer|height/i);
+});

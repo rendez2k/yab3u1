@@ -41,13 +41,15 @@ def gradients(kind, cfg):
                              str(get('filament_mixed_gradient_per_part')) == '1')
     else:
         assert kind == 'snapmaker'
-        for i, text in enumerate(cfg['mixed_filament_definitions'].split(';')):
+        virtual_id = len(cfg['filament_colour'])
+        for text in cfg['mixed_filament_definitions'].split(';'):
             row = text.split(',')
             if len(row) < 5 or row[2] == '0' or 'd1' in row:
                 continue
             r = next(v[1:].split('/') for v in row[5:] if v.startswith(('r0/', 'r1/')))
             curve = next((v[2:] for v in row[5:] if v.startswith('rc')), '')
-            result[len(cfg['filament_colour']) + i + 1] = (
+            virtual_id += 1
+            result[virtual_id] = (
                 r[0] == '1', tuple(map(float, r[1:])), anchors(curve, ':'), 'rp1' in row)
     return result
 

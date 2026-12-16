@@ -68,9 +68,22 @@ function validateNativeCurve(curve) {
     const a=2*left.y-2*right.y+h*(l+r),b=-3*left.y+3*right.y-h*(2*l+r),c=h*l;
     if(![a,b,c].every(Number.isFinite))fail('native gradient tangent arithmetic overflow.');
     const roots=[];
-    if(Math.abs(a)<1e-14){if(Math.abs(b)>1e-14)roots.push(-c/(2*b));}
-    else {const discriminant=4*b*b-12*a*c;if(discriminant>=0)for(const sign of [-1,1])roots.push((-2*b+sign*Math.sqrt(discriminant))/(6*a));}
-    for(const u of roots)if(u>0&&u<1)values.push(clamp(((a*u+b)*u+c)*u+left.y));
+    // Normalize before solving the derivative so finite, steep tangents do
+    // not overflow the quadratic discriminant and hide an interior extremum.
+    const scale=Math.max(Math.abs(a),Math.abs(b),Math.abs(c),1),da=3*(a/scale),db=2*(b/scale),dc=c/scale;
+    if(da===0){if(db!==0)roots.push(-dc/db);}
+    else {
+      const discriminant=db*db-4*da*dc;
+      if(discriminant>=0) {
+        const q=-.5*(db+(db<0?-1:1)*Math.sqrt(discriminant));
+        roots.push(q/da);if(q!==0)roots.push(dc/q);
+      }
+    }
+    for(const u of roots)if(u>0&&u<1) {
+      const value=((a*u+b)*u+c)*u+left.y;
+      if(!Number.isFinite(value))fail('native gradient tangent arithmetic overflow.');
+      values.push(clamp(value));
+    }
   }
   return [Math.min(...values),Math.max(...values)];
 }

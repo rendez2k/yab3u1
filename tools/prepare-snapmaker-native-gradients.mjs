@@ -26,6 +26,13 @@ for(const record of manifest.records.filter(r=>r.source&&!r.version_labels_only&
   const name=record.file.replace(/-source\.3mf$/,'');
   const {file:source_file,sha256:source_sha256,source:wasSource,...details}=record;
   await save(name,result.entries,{...details,source_file,source_sha256,target:'snapmaker',native:true});
+  if(record.curve==='linear'&&!record.perPart) {
+    const legacy=new Map(result.entries),cfg=config(legacy);
+    cfg.version='2.4.2.0';legacy.set(p.SRC_BBL_PROJECT,enc.encode(JSON.stringify(cfg)));
+    for(const [path,data] of legacy)if(path.endsWith('.model'))
+      legacy.set(path,enc.encode(dec.decode(data).replaceAll('Snapmaker_Orca-2.5.0-native-gradients.1','Snapmaker_Orca-2.4.2')));
+    await save(name+'-stock-control',legacy,{kind:record.kind,curve:'linear',target:'snapmaker',stock_control:true});
+  }
   // A separate control disables the nonlinear function, retaining its stored
   // anchors and the 50/50 recipe. Part-domain controls are the object variants.
   if(record.kind==='cube'&&record.curve!=='linear') {
