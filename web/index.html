@@ -696,6 +696,8 @@
         <label for="u1nozzle">Nozzle fitted to your U1</label>
         <select id="u1nozzle"><option value="auto">Match source nozzle</option><option value="0.2">0.2 mm nozzle</option><option value="0.4">0.4 mm nozzle</option><option value="0.6">0.6 mm nozzle</option><option value="0.8">0.8 mm nozzle</option></select>
         <p class="hint" id="u1profilenote" role="status"></p>
+        <label class="check"><input type="checkbox" id="nativegradientfork">Use the Snapmaker Orca Native Gradients fork</label>
+        <p class="hint">Enables exact nonlinear curves and per-part gradient settings. These files require the native-gradient fork and cannot be sliced by stock Snapmaker 2.4.2.</p>
         <label class="check">
           <input type="checkbox" id="carrysettings" checked>
           Carry the source's own compatible print settings</label>

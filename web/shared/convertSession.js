@@ -55,6 +55,7 @@ export class ConvertSession {
     this.epoch = 0;
     this.revision = 0;
     this.target = "snapmaker";
+    this.nativeGradientFork = false;
     this.inputCapacities = { bambu: null, orca: null, prusa: null };
     this.bambuInputCapacities = {};
     this.bambuCapacityModel = '';
@@ -138,7 +139,7 @@ export class ConvertSession {
 
   conversionPlan() {
     return conversionPalette({colors:this.state.colours,types:this.state.types,filamentUsage:this.effectiveUsage(),nativeBlends:this.state.nativeBlends},
-      {target:this.target,mapping:this.rule,assignmentMode:this.assignmentMode,filamentProfiles:this.filamentProfiles,
+      {target:this.target,nativeGradientFork:this.nativeGradientFork,mapping:this.rule,assignmentMode:this.assignmentMode,filamentProfiles:this.filamentProfiles,
        removeUnused:Boolean(this.state.filamentUsage),includeUnused:this.state.includeUnused,...this.interfaceOptions()});
   }
 
@@ -393,7 +394,7 @@ export class ConvertSession {
   conversionOptions(target) {
     return { removeUnused: true, selectionAware: Boolean(this.selectionAware), ...this.interfaceOptions(),
       includeUnused: this.state.includeUnused.slice(), layout: this.planningLayout(),
-      preserveSourceSettings: this.preserveSourceSettings, u1Nozzle: this.u1Nozzle,
+      preserveSourceSettings: this.preserveSourceSettings, u1Nozzle: this.u1Nozzle, nativeGradientFork:this.nativeGradientFork,
       bambuSetup: target === "bambu" ? structuredClone(this.bambuSetup) : null,
       filamentProfiles: structuredClone(this.filamentProfiles), carrySettings: this.carrySettings,
       supportMode: this.supportMode, assignmentMode: this.assignmentMode };
@@ -623,6 +624,12 @@ export class ConvertSession {
   setU1Nozzle(value) {
     if (!['auto','0.2','0.4','0.6','0.8'].includes(value) || value===this.u1Nozzle) return false;
     this.u1Nozzle=value; this.invalidate(); this.hooks.settings?.(); return true;
+  }
+
+  setNativeGradientFork(enabled) {
+    const next=enabled===true;
+    if(next===this.nativeGradientFork)return false;
+    this.nativeGradientFork=next;this.invalidate();this.hooks.settings?.();return true;
   }
 
   setSupportMode(mode) {

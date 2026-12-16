@@ -559,7 +559,8 @@ self.onmessage = async (event) => {
                                      supportInterface:Boolean(message.supportInterface),
                                      interfaceSlot:message.interfaceSlot ?? 4,
                                      interfaceColor:message.interfaceColor ?? "#FFFFFF",
-                                             u1Nozzle: message.u1Nozzle || "auto",
+                                               u1Nozzle: message.u1Nozzle || "auto",
+                                               nativeGradientFork: message.nativeGradientFork===true,
                                              layerHeight: message.layerHeight || null,
                                              filamentProfiles: message.filamentProfiles || [],
                                              thumbnails: message.thumbnails || null });

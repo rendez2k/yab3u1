@@ -19,37 +19,75 @@ const disabled=new Set(['mixed_color_layer_height_a','mixed_color_layer_height_b
 
 function snapRow(r) {
   const tokens=r.nativeRow.split(',').map(s=>s.trim()),extra=tokens.slice(5);
-  const options={cap:0,gradient:null};
+  const options={cap:0,gradient:null,curve:'',curveBounds:null,perPart:false};
   if(r.nativeParts.length===2&&(r.nativeParts[0].slot!==Number(tokens[0])||r.nativeParts[1].slot!==Number(tokens[1])
     ||Math.abs(r.percent-Number(tokens[tokens.length===4?3:4]))>1e-8))
     fail('the pair and grouped ingredient definitions disagree. Keep the source format.');
   for(const t of extra) {
     if(/^(?:0|g[1-9]*|w[\d/]*|m[02]|xa0|xb0|d0|o[01]|u\d+|cm[023])$/.test(t))continue;
     if(/^z\d+$/.test(t)){options.cap=Number(t.slice(1));continue;}
+    if(t.startsWith('rc')){options.curve=t.slice(2).replaceAll(':',',');options.curveBounds=validateNativeCurve(options.curve);continue;}
+    if(t==='rp0'||t==='rp1'){options.perPart=t==='rp1';continue;}
     const g=/^r1\/([\d.]+)\/([\d.]+)$/.exec(t);
     if(g) {
       const start=Number(g[1]),end=Number(g[2]);
-      if(![start,end].every(n=>Number.isFinite(n)&&n>=.01&&n<=.99)||Math.abs(start-end)<.05-1e-8)
+      if(![start,end].every(n=>Number.isFinite(n)&&n>=.01&&n<=.99))
         fail('the Snapmaker gradient range is invalid or would be disabled by its slicer.');
       options.gradient={start,end};continue;
     }
     fail('Snapmaker explicit patterns, pointillism, offsets or unknown row controls have no exact cross-format representation.');
   }
+  if(options.gradient&&Math.abs(options.gradient.start-options.gradient.end)<.05-1e-8&&!options.curve)
+    fail('the Snapmaker gradient range would be disabled by its slicer.');
+  if(options.gradient)Object.assign(options.gradient,{curve:options.curve,curveBounds:options.curveBounds,perPart:options.perPart});
+  else if(options.curve||options.perPart)fail('inactive native curves need their source format.');
   if(options.gradient&&r.nativeParts.length!==2)fail('only two-ingredient linear gradients can cross formats.');
   return options;
 }
 
-function bambuGradient(r) {
+function validateNativeCurve(curve) {
+  const points=curve.split('|').map(p=>p.split(',').map(s=>s.trim()));
+  const finite=s=>/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(s)&&Number.isFinite(Number(s));
+  if(points.length<2||points.length>1024||points.some(p=>![2,4].includes(p.length)||!p.slice(0,2).every(finite)
+    ||p.slice(2).some(s=>s!==''&&!/^nan$/i.test(s)&&!finite(s))))fail('invalid native gradient curve.');
+  const x=points.map(p=>Math.max(0,Math.min(1,Number(p[0]))));
+  if(new Set(x).size!==x.length)fail('native gradient anchors must have distinct heights.');
+  const clamp=v=>Math.max(.1,Math.min(.9,v));
+  const p=points.map((v,i)=>({x:x[i],y:clamp(Number(v[1])),incoming:finite(v[2]||'')?Number(v[2]):null,outgoing:finite(v[3]||'')?Number(v[3]):null})).sort((a,b)=>a.x-b.x);
+  const d=p.slice(1).map((v,i)=>(v.y-p[i].y)/Math.max(1e-12,v.x-p[i].x));
+  const m=p.map((_,i)=>i===0?d[0]:i===p.length-1?d.at(-1):.5*(d[i-1]+d[i]));
+  for(let i=0;i<d.length;i++) {
+    if(d[i]===0){m[i]=0;m[i+1]=0;continue;}
+    const a=m[i]/d[i],b=m[i+1]/d[i],length=a*a+b*b;
+    if(length>9){const scale=3/Math.sqrt(length);m[i]=scale*a*d[i];m[i+1]=scale*b*d[i];}
+  }
+  const values=p.map(p=>p.y);
+  for(let i=1;i<p.length;i++) {
+    const left=p[i-1],right=p[i],h=Math.max(1e-12,right.x-left.x);
+    const l=left.outgoing??m[i-1],r=right.incoming??m[i];
+    const a=2*left.y-2*right.y+h*(l+r),b=-3*left.y+3*right.y-h*(2*l+r),c=h*l;
+    if(![a,b,c].every(Number.isFinite))fail('native gradient tangent arithmetic overflow.');
+    const roots=[];
+    if(Math.abs(a)<1e-14){if(Math.abs(b)>1e-14)roots.push(-c/(2*b));}
+    else {const discriminant=4*b*b-12*a*c;if(discriminant>=0)for(const sign of [-1,1])roots.push((-2*b+sign*Math.sqrt(discriminant))/(6*a));}
+    for(const u of roots)if(u>0&&u<1)values.push(clamp(((a*u+b)*u+c)*u+left.y));
+  }
+  return [Math.min(...values),Math.max(...values)];
+}
+
+function bambuGradient(r,nativeFork=false) {
   const f=r.nativeFields||{},curve=String(f.filament_mixed_gradient_curve||'').trim();
   const range=String(f.filament_mixed_gradient_range||'').trim();
   if(!on(f.filament_mixed_gradient)) {
     if(curve||range)fail('an inactive stored gradient curve/range cannot be preserved in Snapmaker output.');
     return null;
   }
-  if(on(f.filament_mixed_gradient_per_part))fail('per-part gradients cannot yet cross to Snapmaker.');
+  if(on(f.filament_mixed_gradient_per_part)&&!nativeFork)fail('per-part gradients cannot yet cross to Snapmaker.');
   if(r.nativeParts.length!==2)fail('only two-ingredient linear gradients can cross formats.');
   let endpoints=range?range.split(',').map(Number):[.1,.9];
-  if(curve) {
+  let curveBounds=null;
+  if(curve&&nativeFork)curveBounds=validateNativeCurve(curve);
+  else if(curve) {
     const points=curve.split('|').map(p=>p.split(',').map(Number));
     if(points.length!==2||points[0][0]!==0||points[1][0]!==1||points.some(p=>![2,4].includes(p.length)))
       fail('custom gradient curves need Bambu/Orca output; Snapmaker supports two linear endpoints.');
@@ -58,13 +96,13 @@ function bambuGradient(r) {
       fail('nonlinear gradient tangents cannot cross to Snapmaker.');
     endpoints=points.map(p=>p[1]);
   }
-  if(endpoints.length!==2||endpoints.some(n=>!Number.isFinite(n)||n<.01||n>.99)||Math.abs(endpoints[0]-endpoints[1])<.05-1e-8)
+  if(endpoints.length!==2||endpoints.some(n=>!Number.isFinite(n)||n<.01||n>.99)||!nativeFork&&Math.abs(endpoints[0]-endpoints[1])<.05-1e-8)
     fail('gradient endpoints must lie between 1% and 99% and differ by at least 5%.');
-  return {start:endpoints[0],end:endpoints[1]};
+  return {start:endpoints[0],end:endpoints[1],...(nativeFork?{curveBounds,curve:curve||(Math.abs(endpoints[0]-endpoints[1])<.05?`0,${endpoints[0]}|1,${endpoints[1]}`:''),perPart:on(f.filament_mixed_gradient_per_part)}:{})};
 }
 
-export function translateNativeMixing(info,target) {
-  const physical=info.physicalIds.length,total=physical+info.recipes.length;
+export function translateNativeMixing(info,target,{nativeGradientFork=false}={}) {
+  const physical=info.physicalIds.length;
   if(info.dialect==='snapmaker') {
     const s=info.settings;
     for(const [key,value] of Object.entries(s))if(!inert.has(key)&&!(disabled.has(key)&&zero(value)))
@@ -82,13 +120,13 @@ export function translateNativeMixing(info,target) {
       fail('three-ingredient cross-format mixing requires direct multicolor subdivision.');
     const patch={enable_mixed_color_sublayer:effective?'1':'0',
       filament_mixed_gradient:[...list(physical,'0'),...rows.map(r=>r.gradient?'1':'0')],
-      filament_mixed_gradient_per_part:list(total,'0'),
+      filament_mixed_gradient_per_part:[...list(physical,'0'),...rows.map(r=>r.gradient?.perPart?'1':'0')],
       filament_mixed_gradient_range:[...list(physical,''),...rows.map(r=>r.gradient?`${text(r.gradient.start)},${text(r.gradient.end)}`:'')],
-      filament_mixed_gradient_curve:list(total,'')};
+      filament_mixed_gradient_curve:[...list(physical,''),...rows.map(r=>r.gradient?.curve||'')]};
     return {patch,subdivide:effective,gradients:rows.map(r=>r.gradient),
       bounds:effective?[Number(s.mixed_filament_height_lower_bound??.04),Number(s.mixed_filament_height_upper_bound??.16)]:null};
   }
-  const gradients=info.recipes.map(bambuGradient),subdivide=on(info.settings.enable_mixed_color_sublayer);
+  const gradients=info.recipes.map(r=>bambuGradient(r,nativeGradientFork===true)),subdivide=on(info.settings.enable_mixed_color_sublayer);
   if(gradients.some(Boolean)&&!subdivide)fail('Bambu/Orca gradient subdivision must be enabled before translating to Snapmaker.');
   const rows=info.recipes.map((r,i)=>{
     if(r.nativeParts.some(p=>Math.abs(p.percent-Math.round(p.percent))>1e-8))
@@ -98,11 +136,18 @@ export function translateNativeMixing(info,target) {
     if(ids.some(id=>id>9))fail('Snapmaker grouped components require physical slots 1..9.');
     const g=gradients[i];
     return `${ids[0]},${ids[1]},1,1,${weights[1]},0,g${r.c?ids.join(''):''},w${r.c?weights.join('/'):''},m${r.c||g?0:2},z0,xa0,xb0,d0,o0,u${i+1},cm${g?3:0}`
-      +(g?`,r1/${text(g.start)}/${text(g.end)}`:'');
+      +(g?`,r1/${text(g.start)}/${text(g.end)}`:'')
+      +(g?.curve?`,rc${g.curve.split('|').map(p=>p.split(',').map(s=>s.trim()).join(':')).join('|')}`:'')
+      +(g?.perPart?',rp1':'');
   });
   return {subdivide,gradients,patch:{mixed_filament_definitions:rows.join(';'),dithering_local_z_mode:subdivide?'1':'0',
     dithering_local_z_whole_objects:subdivide?'1':'0',dithering_local_z_infill:subdivide?'1':'0',dithering_local_z_direct_multicolor:'1',
     mixed_filament_height_lower_bound:'0.01',mixed_filament_height_upper_bound:'1'}};
+}
+
+export function gradientShares(g) {
+  const [low,high]=g.curveBounds||[g.start,g.end];
+  return [low,1-low,high,1-high];
 }
 
 export function validateMixingHeight(translation,recipes,cfg) {
@@ -116,7 +161,7 @@ export function validateMixingHeight(translation,recipes,cfg) {
   if(!Number.isFinite(low)||!Number.isFinite(high)||low<=0||high<low)
     fail('subdivision needs valid destination layer height and source height bounds.');
   for(const [i,r] of recipes.entries()) {
-    const g=translation.gradients[i],shares=g?[g.start,1-g.start,g.end,1-g.end]:r.nativeParts.map(p=>p.percent/100);
+    const g=translation.gradients[i],shares=g?gradientShares(g):r.nativeParts.map(p=>p.percent/100);
     if(shares.some(share=>h*share<low-1e-8||h*share>high+1e-8))
       fail('the destination layer height would exceed the source Local-Z sublayer bounds. Choose a compatible layer height.');
   }

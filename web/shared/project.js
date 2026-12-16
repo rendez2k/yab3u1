@@ -2169,6 +2169,7 @@ export function convertProject(project, plateId, objectIds, options = {}) {
     mapping,
     recipes: plan.recipes || [],
     nativeBlends: plan.nativeBlends || null,
+    nativeGradientFork: options.nativeGradientFork===true,
     subdivideMixLayer: plan.subdivideMixLayer ?? false,
     convert: true,
     nativeProject: options.nativeProject === true,
@@ -2601,7 +2602,7 @@ export function exportProject(project, plateId, objectIds, options) {
           matrixFromText(itemTransform))}" printable="1"/>`;
   }).filter(Boolean).join("\n");
   const application = target === "snapmaker"
-    ? (recipes.length ? SNAPMAKER_SPECTRUM_APPLICATION : APPLICATION.snapmaker)
+    ? (options.nativeGradientFork?'Snapmaker_Orca-2.5.0-native-gradients.1':recipes.length ? SNAPMAKER_SPECTRUM_APPLICATION : APPLICATION.snapmaker)
     : (standard ? OWN_APPLICATION : APPLICATION[target]);
   const namespaces = target === "prusa"
     ? 'xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02" '
@@ -2717,6 +2718,7 @@ export function exportProject(project, plateId, objectIds, options) {
     settingNotes = { carry, supportMode: mode, carried, subdivideMixLayer:Boolean(options.subdivideMixLayer), support: options.supportInterface ? `supports enabled; PETG interface in slot ${interfaceSlot(reels)}` : supportNote, supportInterface:Boolean(options.supportInterface),
                      supportsPainted: painted, overrides: cfg.different_settings_to_system[0].split(";"), profile: u1Profile.match.process.name, nozzle: u1Profile.match.nozzle, materials: cfg.filament_settings_id.slice(), notes: [...u1Profile.match.notes, ...speed.notes, ...supportSpeedNotes, ...layerNotes, ...filamentReport.notes] };
     if(options.nativeBlends)applyIncomingBlendSettings(cfg,options.nativeBlends,target);
+    if(options.nativeGradientFork){cfg.version='2.5.0.0';settingNotes.notes.push('Requires the Snapmaker Orca Native Gradients fork; stock Snapmaker 2.4.2 is not supported.');}
     members.set(SRC_BBL_PROJECT, encoder.encode(JSON.stringify(cfg, null, 4)));
   } else if (target === "bambu" || target === "orca") {
     if (standard) {

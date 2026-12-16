@@ -3,7 +3,7 @@
 import {norm} from './colour.js';
 import {mixFdmHex} from './fdmMix.js';
 import {recipeColour} from './blendRecipes.js';
-import {translateNativeMixing,validateMixingHeight} from './nativeMixing.js';
+import {translateNativeMixing,validateMixingHeight,gradientShares} from './nativeMixing.js';
 
 const fail=message=>{throw Error(`Native blends: ${message}`);};
 const on=value=>value===true || String(value)==='1';
@@ -36,6 +36,7 @@ export function readNativeBlends(cfg,spectrum,colours,types) {
     if([sources.includes('mixed_filament_definitions'),sources.includes('virtual_extruders'),sources.some(s=>s.startsWith('filament_'))].filter(Boolean).length!==1)
       fail('conflicting recipe dialects.');
     if(sources.includes('mixed_filament_definitions')) {
+      info.requiresNativeGradientFork=active.some(row=>row.split(',').some(t=>/^r[cp]/.test(t.trim())));
       info.dialect='snapmaker';info.physicalIds=colours.map((_,i)=>i+1);
       info.settings=Object.fromEntries(Object.entries(cfg).filter(([key])=>mixKeys(key)).map(([k,v])=>[k,copy(v)]));
       info.recipes=active.map((row,index)=>{
@@ -91,9 +92,11 @@ export function nativeBlendPlan(project,options={}) {
     || Object.entries(options.mapping||{}).some(([a,b])=>Number(a)!==Number(b)))
     fail('preserve incoming recipes without rearranging or merging slots. Edit blends in the source slicer first.');
   const {dialect,settings}=info,target=options.target||'snapmaker';
+  if(target==='snapmaker'&&info.requiresNativeGradientFork&&!options.nativeGradientFork)
+    fail('this project requires the Snapmaker Native Gradients fork. Select that fork explicitly.');
   if(target==='prusa')fail('Prusa 2.9 output cannot realize incoming native blends. Choose Bambu, Orca or Snapmaker output.');
   const translation=dialect==='snapmaker'&&target!=='snapmaker'||dialect==='bambu'&&target==='snapmaker'
-    ? translateNativeMixing(info,target) : null;
+    ? translateNativeMixing(info,target,options) : null;
   if(translation?.subdivide&&(info.adaptiveLayers||[...project.entries||[]].some(([name,bytes])=>/layer_heights_profile\.txt$/.test(name)&&bytes.length>0)
     ||[...project.layerFeatures?.ranges?.values()||[]].some(ranges=>ranges.some(r=>'layer_height' in r.options))))
     fail('variable layer-height profiles and ranges require source-format output for advanced mixing.');
@@ -117,7 +120,7 @@ export function applyIncomingBlendSettings(cfg,info,target) {
     if(target==='snapmaker'&&info.translation.subdivide) {
       cfg.mixed_filament_height_upper_bound=String(cfg.layer_height);
       if(info.recipes.some((r,i)=>(info.translation.gradients[i]
-        ? [info.translation.gradients[i].start,1-info.translation.gradients[i].start,info.translation.gradients[i].end,1-info.translation.gradients[i].end]
+        ? gradientShares(info.translation.gradients[i])
         :r.nativeParts.map(p=>p.percent/100)).some(v=>Number(cfg.layer_height)*v<.01-1e-8)))
         fail('Snapmaker cannot represent a requested sublayer thinner than 0.01 mm.');
     }

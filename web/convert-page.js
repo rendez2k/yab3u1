@@ -622,6 +622,7 @@ function syncSettings() {
   const applied = enabled ? Object.entries(report.values).map(([key, value]) => ({ key, value })) : [];
   $("layouttower").disabled=session.supportInterface;
   $("carrysettings").checked = session.carrySettings;
+  $("nativegradientfork").checked = session.nativeGradientFork;
   $("preservesettings").checked = session.preserveSourceSettings;
   $("preservesettings").disabled = false;
   $("supportmode").value = session.supportMode;
@@ -1179,6 +1180,7 @@ $("preservesettings").addEventListener("change", () => {
 // command line, now on the page.  Every change invalidates the open download, so a
 // file written before the tick cannot be saved after it.
 $('u1nozzle').addEventListener('change',()=>session.setU1Nozzle($('u1nozzle').value));
+$('nativegradientfork').addEventListener('change',()=>session.setNativeGradientFork($('nativegradientfork').checked));
 $("carrysettings").addEventListener("change", () => {
   session.setCarrySettings($("carrysettings").checked);
 });
