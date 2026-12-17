@@ -25,8 +25,11 @@ curves, and exposes restart for each part. Active advanced gradients require
 two ingredients without a manual pattern. Its print-only model assigns
 internal virtual recipes to eligible parts and their wall/infill selectors.
 The editable geometry and recipe assignments remain unchanged. Painted and
-fuzzy volumes retain the object-domain fallback. Parameter modifiers, height
-modifiers and material overrides combined with per-part mode fail explicitly.
+fuzzy volumes retain the object-domain fallback. The native fork now resolves
+parameter modifiers, height ranges and material overrides against each part's
+gradient aliases. See the [modifier acceptance checks](snapmaker-gradient-modifiers.md).
+Native material overrides are tested through the API after loading a real 3MF;
+the importer does not deserialize `ModelMaterial.config`.
 The existing 64-filament engine limit includes the temporary internal recipes.
 Full domain and infill subdivision are required. Incompatible sublayer height
 bounds produce an error instead of clipping the requested function.

@@ -41,7 +41,7 @@ def archive(source,output):
         a.zip.close();b.zip.close();a.model.cache_clear();b.model.cache_clear()
 
 
-def paths(file):
+def paths(file, *, expected_tools=(0, 1), features=('outer wall', 'external perimeter')):
     xyz=dict(X=0.,Y=0.,Z=0.);tool=0;feature='custom';relative=False;previous=0
     result=[]
     for line in Path(file).read_text(encoding='utf8').splitlines():
@@ -60,10 +60,11 @@ def paths(file):
         start=dict(xyz);xyz.update({k:v[k] for k in 'XYZ' if k in v})
         delta=v.get('E',0) if relative else v.get('E',previous)-previous
         if 'E' in v:previous=v['E']
-        if delta>0 and sum((end-start[k])**2 for k,end in xyz.items() if k in 'XY')>1e-12 and feature in ('outer wall','external perimeter'):
+        if delta>0 and sum((end-start[k])**2 for k,end in xyz.items() if k in 'XY')>1e-12 and feature in features:
             result.append((start,dict(xyz),tool,delta))
     assert result,'no moving outer-wall extrusion'
-    assert {r[2] for r in result}=={0,1},'expected both ingredients and no extra tools'
+    if expected_tools is not None:
+        assert {r[2] for r in result}==set(expected_tools),'expected both ingredients and no extra tools'
     return result
 
 

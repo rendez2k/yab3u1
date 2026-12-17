@@ -154,3 +154,29 @@ test('Prusa local patterns are representable or explicitly refused',()=>{
   assert.deepEqual(exportVolumeSettings({internal_solid_infill_pattern:'rectilinear'},'prusa'),{});
   assert.throws(()=>exportVolumeSettings({internal_solid_infill_pattern:'monotonic'},'prusa'),/cannot preserve.*monotonic/);
 });
+
+
+test('Snapmaker native selectors import and remap through the explicit fork export',()=>{
+  const parsed=p.readProject(source('ParameterModifier',meta('wall_filament','2')),flags);
+  assert.deepEqual(p.analyse(parsed,1,null).used,[1,2]);
+  for(const target of ['snapmaker','bambu'])
+    assert.throws(()=>p.convertProject(parsed,1,null,{target}),/Feature-specific filament/);
+  const built=p.convertProject(parsed,1,null,{target:'snapmaker',nativeGradientFork:true,
+    assignmentMode:'slots',mapping:{1:2,2:1}});
+  const again=p.readProject(built.entries,flags);
+  assert.deepEqual(again.meta.get('1').parts.find(part=>part.subtype==='modifier_part').settings,
+    {perimeter_extruder:'1'});
+  assert.match(dec.decode(built.entries.get(p.SRC_BBL_MODEL)),/key="wall_filament" value="1"/);
+});
+
+test('fork feature selectors keep grouped inheritance and reject unequal subfeatures',()=>{
+  for(const mapping of [{1:2,2:1},{1:1,2:2}]) {
+    const settings=normaliseVolumeSettings({wall_filament:'2',sparse_infill_filament:'1',solid_infill_filament:'0'});
+    assert.deepEqual(exportVolumeSettings(settings,'snapmaker',id=>mapping[id],{nativeGradientFork:true}),
+      {wall_filament:String(mapping[2]),sparse_infill_filament:String(mapping[1]),solid_infill_filament:'0'});
+  }
+  assert.throws(()=>exportVolumeSettings({outer_wall_filament_id:'1',inner_wall_filament_id:'2'},
+    'snapmaker',id=>id,{nativeGradientFork:true}),/different/);
+  assert.throws(()=>exportVolumeSettings({perimeter_extruder:'1',outer_wall_filament_id:'2',inner_wall_filament_id:'2'},
+    'snapmaker',id=>id,{nativeGradientFork:true}),/Conflicting/);
+});

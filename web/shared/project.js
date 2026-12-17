@@ -2426,7 +2426,7 @@ export function exportProject(project, plateId, objectIds, options) {
                    // normal_part. Native exports must use the destination name.
                    subtype: isPrintablePart(part?.subtype) ? "normal_part" : part.subtype,
                    volumeSettings: part?.subtype !== 'negative_part' && !isSupportControl(part?.subtype) ? exportVolumeSettings(part?.settings,target,
-                     id=>resolveExtruder(project,mapping,highest,id,`${name} modifier setting`)) : null });
+                     id=>resolveExtruder(project,mapping,highest,id,`${name} modifier setting`),options) : null });
       if (target === "prusa") {
         // PrusaSlicer wants the mesh in the object, with the volume range in
         // triangle indices. Multiple meshes are combined below in part order.

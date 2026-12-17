@@ -1,0 +1,211 @@
+{
+  "source_file": "parts-custom-part.3mf",
+  "source_sha256": "6e1006e8740c0d88000badd00775278abdfcc2cc7dbd4b944e7d287f41ad2cae",
+  "printable_meshes_unchanged": true,
+  "records": [
+    {
+      "file": "parts-reference.3mf",
+      "sha256": "70cc7c30fec6649fe8265dbe929e405e48cfb4cd9d5676ca58dabad43d43120e",
+      "target": "snapmaker",
+      "modifiers": [],
+      "height_ranges": [],
+      "physical_base": false,
+      "per_part": true
+    },
+    {
+      "file": "parts-object-control.3mf",
+      "sha256": "dfef64323dcb181df1409484226defc5ea9674d02f6df8118ccc557b3d031de9",
+      "target": "snapmaker",
+      "modifiers": [],
+      "height_ranges": [],
+      "physical_base": false,
+      "per_part": false
+    },
+    {
+      "file": "modifier-density-15.3mf",
+      "sha256": "f3a615fb7ca202197a6442be6a30e0d37473a4153655aa4f7b36097c1ba7e271",
+      "target": "snapmaker",
+      "modifiers": [
+        [
+          5,
+          9,
+          {
+            "sparse_infill_density": "15%"
+          }
+        ]
+      ],
+      "height_ranges": [],
+      "physical_base": false,
+      "per_part": true
+    },
+    {
+      "file": "modifier-density-80.3mf",
+      "sha256": "4387554e4e3a18273b49b6907281258a5942fd47f32e36b011e74fa40ad552c0",
+      "target": "snapmaker",
+      "modifiers": [
+        [
+          5,
+          9,
+          {
+            "sparse_infill_density": "80%"
+          }
+        ]
+      ],
+      "height_ranges": [],
+      "physical_base": false,
+      "per_part": true
+    },
+    {
+      "file": "modifier-physical-bottom.3mf",
+      "sha256": "da2620025a6ceadddc7e4c5d0e47bdee00f5cb11c49b9db1f29124a8af5bea96",
+      "target": "snapmaker",
+      "modifiers": [
+        [
+          0,
+          4,
+          {
+            "extruder": 3
+          }
+        ]
+      ],
+      "height_ranges": [],
+      "physical_base": false,
+      "per_part": true
+    },
+    {
+      "file": "modifier-introduced.3mf",
+      "sha256": "e67ea3515e9d5a34085c5890562356527e05555166a3262cc9ade1281e4db5ac",
+      "target": "snapmaker",
+      "modifiers": [
+        [
+          4,
+          12,
+          {
+            "extruder": 5
+          }
+        ]
+      ],
+      "height_ranges": [],
+      "physical_base": true,
+      "per_part": true
+    },
+    {
+      "file": "height-density-15.3mf",
+      "sha256": "133c2c5922a6a4405370fc286f35a5e17fc0a917425665d9246f137302556097",
+      "target": "snapmaker",
+      "modifiers": [],
+      "height_ranges": [
+        [
+          5,
+          9,
+          {
+            "sparse_infill_density": "15%"
+          }
+        ]
+      ],
+      "physical_base": false,
+      "per_part": true
+    },
+    {
+      "file": "height-density-80.3mf",
+      "sha256": "ba88b440abeb31159d1e0a85fbf56ccfd2a9bb064a28354f530595b936e6b619",
+      "target": "snapmaker",
+      "modifiers": [],
+      "height_ranges": [
+        [
+          5,
+          9,
+          {
+            "sparse_infill_density": "80%"
+          }
+        ]
+      ],
+      "physical_base": false,
+      "per_part": true
+    },
+    {
+      "file": "height-physical-bottom.3mf",
+      "sha256": "b6c33ddb5acc0a42aeaedcff4b03d2421da86fb3cd60b1fbb84e9267458f0051",
+      "target": "snapmaker",
+      "modifiers": [],
+      "height_ranges": [
+        [
+          0,
+          4,
+          {
+            "extruder": 3
+          }
+        ]
+      ],
+      "physical_base": false,
+      "per_part": true
+    },
+    {
+      "file": "height-introduced.3mf",
+      "sha256": "9898a7bf18354de4ebdff86a4046599da375067f6f46584ed373988d0ad5408d",
+      "target": "snapmaker",
+      "modifiers": [],
+      "height_ranges": [
+        [
+          4,
+          12,
+          {
+            "extruder": 5
+          }
+        ]
+      ],
+      "physical_base": true,
+      "per_part": true
+    },
+    {
+      "file": "modifier-nested.3mf",
+      "sha256": "318db8f55d88e629447210064e0f77a131d30b1868290edb60079f3eedfad4b1",
+      "target": "snapmaker",
+      "modifiers": [
+        [
+          4,
+          12,
+          {
+            "extruder": 5
+          }
+        ],
+        [
+          5,
+          9,
+          {
+            "wall_filament": 5,
+            "sparse_infill_density": "80%"
+          }
+        ]
+      ],
+      "height_ranges": [],
+      "physical_base": true,
+      "per_part": true
+    },
+    {
+      "file": "height-and-modifier.3mf",
+      "sha256": "07684e95a364906ebf27c983dcf2179cd87730cfb846fdac7687b729b9a78151",
+      "target": "snapmaker",
+      "modifiers": [
+        [
+          5,
+          9,
+          {
+            "sparse_infill_density": "80%"
+          }
+        ]
+      ],
+      "height_ranges": [
+        [
+          0,
+          4,
+          {
+            "extruder": 3
+          }
+        ]
+      ],
+      "physical_base": false,
+      "per_part": true
+    }
+  ]
+}
