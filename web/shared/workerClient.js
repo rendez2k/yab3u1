@@ -103,6 +103,7 @@ export class RecolourWorker {
                                      bambuSetup: options.bambuSetup || null,
                                      preserveSourceSettings:
                                        options.preserveSourceSettings === true,
+                                     nativeGradientFork: options.nativeGradientFork === true,
                                      carrySettings: options.carrySettings !== false,
                                      supportMode: options.supportMode || "auto",
                                      supportInterface:Boolean(options.supportInterface),

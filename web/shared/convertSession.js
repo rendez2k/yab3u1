@@ -786,7 +786,7 @@ export class ConvertSession {
     // Each plate keeps its own hand-placed positions.
     if (saved?.layout?.manual) this.layout.manual = {...saved.layout.manual}; else delete this.layout.manual;
     this.rules = saved?.rules || {[SLOTS]:identityRule(this.state.colours.length),[REPAINT]:identityRule(this.state.colours.length)};
-    this.assignmentMode=saved?.assignmentMode || SLOTS;
+    this.assignmentMode=saved?.assignmentMode || (this.state.nativeBlends?.present ? REPAINT : SLOTS);
     this.state.includeUnused=saved?.includeUnused || [];
     this.selectionSlotsKey='';this.layoutProblem='';
     this.invalidate();
@@ -997,6 +997,7 @@ export class ConvertSession {
       selectionAware: Boolean(this.selectionAware),
       layout: this.planningLayout(),
       preserveSourceSettings: this.preserveSourceSettings,
+      nativeGradientFork: this.nativeGradientFork,
       carrySettings: this.carrySettings,
       supportMode: this.supportMode,
       specks: this.speckWidth && String(target) !== "prusa" ? { width: this.speckWidth } : null,
@@ -1045,6 +1046,7 @@ export class ConvertSession {
                                                     layout: snapshot.layout,
                                                     preserveSourceSettings:
                                                       snapshot.preserveSourceSettings,
+                                                    nativeGradientFork: snapshot.nativeGradientFork,
                                                     u1Nozzle: snapshot.u1Nozzle,
                                                     bambuSetup: snapshot.target === "bambu" ? snapshot.bambuSetup : null,
                                                     filamentProfiles: snapshot.filamentProfiles,

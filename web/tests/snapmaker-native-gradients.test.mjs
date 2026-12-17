@@ -1,9 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {readZip} from '../zip.js';
+import {readZip,writeZip} from '../zip.js';
 import * as p from '../shared/project.js';
 import {ConvertSession} from '../shared/convertSession.js';
+import {RecolourWorker} from '../shared/workerClient.js';
+import {BrowserWorker} from './helpers/browser-worker.mjs';
 
 const enc=new TextEncoder(),dec=new TextDecoder();
 const cfg=out=>JSON.parse(dec.decode(out.entries.get(p.SRC_BBL_PROJECT)));
@@ -77,4 +79,45 @@ test('native curve extrema include steep interior overshoot when checking height
   // leaving a 0.005 mm sublayer, below the converter's 0.01 mm minimum.
   assert.throws(()=>p.convertProject(p.readProject(entries),1,null,{target:'snapmaker',nativeGradientFork:true,
     layerHeight:{mode:'custom',value:.05}}),/0.01|sublayer|height/i);
+});
+
+test('fork downloads preserve curves through the session and real worker message boundary',async t=>{
+  const previous=globalThis.Worker,downloads=[],errors=[];
+  globalThis.Worker=BrowserWorker;
+  const session=new ConvertSession(()=>new RecolourWorker(),{error:message=>errors.push(message)},
+    {create:blob=>{downloads.push(blob);return 'blob:native-gradient';},revoke(){}});
+  t.after(()=>{session.close();globalThis.Worker=previous;});
+  const project=await source(),bytes=await writeZip([...project.entries].map(([name,data])=>({name,data})));
+  assert.ok(await session.load(new File([bytes],'native-gradient.3mf')));
+  assert.equal(await session.convert('snapmaker'),null,'stock export must remain blocked');
+  session.setNativeGradientFork(true);
+  const output=await session.convert('snapmaker');
+  assert.ok(output,errors.join('\n'));
+  assert.equal(downloads.length,1);
+  const entries=await readZip(new Uint8Array(await downloads[0].arrayBuffer()));
+  const settings=JSON.parse(dec.decode(entries.get(p.SRC_BBL_PROJECT)));
+  assert.match(settings.mixed_filament_definitions,/,rc0:0.8:0:0\|0.4:0.35:0:0\|1:0.2:0:0,rp1/);
+  assert.equal(settings.version,'2.5.0.0');
+  assert.match(dec.decode(entries.get('3D/3dmodel.model')),/Snapmaker_Orca-2.5.0-native-gradients.1/);
+});
+
+test('unvisited native-blend plates default to preservation and retain saved plate modes',async()=>{
+  const project=await source();
+  const worker={dispose(){},async load(){return {meta:{kind:'bambu',title:'Native blend',colors:project.colors,
+    types:project.types,warnings:[],nativeBlends:project.mixtures,plates:[{id:1,name:'One'},{id:2,name:'Two'}]},
+    summary:{triangles:1,mixtures:project.mixtures.sources,nativeBlends:project.mixtures}};}};
+  const session=new ConvertSession(()=>worker);
+  try {
+    await session.load(new File(['model'],'native.3mf'));
+    session.setNativeGradientFork(true);
+    assert.equal(session.assignmentMode,'repaint');
+    assert.equal(session.setPlate(2),true);
+    assert.equal(session.assignmentMode,'repaint');
+    assert.equal(session.capacityStatus().blocked,false);
+    session.setAssignmentMode('slots');
+    session.setPlate(1);
+    assert.equal(session.assignmentMode,'repaint');
+    session.setPlate(2);
+    assert.equal(session.assignmentMode,'slots','an explicit saved mode must survive revisiting');
+  } finally {session.close();}
 });
