@@ -5,6 +5,9 @@ moves a painted project between Snapmaker Orca, Bambu Studio, OrcaSlicer and
 PrusaSlicer without losing a colour, recolours onto your own reels with predicted
 blends, and arranges the filament slots so the printer matches the model.
 
+See [conversion coverage and replacement progress](docs/translator-parity.md)
+for the contributed branch's verified behavior and remaining product gaps.
+
 Formerly yab3u1 — Yet Another Bloody 3MF-to-U1 converter. The name on the page
 changed; the repository, <https://yab3u1.netlify.app> and the module and storage
 identifiers did not.

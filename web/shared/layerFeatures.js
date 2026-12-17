@@ -14,6 +14,8 @@
 // A range's object id is the 1-based position of the object in the slicer's own
 // model list: build-item order in Bambu's family, resource order in PrusaSlicer.
 
+import {normaliseVolumeSettings, exportVolumeSettings} from './volumeSettings.js';
+
 export const BBL_LAYER_ACTIONS = "Metadata/custom_gcode_per_layer.xml";
 export const PRUSA_LAYER_ACTIONS = "Metadata/Prusa_Slicer_custom_gcode_per_print_z.xml";
 export const BBL_LAYER_RANGES = "Metadata/layer_config_ranges.xml";
@@ -183,17 +185,40 @@ export function planLayerActions(plate, { mapping = {}, physical = 1, toolSwaps 
   return { plate: { mode, items: out }, counts, notes };
 }
 
+// Height bands and mesh modifiers share these reviewed shell/infill meanings.
+// Other cross-family options remain omissions reported to the caller.
+const RANGE_COUNTS = new Set(['wall_loops', 'top_shell_layers', 'bottom_shell_layers']);
+const RANGE_DENSITIES = new Set(['sparse_infill_density', 'skin_infill_density', 'skeleton_infill_density', 'infill_wall_overlap']);
+const RANGE_LENGTHS = new Set(['sparse_infill_anchor', 'sparse_infill_anchor_max', 'prusa_infill_overlap_mm']);
+const RANGE_PATTERNS = new Set(['sparse_infill_pattern', 'top_surface_pattern', 'bottom_surface_pattern', 'internal_solid_infill_pattern']);
+
+function crossFamilyRangeSettings(settings, target, left) {
+  const selected = {};
+  for (const [key, value] of Object.entries(normaliseVolumeSettings(settings))) {
+    if (key === 'extruder' || key === 'layer_height') continue;
+    const count = RANGE_COUNTS.has(key), density = RANGE_DENSITIES.has(key);
+    const length = RANGE_LENGTHS.has(key), pattern = RANGE_PATTERNS.has(key);
+    if (!count && !density && !length && !pattern) { left.add(key); continue; }
+    const number = Number(String(value).replace(/%$/, ''));
+    const valid = pattern ? /^[a-z0-9_-]{1,40}$/i.test(String(value))
+      : count ? /^\d+$/.test(String(value)) && number <= 1000
+      : /^\d+(?:\.\d+)?%?$/.test(String(value)) && number <= (density ? 100 : 10000);
+    if (!valid) throw Error(`Cannot preserve height-range setting ${key}=${value}.`);
+    selected[key] = value;
+  }
+  return exportVolumeSettings(selected, target);
+}
+
 export function planLayerRanges(ranges, { mapping = {}, sourceKind = "bambu", target = "bambu" } = {}) {
   const same = family(sourceKind) === family(target), left = new Set();
   const out = [];
   for (const range of ranges || []) {
-    const options = {};
+    const options = same ? {} : crossFamilyRangeSettings(range.options, target, left);
     for (const [key, value] of Object.entries(range.options)) {
       if (key === "extruder") {
         const source = Number(value);
         options.extruder = String(source > 0 ? Number(mapping[source] ?? source) : 0);
       } else if (key === "layer_height" || same) options[key] = value;
-      else left.add(key);
     }
     // Both slicers expect every range to say these two.
     if (!("extruder" in options)) options.extruder = "0";

@@ -1,0 +1,526 @@
+{
+  "base_commit": "66563b8e91b79436d731784962f752d09b2e1f4d",
+  "source_sha256_lf": {
+    "web/shared/layerFeatures.js": "4e6be3c7b434a0d721466787bb31303037d852e2a0668184fa8c877e6f91df67",
+    "web/tests/layer-features.test.mjs": "4730468c413c3ee7ec3b8e81b0dbd3a0075fc0001be71dbbfcdf556e0abb3734",
+    "tools/prepare-height-range-cases.mjs": "ff55a9824895616255a283bda0e3d8ba96853fa97e209add02312b048accb272",
+    "tools/check-height-range-toolpaths.py": "bee196ded6827c1749529f01e6c7a3dbe08e4ac816234d85990c61802588bb82",
+    "tools/test-height-range-toolpaths.py": "eb9a0bd1af6bd867f505dc69116f9651f15857775811905c45994cbcd0ce8186"
+  },
+  "source_provenance": "BambuStudio issue #6976 attachment, documented in docs/prusa-control-volumes.md",
+  "fixture_sha256": "6c82f2ca9c919f1513a4cf9f653018553e8947f35bab5de9983a8e8b39bb6d14",
+  "preparation": {
+    "source": "analysis-previews/control-volumes-20261216/bambu-example/Test_cube_with_modifiers.3mf",
+    "source_sha256": "764f3aec0f76f1dee44c0dfddf235cbce242aa462c61a8492dff0b6613ec47ad",
+    "controlled_change": "Replace height ranges on object 1 with a 2..8 mm band, six walls, 65% grid infill; preserve meshes and existing volume controls",
+    "records": [
+      {
+        "file": "source-with-height-band.3mf",
+        "sha256": "6c82f2ca9c919f1513a4cf9f653018553e8947f35bab5de9983a8e8b39bb6d14",
+        "role": "controlled source"
+      },
+      {
+        "file": "prusa-present.3mf",
+        "sha256": "d41863116711f5c70335470b42b5fe04f9daf4af3a47d011d3133f9e8a50da51",
+        "target": "prusa",
+        "control": false,
+        "ranges": [
+          [
+            1,
+            [
+              {
+                "min": 2,
+                "max": 8,
+                "options": {
+                  "perimeters": "6",
+                  "fill_density": "65%",
+                  "fill_pattern": "grid",
+                  "extruder": "0",
+                  "layer_height": "0.2"
+                }
+              }
+            ]
+          ]
+        ]
+      },
+      {
+        "file": "prusa-lost-walls.3mf",
+        "sha256": "2a2f4eb12b51db7cd9ad0b72fefdf49379a8b18d11c62eec7eddb42df05958b3",
+        "target": "prusa",
+        "control": "walls"
+      },
+      {
+        "file": "prusa-lost-density.3mf",
+        "sha256": "5eb663e4df1b1942ff9ccf93e7e19eeb1dd3d19f3bd73c138e0ce5072bb982c3",
+        "target": "prusa",
+        "control": "density"
+      },
+      {
+        "file": "bambu-present.3mf",
+        "sha256": "d9fe52734fb70312757356960f446b008b0e4eb3fc070a39a2fa0e5e77f60990",
+        "target": "bambu",
+        "control": false,
+        "ranges": [
+          [
+            1,
+            [
+              {
+                "min": 2,
+                "max": 8,
+                "options": {
+                  "wall_loops": "6",
+                  "sparse_infill_density": "65%",
+                  "sparse_infill_pattern": "grid",
+                  "extruder": "0",
+                  "layer_height": "0.2"
+                }
+              }
+            ]
+          ]
+        ]
+      },
+      {
+        "file": "bambu-lost-walls.3mf",
+        "sha256": "53c4ec67d9c9a19919482578ed6cd40f702cf297b12e12bdb1a1b147e452c80d",
+        "target": "bambu",
+        "control": "walls"
+      },
+      {
+        "file": "bambu-lost-density.3mf",
+        "sha256": "7ea0435c18d1cc93226bd928ba4d93fd0be7c62a7d9387672bf05c8aa8476fad",
+        "target": "bambu",
+        "control": "density"
+      },
+      {
+        "file": "orca-present.3mf",
+        "sha256": "f53f11ebaf1bf691de607f88c8e3a08f225b8c7804440c1357edbae9e3b019f4",
+        "target": "orca",
+        "control": false,
+        "ranges": [
+          [
+            1,
+            [
+              {
+                "min": 2,
+                "max": 8,
+                "options": {
+                  "wall_loops": "6",
+                  "sparse_infill_density": "65%",
+                  "sparse_infill_pattern": "grid",
+                  "extruder": "0",
+                  "layer_height": "0.2"
+                }
+              }
+            ]
+          ]
+        ]
+      },
+      {
+        "file": "orca-lost-walls.3mf",
+        "sha256": "e34822510c42deedbbcace7951dfd84167558a7ee2c6f7682ed6080f51e3fd7f",
+        "target": "orca",
+        "control": "walls"
+      },
+      {
+        "file": "orca-lost-density.3mf",
+        "sha256": "a23091f369d1500cacc8af0df69b2811758f510ab2ef8349492a1aeead181234",
+        "target": "orca",
+        "control": "density"
+      },
+      {
+        "file": "snapmaker-present.3mf",
+        "sha256": "8546a7bca4480bc39b371039ba429693eb4d639950397d4f66957f589bad0476",
+        "target": "snapmaker",
+        "control": false,
+        "ranges": [
+          [
+            1,
+            [
+              {
+                "min": 2,
+                "max": 8,
+                "options": {
+                  "wall_loops": "6",
+                  "sparse_infill_density": "65%",
+                  "sparse_infill_pattern": "grid",
+                  "extruder": "0",
+                  "layer_height": "0.2"
+                }
+              }
+            ]
+          ]
+        ]
+      },
+      {
+        "file": "snapmaker-lost-walls.3mf",
+        "sha256": "a4285e6d42c4a6202fe3fd678cdd73a68696c0584a22adec79660d122ee1669e",
+        "target": "snapmaker",
+        "control": "walls"
+      },
+      {
+        "file": "snapmaker-lost-density.3mf",
+        "sha256": "2991d3bf5b04d553880266972feab3bbe1b54423b72ff094fd12292123023ea0",
+        "target": "snapmaker",
+        "control": "density"
+      }
+    ]
+  },
+  "slice_runs": [
+    {
+      "file": "prusa-present.3mf",
+      "sha256": "d41863116711f5c70335470b42b5fe04f9daf4af3a47d011d3133f9e8a50da51",
+      "target": "prusa",
+      "control": false,
+      "ranges": [
+        [
+          1,
+          [
+            {
+              "min": 2,
+              "max": 8,
+              "options": {
+                "perimeters": "6",
+                "fill_density": "65%",
+                "fill_pattern": "grid",
+                "extruder": "0",
+                "layer_height": "0.2"
+              }
+            }
+          ]
+        ]
+      ],
+      "exit_code": 0,
+      "seconds": 0.63,
+      "gcode_sha256": "344e17d13179af98fef1e319707c6913dd544685dc7ba00b5f2362c700938e3b",
+      "engine_sha256": "086bcf2ba47625738cf2ec120975eb8d78a16fb432c4ed05a95c1b7ed130dbff",
+      "engine": "prusa-slicer-console.exe"
+    },
+    {
+      "file": "prusa-lost-walls.3mf",
+      "sha256": "2a2f4eb12b51db7cd9ad0b72fefdf49379a8b18d11c62eec7eddb42df05958b3",
+      "target": "prusa",
+      "control": "walls",
+      "exit_code": 0,
+      "seconds": 0.65,
+      "gcode_sha256": "9531e8c492c0f88edc5db3987a2242c155d3634e7c048bcebcdd27b595ef0fcb",
+      "engine_sha256": "086bcf2ba47625738cf2ec120975eb8d78a16fb432c4ed05a95c1b7ed130dbff",
+      "engine": "prusa-slicer-console.exe"
+    },
+    {
+      "file": "prusa-lost-density.3mf",
+      "sha256": "5eb663e4df1b1942ff9ccf93e7e19eeb1dd3d19f3bd73c138e0ce5072bb982c3",
+      "target": "prusa",
+      "control": "density",
+      "exit_code": 0,
+      "seconds": 0.63,
+      "gcode_sha256": "fe51e120b461a8881c08ea111e9f23ee98bf4692f8bc626f94168c88ff32a6a3",
+      "engine_sha256": "086bcf2ba47625738cf2ec120975eb8d78a16fb432c4ed05a95c1b7ed130dbff",
+      "engine": "prusa-slicer-console.exe"
+    },
+    {
+      "file": "bambu-present.3mf",
+      "sha256": "d9fe52734fb70312757356960f446b008b0e4eb3fc070a39a2fa0e5e77f60990",
+      "target": "bambu",
+      "control": false,
+      "ranges": [
+        [
+          1,
+          [
+            {
+              "min": 2,
+              "max": 8,
+              "options": {
+                "wall_loops": "6",
+                "sparse_infill_density": "65%",
+                "sparse_infill_pattern": "grid",
+                "extruder": "0",
+                "layer_height": "0.2"
+              }
+            }
+          ]
+        ]
+      ],
+      "exit_code": 0,
+      "seconds": 0.99,
+      "gcode_sha256": "e4f43b7e854b37ab0fb4d6367cb5ee60f81df958dd12ad66b29c0f1314cd0d37",
+      "engine_sha256": "73e626fc06484a38f2b26a5e4e21a1a7d80ba2969ad3993d497bc7d21b34a129",
+      "engine": "bambu-studio.exe"
+    },
+    {
+      "file": "bambu-lost-walls.3mf",
+      "sha256": "53c4ec67d9c9a19919482578ed6cd40f702cf297b12e12bdb1a1b147e452c80d",
+      "target": "bambu",
+      "control": "walls",
+      "exit_code": 0,
+      "seconds": 0.67,
+      "gcode_sha256": "69b2491719b2cbfa5af264415640c3c60571f9980b83549263fe68d4711e0332",
+      "engine_sha256": "73e626fc06484a38f2b26a5e4e21a1a7d80ba2969ad3993d497bc7d21b34a129",
+      "engine": "bambu-studio.exe"
+    },
+    {
+      "file": "bambu-lost-density.3mf",
+      "sha256": "7ea0435c18d1cc93226bd928ba4d93fd0be7c62a7d9387672bf05c8aa8476fad",
+      "target": "bambu",
+      "control": "density",
+      "exit_code": 0,
+      "seconds": 0.61,
+      "gcode_sha256": "bce697070d959d5345228dabf77da3d361e9783766bb904c4c644f5d4a151593",
+      "engine_sha256": "73e626fc06484a38f2b26a5e4e21a1a7d80ba2969ad3993d497bc7d21b34a129",
+      "engine": "bambu-studio.exe"
+    },
+    {
+      "file": "orca-present.3mf",
+      "sha256": "f53f11ebaf1bf691de607f88c8e3a08f225b8c7804440c1357edbae9e3b019f4",
+      "target": "orca",
+      "control": false,
+      "ranges": [
+        [
+          1,
+          [
+            {
+              "min": 2,
+              "max": 8,
+              "options": {
+                "wall_loops": "6",
+                "sparse_infill_density": "65%",
+                "sparse_infill_pattern": "grid",
+                "extruder": "0",
+                "layer_height": "0.2"
+              }
+            }
+          ]
+        ]
+      ],
+      "exit_code": 0,
+      "seconds": 1.33,
+      "gcode_sha256": "43cbc17a91922af3cf54a495492e028cff0921372c120a971f7ea4c9d13ebe22",
+      "engine_sha256": "ea986e5415d872974fe1befaea46570f8be1f153b8e4d29c30eef525b509884d",
+      "engine": "orca-slicer.exe"
+    },
+    {
+      "file": "orca-lost-walls.3mf",
+      "sha256": "e34822510c42deedbbcace7951dfd84167558a7ee2c6f7682ed6080f51e3fd7f",
+      "target": "orca",
+      "control": "walls",
+      "exit_code": 0,
+      "seconds": 1.0,
+      "gcode_sha256": "a3dd3d741f4a4112521ba611356439895ba25ef0a21b7ce1012980fcb43e0020",
+      "engine_sha256": "ea986e5415d872974fe1befaea46570f8be1f153b8e4d29c30eef525b509884d",
+      "engine": "orca-slicer.exe"
+    },
+    {
+      "file": "orca-lost-density.3mf",
+      "sha256": "a23091f369d1500cacc8af0df69b2811758f510ab2ef8349492a1aeead181234",
+      "target": "orca",
+      "control": "density",
+      "exit_code": 0,
+      "seconds": 0.92,
+      "gcode_sha256": "bc9c97b8068d69037ebdb86dcc621b9948910121e63390ee3020ffe4664afaa7",
+      "engine_sha256": "ea986e5415d872974fe1befaea46570f8be1f153b8e4d29c30eef525b509884d",
+      "engine": "orca-slicer.exe"
+    },
+    {
+      "file": "snapmaker-present.3mf",
+      "sha256": "8546a7bca4480bc39b371039ba429693eb4d639950397d4f66957f589bad0476",
+      "target": "snapmaker",
+      "control": false,
+      "ranges": [
+        [
+          1,
+          [
+            {
+              "min": 2,
+              "max": 8,
+              "options": {
+                "wall_loops": "6",
+                "sparse_infill_density": "65%",
+                "sparse_infill_pattern": "grid",
+                "extruder": "0",
+                "layer_height": "0.2"
+              }
+            }
+          ]
+        ]
+      ],
+      "exit_code": 0,
+      "seconds": 1.17,
+      "gcode_sha256": "84f1da56b1753d201eb0c806a0f14ff05385c12fb3590126fcafaeb071276279",
+      "engine_sha256": "011109a220f16ba64e8d60d6bd0dc419b34ca1c3cbc2b76d7c097788f3ef9d75",
+      "engine": "snapmaker-orca.exe"
+    },
+    {
+      "file": "snapmaker-lost-walls.3mf",
+      "sha256": "a4285e6d42c4a6202fe3fd678cdd73a68696c0584a22adec79660d122ee1669e",
+      "target": "snapmaker",
+      "control": "walls",
+      "exit_code": 0,
+      "seconds": 0.8,
+      "gcode_sha256": "02daae9a03feaf6a8981981fb518df46867a4e8282fc3411c9c0b24ac2801e82",
+      "engine_sha256": "011109a220f16ba64e8d60d6bd0dc419b34ca1c3cbc2b76d7c097788f3ef9d75",
+      "engine": "snapmaker-orca.exe"
+    },
+    {
+      "file": "snapmaker-lost-density.3mf",
+      "sha256": "2991d3bf5b04d553880266972feab3bbe1b54423b72ff094fd12292123023ea0",
+      "target": "snapmaker",
+      "control": "density",
+      "exit_code": 0,
+      "seconds": 0.77,
+      "gcode_sha256": "1772b81b7f21589b1da9ef7f10c3858a17753aeb5988860ac67cca8b76bdbf0d",
+      "engine_sha256": "011109a220f16ba64e8d60d6bd0dc419b34ca1c3cbc2b76d7c097788f3ef9d75",
+      "engine": "snapmaker-orca.exe"
+    }
+  ],
+  "versions": {
+    "prusa": [
+      "; generated by PrusaSlicer 2.9.7 on 2026-12-17 at 18:08:51 UTC",
+      ""
+    ],
+    "bambu": [
+      "; HEADER_BLOCK_START",
+      "; BambuStudio 02.09.01.70"
+    ],
+    "orca": [
+      "; HEADER_BLOCK_START",
+      "; generated by OrcaSlicer 2.5.3 on 2026-12-17 at 12:08:52"
+    ],
+    "snapmaker": [
+      "; HEADER_BLOCK_START",
+      "; generated by Snapmaker Orca 2.4.2 on 2026-12-17 at 12:08:52"
+    ]
+  },
+  "measurements": {
+    "prusa": {
+      "inner_wall_extrusion_mm": 253.86212,
+      "without_wall_override_mm": 121.65892000000001,
+      "sparse_infill_extrusion_mm": 649.54502,
+      "without_density_override_mm": 233.1386,
+      "measured_z_mm": [
+        3,
+        7
+      ],
+      "minimum_difference_mm": 0.25,
+      "archive": {
+        "triangles": 36,
+        "filament_leaves": {
+          "1": 12
+        },
+        "max_coordinate_error_mm": 0,
+        "translation_mm": [
+          0.0,
+          0.0,
+          0
+        ],
+        "source_sha256": "6c82f2ca9c919f1513a4cf9f653018553e8947f35bab5de9983a8e8b39bb6d14",
+        "output_sha256": "d41863116711f5c70335470b42b5fe04f9daf4af3a47d011d3133f9e8a50da51"
+      }
+    },
+    "bambu": {
+      "inner_wall_extrusion_mm": 234.77312,
+      "without_wall_override_mm": 60.12721,
+      "sparse_infill_extrusion_mm": 581.01164,
+      "without_density_override_mm": 150.65993,
+      "measured_z_mm": [
+        3,
+        7
+      ],
+      "minimum_difference_mm": 0.25,
+      "archive": {
+        "triangles": 36,
+        "filament_leaves": {
+          "1": 12
+        },
+        "max_coordinate_error_mm": 2.162500578606341e-08,
+        "translation_mm": [
+          8.000000008223651e-06,
+          8.000000008223651e-06,
+          0
+        ],
+        "source_sha256": "6c82f2ca9c919f1513a4cf9f653018553e8947f35bab5de9983a8e8b39bb6d14",
+        "output_sha256": "d9fe52734fb70312757356960f446b008b0e4eb3fc070a39a2fa0e5e77f60990"
+      }
+    },
+    "orca": {
+      "inner_wall_extrusion_mm": 227.27649,
+      "without_wall_override_mm": 59.9235,
+      "sparse_infill_extrusion_mm": 574.69262,
+      "without_density_override_mm": 152.07505,
+      "measured_z_mm": [
+        3,
+        7
+      ],
+      "minimum_difference_mm": 0.25,
+      "archive": {
+        "triangles": 36,
+        "filament_leaves": {
+          "1": 12
+        },
+        "max_coordinate_error_mm": 0,
+        "translation_mm": [
+          0.0,
+          0.0,
+          0
+        ],
+        "source_sha256": "6c82f2ca9c919f1513a4cf9f653018553e8947f35bab5de9983a8e8b39bb6d14",
+        "output_sha256": "f53f11ebaf1bf691de607f88c8e3a08f225b8c7804440c1357edbae9e3b019f4"
+      }
+    },
+    "snapmaker": {
+      "inner_wall_extrusion_mm": 247.12859,
+      "without_wall_override_mm": 63.29185,
+      "sparse_infill_extrusion_mm": 609.0328,
+      "without_density_override_mm": 158.5854,
+      "measured_z_mm": [
+        3,
+        7
+      ],
+      "minimum_difference_mm": 0.25,
+      "archive": {
+        "triangles": 36,
+        "filament_leaves": {
+          "1": 12
+        },
+        "max_coordinate_error_mm": 0,
+        "translation_mm": [
+          0.0,
+          0.0,
+          0
+        ],
+        "source_sha256": "6c82f2ca9c919f1513a4cf9f653018553e8947f35bab5de9983a8e8b39bb6d14",
+        "output_sha256": "8546a7bca4480bc39b371039ba429693eb4d639950397d4f66957f589bad0476"
+      }
+    }
+  },
+  "tests": {
+    "before": {
+      "command": "node --test web/tests/layer-features.test.mjs",
+      "passed": 9,
+      "failed": 4
+    },
+    "after_engine": {
+      "passed": 390,
+      "failed": 0,
+      "excluded": [
+        "real_file.test.mjs CLI requiring model argument"
+      ]
+    },
+    "workbench": {
+      "passed": 143,
+      "failed": 0,
+      "build_exit": 0
+    },
+    "toolpath_oracle": {
+      "passed": 4,
+      "failed": 0
+    },
+    "property_grid": "25 wall counts x 3 densities x 3 native destinations, roundtrip and source immutability",
+    "actual_file_loss_controls_rejected": 8,
+    "fixture_replay": "13 archives have equal members after ignoring only regenerated p:UUID attributes; ZIP container timestamps differ"
+  },
+  "limits": [
+    "CLI execution and archive checks; no new browser or physical-print acceptance",
+    "Orca CLI uses a pinned complete Bambu machine/process base; no generic Orca profile adapter claim",
+    "Unknown cross-family range options remain reported omissions; incompatible reviewed options fail explicitly",
+    "Other slicer formats, saved target groups and desktop preset discovery remain gaps"
+  ]
+}

@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import {readFile} from 'node:fs/promises';
+import {readZip} from '../zip.js';
 import {readProject,convertProject,conversionUsage,SRC_BBL_PROJECT} from '../shared/project.js';
-import {parseLayerActions,parseLayerRanges,BBL_LAYER_ACTIONS,BBL_LAYER_RANGES,PRUSA_LAYER_ACTIONS,PRUSA_LAYER_RANGES} from '../shared/layerFeatures.js';
+import {parseLayerActions,parseLayerRanges,planLayerRanges,BBL_LAYER_ACTIONS,BBL_LAYER_RANGES,PRUSA_LAYER_ACTIONS,PRUSA_LAYER_RANGES} from '../shared/layerFeatures.js';
 const enc=new TextEncoder(),dec=new TextDecoder();
 const mesh=(id)=>`<object id="${id}" type="model"><mesh><vertices><vertex x="0" y="0" z="0"/><vertex x="10" y="0" z="0"/><vertex x="0" y="10" z="0"/><vertex x="0" y="0" z="10"/></vertices><triangles><triangle v1="0" v2="2" v3="1"/><triangle v1="0" v2="1" v3="3"/><triangle v1="1" v2="2" v3="3"/><triangle v1="2" v2="0" v3="3"/></triangles></mesh></object>`;
 const ACTIONS='<?xml version="1.0" encoding="utf-8"?>\n<custom_gcodes_per_layer>\n<plate>\n<plate_info id="1"/>\n'
@@ -65,7 +67,7 @@ for(const target of ['snapmaker','orca','bambu']) test(`carries layer actions an
  assert.deepEqual(ranged[0][1],[{min:1,max:3.5,options:{extruder:String(green),layer_height:'0.12',wall_loops:'4'}}]);
 });
 
-test('PrusaSlicer output uses its own files and leaves out Bambu-named settings',()=>{
+test('PrusaSlicer output translates height-range wall settings into its own files',()=>{
  const source=bambu([[BBL_LAYER_ACTIONS,enc.encode(ACTIONS)],[BBL_LAYER_RANGES,enc.encode(RANGES)]]);
  const result=convertProject(source,1,null,{target:'prusa'});
  assert.deepEqual(result.problems,[]);
@@ -74,8 +76,66 @@ test('PrusaSlicer output uses its own files and leaves out Bambu-named settings'
  assert.match(actions,/<custom_gcodes_per_print_z>/);
  assert.match(actions,/<code print_z="2.4" type="0" extruder="\d+" color="#FF0000" extra="" gcode="M600"\/>/);
  const ranges=parseLayerRanges(dec.decode(result.entries.get(PRUSA_LAYER_RANGES)));
- assert.deepEqual(Object.keys([...ranges.values()][0][0].options).sort(),['extruder','layer_height']);
- assert.match(result.layers.notes.join(' '),/wall_loops/);
+ assert.deepEqual(Object.keys([...ranges.values()][0][0].options).sort(),['extruder','layer_height','perimeters']);
+ assert.equal([...ranges.values()][0][0].options.perimeters,'4');
+ assert.doesNotMatch(result.layers.notes.join(' '),/wall_loops/);
+});
+
+test('cross-family height ranges retain reviewed shell and infill overrides both ways',()=>{
+ const native={wall_loops:'4',top_shell_layers:'6',bottom_shell_layers:'5',sparse_infill_density:'45%',
+   sparse_infill_pattern:'grid',top_surface_pattern:'monotonicline',bottom_surface_pattern:'rectilinear',
+   sparse_infill_anchor:'3',sparse_infill_anchor_max:'8',infill_wall_overlap:'18%'};
+ const prusa={perimeters:'4',top_solid_layers:'6',bottom_solid_layers:'5',fill_density:'45%',
+   fill_pattern:'grid',top_fill_pattern:'monotoniclines',bottom_fill_pattern:'rectilinear',
+   infill_anchor:'3',infill_anchor_max:'8',infill_overlap:'18%'};
+ const range=options=>[{min:2,max:8,options:{layer_height:'0.2',extruder:'2',...options}}];
+ const forward=planLayerRanges(range(native),{sourceKind:'bambu',target:'prusa',mapping:{2:3}});
+ assert.deepEqual(forward,{ranges:range(prusa).map(r=>({...r,options:{...r.options,extruder:'3'}})),left:[]});
+ for(const target of ['bambu','orca','snapmaker']) {
+   const back=planLayerRanges(range(prusa),{sourceKind:'prusa',target});
+   const expected={...native};
+   if(target!=='bambu'){expected.infill_anchor=expected.sparse_infill_anchor;delete expected.sparse_infill_anchor;
+     expected.infill_anchor_max=expected.sparse_infill_anchor_max;delete expected.sparse_infill_anchor_max;}
+   assert.deepEqual(back,{ranges:range(expected),left:[]});
+ }
+});
+
+test('unsupported range settings remain reported and incompatible reviewed values refuse export',()=>{
+ const run=(options,sourceKind='bambu',target='prusa')=>planLayerRanges([{min:1,max:2,options}],{sourceKind,target});
+ assert.deepEqual(run({wall_loops:'4',unknown_option:'x'}),{ranges:[{min:1,max:2,options:{perimeters:'4',extruder:'0'}}],left:['unknown_option']});
+ for(const options of [{wall_loops:'-1'},{wall_loops:'1.5'},{sparse_infill_density:'101%'},
+   {sparse_infill_pattern:'crosshatch'},{sparse_infill_density:'20%',skin_infill_density:'40%'},
+   {wall_loops:'3',perimeters:'4'}]) assert.throws(()=>run(options),/range|Conflicting|cannot preserve/);
+ assert.throws(()=>run({infill_overlap:'0.2'},'prusa','orca'),/absolute Prusa infill overlap/);
+ assert.deepEqual(run({custom_source_value:'kept'},'orca','bambu').ranges[0].options,{custom_source_value:'kept',extruder:'0'});
+});
+
+test('range translation does not mutate the source across repeated target choices',()=>{
+ for(let count=0;count<=24;count++)for(const density of ['0%','12.5%','100%']) {
+   const original=[{min:1,max:3,options:{perimeters:String(count),fill_density:density}}];
+   const before=structuredClone(original);
+   for(const target of ['orca','bambu','snapmaker']) {
+     const native=planLayerRanges(original,{sourceKind:'prusa',target});
+     const back=planLayerRanges(native.ranges,{sourceKind:target,target:'prusa'});
+     assert.deepEqual(back.ranges[0].options,{...original[0].options,extruder:'0'});
+     assert.deepEqual(original,before);
+   }
+ }
+});
+
+test('the actual cube band survives Prusa conversion and each native return',async()=>{
+ const bytes=await readFile(new URL('../../tests/fixtures/height-range-settings/cube-with-band.3mf',import.meta.url));
+ const open=entries=>readProject(entries,{allowNegative:true,allowModifiers:true,allowSupportControls:true});
+ const source=open(await readZip(bytes));
+ const prusa=convertProject(source,1,null,{target:'prusa'});
+ assert.equal([...open(prusa.entries).layerFeatures.ranges.values()][0][0].options.perimeters,'6');
+ for(const target of ['bambu','orca','snapmaker']) {
+   const built=convertProject(open(prusa.entries),1,null,{target});
+   assert.deepEqual(built.problems,[]);
+   const ranges=[...open(built.entries).layerFeatures.ranges.values()];
+   assert.equal(ranges.length,1);
+   assert.deepEqual(ranges[0],[{min:2,max:8,options:{wall_loops:'6',sparse_infill_density:'65%',sparse_infill_pattern:'grid',extruder:'0',layer_height:'0.2'}}]);
+ }
 });
 
 test('a project without layer features gets no layer files',()=>{

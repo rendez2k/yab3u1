@@ -1,5 +1,9 @@
 # Feature parity with 3MF Translator
 
+Historical baseline. See the [current replacement progress](translator-parity.md)
+for later blend, native-fork persistence and cross-format height-range acceptance.
+The original table below is retained as the dated assessment.
+
 Follow-up: [incoming native blends](incoming-native-blends.md) now has bounded
 preservation and real-file slice evidence. The table below records the earlier
 baseline; native mixed-filament import is no longer a blanket refusal. Advanced
