@@ -25,7 +25,10 @@ curves, and exposes restart for each part. Active advanced gradients require
 two ingredients without a manual pattern. Its print-only model assigns
 internal virtual recipes to eligible parts and their wall/infill selectors.
 The editable geometry and recipe assignments remain unchanged. Painted and
-fuzzy volumes retain the object-domain fallback. The native fork now resolves
+fuzzy volumes now retain independent part domains in the native fork. Its print
+copy remaps painted gradient references while preserving physical paint, split
+triangles and fuzzy settings. See the [painted/fuzzy checks](snapmaker-painted-gradients.md).
+The native fork also resolves
 parameter modifiers, height ranges and material overrides against each part's
 gradient aliases. See the [modifier acceptance checks](snapmaker-gradient-modifiers.md).
 Native material overrides are tested through the API after loading a real 3MF;

@@ -1,0 +1,117 @@
+{
+  "source_file": "source.3mf",
+  "source_sha256": "6e1006e8740c0d88000badd00775278abdfcc2cc7dbd4b944e7d287f41ad2cae",
+  "printable_geometry_unchanged": true,
+  "records": [
+    {
+      "file": "parts-reference.3mf",
+      "target": "snapmaker",
+      "sha256": "252f3be48b359a60265ca1ebec960052fbd1d6412be2ea38b8f1450dc4c2cc57",
+      "per_part": true,
+      "painted": null,
+      "fuzzy": "none",
+      "fuzzy_paint": false,
+      "height": false
+    },
+    {
+      "file": "parts-object-control.3mf",
+      "target": "snapmaker",
+      "sha256": "2b6e6d7e660790b841adfaec14f5e4ec3742e5a321c567f50fe62d00471010ea",
+      "per_part": false,
+      "painted": null,
+      "fuzzy": "none",
+      "fuzzy_paint": false,
+      "height": false
+    },
+    {
+      "file": "painted-part.3mf",
+      "target": "snapmaker",
+      "sha256": "558af5f85cc44ecf89972b8ada4f5f36069b508a91b85876373274352b9f346d",
+      "per_part": true,
+      "painted": "all",
+      "fuzzy": "none",
+      "fuzzy_paint": false,
+      "height": false
+    },
+    {
+      "file": "painted-object-control.3mf",
+      "target": "snapmaker",
+      "sha256": "26a3d1f21cff17dab6ce239403219e2deb336bc9d878b7bb367e169d43fdb8ab",
+      "per_part": false,
+      "painted": "all",
+      "fuzzy": "none",
+      "fuzzy_paint": false,
+      "height": false
+    },
+    {
+      "file": "painted-zones-part.3mf",
+      "target": "snapmaker",
+      "sha256": "251f794133e2354b3f6939328044fb579404525789e6d2c0853d8a824d974d7a",
+      "per_part": true,
+      "painted": "zones",
+      "fuzzy": "none",
+      "fuzzy_paint": false,
+      "height": false
+    },
+    {
+      "file": "fuzzy-external-part.3mf",
+      "target": "snapmaker",
+      "sha256": "c839e6b2fdbe59f83936eff5a0013ca03615106d6684f98687e07a6652381570",
+      "per_part": true,
+      "painted": null,
+      "fuzzy": "external",
+      "fuzzy_paint": false,
+      "height": false
+    },
+    {
+      "file": "fuzzy-external-object-control.3mf",
+      "target": "snapmaker",
+      "sha256": "7d2cfdd01ff5e04c7771368b5b55a5831089e51423a45c0a09fdd43d7ad3cf85",
+      "per_part": false,
+      "painted": null,
+      "fuzzy": "external",
+      "fuzzy_paint": false,
+      "height": false
+    },
+    {
+      "file": "fuzzy-all-part.3mf",
+      "target": "snapmaker",
+      "sha256": "7f2e54a7ebc4db21e7a9383df597cb95f67507a3da77963449d7362cc96ac35e",
+      "per_part": true,
+      "painted": null,
+      "fuzzy": "all",
+      "fuzzy_paint": false,
+      "height": false
+    },
+    {
+      "file": "fuzzy-painted-part.3mf",
+      "target": "snapmaker",
+      "sha256": "f3ae04ee3f269505df859b45948a5b44af245f95c50fef9594fd0ebbc67356ba",
+      "per_part": true,
+      "painted": null,
+      "fuzzy": "none",
+      "fuzzy_paint": true,
+      "height": false
+    },
+    {
+      "file": "painted-fuzzy-part.3mf",
+      "target": "snapmaker",
+      "sha256": "7e0ce567a310700d0140b98307df4de167b9bc68ab307faccdc286c6a13eb402",
+      "per_part": true,
+      "painted": "all",
+      "fuzzy": "external",
+      "fuzzy_paint": false,
+      "height": false
+    },
+    {
+      "file": "fuzzy-height-part.3mf",
+      "target": "snapmaker",
+      "sha256": "1015922ef3bebb5dd4386ba3368486d85cd9f95a6a558b4bddd57f83e96f9250",
+      "per_part": true,
+      "painted": null,
+      "fuzzy": "none",
+      "fuzzy_paint": false,
+      "height": true
+    }
+  ]
+}

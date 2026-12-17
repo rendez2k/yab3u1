@@ -121,3 +121,36 @@ test('unvisited native-blend plates default to preservation and retain saved pla
     assert.equal(session.assignmentMode,'slots','an explicit saved mode must survive revisiting');
   } finally {session.close();}
 });
+
+
+test('actual painted and fuzzy projects retain paint trees and effective texture settings through fork downloads',async()=>{
+  const previous=globalThis.Worker;
+  globalThis.Worker=BrowserWorker;
+  const attributes=(entries,name)=>[...entries].filter(([key])=>key.endsWith('.model'))
+    .flatMap(([,bytes])=>[...dec.decode(bytes).matchAll(new RegExp('\\b'+name+'="([^"\\n]*)"','g'))].map(match=>match[1])).sort();
+  const effective=entries=>{
+    const project=p.readProject(entries),global=JSON.parse(dec.decode(entries.get(p.SRC_BBL_PROJECT)));
+    return [...project.meta.values()].flatMap(meta=>(meta.parts||[]).map(part=>
+      Object.fromEntries(['fuzzy_skin','fuzzy_skin_thickness','fuzzy_skin_point_distance']
+        .map(key=>[key,String(part.settings?.[key]??meta.settings?.[key]??global[key])]))));
+  };
+  try {
+    for(const name of ['painted-part','fuzzy-external-part','fuzzy-painted-part']) {
+      const bytes=readFileSync(new URL(`../../tests/fixtures/native-painted-gradients/${name}.3mf`,import.meta.url));
+      const original=await readZip(bytes),downloads=[],errors=[];
+      const session=new ConvertSession(()=>new RecolourWorker(),{error:message=>errors.push(message)},
+        {create:blob=>{downloads.push(blob);return 'blob:actual-painted-fuzzy';},revoke(){}});
+      try {
+        assert.ok(await session.load(new File([bytes],name+'.3mf')),errors.join('\n'));
+        assert.equal(await session.convert('snapmaker'),null,'stock output must remain blocked');
+        session.setNativeGradientFork(true);
+        assert.ok(await session.convert('snapmaker'),errors.join('\n'));
+        assert.equal(downloads.length,1);
+        const output=await readZip(new Uint8Array(await downloads[0].arrayBuffer()));
+        assert.deepEqual(attributes(output,'paint_color'),attributes(original,'paint_color'),name);
+        assert.deepEqual(attributes(output,'paint_fuzzy_skin'),attributes(original,'paint_fuzzy_skin'),name);
+        assert.deepEqual(effective(output),effective(original),name);
+      } finally {session.close();}
+    }
+  } finally {globalThis.Worker=previous;}
+});

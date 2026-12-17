@@ -77,7 +77,7 @@ properties. Two palette permutations exercise converter remapping. Deterministic
 overlap and domain cases were selected instead of adding a fuzzing dependency.
 Bombadil does not apply to these C++/CLI and Node worker boundaries.
 
-The fork retains its 64-filament capacity, full-domain/infill requirements and
-painted/fuzzy object-domain fallback. No physical print or optical color
-measurement is claimed. The broader native and Python suite failures documented
+The fork retains its 64-filament capacity and full-domain/infill requirements.
+The later [painted/fuzzy extension](snapmaker-painted-gradients.md) removes that
+object-domain fallback. No physical print or optical color measurement is claimed. The broader native and Python suite failures documented
 in the earlier acceptance record remain outside this increment.

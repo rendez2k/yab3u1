@@ -152,7 +152,8 @@ class Archive:
             if properties[0] != 'model':
                 topology, states = ('leaf',), ()
             yield geometry, (topology, states, attribute(t, 'paint_supports', 'custom_supports'),
-                             attribute(t, 'paint_seam', 'custom_seam'), properties)
+                             attribute(t, 'paint_seam', 'custom_seam'), properties,
+                             attribute(t, 'paint_fuzzy_skin', 'paint_fuzzy', 'fuzzy_skin'))
 
 
 def compare(source, converted, plate=1, allow_xy_translation=False):

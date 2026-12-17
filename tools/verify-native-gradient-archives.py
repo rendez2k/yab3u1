@@ -54,10 +54,13 @@ def gradients(kind, cfg):
     return result
 
 
-def verify(source, output):
+def verify(source, output, *, allow_same_format=False):
     kind, before, cfg = _helpers['recipes'](source)
     target, after, converted = _helpers['recipes'](output)
-    assert {kind, target} == {'bambu', 'snapmaker'}, 'expected one native-array and one Snapmaker archive'
+    if allow_same_format:
+        assert kind == target == 'snapmaker', 'expected two Snapmaker archives'
+    else:
+        assert {kind, target} == {'bambu', 'snapmaker'}, 'expected one native-array and one Snapmaker archive'
     assert before == after, 'recipe ingredients/order or virtual references changed'
     curves = gradients(kind, cfg)
     assert curves == gradients(target, converted), 'curve anchors, tangents, ranges or part domains changed'
@@ -92,5 +95,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('source')
     parser.add_argument('output')
+    parser.add_argument('--same-format',action='store_true',help='Compare two native Snapmaker archives explicitly')
     args = parser.parse_args()
-    print(json.dumps(verify(args.source, args.output), indent=2))
+    print(json.dumps(verify(args.source, args.output,allow_same_format=args.same_format), indent=2))
