@@ -21,7 +21,8 @@ exit code -24 and produced no G-code.
 ## Supported domains and limits
 
 The fork offers linear and smooth transitions, preserves imported custom
-curves, and exposes restart for each part. Its print-only model assigns
+curves, and exposes restart for each part. Active advanced gradients require
+two ingredients without a manual pattern. Its print-only model assigns
 internal virtual recipes to eligible parts and their wall/infill selectors.
 The editable geometry and recipe assignments remain unchanged. Painted and
 fuzzy volumes retain the object-domain fallback. Parameter modifiers, height
@@ -29,6 +30,8 @@ modifiers and material overrides combined with per-part mode fail explicitly.
 The existing 64-filament engine limit includes the temporary internal recipes.
 Full domain and infill subdivision are required. Incompatible sublayer height
 bounds produce an error instead of clipping the requested function.
+The existing native planner leaves layer zero unsplit. Its nominal first-layer
+height is exempt from sublayer bounds; later generated sublayers are checked.
 
 The converter can return active fork gradients to Bambu/Orca native fields.
 Inactive stored curves still require their source format for cross-format
@@ -84,6 +87,14 @@ that lacks these fields.
 
 The [machine-readable acceptance record](verification/snapmaker-native-gradients-2026-12-16.json)
 pins the tested inputs, runtimes, results and remaining limits.
+
+A review found that the initial fork validated a thick first layer before
+following its unsplit path. The actual smooth cube reproduced the failure with
+a 0.3 mm first layer, 0.2 mm later layers and a 0.2 mm sublayer upper bound.
+The fix preserves native gradient progress and skips that check only on layer
+zero. The paired regression verifies the unsplit first layer and bounded later
+subdivision, while a 0.15 mm upper bound still fails without G-code. The native
+repository keeps this reusable check in `tests/gradient_curve/check_first_layer.py`.
 
 Run the prepared corpus against explicit executable paths in a fresh directory:
 

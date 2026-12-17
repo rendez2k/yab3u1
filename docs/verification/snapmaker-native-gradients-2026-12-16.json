@@ -4,19 +4,20 @@
   "yab_base_commit": "fd2027679d3f395665157360bb28fc0b5ecb4bc4",
   "yab_implementation_commit": "7a1a0340cb38cf0f30c36c9d57fd39c3c02e2119",
   "native_build": {
-    "source_commit": "48c97c872989afcea05a4eec90b0bcdc9dcdc2f9",
+    "source_commit": "b7980b419c87a00841e59b3c9f878151b05ffec7",
     "base_commit": "5e55489d183760c465c1fa114989c421c64e9b6c",
     "configured_app_version": "2.5.0-native-gradients.1",
     "observed_gcode_version": "2.5.0-native-gradients.1",
     "qualified": true,
     "executable_sha256": "28b2e46467149dbed8657a35806810bf7c1bae9a21569f4e932ae20455b74cfc",
-    "engine_sha256": "95b8977378e3f6306c4e0276da30e81897dd39b038b4a63fdf824a61ef85c493",
+    "engine_sha256": "c93e5c076be8dd7de8a21c91201eda52852f98cb8c3e91aa0250267c263e600a",
     "configure": "Visual Studio 17 2022 x64, CMake 3.31.8, Release, BUILD_TESTS=ON",
     "compiler": "MSVC 19.43.34809",
     "native_slices": 18,
     "expected_bound_rejection": true,
     "behavior_checks": "passed",
-    "gui_save_as": "unverified; Windows automation timeout"
+    "gui_save_as": "unverified; Windows automation timeout",
+    "first_layer_regression": "passed; valid thick first layer and genuine later-bound rejection"
   },
   "source_files_sha256_lf": {
     "web/shared/nativeMixing.js": "3a618de55b7dc7afde49aa83814875b3779c5300bac56542fabb27bd196b0176",
@@ -299,9 +300,9 @@
       "file": "cube-linear-object.3mf",
       "sha256": "3740957d9960de8f9016f67142ebde26c5d9ec5ad9f0d327f3cc0a0bc49e3adb",
       "exit_code": 0,
-      "seconds": 1.74,
+      "seconds": 1.43,
       "gcode_exists": true,
-      "gcode_sha256": "7ecf45300072ab69905462ae8ffaa813995f2a623791de066d5aa1f41d2d3be1"
+      "gcode_sha256": "927053e0534ae61104a6957367d9bd8d6e89b06ba1d4bea98179f7a617fd024d"
     },
     {
       "kind": "cube",
@@ -311,9 +312,9 @@
       "file": "cube-linear-object-stock-control.3mf",
       "sha256": "a2639796ecf3b8f52ce06a254b42938cdaf2b9e81c18db26b43a81b12e0945d9",
       "exit_code": 0,
-      "seconds": 1.4,
+      "seconds": 1.72,
       "gcode_exists": true,
-      "gcode_sha256": "21010a8589843fd03a8ffe116f746bf7595466a7cc0628eb34abc364d799bc68"
+      "gcode_sha256": "fd694858b5c3e8b9ca09aee09d8c7e152013bed946e11020907b546289a66de6"
     },
     {
       "kind": "cube",
@@ -326,9 +327,9 @@
       "file": "cube-smooth-object.3mf",
       "sha256": "b2db0d7a6aa77a3066f131de4b0299ab12cee66791811a4b8f06fab44ba7f54e",
       "exit_code": 0,
-      "seconds": 1.37,
+      "seconds": 1.44,
       "gcode_exists": true,
-      "gcode_sha256": "c68c184b2a2b73597a50e2b8948cf9eb568acc64a2b26fbf69c478d18710eaae"
+      "gcode_sha256": "4bfac4be2190fa59d49b76826bf02b9f6b39078d9e7485d9646f6ad2d823aff3"
     },
     {
       "kind": "cube",
@@ -338,9 +339,9 @@
       "file": "cube-smooth-object-disabled.3mf",
       "sha256": "6f9d60d435f094c1786f8b278509aaa6290d5647793a6da0805b90f7521d0ee0",
       "exit_code": 0,
-      "seconds": 1.37,
+      "seconds": 1.42,
       "gcode_exists": true,
-      "gcode_sha256": "e92a7422e4f9c3ec4e8cb9b30a8571c8b425c712c506ef2a4dd4df26986659d8"
+      "gcode_sha256": "bf34c001bb6d407f9fe25cb8c2baf188b2460220844466a7ce41d2b851d46954"
     },
     {
       "kind": "cube",
@@ -353,9 +354,9 @@
       "file": "cube-custom-object.3mf",
       "sha256": "1836aab1daf7e0916192e4b9fdb2befff377e393471e637a2ac8f31362291348",
       "exit_code": 0,
-      "seconds": 1.55,
+      "seconds": 1.27,
       "gcode_exists": true,
-      "gcode_sha256": "783f79a1799762eba750aa761e6845ea83cedc4c9927cd7a2fecc4a89f31dc03"
+      "gcode_sha256": "ea3d765029e00789a553aa06658a8d18951176714ca1e67334792724b5c613c3"
     },
     {
       "kind": "cube",
@@ -365,9 +366,9 @@
       "file": "cube-custom-object-disabled.3mf",
       "sha256": "a207431ee159042164e7d3ecf0008ac90e8224cf5a6202dea191798788591d75",
       "exit_code": 0,
-      "seconds": 1.37,
+      "seconds": 1.2,
       "gcode_exists": true,
-      "gcode_sha256": "e3411688edb0574fa5ad8a8aa53106b5eda10d116a7a7d9c99e8768aaa8d86c1"
+      "gcode_sha256": "39e220f3f114ecd8b1e215d1a6718a49f9523dca8540633d0e266bc0485a4be3"
     },
     {
       "kind": "cube",
@@ -377,9 +378,9 @@
       "file": "cube-custom-reversed.3mf",
       "sha256": "6f18519ba15cab629bde58bc1b75d513e082b77ea3a98189c0c458d5c4f41268",
       "exit_code": 0,
-      "seconds": 1.34,
+      "seconds": 1.66,
       "gcode_exists": true,
-      "gcode_sha256": "0aa016b5847f7da9ad0e309ffa06b15d46f38700fca16a9c6a25c73eba3dadcd"
+      "gcode_sha256": "09796a6d586bddfe9d5c99ecad4a4f5d8518adc11728bee4ecce29e227c3aef0"
     },
     {
       "kind": "parts",
@@ -392,9 +393,9 @@
       "file": "parts-linear-object.3mf",
       "sha256": "8a27c768d82363562f547bc11f413e762cd37f839bc079bc1bb6a0c95a47ce5e",
       "exit_code": 0,
-      "seconds": 1.94,
+      "seconds": 2.11,
       "gcode_exists": true,
-      "gcode_sha256": "2b3ad88aad3e0e0c12700a0e375e4252cfa21ac39b1ba715b9076f8b658959a0"
+      "gcode_sha256": "ba8594f4da480c2146065e07789d6d8e690d8fd521bbcddec0c8ef3207b91b6f"
     },
     {
       "kind": "parts",
@@ -404,9 +405,9 @@
       "file": "parts-linear-object-stock-control.3mf",
       "sha256": "82b86145c0257b2d5c7dd48a82547cf7a1719c17a6cdf35a2f0f57a0b4e3f846",
       "exit_code": 0,
-      "seconds": 1.75,
+      "seconds": 2.04,
       "gcode_exists": true,
-      "gcode_sha256": "067ef24c8241609e47ca0ca671198dc5ae5757076d9f4719939e348697d46499"
+      "gcode_sha256": "bcada40d14bf5c08f7cdae54fee38e6e28b2cfaeb7551d4f77065db1fb9b58a1"
     },
     {
       "kind": "parts",
@@ -419,9 +420,9 @@
       "file": "parts-linear-part.3mf",
       "sha256": "912dd0e2f576451660b3318e053f6cd8f49b3019ac77870619f178d24a790ec1",
       "exit_code": 0,
-      "seconds": 2.73,
+      "seconds": 3.22,
       "gcode_exists": true,
-      "gcode_sha256": "d834ef15f32de66c5d9460228756c9aec0ce34477e33e81431ff56671846a149"
+      "gcode_sha256": "5a38a06b1e0d18b3000edcf1208819ba0b82c676185a1ec3551ac59b20565fee"
     },
     {
       "kind": "parts",
@@ -434,9 +435,9 @@
       "file": "parts-smooth-object.3mf",
       "sha256": "74b496a95b487d42231c3f8551fcbce0d709da8b84eee9c35332528b0cf94d14",
       "exit_code": 0,
-      "seconds": 1.81,
+      "seconds": 1.89,
       "gcode_exists": true,
-      "gcode_sha256": "8f3172a4759d60e07bead35382a13bc268efe1a9898bc24d5151d3431888621b"
+      "gcode_sha256": "9a13128ed39bdb15f9f3cc7610717eb7af12eb0eca33671351623a23622d8fee"
     },
     {
       "kind": "parts",
@@ -449,9 +450,9 @@
       "file": "parts-smooth-part.3mf",
       "sha256": "a37727e08df5f2d798301f7cfc58aa28f2e8ba64f80a35d6d521fdeeeee7b433",
       "exit_code": 0,
-      "seconds": 3.2,
+      "seconds": 2.94,
       "gcode_exists": true,
-      "gcode_sha256": "221c60ed5a895812ad3159c33df3a6e7eeb749b19f7e86826fc502484c57d8ab"
+      "gcode_sha256": "09a301d0374ca637b1cc74935a84dce8c4a88efc252662b10b303623f71f67a7"
     },
     {
       "kind": "parts",
@@ -464,9 +465,9 @@
       "file": "parts-custom-object.3mf",
       "sha256": "2d30bf5813aca9ff58924a7d476040d0072c6d37af2f7921ec3fbe5d0a1dcd23",
       "exit_code": 0,
-      "seconds": 1.88,
+      "seconds": 2.01,
       "gcode_exists": true,
-      "gcode_sha256": "54f0eccb71d5b1fd79130759c76e8034d45baebb243682e79b0a2a65d236dbf4"
+      "gcode_sha256": "e925e70603147297854310b856920fe5158e2b1caf899a5cd6aa6fd133eb280e"
     },
     {
       "kind": "parts",
@@ -478,9 +479,9 @@
       "file": "parts-custom-object-walls.3mf",
       "sha256": "cd602cbd6bc4215c887219bc953d9ebc6eb7b6b8a657f2f11cfceac4e5dd421b",
       "exit_code": 0,
-      "seconds": 1.91,
+      "seconds": 2.07,
       "gcode_exists": true,
-      "gcode_sha256": "c313ea1f4c6a2358fa66b96e34c90b977368916f5e2970387a154069283ddd97"
+      "gcode_sha256": "139b15901567c9f0f04e9bb27e78f983b84764e8e4fe6ec734161c26403ba71f"
     },
     {
       "kind": "parts",
@@ -493,9 +494,9 @@
       "file": "parts-custom-part.3mf",
       "sha256": "6e1006e8740c0d88000badd00775278abdfcc2cc7dbd4b944e7d287f41ad2cae",
       "exit_code": 0,
-      "seconds": 2.88,
+      "seconds": 3.63,
       "gcode_exists": true,
-      "gcode_sha256": "61f996cb127a152da3ee470ac222e51a554977e90ec7f5eb234d15c7fe4a1a19"
+      "gcode_sha256": "3017f0d9a9c5ca897422e00d0c769fd2425b777c884416557b7406a8bd1fb7f7"
     },
     {
       "kind": "parts",
@@ -507,9 +508,9 @@
       "file": "parts-custom-part-walls.3mf",
       "sha256": "256a05e44057910764856ad08e4994149d8c6192dba166352b813540f724a1f5",
       "exit_code": 0,
-      "seconds": 2.13,
+      "seconds": 2.92,
       "gcode_exists": true,
-      "gcode_sha256": "a845cee5985596ffc07edface6b427f014f867f2390f9f2a636d1e7b7759284c"
+      "gcode_sha256": "be60c73103fe3076f0fd309df4d89025915b9a3eb8d607a82d535ef6339c90c6"
     },
     {
       "kind": "painted",
@@ -520,9 +521,9 @@
       "file": "painted-custom.3mf",
       "sha256": "4ad5b5f42cfea5f293c0be338933a0b64eaa986678057bba93fbcacee3706903",
       "exit_code": 0,
-      "seconds": 46.74,
+      "seconds": 47.04,
       "gcode_exists": true,
-      "gcode_sha256": "2b3c8ea472ef19a2650ddc9e1aace152fe42a1e339a484d43acec6f758dce69b"
+      "gcode_sha256": "5ee68393f9c6adc2d608c5aabd1bb73e93c379f49a45174b58f9389ac4aea402"
     },
     {
       "kind": "painted",
@@ -531,9 +532,9 @@
       "file": "painted-custom-linear-control.3mf",
       "sha256": "12b9c79d71daf90920d4fb0613c78fe8b12fc6c75a18c04f6938a1b8b4258ecc",
       "exit_code": 0,
-      "seconds": 44.95,
+      "seconds": 45.62,
       "gcode_exists": true,
-      "gcode_sha256": "b6617558fdb1225fc1fff999b9757eb5806e5cef6d3d98e2e52539eeb507d2f6"
+      "gcode_sha256": "f2fae1a87d133cbf89bc6f4a190f1b2efafb804f8e48d8b124f69248ec2083ba"
     }
   ],
   "return_runs": [
@@ -626,7 +627,7 @@
       "libgmp-10.dll": "fec43cb18ce0ec8a5dd6ad1db745747167310ccb92b5acff0d445a8b3013f009",
       "libmpfr-4.dll": "09b3b868b96433991fc15c9c5ae6f9a44c62d2e21194110442607917391ed927",
       "sentry.dll": "600a98d98a5d44301bf026c11101ca40b9ef7e439d07f7ec919ee561016cfc9d",
-      "Snapmaker_Orca.dll": "95b8977378e3f6306c4e0276da30e81897dd39b038b4a63fdf824a61ef85c493",
+      "Snapmaker_Orca.dll": "c93e5c076be8dd7de8a21c91201eda52852f98cb8c3e91aa0250267c263e600a",
       "TKBO.dll": "0e272b11710883f7e6ca05d6ac97335aed32bc1d720f9135d80427c7ec166e4f",
       "TKBRep.dll": "b266aadcc1d1b53114a11ea8045c6d59c8dcf6dcb29e913f03a1e60824aaa6b5",
       "TKCAF.dll": "f6ac19996c2641f1adf1be897189285931dd1b7221372b20e0722f43d0b1fb73",
@@ -951,8 +952,8 @@
       "control": {
         "cube": 0.6537339729654392
       },
-      "enabled_sha256": "c68c184b2a2b73597a50e2b8948cf9eb568acc64a2b26fbf69c478d18710eaae",
-      "control_sha256": "7ecf45300072ab69905462ae8ffaa813995f2a623791de066d5aa1f41d2d3be1"
+      "enabled_sha256": "4bfac4be2190fa59d49b76826bf02b9f6b39078d9e7485d9646f6ad2d823aff3",
+      "control_sha256": "927053e0534ae61104a6957367d9bd8d6e89b06ba1d4bea98179f7a617fd024d"
     },
     {
       "disabled_curve": "smooth",
@@ -967,8 +968,8 @@
       "control": {
         "cube": 0.6537339729654392
       },
-      "enabled_sha256": "783f79a1799762eba750aa761e6845ea83cedc4c9927cd7a2fecc4a89f31dc03",
-      "control_sha256": "7ecf45300072ab69905462ae8ffaa813995f2a623791de066d5aa1f41d2d3be1"
+      "enabled_sha256": "ea3d765029e00789a553aa06658a8d18951176714ca1e67334792724b5c613c3",
+      "control_sha256": "927053e0534ae61104a6957367d9bd8d6e89b06ba1d4bea98179f7a617fd024d"
     },
     {
       "disabled_curve": "custom",
@@ -987,8 +988,8 @@
         "37.5mm": 0.6940612109864429,
         "25mm": 0.6940612109864429
       },
-      "enabled_sha256": "d834ef15f32de66c5d9460228756c9aec0ce34477e33e81431ff56671846a149",
-      "control_sha256": "2b3ad88aad3e0e0c12700a0e375e4252cfa21ac39b1ba715b9076f8b658959a0"
+      "enabled_sha256": "5a38a06b1e0d18b3000edcf1208819ba0b82c676185a1ec3551ac59b20565fee",
+      "control_sha256": "ba8594f4da480c2146065e07789d6d8e690d8fd521bbcddec0c8ef3207b91b6f"
     },
     {
       "kind": "parts",
@@ -1002,8 +1003,8 @@
         "37.5mm": 0.749713699217371,
         "25mm": 0.749713699217371
       },
-      "enabled_sha256": "221c60ed5a895812ad3159c33df3a6e7eeb749b19f7e86826fc502484c57d8ab",
-      "control_sha256": "8f3172a4759d60e07bead35382a13bc268efe1a9898bc24d5151d3431888621b"
+      "enabled_sha256": "09a301d0374ca637b1cc74935a84dce8c4a88efc252662b10b303623f71f67a7",
+      "control_sha256": "9a13128ed39bdb15f9f3cc7610717eb7af12eb0eca33671351623a23622d8fee"
     },
     {
       "kind": "parts",
@@ -1017,8 +1018,8 @@
         "37.5mm": 0.6145321156149889,
         "25mm": 0.6145321156149889
       },
-      "enabled_sha256": "61f996cb127a152da3ee470ac222e51a554977e90ec7f5eb234d15c7fe4a1a19",
-      "control_sha256": "54f0eccb71d5b1fd79130759c76e8034d45baebb243682e79b0a2a65d236dbf4"
+      "enabled_sha256": "3017f0d9a9c5ca897422e00d0c769fd2425b777c884416557b7406a8bd1fb7f7",
+      "control_sha256": "e925e70603147297854310b856920fe5158e2b1caf899a5cd6aa6fd133eb280e"
     },
     {
       "kind": "parts",
@@ -1032,8 +1033,8 @@
         "37.5mm": 0.6145321156149889,
         "25mm": 0.6145321156149889
       },
-      "enabled_sha256": "a845cee5985596ffc07edface6b427f014f867f2390f9f2a636d1e7b7759284c",
-      "control_sha256": "c313ea1f4c6a2358fa66b96e34c90b977368916f5e2970387a154069283ddd97"
+      "enabled_sha256": "be60c73103fe3076f0fd309df4d89025915b9a3eb8d607a82d535ef6339c90c6",
+      "control_sha256": "139b15901567c9f0f04e9bb27e78f983b84764e8e4fe6ec734161c26403ba71f"
     },
     {
       "normal_tool_0_share": 0.5258920362652922,
@@ -1042,19 +1043,19 @@
     {
       "painted_outer_wall_shares": [
         {
-          "Outer wall|T0": 0.1894937398804103,
-          "Outer wall|T1": 0.3402949047008234,
-          "Outer wall|T2": 0.19865711703958788,
-          "Outer wall|T3": 0.2715542383791784
+          "Outer wall|T0": 0.1895076661412603,
+          "Outer wall|T1": 0.3403185069194354,
+          "Outer wall|T2": 0.1986009509100324,
+          "Outer wall|T3": 0.27157287602927194
         },
         {
-          "Outer wall|T0": 0.21329297330295485,
-          "Outer wall|T1": 0.3407219249539374,
-          "Outer wall|T2": 0.19501066546573995,
-          "Outer wall|T3": 0.2509744362773678
+          "Outer wall|T0": 0.21327408515264318,
+          "Outer wall|T1": 0.34069055574286483,
+          "Outer wall|T2": 0.1950842210602256,
+          "Outer wall|T3": 0.25095113804426644
         }
       ],
-      "maximum_share_change": 0.023799233422544558
+      "maximum_share_change": 0.023766419011382878
     },
     {
       "legacy_linear": "cube-linear-object-stock-control",
@@ -1090,7 +1091,7 @@
       "source_sha256": "1836aab1daf7e0916192e4b9fdb2befff377e393471e637a2ac8f31362291348",
       "expected_error": "Native gradient curve exceeds the configured sublayer height bounds",
       "exit_code": 4294967196,
-      "seconds": 0.71,
+      "seconds": 0.95,
       "gcode_exists": false,
       "gcode_sha256": null
     }
@@ -1158,14 +1159,16 @@
     "native_new": {
       "cases": 10,
       "assertions": 13178,
-      "passed": true
+      "passed": true,
+      "source_commit": "b7980b419c87a00841e59b3c9f878151b05ffec7"
     },
     "native_relevant": {
       "cases": 46,
       "assertions": 22129,
       "passed": true,
-      "receipt": "build-gradient-relevant-regressions-v2.log",
-      "applicability": "Core code unchanged since this run; final-head focused native tests rerun."
+      "receipt": "build-gradient-first-layer-regressions.log",
+      "applicability": "Relinked and rerun after the first-layer fix; 46 cases and 22,129 assertions passed.",
+      "source_commit": "b7980b419c87a00841e59b3c9f878151b05ffec7"
     },
     "native_broader": {
       "cases": 225,
@@ -1173,7 +1176,8 @@
       "failed": 7,
       "skipped": 1,
       "expected_failures": 2,
-      "failures": "Six assertion-free legacy sections under --warn NoAssertions; one unchanged hidden CURRENT BUG config_extruder cascade case."
+      "failures": "Six assertion-free legacy sections under --warn NoAssertions; one unchanged hidden CURRENT BUG config_extruder cascade case.",
+      "applicability": "Historical broader run before the first-layer fix; not rerun. Current focused and actual-file checks are recorded separately."
     }
   },
   "gui_acceptance": {
@@ -1192,11 +1196,87 @@
     "Full domain and infill subdivision are required; incompatible sampled sublayer heights fail explicitly.",
     "Inactive stored curves remain source-format-only for cross-format conversion.",
     "Custom anchor editing remains in the originating editor; fork UI authors linear or smooth curves and preserves imported custom curves.",
-    "Return execution uses a pinned Bambu profile base for the Orca CLI harness; it does not qualify a production Orca profile adapter."
+    "Return execution uses a pinned Bambu profile base for the Orca CLI harness; it does not qualify a production Orca profile adapter.",
+    "The first layer follows the native unsplit path and is exempt from sublayer height bounds.",
+    "Active advanced gradients require two ingredients without a manual pattern."
   ],
   "resolved_failures": [
     "Initial build used a duplicated upstream 2.4.2 runtime identity and rejected 2.5 projects. CMake now generates a shared identity header and final G-code verifies 2.5.0-native-gradients.1.",
     "Initial return-profile preparation used an unsuitable flat config. Final inputs use the pinned destination setup snapshot.",
-    "Initial inactive-control oracle assumed 50/50 inside a narrow Z window. Native LayerCycle quantization requires a whole-model measured-pass bound; the two inactive curves also produce identical physical outer-wall paths."
-  ]
+    "Initial inactive-control oracle assumed 50/50 inside a narrow Z window. Native LayerCycle quantization requires a whole-model measured-pass bound; the two inactive curves also produce identical physical outer-wall paths.",
+    "Review found false bound rejection on the existing unsplit first layer. A 0.3 mm first layer with 0.2 mm later layers and a 0.2 mm upper bound failed before the fix and passes afterward; a 0.15 mm upper bound still rejects a later sublayer without G-code."
+  ],
+  "prior_native_build": {
+    "source_commit": "48c97c872989afcea05a4eec90b0bcdc9dcdc2f9",
+    "base_commit": "5e55489d183760c465c1fa114989c421c64e9b6c",
+    "configured_app_version": "2.5.0-native-gradients.1",
+    "observed_gcode_version": "2.5.0-native-gradients.1",
+    "qualified": true,
+    "executable_sha256": "28b2e46467149dbed8657a35806810bf7c1bae9a21569f4e932ae20455b74cfc",
+    "engine_sha256": "95b8977378e3f6306c4e0276da30e81897dd39b038b4a63fdf824a61ef85c493",
+    "configure": "Visual Studio 17 2022 x64, CMake 3.31.8, Release, BUILD_TESTS=ON",
+    "compiler": "MSVC 19.43.34809",
+    "native_slices": 18,
+    "expected_bound_rejection": true,
+    "behavior_checks": "passed",
+    "gui_save_as": "unverified; Windows automation timeout"
+  },
+  "first_layer_regression": {
+    "source_commit": "b7980b419c87a00841e59b3c9f878151b05ffec7",
+    "command": "python -B tests/gradient_curve/check_first_layer.py <cube-smooth-object.3mf> <slicer.exe> <fresh-output>",
+    "before": {
+      "source_sha256": "b2db0d7a6aa77a3066f131de4b0299ab12cee66791811a4b8f06fab44ba7f54e",
+      "executable_sha256": "28b2e46467149dbed8657a35806810bf7c1bae9a21569f4e932ae20455b74cfc",
+      "engine_sha256": "95b8977378e3f6306c4e0276da30e81897dd39b038b4a63fdf824a61ef85c493",
+      "runs": [
+        {
+          "case": "thick-first-layer",
+          "input_sha256": "a052d87b128d89e3810c73d55bc33a5f6190b1237973204a81c367518c655462",
+          "exit_code": 4294967196,
+          "gcode_exists": false,
+          "gcode_sha256": null,
+          "accepted": false
+        },
+        {
+          "case": "invalid-later-sublayer",
+          "input_sha256": "0ca7bf772ec77963edfcf23b39906d34ac6fd649a25df16baadb44838871ba30",
+          "exit_code": 4294967196,
+          "gcode_exists": false,
+          "gcode_sha256": null,
+          "accepted": true
+        }
+      ]
+    },
+    "after": {
+      "source_sha256": "b2db0d7a6aa77a3066f131de4b0299ab12cee66791811a4b8f06fab44ba7f54e",
+      "executable_sha256": "28b2e46467149dbed8657a35806810bf7c1bae9a21569f4e932ae20455b74cfc",
+      "engine_sha256": "c93e5c076be8dd7de8a21c91201eda52852f98cb8c3e91aa0250267c263e600a",
+      "runs": [
+        {
+          "case": "thick-first-layer",
+          "input_sha256": "a052d87b128d89e3810c73d55bc33a5f6190b1237973204a81c367518c655462",
+          "exit_code": 0,
+          "gcode_exists": true,
+          "gcode_sha256": "07623b6947740f580bdf4568bab4590b7a30ffcd6125f6310e19f486ed6dc969",
+          "accepted": true,
+          "unsplit_first_layer": true,
+          "later_sublayers_within_bounds": true,
+          "later_subdivision_present": true
+        },
+        {
+          "case": "invalid-later-sublayer",
+          "input_sha256": "0ca7bf772ec77963edfcf23b39906d34ac6fd649a25df16baadb44838871ba30",
+          "exit_code": 4294967196,
+          "gcode_exists": false,
+          "gcode_sha256": null,
+          "accepted": true
+        }
+      ]
+    },
+    "contract": "Layer zero stays in native gradient progress but remains unsplit. Bound checks apply to generated later sublayers. Every non-settings archive member matches the actual smooth-cube source."
+  },
+  "native_changed_files_sha256_lf": {
+    "src/libslic3r/PrintObjectSlice.cpp": "404d63a24e8fd6774da1a9e967833ad3cd08bdf5340dc02af61312e2766ba6b8",
+    "tests/gradient_curve/check_first_layer.py": "d000a4c3bd073f10b6e431d9663a98de29b8fb06e9e11a35138df69fb0002b58"
+  }
 }
