@@ -28,7 +28,7 @@ export function normaliseVolumeSettings(settings) {
   return out;
 }
 export const modifierFilaments=settings=>[...new Set(featureKeys.map(key=>Number(settings?.[key])).filter(id=>Number.isInteger(id)&&id>0))];
-export const isFeatureFilament=key=>featureKeys.includes(key);
+export const isFeatureFilament=key=>featureKeys.includes(aliases[key] || key);
 
 export function exportVolumeSettings(settings,target,remap=id=>id,options={}) {
   const nativeFork=target==='snapmaker' && options.nativeGradientFork===true;

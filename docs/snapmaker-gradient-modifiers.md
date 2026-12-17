@@ -48,10 +48,9 @@ the new engine. The thick-first-layer positive control and the invalid later
 sublayer negative control also pass. Converter tests pass 379 cases, Workbench
 passes 143 cases and its build, and Python acceptance tools pass 20 cases.
 
-The native material test loads an actual 3MF and assigns a `ModelMaterial`
-override through the native API. The 3MF importer does not populate
-`ModelMaterial.config`. This boundary does not establish native material-override
-serialization in 3MF.
+The original material test used the native API. The later
+[material serialization extension](snapmaker-material-overrides.md) adds
+3MF persistence and independent actual-file checks.
 
 ## Reproduce
 

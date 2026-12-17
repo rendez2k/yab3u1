@@ -138,3 +138,7 @@ modifiers and capacity. These checks target the parser and slicing engine.
 Bombadil was not selected because these checks target native C++, slicer CLI
 execution and the Node worker protocol. No browser acceptance, physical print or optical color
 measurement is claimed.
+
+The later [material serialization extension](snapmaker-material-overrides.md)
+adds shared native material tables, part bindings and explicit fork-only
+conversion with actual-file and save/reload checks.

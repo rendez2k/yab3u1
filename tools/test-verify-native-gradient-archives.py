@@ -51,6 +51,23 @@ class NativeGradientArchives(unittest.TestCase):
                     with self.assertRaises(AssertionError):
                         checker['verify'](b, a)
 
+    def test_material_loss_and_binding_changes_are_detected(self):
+        source = Path(__file__).resolve().parents[1] / 'tests/fixtures/native-material-overrides/shared-gradient.3mf'
+        with zipfile.ZipFile(source) as archive:
+            entries = {name:archive.read(name) for name in archive.namelist()}
+        name = 'Metadata/model_settings.config'
+        original = entries[name].decode()
+        with tempfile.TemporaryDirectory() as folder:
+            output = Path(folder)/'changed.3mf'
+            for changed in [original.replace('value="80%"','value="15%"'),
+                            original.replace('material_id="shared &amp; &quot;gradient&quot;"','material_id="unused"'),
+                            original.replace('id="unused"','id="different"')]:
+                self.assertNotEqual(changed,original)
+                with zipfile.ZipFile(output,'w') as archive:
+                    for member,data in entries.items():archive.writestr(member,changed.encode() if member==name else data)
+                with self.assertRaisesRegex(AssertionError,'material'):
+                    checker['verify'](source,output,allow_same_format=True)
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -17,6 +17,7 @@ import {splitVolumeMesh, mergeVolumeMeshes} from './prusaVolumes.js';
 import {normaliseVolumeSettings,exportVolumeSettings,modifierFilaments,isFeatureFilament} from './volumeSettings.js';
 import {validateRecipe} from './blendRecipes.js';
 import {readNativeBlends,applyIncomingBlendSettings} from './nativeBlends.js';
+import {readModelMaterials,materialReference,applyModelMaterials,originalMaterialPart,modelMaterialFilaments,writeModelMaterials,materialIdAttribute} from './modelMaterials.js';
 import * as paint from "./paint.js";
 import { SLOTS, arrange, bijectionProblem, completeRule, isIdentity, conversionPalette }
   from "./assignment.js";
@@ -191,6 +192,8 @@ export function readProject(entries, options = {}) {
   readPalette(entries, project);
   readObjects(project);
   readMeta(entries, project);
+  project.materials=readModelMaterials(text(entries,SRC_BBL_MODEL));
+  applyModelMaterials(project);
   readItems(project);
   // After the object graph, so a colour group declared in a *member* model is
   // found and the member's own facets can be normalised.
@@ -254,7 +257,7 @@ function refuseHiddenRoles(project, allowNegative = false, allowModifiers = fals
           continue;
         }
         if (part.subtype === 'modifier_part' && allowModifiers) {
-          const problem = modifierProblem(part);
+          const problem = modifierProblem(originalMaterialPart(part));
           if (problem) throw new ProjectError(`${meta.name || 'This model'} has a settings modifier with ${problem}. This override cannot yet be preserved; open this project in its original slicer.`);
           modifiers += 1;
           if (positive(part.extruder) || modifierFilaments(part.settings).length) filamentModifiers += 1;
@@ -729,6 +732,7 @@ function readMeta(entries, project) {
           extruder: partMetadata.extruder != null ? Number(partMetadata.extruder) : null,
           subtype,
           firstid: null, lastid: null, range: false,
+          materialId:materialReference(part[1]),
           settings: normaliseVolumeSettings(Object.fromEntries(Object.entries(partMetadata)
             .filter(([key])=>subtype === 'modifier_part' || isSupportControl(subtype) ? !PART_DESCRIPTORS.has(key) : SOURCE_KEYS.includes(key) || isFeatureFilament(key) || key==='fuzzy_skin'))),
         });
@@ -2111,6 +2115,8 @@ export function conversionUsage(project) {
         if (positive(entry.extruder)) used.add(positive(entry.extruder));
       }
     }
+    // Native serialization keeps original defaults and unused material records.
+    modelMaterialFilaments(project).forEach(id=>used.add(id));
     // Also retain the writer's fallback for unassigned parts.
     used.add(1);
     // A filament named only by a layer change or a height range is still in use.
@@ -2198,6 +2204,8 @@ export function convertProject(project, plateId, objectIds, options = {}) {
  */
 export function exportProject(project, plateId, objectIds, options) {
   const target = normaliseTarget(options.target);
+  if(project.materials?.size && !(target==='snapmaker'&&options.nativeGradientFork===true))
+    throw new ProjectError('Shared material overrides require the Snapmaker Orca Native Gradients fork. Select that fork explicitly.');
   if (target === 'bambu' && options.bambuSetup) options = {...options,
     layout:{copies:1,spacing:5,...options.layout,...options.bambuSetup.bed}};
   // `physical` overrides the four reels for a source-preserving export: the file's
@@ -2405,7 +2413,7 @@ export function exportProject(project, plateId, objectIds, options) {
         + "can copy, so it would be exported empty");
     }
     for (const component of wanted) {
-      const part = metaParts.find((item) => item.id === String(component.objectid));
+      const part = originalMaterialPart(metaParts.find((item) => item.id === String(component.objectid)));
       const member = component.path ? component.path.replace(/^\//, "") : MODEL_FILE;
       if (!localMatrix) localMatrix = matrixFromText(component.transform);
       const world = matmul(matrixFromText(component.transform), matrixFromText(itemTransform));
@@ -2418,6 +2426,7 @@ export function exportProject(project, plateId, objectIds, options) {
       if(part?.subtype!=='negative_part' && Object.keys(part?.settings || {}).length && modifierProblem(part))
         throw new ProjectError(`${name}: unsupported part-specific volume override ${modifierProblem(part)}.`);
       parts.push({ id: String(component.objectid), name: (part && part.name) || name,
+                   materialId:part?.materialId || '',
                    // A modifier's own filament goes through the mapping too; one without stays unset.
                    extruder: part?.subtype === 'modifier_part' && !positive(part.extruder) ? 0 : part?.subtype === 'negative_part' || isSupportControl(part?.subtype) ? 1 : resolveExtruder(project, mapping, highest, sourceExtruder,
                                              `${name} (${member} object `
@@ -2576,7 +2585,7 @@ export function exportProject(project, plateId, objectIds, options) {
     settings.push(`<object id="${root.id}"><metadata key="name" value="${esc(root.name)}"`
       + `/>${extruderOf(root.parts.find(part => isPrintablePart(part.subtype))?.extruder || 1)}${preserved}`
       + root.parts.map((part) => `<part id="${esc(part.id)}" `
-        + `subtype="${esc(part.subtype || "normal_part")}">`
+        + `subtype="${esc(part.subtype || "normal_part")}"${materialIdAttribute(part.materialId)}>`
         + `<metadata key="name" value="${esc(part.name)}"/>`
         + `${part.subtype === 'modifier_part' && !part.extruder ? '' : extruderOf(part.extruder)}`
         + Object.entries(part.volumeSettings || {}).map(([key, value]) => `<metadata key="${key}" value="${esc(value)}"/>`).join('')
@@ -2664,7 +2673,7 @@ export function exportProject(project, plateId, objectIds, options) {
   for (const [name, data] of memberBlocks) members.set(name, data);
   if (target !== "prusa") {
     members.set("Metadata/model_settings.config",
-                encoder.encode(`${XML_HEADER}<config>\n${settings.join("\n")}\n`
+                encoder.encode(`${XML_HEADER}<config>\n${writeModelMaterials(project.materials,id=>resolveExtruder(project,mapping,highest,id,'material override'))}${settings.join("\n")}\n`
                                + "</config>\n"));
   }
 
