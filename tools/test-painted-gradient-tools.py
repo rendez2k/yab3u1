@@ -28,6 +28,9 @@ class PaintedGradientTools(unittest.TestCase):
                 with self.subTest(file=row['file']), zipfile.ZipFile(output/row['file']) as archive:
                     model = E.fromstring(archive.read('3D/Objects/prusa-volumes.model'))
                     self.assertEqual(geometry(original),geometry(model))
+                    settings = json.loads(archive.read('Metadata/project_settings.config'))
+                    overrides = set(settings['different_settings_to_system'][0].split(';'))
+                    self.assertTrue({'fuzzy_skin', 'fuzzy_skin_thickness', 'fuzzy_skin_point_distance'} <= overrides)
                     if row['fuzzy_paint']:
                         self.assertTrue(any(n.get('paint_fuzzy_skin') == '4' for n in model.iter()))
             self.assertEqual(source.read_bytes(),before)

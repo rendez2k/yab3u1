@@ -1,0 +1,2674 @@
+{
+  "captured_utc": "2026-12-17T17:17:07.747748+00:00",
+  "native_base_commit": "a332e92446ffddaaeff1bb5887dd7ba84df4610b",
+  "native_source_sha256_lf": {
+    "src/libslic3r/Model.cpp": "f0e2ebe76dd48061eda87a7ccb1c985ab312b496e6acbf695a86c3b15bd4c8e5",
+    "src/libslic3r/Model.hpp": "b0d97191d9cc08df67692d7aad612feef6d046dba1c95e52159694446b2ec279",
+    "src/slic3r/GUI/Plater.cpp": "2055417b10ee9026e62e4c560c2a9009bf50d1a093abc7d2f55b3cf505613d31",
+    "tests/libslic3r/test_native_gradient.cpp": "2d162e97b058213d4dd94d38193aeaf9122ed04e2a5b445ce4dbbc82987a6a45"
+  },
+  "runtime_sha256": {
+    "crashpad_handler.exe": "e605911ea717cec5ab0e87a7b27d4e56dcf2dc399e0243f82efcf1c297375c05",
+    "freetype.dll": "364825ef289fcdd74e985537d18a0a088ad3965f1a4731d292b34a695d30392e",
+    "libgmp-10.dll": "fec43cb18ce0ec8a5dd6ad1db745747167310ccb92b5acff0d445a8b3013f009",
+    "libmpfr-4.dll": "09b3b868b96433991fc15c9c5ae6f9a44c62d2e21194110442607917391ed927",
+    "sentry.dll": "600a98d98a5d44301bf026c11101ca40b9ef7e439d07f7ec919ee561016cfc9d",
+    "snapmaker-orca.exe": "28b2e46467149dbed8657a35806810bf7c1bae9a21569f4e932ae20455b74cfc",
+    "Snapmaker_Orca.dll": "1bb35c5426ba76171cb7d2d4015721b85f90c9d011ee80ec456ae493c10bc6a0",
+    "TKBO.dll": "0e272b11710883f7e6ca05d6ac97335aed32bc1d720f9135d80427c7ec166e4f",
+    "TKBRep.dll": "b266aadcc1d1b53114a11ea8045c6d59c8dcf6dcb29e913f03a1e60824aaa6b5",
+    "TKCAF.dll": "f6ac19996c2641f1adf1be897189285931dd1b7221372b20e0722f43d0b1fb73",
+    "TKCDF.dll": "1c5be4da608ce9c172cfcf71c98a7906d1f1d5f5cc32aa3a96a1b857d3677754",
+    "TKernel.dll": "fa3bb4b96387404b7a8479f719a0b9801c516e76b17ec01e8fe23e75287adc09",
+    "TKG2d.dll": "5de8d90f390c695f6c32b1c459f27a42192c9f37e3207d3bfda24ed75151d59b",
+    "TKG3d.dll": "88e49232242e208565fcb53405b15c0160d5d7ec88c2e7b3d0bf215960ed9581",
+    "TKGeomAlgo.dll": "45ba7f5e1a4d1f8d610848a223508a45547baea983d44da76f7a37da002fc402",
+    "TKGeomBase.dll": "273ed8d50ca36dc3c044d64ec04b02977e58ecc896e43cc4bf09e57a4e6bc546",
+    "TKHLR.dll": "b5293b030235e97993568b8c68cbd8f09b9749e7670eb7bfc79657d2ba5e341a",
+    "TKLCAF.dll": "be70a57b572d7564ce97be426aee18b7ac64e3c44204cf91d7bd569ba44c065a",
+    "TKMath.dll": "ce4f3bb99802aadda86d54f91b7da3c65d8feb9ce5f073b2010b51c6f0456c1a",
+    "TKMesh.dll": "07fa75b01f0d2dd0f9e191178c4de5e5ab341fafa3376b83bbcb2dda8eadba60",
+    "TKPrim.dll": "6ff43c6f023a595757c6a34fb18ed737bc342d7cc38a4df2b5feec882f4b064f",
+    "TKService.dll": "d90e39a2a883478fbb3754c163ae29b4ef8c248c110ae204c6471170d783b766",
+    "TKShHealing.dll": "2c16999139dba021e854ecdf932061b1f7b4abed0ec31198ecc2511b0e9ca38e",
+    "TKSTEP.dll": "9dd308e92c063553c56d28839bd4f3d4e2cc64d69c73a0d2ab8469a7d1a9ef6b",
+    "TKSTEP209.dll": "35f5cd89a6fc731eeccd63a76da38f456de11a1344c0c8780ceb85a643aab839",
+    "TKSTEPAttr.dll": "d73c26fa038b467c2ea24f43afd6ad89782e5916f1039538adfb680d883eb544",
+    "TKSTEPBase.dll": "edca671cc85743bfc32b32f2da8f21021364b8f9582b45208175d783e38d935c",
+    "TKTopAlgo.dll": "d4f3cdd4842ee7099feb3938a2a4e36fadc5c9af3663c5196f453cc4a9345801",
+    "TKV3d.dll": "ad16f0ebca0df63c8b297acf5d050ee8b4c086644098678483e38893716675f9",
+    "TKVCAF.dll": "11b5fa296e5657b7c6e714dc160d7a10a57f1b9582cd917f14f353cddb085da1",
+    "TKXCAF.dll": "d3048820e2697ec187428a7e5c9f4ccd1896674b483d7d41716501d91c3a17c1",
+    "TKXDESTEP.dll": "484deb33724185c07f6eaacc275037a617a6d1ef6ef8f68a834d40bafd22c221",
+    "TKXSBase.dll": "b455586e1ada0b5155c9d382c430b4a490524e5a69bb124929b7f77e05acade5",
+    "WebView2Loader.dll": "2d64a312551930dc56612cf358fcfd23133c0596a88c3ec1c467c392ff00b493"
+  },
+  "windows_build": {
+    "returncode": 0
+  },
+  "before": {
+    "runtime": "build-gradient-runtime-cli-export-final",
+    "native_head": "a332e92446ffddaaeff1bb5887dd7ba84df4610b",
+    "fixture": "tests/fixtures/native-material-overrides/shared-gradient.3mf",
+    "journey": "Launch fork, cancel Setup Wizard, Ctrl+O, enter fixture path, Return",
+    "observed": "GUI process terminated twice during project open, before Save As",
+    "debugger": "DebugActiveProcess on own fork PID 67008; C0000005 in flatten_material_overrides+0x146 at NativeGradient.cpp:27",
+    "cause": "GUI cloned imported objects without their source material table"
+  },
+  "source_preservation": [
+    {
+      "path": "tests/fixtures/native-material-overrides/shared-gradient.3mf",
+      "sha256": "49789d49facfbb528929069f2fcbf1cb66875502b29347ae6bb5e18ecaebf253",
+      "bytes": 10984
+    },
+    {
+      "path": "tests/fixtures/cli-project-export/enum-vectors.3mf",
+      "sha256": "47a5fcf7cfb0e7076f3e822f3cab726ed894a2e4a67aed3ed7d8ac71829f7e27",
+      "bytes": 11075
+    },
+    {
+      "path": "tests/fixtures/native-gradient-modifiers/height-and-modifier.3mf",
+      "sha256": "07684e95a364906ebf27c983dcf2179cd87730cfb846fdac7687b729b9a78151",
+      "bytes": 11256
+    },
+    {
+      "path": "tests/fixtures/native-painted-gradients/painted-zones-part.3mf",
+      "sha256": "251f794133e2354b3f6939328044fb579404525789e6d2c0853d8a824d974d7a",
+      "bytes": 10864
+    },
+    {
+      "path": "tests/fixtures/native-painted-gradients/fuzzy-painted-part.3mf",
+      "sha256": "f3ae04ee3f269505df859b45948a5b44af245f95c50fef9594fd0ebbc67356ba",
+      "bytes": 10873
+    },
+    {
+      "path": "analysis-previews/painted-fuzzy-gradients-20261217/download-parrot/session-native-gradient.3mf",
+      "sha256": "baaa0cf7053414a20591a4809f47f03ee557cd246f70d9cf2ec5a405b11fbeb8",
+      "bytes": 1284733
+    }
+  ],
+  "sources_match_previous_committed_receipt": true,
+  "cases": [
+    {
+      "boundary": "independent checks of GUI-produced files; no CLI export",
+      "source": "shared-gradient.3mf",
+      "source_sha256": "49789d49facfbb528929069f2fcbf1cb66875502b29347ae6bb5e18ecaebf253",
+      "executable_sha256": "28b2e46467149dbed8657a35806810bf7c1bae9a21569f4e932ae20455b74cfc",
+      "dll_sha256": "1bb35c5426ba76171cb7d2d4015721b85f90c9d011ee80ec456ae493c10bc6a0",
+      "saves": [
+        {
+          "file": "shared-1.3mf",
+          "triangles": 36,
+          "materials": 2,
+          "gradients": 1,
+          "xy_translation_mm": [
+            0.0,
+            -8.999999892012056e-07
+          ],
+          "maximum_coordinate_error_mm": 1.8000000068241206e-06,
+          "coordinate_tolerance_mm": 1e-05,
+          "source_sha256": "49789d49facfbb528929069f2fcbf1cb66875502b29347ae6bb5e18ecaebf253",
+          "output_sha256": "2af1553de8c8b33938984e7db5204809a36f10af19bef38be5f907d96718b3b5",
+          "profile": {
+            "filament_z_hop_types": [
+              "nil",
+              "nil",
+              "nil",
+              "nil"
+            ],
+            "fuzzy_skin": "none",
+            "fuzzy_skin_point_distance": "0.3",
+            "fuzzy_skin_thickness": "0.2",
+            "initial_layer_print_height": "0.1",
+            "layer_height": "0.2",
+            "sparse_infill_density": "15%",
+            "wall_loops": "2",
+            "mixed_color_layer_height_a": "0",
+            "mixed_color_layer_height_b": "0",
+            "mixed_filament_gradient_mode": "0",
+            "mixed_filament_advanced_dithering": "0",
+            "mixed_filament_height_lower_bound": "0.01",
+            "mixed_filament_height_upper_bound": "0.2",
+            "dithering_z_step_size": "0",
+            "dithering_local_z_mode": "1",
+            "dithering_step_painted_zones_only": "1",
+            "dithering_local_z_whole_objects": "1",
+            "dithering_local_z_infill": "1",
+            "dithering_local_z_direct_multicolor": "1"
+          },
+          "height_ranges": [],
+          "thumbnails": [
+            "Metadata/plate_1.png",
+            "Metadata/plate_1_small.png",
+            "Metadata/plate_no_light_1.png"
+          ]
+        },
+        {
+          "file": "shared-2.3mf",
+          "triangles": 36,
+          "materials": 2,
+          "gradients": 1,
+          "xy_translation_mm": [
+            0.0,
+            -9.99999983264388e-07
+          ],
+          "maximum_coordinate_error_mm": 1.999999966528776e-06,
+          "coordinate_tolerance_mm": 1e-05,
+          "source_sha256": "49789d49facfbb528929069f2fcbf1cb66875502b29347ae6bb5e18ecaebf253",
+          "output_sha256": "0a96f9ebd889e889a33792aefbbf9ef9bd7779409c1c1af6e8a30d348e16d4a3",
+          "profile": {
+            "filament_z_hop_types": [
+              "nil",
+              "nil",
+              "nil",
+              "nil"
+            ],
+            "fuzzy_skin": "none",
+            "fuzzy_skin_point_distance": "0.3",
+            "fuzzy_skin_thickness": "0.2",
+            "initial_layer_print_height": "0.1",
+            "layer_height": "0.2",
+            "sparse_infill_density": "15%",
+            "wall_loops": "2",
+            "mixed_color_layer_height_a": "0",
+            "mixed_color_layer_height_b": "0",
+            "mixed_filament_gradient_mode": "0",
+            "mixed_filament_advanced_dithering": "0",
+            "mixed_filament_height_lower_bound": "0.01",
+            "mixed_filament_height_upper_bound": "0.2",
+            "dithering_z_step_size": "0",
+            "dithering_local_z_mode": "1",
+            "dithering_step_painted_zones_only": "1",
+            "dithering_local_z_whole_objects": "1",
+            "dithering_local_z_infill": "1",
+            "dithering_local_z_direct_multicolor": "1"
+          },
+          "height_ranges": [],
+          "thumbnails": [
+            "Metadata/plate_1.png",
+            "Metadata/plate_1_small.png",
+            "Metadata/plate_no_light_1.png"
+          ]
+        }
+      ],
+      "slices": [
+        {
+          "file": "shared-gradient.3mf",
+          "exit_code": 0,
+          "seconds": 5.72,
+          "gcode_sha256": "05adb149ae3c670a810fddd1c1f0d2171830359ccd3152d2da8b300960e72aaa",
+          "gcode_bytes": 46622400
+        },
+        {
+          "file": "shared-1.3mf",
+          "exit_code": 0,
+          "seconds": 6.08,
+          "gcode_sha256": "68fb74f253a12037f7a679592228b6a2187971feab379183eb2f10573c3961c4",
+          "gcode_bytes": 47056860
+        },
+        {
+          "file": "shared-2.3mf",
+          "exit_code": 0,
+          "seconds": 5.81,
+          "gcode_sha256": "471bd8a8996db0314de435aef6e4607f83ec25fb60dcb4a5a691463e787aeef8",
+          "gcode_bytes": 47056860
+        }
+      ],
+      "case": "shared",
+      "source_path": "tests/fixtures/native-material-overrides/shared-gradient.3mf",
+      "gui_saved_generations": 2,
+      "gui_reopened_generations": [
+        1,
+        2
+      ]
+    },
+    {
+      "boundary": "independent checks of GUI-produced files; no CLI export",
+      "source": "height-and-modifier.3mf",
+      "source_sha256": "07684e95a364906ebf27c983dcf2179cd87730cfb846fdac7687b729b9a78151",
+      "executable_sha256": "28b2e46467149dbed8657a35806810bf7c1bae9a21569f4e932ae20455b74cfc",
+      "dll_sha256": "1bb35c5426ba76171cb7d2d4015721b85f90c9d011ee80ec456ae493c10bc6a0",
+      "saves": [
+        {
+          "file": "height-1.3mf",
+          "triangles": 48,
+          "materials": 0,
+          "gradients": 1,
+          "xy_translation_mm": [
+            0.0,
+            -8.999999892012056e-07
+          ],
+          "maximum_coordinate_error_mm": 2.399999992519497e-06,
+          "coordinate_tolerance_mm": 1e-05,
+          "source_sha256": "07684e95a364906ebf27c983dcf2179cd87730cfb846fdac7687b729b9a78151",
+          "output_sha256": "f37ef3c24216d6a61dee4b2124306f089a82b1356d836da121855c9d6bcba7b4",
+          "profile": {
+            "filament_z_hop_types": [
+              "nil",
+              "nil",
+              "nil",
+              "nil"
+            ],
+            "fuzzy_skin": "none",
+            "fuzzy_skin_point_distance": "0.3",
+            "fuzzy_skin_thickness": "0.2",
+            "initial_layer_print_height": "0.1",
+            "layer_height": "0.2",
+            "sparse_infill_density": "15%",
+            "wall_loops": "2",
+            "mixed_color_layer_height_a": "0",
+            "mixed_color_layer_height_b": "0",
+            "mixed_filament_gradient_mode": "0",
+            "mixed_filament_advanced_dithering": "0",
+            "mixed_filament_height_lower_bound": "0.01",
+            "mixed_filament_height_upper_bound": "0.2",
+            "dithering_z_step_size": "0",
+            "dithering_local_z_mode": "1",
+            "dithering_step_painted_zones_only": "1",
+            "dithering_local_z_whole_objects": "1",
+            "dithering_local_z_infill": "1",
+            "dithering_local_z_direct_multicolor": "1"
+          },
+          "height_ranges": [
+            [
+              1,
+              [
+                [
+                  0.0,
+                  4.0,
+                  [
+                    [
+                      "extruder",
+                      "3"
+                    ],
+                    [
+                      "layer_height",
+                      "0.2"
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "thumbnails": [
+            "Metadata/plate_1.png",
+            "Metadata/plate_1_small.png",
+            "Metadata/plate_no_light_1.png"
+          ]
+        },
+        {
+          "file": "height-2.3mf",
+          "triangles": 48,
+          "materials": 0,
+          "gradients": 1,
+          "xy_translation_mm": [
+            0.0,
+            -9.99999983264388e-07
+          ],
+          "maximum_coordinate_error_mm": 2.4999999865826794e-06,
+          "coordinate_tolerance_mm": 1e-05,
+          "source_sha256": "07684e95a364906ebf27c983dcf2179cd87730cfb846fdac7687b729b9a78151",
+          "output_sha256": "489f897c5b57f1c0e37ba7636c9d424ba85bc8a6e3305be745b59bd12573d1b4",
+          "profile": {
+            "filament_z_hop_types": [
+              "nil",
+              "nil",
+              "nil",
+              "nil"
+            ],
+            "fuzzy_skin": "none",
+            "fuzzy_skin_point_distance": "0.3",
+            "fuzzy_skin_thickness": "0.2",
+            "initial_layer_print_height": "0.1",
+            "layer_height": "0.2",
+            "sparse_infill_density": "15%",
+            "wall_loops": "2",
+            "mixed_color_layer_height_a": "0",
+            "mixed_color_layer_height_b": "0",
+            "mixed_filament_gradient_mode": "0",
+            "mixed_filament_advanced_dithering": "0",
+            "mixed_filament_height_lower_bound": "0.01",
+            "mixed_filament_height_upper_bound": "0.2",
+            "dithering_z_step_size": "0",
+            "dithering_local_z_mode": "1",
+            "dithering_step_painted_zones_only": "1",
+            "dithering_local_z_whole_objects": "1",
+            "dithering_local_z_infill": "1",
+            "dithering_local_z_direct_multicolor": "1"
+          },
+          "height_ranges": [
+            [
+              1,
+              [
+                [
+                  0.0,
+                  4.0,
+                  [
+                    [
+                      "extruder",
+                      "3"
+                    ],
+                    [
+                      "layer_height",
+                      "0.2"
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "thumbnails": [
+            "Metadata/plate_1.png",
+            "Metadata/plate_1_small.png",
+            "Metadata/plate_no_light_1.png"
+          ]
+        }
+      ],
+      "slices": [
+        {
+          "file": "height-and-modifier.3mf",
+          "exit_code": 0,
+          "seconds": 3.62,
+          "gcode_sha256": "b8523e8dbdb3d958284f4c043f3e86fe006c84ef613ae124035eea3fdcae3a31",
+          "gcode_bytes": 17014786
+        },
+        {
+          "file": "height-1.3mf",
+          "exit_code": 0,
+          "seconds": 3.66,
+          "gcode_sha256": "dcbd0aef3c9e860af42c969d626831620ecf3539cd71cea63d9103122ff953ce",
+          "gcode_bytes": 17340045
+        },
+        {
+          "file": "height-2.3mf",
+          "exit_code": 0,
+          "seconds": 3.58,
+          "gcode_sha256": "8cdf32485338e284c118e2b5479de28bccef13ca043c9b01af6b5a1098b13632",
+          "gcode_bytes": 17340045
+        }
+      ],
+      "case": "height",
+      "source_path": "tests/fixtures/native-gradient-modifiers/height-and-modifier.3mf",
+      "gui_saved_generations": 2,
+      "gui_reopened_generations": [
+        1,
+        2
+      ]
+    },
+    {
+      "boundary": "independent checks of GUI-produced files; no CLI export",
+      "source": "painted-zones-part.3mf",
+      "source_sha256": "3c90725c9e575e15cb7bf0652e5ef1abbe87092003eaa7794e11bc4b06925cab",
+      "executable_sha256": "28b2e46467149dbed8657a35806810bf7c1bae9a21569f4e932ae20455b74cfc",
+      "dll_sha256": "1bb35c5426ba76171cb7d2d4015721b85f90c9d011ee80ec456ae493c10bc6a0",
+      "saves": [
+        {
+          "file": "painted-fixed-1.3mf",
+          "triangles": 36,
+          "materials": 0,
+          "gradients": 1,
+          "xy_translation_mm": [
+            0.0,
+            -8.999999892012056e-07
+          ],
+          "maximum_coordinate_error_mm": 1.8000000068241206e-06,
+          "coordinate_tolerance_mm": 1e-05,
+          "source_sha256": "3c90725c9e575e15cb7bf0652e5ef1abbe87092003eaa7794e11bc4b06925cab",
+          "output_sha256": "35f88f4f526f115182342352378d5f74cd7b7583b677dbedd5fdb13b1680cef6",
+          "profile": {
+            "filament_z_hop_types": [
+              "nil",
+              "nil",
+              "nil",
+              "nil"
+            ],
+            "fuzzy_skin": "none",
+            "fuzzy_skin_point_distance": "0.6",
+            "fuzzy_skin_thickness": "0.3",
+            "initial_layer_print_height": "0.1",
+            "layer_height": "0.2",
+            "sparse_infill_density": "15%",
+            "wall_loops": "2",
+            "mixed_color_layer_height_a": "0",
+            "mixed_color_layer_height_b": "0",
+            "mixed_filament_gradient_mode": "0",
+            "mixed_filament_advanced_dithering": "0",
+            "mixed_filament_height_lower_bound": "0.01",
+            "mixed_filament_height_upper_bound": "0.2",
+            "dithering_z_step_size": "0",
+            "dithering_local_z_mode": "1",
+            "dithering_step_painted_zones_only": "1",
+            "dithering_local_z_whole_objects": "1",
+            "dithering_local_z_infill": "1",
+            "dithering_local_z_direct_multicolor": "1"
+          },
+          "height_ranges": [],
+          "thumbnails": [
+            "Metadata/plate_1.png",
+            "Metadata/plate_1_small.png",
+            "Metadata/plate_no_light_1.png"
+          ]
+        },
+        {
+          "file": "painted-fixed-2.3mf",
+          "triangles": 36,
+          "materials": 0,
+          "gradients": 1,
+          "xy_translation_mm": [
+            0.0,
+            -9.99999983264388e-07
+          ],
+          "maximum_coordinate_error_mm": 1.999999966528776e-06,
+          "coordinate_tolerance_mm": 1e-05,
+          "source_sha256": "3c90725c9e575e15cb7bf0652e5ef1abbe87092003eaa7794e11bc4b06925cab",
+          "output_sha256": "b55bf9a4edf6739f2377f9c200ba7af78c3f97fa707882e6f3c5c71ffb6a428f",
+          "profile": {
+            "filament_z_hop_types": [
+              "nil",
+              "nil",
+              "nil",
+              "nil"
+            ],
+            "fuzzy_skin": "none",
+            "fuzzy_skin_point_distance": "0.6",
+            "fuzzy_skin_thickness": "0.3",
+            "initial_layer_print_height": "0.1",
+            "layer_height": "0.2",
+            "sparse_infill_density": "15%",
+            "wall_loops": "2",
+            "mixed_color_layer_height_a": "0",
+            "mixed_color_layer_height_b": "0",
+            "mixed_filament_gradient_mode": "0",
+            "mixed_filament_advanced_dithering": "0",
+            "mixed_filament_height_lower_bound": "0.01",
+            "mixed_filament_height_upper_bound": "0.2",
+            "dithering_z_step_size": "0",
+            "dithering_local_z_mode": "1",
+            "dithering_step_painted_zones_only": "1",
+            "dithering_local_z_whole_objects": "1",
+            "dithering_local_z_infill": "1",
+            "dithering_local_z_direct_multicolor": "1"
+          },
+          "height_ranges": [],
+          "thumbnails": [
+            "Metadata/plate_1.png",
+            "Metadata/plate_1_small.png",
+            "Metadata/plate_no_light_1.png"
+          ]
+        }
+      ],
+      "slices": [
+        {
+          "file": "painted-zones-part.3mf",
+          "exit_code": 0,
+          "seconds": 2.9,
+          "gcode_sha256": "ba10fa5b21dde2adfbbdf46238eaa2c31b472104c361cf157ad82c53d738215f",
+          "gcode_bytes": 8377612
+        },
+        {
+          "file": "painted-fixed-1.3mf",
+          "exit_code": 0,
+          "seconds": 2.98,
+          "gcode_sha256": "13207c89c179cd4fb5fae922e1c6d6dbe8d8bc355d49b2134bce8dfc0e09d351",
+          "gcode_bytes": 8505928
+        },
+        {
+          "file": "painted-fixed-2.3mf",
+          "exit_code": 0,
+          "seconds": 2.93,
+          "gcode_sha256": "2d269d768f0c3972721aad988add48b7b263035a1e25c093941b117eb8978cfd",
+          "gcode_bytes": 8506131
+        }
+      ],
+      "case": "painted",
+      "source_path": "tests/fixtures/gui-project-save/painted-zones-part.3mf",
+      "gui_saved_generations": 2,
+      "gui_reopened_generations": [
+        1,
+        2
+      ]
+    },
+    {
+      "boundary": "independent checks of GUI-produced files; no CLI export",
+      "source": "fuzzy-painted-part.3mf",
+      "source_sha256": "3107d4aed173049e971dfee6f326cc560ac527b98a0802377e58b7d0257f4d08",
+      "executable_sha256": "28b2e46467149dbed8657a35806810bf7c1bae9a21569f4e932ae20455b74cfc",
+      "dll_sha256": "1bb35c5426ba76171cb7d2d4015721b85f90c9d011ee80ec456ae493c10bc6a0",
+      "saves": [
+        {
+          "file": "fuzzy-1.3mf",
+          "triangles": 36,
+          "materials": 0,
+          "gradients": 1,
+          "xy_translation_mm": [
+            0.0,
+            -8.999999892012056e-07
+          ],
+          "maximum_coordinate_error_mm": 1.8000000068241206e-06,
+          "coordinate_tolerance_mm": 1e-05,
+          "source_sha256": "3107d4aed173049e971dfee6f326cc560ac527b98a0802377e58b7d0257f4d08",
+          "output_sha256": "8c7d5e70244a58a46fb819305f6fcda801b52e5482abb7d26b814f7331c8bba5",
+          "profile": {
+            "filament_z_hop_types": [
+              "nil",
+              "nil",
+              "nil",
+              "nil"
+            ],
+            "fuzzy_skin": "none",
+            "fuzzy_skin_point_distance": "0.6",
+            "fuzzy_skin_thickness": "0.3",
+            "initial_layer_print_height": "0.1",
+            "layer_height": "0.2",
+            "sparse_infill_density": "15%",
+            "wall_loops": "2",
+            "mixed_color_layer_height_a": "0",
+            "mixed_color_layer_height_b": "0",
+            "mixed_filament_gradient_mode": "0",
+            "mixed_filament_advanced_dithering": "0",
+            "mixed_filament_height_lower_bound": "0.01",
+            "mixed_filament_height_upper_bound": "0.2",
+            "dithering_z_step_size": "0",
+            "dithering_local_z_mode": "1",
+            "dithering_step_painted_zones_only": "1",
+            "dithering_local_z_whole_objects": "1",
+            "dithering_local_z_infill": "1",
+            "dithering_local_z_direct_multicolor": "1"
+          },
+          "height_ranges": [],
+          "thumbnails": [
+            "Metadata/plate_1.png",
+            "Metadata/plate_1_small.png",
+            "Metadata/plate_no_light_1.png"
+          ]
+        },
+        {
+          "file": "fuzzy-2.3mf",
+          "triangles": 36,
+          "materials": 0,
+          "gradients": 1,
+          "xy_translation_mm": [
+            0.0,
+            -9.99999983264388e-07
+          ],
+          "maximum_coordinate_error_mm": 1.999999966528776e-06,
+          "coordinate_tolerance_mm": 1e-05,
+          "source_sha256": "3107d4aed173049e971dfee6f326cc560ac527b98a0802377e58b7d0257f4d08",
+          "output_sha256": "65bdbf3160906351f0ba078db21e0f1aed07da89f372c28c6173cc3a1c92cab7",
+          "profile": {
+            "filament_z_hop_types": [
+              "nil",
+              "nil",
+              "nil",
+              "nil"
+            ],
+            "fuzzy_skin": "none",
+            "fuzzy_skin_point_distance": "0.6",
+            "fuzzy_skin_thickness": "0.3",
+            "initial_layer_print_height": "0.1",
+            "layer_height": "0.2",
+            "sparse_infill_density": "15%",
+            "wall_loops": "2",
+            "mixed_color_layer_height_a": "0",
+            "mixed_color_layer_height_b": "0",
+            "mixed_filament_gradient_mode": "0",
+            "mixed_filament_advanced_dithering": "0",
+            "mixed_filament_height_lower_bound": "0.01",
+            "mixed_filament_height_upper_bound": "0.2",
+            "dithering_z_step_size": "0",
+            "dithering_local_z_mode": "1",
+            "dithering_step_painted_zones_only": "1",
+            "dithering_local_z_whole_objects": "1",
+            "dithering_local_z_infill": "1",
+            "dithering_local_z_direct_multicolor": "1"
+          },
+          "height_ranges": [],
+          "thumbnails": [
+            "Metadata/plate_1.png",
+            "Metadata/plate_1_small.png",
+            "Metadata/plate_no_light_1.png"
+          ]
+        }
+      ],
+      "slices": [
+        {
+          "file": "fuzzy-painted-part.3mf",
+          "exit_code": 0,
+          "seconds": 3.54,
+          "gcode_sha256": "e4311b7645b3b8d566d65869bb7ab5b83af35dffc989b74fadbf5179d1431c18",
+          "gcode_bytes": 15969438
+        },
+        {
+          "file": "fuzzy-1.3mf",
+          "exit_code": 0,
+          "seconds": 3.55,
+          "gcode_sha256": "1c32d98762313b873a0be05cf056e8479e88b9917646b20f1511251b1291a307",
+          "gcode_bytes": 16376824
+        },
+        {
+          "file": "fuzzy-2.3mf",
+          "exit_code": 0,
+          "seconds": 3.61,
+          "gcode_sha256": "a4577c9d7ef030e0b57e8f2fd3395a1d467c527ed4cfb72565bdd10e1f121380",
+          "gcode_bytes": 16427378
+        }
+      ],
+      "case": "fuzzy",
+      "source_path": "tests/fixtures/gui-project-save/fuzzy-painted-part.3mf",
+      "gui_saved_generations": 2,
+      "gui_reopened_generations": [
+        1,
+        2
+      ]
+    },
+    {
+      "boundary": "independent checks of GUI-produced files; no CLI export",
+      "source": "enum-vectors.3mf",
+      "source_sha256": "fc131f4d4287eda74f0d6683e4adbc84303c3d33255e1948990e94cff403a46a",
+      "executable_sha256": "28b2e46467149dbed8657a35806810bf7c1bae9a21569f4e932ae20455b74cfc",
+      "dll_sha256": "1bb35c5426ba76171cb7d2d4015721b85f90c9d011ee80ec456ae493c10bc6a0",
+      "saves": [
+        {
+          "file": "enums-1.3mf",
+          "triangles": 36,
+          "materials": 2,
+          "gradients": 1,
+          "xy_translation_mm": [
+            0.0,
+            -8.999999892012056e-07
+          ],
+          "maximum_coordinate_error_mm": 1.8000000068241206e-06,
+          "coordinate_tolerance_mm": 1e-05,
+          "source_sha256": "fc131f4d4287eda74f0d6683e4adbc84303c3d33255e1948990e94cff403a46a",
+          "output_sha256": "79aa8c6b32d5a109edfbcad50011251341454455ab0bdcbbfe219d9a79ff2bd6",
+          "profile": {
+            "filament_z_hop_types": [
+              "nil",
+              "Slope Lift",
+              "Normal Lift",
+              "Spiral Lift"
+            ],
+            "fuzzy_skin": "none",
+            "fuzzy_skin_point_distance": "0.3",
+            "fuzzy_skin_thickness": "0.2",
+            "initial_layer_print_height": "0.1",
+            "layer_height": "0.2",
+            "sparse_infill_density": "15%",
+            "wall_loops": "2",
+            "mixed_color_layer_height_a": "0",
+            "mixed_color_layer_height_b": "0",
+            "mixed_filament_gradient_mode": "0",
+            "mixed_filament_advanced_dithering": "0",
+            "mixed_filament_height_lower_bound": "0.01",
+            "mixed_filament_height_upper_bound": "0.2",
+            "dithering_z_step_size": "0",
+            "dithering_local_z_mode": "1",
+            "dithering_step_painted_zones_only": "1",
+            "dithering_local_z_whole_objects": "1",
+            "dithering_local_z_infill": "1",
+            "dithering_local_z_direct_multicolor": "1",
+            "nozzle_volume_type": [
+              "standard",
+              "high_flow",
+              "standard",
+              "high_flow"
+            ],
+            "filament_volume_type": [
+              "high_flow",
+              "standard",
+              "standard",
+              "high_flow"
+            ],
+            "cooling_slowdown_logic": [
+              "consistent_surface",
+              "uniform_cooling",
+              "consistent_surface",
+              "uniform_cooling"
+            ]
+          },
+          "height_ranges": [],
+          "thumbnails": [
+            "Metadata/plate_1.png",
+            "Metadata/plate_1_small.png",
+            "Metadata/plate_no_light_1.png"
+          ]
+        },
+        {
+          "file": "enums-2.3mf",
+          "triangles": 36,
+          "materials": 2,
+          "gradients": 1,
+          "xy_translation_mm": [
+            0.0,
+            -9.99999983264388e-07
+          ],
+          "maximum_coordinate_error_mm": 1.999999966528776e-06,
+          "coordinate_tolerance_mm": 1e-05,
+          "source_sha256": "fc131f4d4287eda74f0d6683e4adbc84303c3d33255e1948990e94cff403a46a",
+          "output_sha256": "94a2f3bb7a95c7fb47d89083e5f80c084457c36da0bce432cf9ebd0748380444",
+          "profile": {
+            "filament_z_hop_types": [
+              "nil",
+              "Slope Lift",
+              "Normal Lift",
+              "Spiral Lift"
+            ],
+            "fuzzy_skin": "none",
+            "fuzzy_skin_point_distance": "0.3",
+            "fuzzy_skin_thickness": "0.2",
+            "initial_layer_print_height": "0.1",
+            "layer_height": "0.2",
+            "sparse_infill_density": "15%",
+            "wall_loops": "2",
+            "mixed_color_layer_height_a": "0",
+            "mixed_color_layer_height_b": "0",
+            "mixed_filament_gradient_mode": "0",
+            "mixed_filament_advanced_dithering": "0",
+            "mixed_filament_height_lower_bound": "0.01",
+            "mixed_filament_height_upper_bound": "0.2",
+            "dithering_z_step_size": "0",
+            "dithering_local_z_mode": "1",
+            "dithering_step_painted_zones_only": "1",
+            "dithering_local_z_whole_objects": "1",
+            "dithering_local_z_infill": "1",
+            "dithering_local_z_direct_multicolor": "1",
+            "nozzle_volume_type": [
+              "standard",
+              "high_flow",
+              "standard",
+              "high_flow"
+            ],
+            "filament_volume_type": [
+              "high_flow",
+              "standard",
+              "standard",
+              "high_flow"
+            ],
+            "cooling_slowdown_logic": [
+              "consistent_surface",
+              "uniform_cooling",
+              "consistent_surface",
+              "uniform_cooling"
+            ]
+          },
+          "height_ranges": [],
+          "thumbnails": [
+            "Metadata/plate_1.png",
+            "Metadata/plate_1_small.png",
+            "Metadata/plate_no_light_1.png"
+          ]
+        }
+      ],
+      "slices": [
+        {
+          "file": "enum-vectors.3mf",
+          "exit_code": 0,
+          "seconds": 5.38,
+          "gcode_sha256": "8a1e5a622d0c35cab143a3b1e489c1547a3501cb5e1b7de0ef006f7b3f01664f",
+          "gcode_bytes": 46622918
+        },
+        {
+          "file": "enums-1.3mf",
+          "exit_code": 0,
+          "seconds": 5.77,
+          "gcode_sha256": "c8ab281c27c45a01bdd198f67eb387b88c374291e551ee7e12e7d0d5167d9b57",
+          "gcode_bytes": 47057154
+        },
+        {
+          "file": "enums-2.3mf",
+          "exit_code": 0,
+          "seconds": 5.51,
+          "gcode_sha256": "bda71ca6b8dbd7bc08abd6ccf53d99180e63399dd028339db2b50e90bb3ad751",
+          "gcode_bytes": 47057154
+        }
+      ],
+      "case": "enums",
+      "source_path": "tests/fixtures/gui-project-save/enum-vectors.3mf",
+      "gui_saved_generations": 2,
+      "gui_reopened_generations": [
+        1,
+        2
+      ]
+    },
+    {
+      "boundary": "independent checks of GUI-produced files; no CLI export",
+      "source": "session-native-gradient.3mf",
+      "source_sha256": "baaa0cf7053414a20591a4809f47f03ee557cd246f70d9cf2ec5a405b11fbeb8",
+      "executable_sha256": "28b2e46467149dbed8657a35806810bf7c1bae9a21569f4e932ae20455b74cfc",
+      "dll_sha256": "1bb35c5426ba76171cb7d2d4015721b85f90c9d011ee80ec456ae493c10bc6a0",
+      "saves": [
+        {
+          "file": "parrot-1.3mf",
+          "triangles": 81686,
+          "materials": 0,
+          "gradients": 5,
+          "xy_translation_mm": [
+            -2.933186351583572e-07,
+            1.199999815071351e-07
+          ],
+          "maximum_coordinate_error_mm": 4.584723001244129e-08,
+          "coordinate_tolerance_mm": 1e-05,
+          "source_sha256": "baaa0cf7053414a20591a4809f47f03ee557cd246f70d9cf2ec5a405b11fbeb8",
+          "output_sha256": "95b4ebede92122461e2ca425bde7769865ca71c8a1049a0e508d0c856d5a466a",
+          "profile": {
+            "filament_z_hop_types": [
+              "nil",
+              "nil",
+              "nil",
+              "nil"
+            ],
+            "fuzzy_skin": "none",
+            "fuzzy_skin_point_distance": "0.3",
+            "fuzzy_skin_thickness": "0.2",
+            "initial_layer_print_height": "0.1",
+            "layer_height": "0.2",
+            "sparse_infill_density": "15%",
+            "wall_loops": "2",
+            "mixed_color_layer_height_a": "0",
+            "mixed_color_layer_height_b": "0",
+            "mixed_filament_gradient_mode": "0",
+            "mixed_filament_advanced_dithering": "0",
+            "mixed_filament_height_lower_bound": "0.01",
+            "mixed_filament_height_upper_bound": "0.2",
+            "dithering_z_step_size": "0",
+            "dithering_local_z_mode": "1",
+            "dithering_step_painted_zones_only": "1",
+            "dithering_local_z_whole_objects": "1",
+            "dithering_local_z_infill": "1",
+            "dithering_local_z_direct_multicolor": "1"
+          },
+          "height_ranges": [],
+          "thumbnails": [
+            "Metadata/plate_1.png",
+            "Metadata/plate_1_small.png",
+            "Metadata/plate_no_light_1.png"
+          ]
+        },
+        {
+          "file": "parrot-2.3mf",
+          "triangles": 81686,
+          "materials": 0,
+          "gradients": 5,
+          "xy_translation_mm": [
+            -2.933186351583572e-07,
+            1.199999815071351e-07
+          ],
+          "maximum_coordinate_error_mm": 4.584723001244129e-08,
+          "coordinate_tolerance_mm": 1e-05,
+          "source_sha256": "baaa0cf7053414a20591a4809f47f03ee557cd246f70d9cf2ec5a405b11fbeb8",
+          "output_sha256": "c6c4d628e6ee68065bf9e5c99007f689f1fad2bdb267fb39cd936489930334cc",
+          "profile": {
+            "filament_z_hop_types": [
+              "nil",
+              "nil",
+              "nil",
+              "nil"
+            ],
+            "fuzzy_skin": "none",
+            "fuzzy_skin_point_distance": "0.3",
+            "fuzzy_skin_thickness": "0.2",
+            "initial_layer_print_height": "0.1",
+            "layer_height": "0.2",
+            "sparse_infill_density": "15%",
+            "wall_loops": "2",
+            "mixed_color_layer_height_a": "0",
+            "mixed_color_layer_height_b": "0",
+            "mixed_filament_gradient_mode": "0",
+            "mixed_filament_advanced_dithering": "0",
+            "mixed_filament_height_lower_bound": "0.01",
+            "mixed_filament_height_upper_bound": "0.2",
+            "dithering_z_step_size": "0",
+            "dithering_local_z_mode": "1",
+            "dithering_step_painted_zones_only": "1",
+            "dithering_local_z_whole_objects": "1",
+            "dithering_local_z_infill": "1",
+            "dithering_local_z_direct_multicolor": "1"
+          },
+          "height_ranges": [],
+          "thumbnails": [
+            "Metadata/plate_1.png",
+            "Metadata/plate_1_small.png",
+            "Metadata/plate_no_light_1.png"
+          ]
+        }
+      ],
+      "slices": [
+        {
+          "file": "session-native-gradient.3mf",
+          "exit_code": 0,
+          "seconds": 38.69,
+          "gcode_sha256": "094ec9558957ed29cd3b25d4d0756d809b8943bfea1f1391d5dce7af240b3d8f",
+          "gcode_bytes": 92396337
+        },
+        {
+          "file": "parrot-1.3mf",
+          "exit_code": 0,
+          "seconds": 38.34,
+          "gcode_sha256": "6cee289e1394b3e9f40f92433d56b867a1ae0b06985aa5b4aabf29a9347884af",
+          "gcode_bytes": 92249509
+        },
+        {
+          "file": "parrot-2.3mf",
+          "exit_code": 0,
+          "seconds": 40.16,
+          "gcode_sha256": "c15f5c1b1ebf1c48316c2f33bcd6f78105b2bd229a196fa81e74c5bafc3edeec",
+          "gcode_bytes": 92258222
+        }
+      ],
+      "case": "parrot",
+      "source_path": "analysis-previews/painted-fuzzy-gradients-20261217/download-parrot/session-native-gradient.3mf",
+      "gui_saved_generations": 2,
+      "gui_reopened_generations": [
+        1,
+        2
+      ]
+    }
+  ],
+  "summary": {
+    "projects": 6,
+    "accepted_gui_saves": 12,
+    "gui_reopened_saved_generations": 12,
+    "source_and_reload_slices": 18,
+    "checked_thumbnails": 36,
+    "maximum_coordinate_error_mm": 2.4999999865826794e-06
+  },
+  "thumbnails": [
+    {
+      "file": "shared-1.3mf",
+      "member": "Metadata/plate_1.png",
+      "sha256": "b8b6249d90705deffce119048716b6d7b0653792f54e6bc213f044400c8d2aad",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        11,
+        107,
+        501,
+        501
+      ],
+      "rgba_colors": 20
+    },
+    {
+      "file": "shared-1.3mf",
+      "member": "Metadata/plate_1_small.png",
+      "sha256": "f2316b0da7940694abe8f34bee56caca365c7af4bdca2b98c8fd0f30e194aba8",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_bbox": [
+        2,
+        26,
+        126,
+        126
+      ],
+      "rgba_colors": 206
+    },
+    {
+      "file": "shared-1.3mf",
+      "member": "Metadata/plate_no_light_1.png",
+      "sha256": "b4b9ea59886ccd9a8f9a7c09c3cfc7a94d8c3ad8fd20480d2c96a566fee3d575",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        11,
+        107,
+        501,
+        501
+      ],
+      "rgba_colors": 5
+    },
+    {
+      "file": "shared-2.3mf",
+      "member": "Metadata/plate_1.png",
+      "sha256": "b8b6249d90705deffce119048716b6d7b0653792f54e6bc213f044400c8d2aad",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        11,
+        107,
+        501,
+        501
+      ],
+      "rgba_colors": 20
+    },
+    {
+      "file": "shared-2.3mf",
+      "member": "Metadata/plate_1_small.png",
+      "sha256": "f2316b0da7940694abe8f34bee56caca365c7af4bdca2b98c8fd0f30e194aba8",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_bbox": [
+        2,
+        26,
+        126,
+        126
+      ],
+      "rgba_colors": 206
+    },
+    {
+      "file": "shared-2.3mf",
+      "member": "Metadata/plate_no_light_1.png",
+      "sha256": "b4b9ea59886ccd9a8f9a7c09c3cfc7a94d8c3ad8fd20480d2c96a566fee3d575",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        11,
+        107,
+        501,
+        501
+      ],
+      "rgba_colors": 5
+    },
+    {
+      "file": "height-1.3mf",
+      "member": "Metadata/plate_1.png",
+      "sha256": "b8b6249d90705deffce119048716b6d7b0653792f54e6bc213f044400c8d2aad",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        11,
+        107,
+        501,
+        501
+      ],
+      "rgba_colors": 20
+    },
+    {
+      "file": "height-1.3mf",
+      "member": "Metadata/plate_1_small.png",
+      "sha256": "f2316b0da7940694abe8f34bee56caca365c7af4bdca2b98c8fd0f30e194aba8",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_bbox": [
+        2,
+        26,
+        126,
+        126
+      ],
+      "rgba_colors": 206
+    },
+    {
+      "file": "height-1.3mf",
+      "member": "Metadata/plate_no_light_1.png",
+      "sha256": "b4b9ea59886ccd9a8f9a7c09c3cfc7a94d8c3ad8fd20480d2c96a566fee3d575",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        11,
+        107,
+        501,
+        501
+      ],
+      "rgba_colors": 5
+    },
+    {
+      "file": "height-2.3mf",
+      "member": "Metadata/plate_1.png",
+      "sha256": "b8b6249d90705deffce119048716b6d7b0653792f54e6bc213f044400c8d2aad",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        11,
+        107,
+        501,
+        501
+      ],
+      "rgba_colors": 20
+    },
+    {
+      "file": "height-2.3mf",
+      "member": "Metadata/plate_1_small.png",
+      "sha256": "f2316b0da7940694abe8f34bee56caca365c7af4bdca2b98c8fd0f30e194aba8",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_bbox": [
+        2,
+        26,
+        126,
+        126
+      ],
+      "rgba_colors": 206
+    },
+    {
+      "file": "height-2.3mf",
+      "member": "Metadata/plate_no_light_1.png",
+      "sha256": "b4b9ea59886ccd9a8f9a7c09c3cfc7a94d8c3ad8fd20480d2c96a566fee3d575",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        11,
+        107,
+        501,
+        501
+      ],
+      "rgba_colors": 5
+    },
+    {
+      "file": "painted-fixed-1.3mf",
+      "member": "Metadata/plate_1.png",
+      "sha256": "6c1f0533cbab9d1d5a404642987f667190a69a682b2290b299950ae574908041",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        11,
+        107,
+        501,
+        501
+      ],
+      "rgba_colors": 20
+    },
+    {
+      "file": "painted-fixed-1.3mf",
+      "member": "Metadata/plate_1_small.png",
+      "sha256": "b79783856214968a006c8ca34e01c48056203727148002fefcee2630daee80d1",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_bbox": [
+        2,
+        26,
+        126,
+        126
+      ],
+      "rgba_colors": 215
+    },
+    {
+      "file": "painted-fixed-1.3mf",
+      "member": "Metadata/plate_no_light_1.png",
+      "sha256": "6f29acd15d49771cf5eaa7970910eb4534295ce018e4a52dc109c2320b327a9c",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        11,
+        107,
+        501,
+        501
+      ],
+      "rgba_colors": 5
+    },
+    {
+      "file": "painted-fixed-2.3mf",
+      "member": "Metadata/plate_1.png",
+      "sha256": "6c1f0533cbab9d1d5a404642987f667190a69a682b2290b299950ae574908041",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        11,
+        107,
+        501,
+        501
+      ],
+      "rgba_colors": 20
+    },
+    {
+      "file": "painted-fixed-2.3mf",
+      "member": "Metadata/plate_1_small.png",
+      "sha256": "b79783856214968a006c8ca34e01c48056203727148002fefcee2630daee80d1",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_bbox": [
+        2,
+        26,
+        126,
+        126
+      ],
+      "rgba_colors": 215
+    },
+    {
+      "file": "painted-fixed-2.3mf",
+      "member": "Metadata/plate_no_light_1.png",
+      "sha256": "6f29acd15d49771cf5eaa7970910eb4534295ce018e4a52dc109c2320b327a9c",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        11,
+        107,
+        501,
+        501
+      ],
+      "rgba_colors": 5
+    },
+    {
+      "file": "fuzzy-1.3mf",
+      "member": "Metadata/plate_1.png",
+      "sha256": "b8b6249d90705deffce119048716b6d7b0653792f54e6bc213f044400c8d2aad",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        11,
+        107,
+        501,
+        501
+      ],
+      "rgba_colors": 20
+    },
+    {
+      "file": "fuzzy-1.3mf",
+      "member": "Metadata/plate_1_small.png",
+      "sha256": "f2316b0da7940694abe8f34bee56caca365c7af4bdca2b98c8fd0f30e194aba8",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_bbox": [
+        2,
+        26,
+        126,
+        126
+      ],
+      "rgba_colors": 206
+    },
+    {
+      "file": "fuzzy-1.3mf",
+      "member": "Metadata/plate_no_light_1.png",
+      "sha256": "b4b9ea59886ccd9a8f9a7c09c3cfc7a94d8c3ad8fd20480d2c96a566fee3d575",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        11,
+        107,
+        501,
+        501
+      ],
+      "rgba_colors": 5
+    },
+    {
+      "file": "fuzzy-2.3mf",
+      "member": "Metadata/plate_1.png",
+      "sha256": "b8b6249d90705deffce119048716b6d7b0653792f54e6bc213f044400c8d2aad",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        11,
+        107,
+        501,
+        501
+      ],
+      "rgba_colors": 20
+    },
+    {
+      "file": "fuzzy-2.3mf",
+      "member": "Metadata/plate_1_small.png",
+      "sha256": "f2316b0da7940694abe8f34bee56caca365c7af4bdca2b98c8fd0f30e194aba8",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_bbox": [
+        2,
+        26,
+        126,
+        126
+      ],
+      "rgba_colors": 206
+    },
+    {
+      "file": "fuzzy-2.3mf",
+      "member": "Metadata/plate_no_light_1.png",
+      "sha256": "b4b9ea59886ccd9a8f9a7c09c3cfc7a94d8c3ad8fd20480d2c96a566fee3d575",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        11,
+        107,
+        501,
+        501
+      ],
+      "rgba_colors": 5
+    },
+    {
+      "file": "enums-1.3mf",
+      "member": "Metadata/plate_1.png",
+      "sha256": "b8b6249d90705deffce119048716b6d7b0653792f54e6bc213f044400c8d2aad",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        11,
+        107,
+        501,
+        501
+      ],
+      "rgba_colors": 20
+    },
+    {
+      "file": "enums-1.3mf",
+      "member": "Metadata/plate_1_small.png",
+      "sha256": "f2316b0da7940694abe8f34bee56caca365c7af4bdca2b98c8fd0f30e194aba8",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_bbox": [
+        2,
+        26,
+        126,
+        126
+      ],
+      "rgba_colors": 206
+    },
+    {
+      "file": "enums-1.3mf",
+      "member": "Metadata/plate_no_light_1.png",
+      "sha256": "b4b9ea59886ccd9a8f9a7c09c3cfc7a94d8c3ad8fd20480d2c96a566fee3d575",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        11,
+        107,
+        501,
+        501
+      ],
+      "rgba_colors": 5
+    },
+    {
+      "file": "enums-2.3mf",
+      "member": "Metadata/plate_1.png",
+      "sha256": "b8b6249d90705deffce119048716b6d7b0653792f54e6bc213f044400c8d2aad",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        11,
+        107,
+        501,
+        501
+      ],
+      "rgba_colors": 20
+    },
+    {
+      "file": "enums-2.3mf",
+      "member": "Metadata/plate_1_small.png",
+      "sha256": "f2316b0da7940694abe8f34bee56caca365c7af4bdca2b98c8fd0f30e194aba8",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_bbox": [
+        2,
+        26,
+        126,
+        126
+      ],
+      "rgba_colors": 206
+    },
+    {
+      "file": "enums-2.3mf",
+      "member": "Metadata/plate_no_light_1.png",
+      "sha256": "b4b9ea59886ccd9a8f9a7c09c3cfc7a94d8c3ad8fd20480d2c96a566fee3d575",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        11,
+        107,
+        501,
+        501
+      ],
+      "rgba_colors": 5
+    },
+    {
+      "file": "parrot-1.3mf",
+      "member": "Metadata/plate_1.png",
+      "sha256": "1df47ce9ad6abd343157be35c8775b1ac96dc567b1299420250a8772ddd13199",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        137,
+        150,
+        375,
+        408
+      ],
+      "rgba_colors": 2263
+    },
+    {
+      "file": "parrot-1.3mf",
+      "member": "Metadata/plate_1_small.png",
+      "sha256": "40925795cb9e1e3fb292a8c7c50fee47dfcb77e854dd70880410928d8bde1e6e",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_bbox": [
+        34,
+        37,
+        94,
+        102
+      ],
+      "rgba_colors": 756
+    },
+    {
+      "file": "parrot-1.3mf",
+      "member": "Metadata/plate_no_light_1.png",
+      "sha256": "ad8cf57838f5e95f637e3a1a1a06d9037c48f63853672f3af5c857e4cbccf2c2",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        137,
+        150,
+        375,
+        408
+      ],
+      "rgba_colors": 106
+    },
+    {
+      "file": "parrot-2.3mf",
+      "member": "Metadata/plate_1.png",
+      "sha256": "1df47ce9ad6abd343157be35c8775b1ac96dc567b1299420250a8772ddd13199",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        137,
+        150,
+        375,
+        408
+      ],
+      "rgba_colors": 2263
+    },
+    {
+      "file": "parrot-2.3mf",
+      "member": "Metadata/plate_1_small.png",
+      "sha256": "40925795cb9e1e3fb292a8c7c50fee47dfcb77e854dd70880410928d8bde1e6e",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_bbox": [
+        34,
+        37,
+        94,
+        102
+      ],
+      "rgba_colors": 756
+    },
+    {
+      "file": "parrot-2.3mf",
+      "member": "Metadata/plate_no_light_1.png",
+      "sha256": "ad8cf57838f5e95f637e3a1a1a06d9037c48f63853672f3af5c857e4cbccf2c2",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        137,
+        150,
+        375,
+        408
+      ],
+      "rgba_colors": 106
+    }
+  ],
+  "profile_normalization": {
+    "shared": {
+      "initial_load_changed_keys": [
+        "accel_to_decel_enable",
+        "accel_to_decel_factor",
+        "bridge_acceleration",
+        "bridge_density",
+        "bridge_speed",
+        "change_filament_gcode",
+        "default_acceleration",
+        "default_filament_profile",
+        "default_jerk",
+        "default_junction_deviation",
+        "default_print_profile",
+        "enable_overhang_speed",
+        "extruder_colour",
+        "extrusion_rate_smoothing_external_perimeter_only",
+        "filament_end_gcode",
+        "filament_ids",
+        "filament_settings_id",
+        "filament_start_gcode",
+        "gap_infill_speed",
+        "independent_support_layer_height",
+        "infill_jerk",
+        "initial_layer_acceleration",
+        "initial_layer_infill_speed",
+        "initial_layer_jerk",
+        "initial_layer_speed",
+        "initial_layer_travel_speed",
+        "inner_wall_acceleration",
+        "inner_wall_jerk",
+        "inner_wall_speed",
+        "internal_bridge_speed",
+        "internal_solid_infill_acceleration",
+        "internal_solid_infill_pattern",
+        "internal_solid_infill_speed",
+        "ironing_speed",
+        "layer_change_gcode",
+        "machine_end_gcode",
+        "machine_start_gcode",
+        "max_bridge_length",
+        "max_volumetric_extrusion_rate_slope",
+        "max_volumetric_extrusion_rate_slope_segment_length",
+        "min_width_top_surface",
+        "outer_wall_acceleration",
+        "outer_wall_jerk",
+        "outer_wall_speed",
+        "overhang_1_4_speed",
+        "overhang_2_4_speed",
+        "overhang_3_4_speed",
+        "overhang_4_4_speed",
+        "raft_first_layer_expansion",
+        "seam_gap",
+        "slow_down_layers",
+        "slowdown_for_curled_perimeters",
+        "small_area_infill_flow_compensation_model",
+        "small_perimeter_speed",
+        "small_perimeter_threshold",
+        "sparse_infill_acceleration",
+        "sparse_infill_speed",
+        "support_interface_speed",
+        "support_speed",
+        "top_surface_acceleration",
+        "top_surface_jerk",
+        "top_surface_speed",
+        "travel_acceleration",
+        "travel_jerk",
+        "travel_speed",
+        "tree_support_branch_angle_organic",
+        "version",
+        "wipe_speed",
+        "mixed_filament_definitions",
+        "adaptive_layer_height",
+        "different_settings_to_system"
+      ],
+      "second_generation_changed_keys": [],
+      "second_generation_settings_equal": true
+    },
+    "height": {
+      "initial_load_changed_keys": [
+        "accel_to_decel_enable",
+        "accel_to_decel_factor",
+        "bridge_acceleration",
+        "bridge_density",
+        "bridge_speed",
+        "change_filament_gcode",
+        "default_acceleration",
+        "default_filament_profile",
+        "default_jerk",
+        "default_junction_deviation",
+        "default_print_profile",
+        "enable_overhang_speed",
+        "extruder_colour",
+        "extrusion_rate_smoothing_external_perimeter_only",
+        "filament_end_gcode",
+        "filament_ids",
+        "filament_settings_id",
+        "filament_start_gcode",
+        "gap_infill_speed",
+        "independent_support_layer_height",
+        "infill_jerk",
+        "initial_layer_acceleration",
+        "initial_layer_infill_speed",
+        "initial_layer_jerk",
+        "initial_layer_speed",
+        "initial_layer_travel_speed",
+        "inner_wall_acceleration",
+        "inner_wall_jerk",
+        "inner_wall_speed",
+        "internal_bridge_speed",
+        "internal_solid_infill_acceleration",
+        "internal_solid_infill_pattern",
+        "internal_solid_infill_speed",
+        "ironing_speed",
+        "layer_change_gcode",
+        "machine_end_gcode",
+        "machine_start_gcode",
+        "max_bridge_length",
+        "max_volumetric_extrusion_rate_slope",
+        "max_volumetric_extrusion_rate_slope_segment_length",
+        "min_width_top_surface",
+        "outer_wall_acceleration",
+        "outer_wall_jerk",
+        "outer_wall_speed",
+        "overhang_1_4_speed",
+        "overhang_2_4_speed",
+        "overhang_3_4_speed",
+        "overhang_4_4_speed",
+        "raft_first_layer_expansion",
+        "seam_gap",
+        "slow_down_layers",
+        "slowdown_for_curled_perimeters",
+        "small_area_infill_flow_compensation_model",
+        "small_perimeter_speed",
+        "small_perimeter_threshold",
+        "sparse_infill_acceleration",
+        "sparse_infill_speed",
+        "support_interface_speed",
+        "support_speed",
+        "top_surface_acceleration",
+        "top_surface_jerk",
+        "top_surface_speed",
+        "travel_acceleration",
+        "travel_jerk",
+        "travel_speed",
+        "tree_support_branch_angle_organic",
+        "version",
+        "wipe_speed",
+        "mixed_filament_definitions",
+        "adaptive_layer_height",
+        "different_settings_to_system"
+      ],
+      "second_generation_changed_keys": [],
+      "second_generation_settings_equal": true
+    },
+    "painted": {
+      "initial_load_changed_keys": [
+        "accel_to_decel_enable",
+        "accel_to_decel_factor",
+        "bridge_acceleration",
+        "bridge_density",
+        "bridge_speed",
+        "change_filament_gcode",
+        "default_acceleration",
+        "default_filament_profile",
+        "default_jerk",
+        "default_junction_deviation",
+        "default_print_profile",
+        "enable_overhang_speed",
+        "extruder_colour",
+        "extrusion_rate_smoothing_external_perimeter_only",
+        "filament_end_gcode",
+        "filament_ids",
+        "filament_settings_id",
+        "filament_start_gcode",
+        "gap_infill_speed",
+        "independent_support_layer_height",
+        "infill_jerk",
+        "initial_layer_acceleration",
+        "initial_layer_infill_speed",
+        "initial_layer_jerk",
+        "initial_layer_speed",
+        "initial_layer_travel_speed",
+        "inner_wall_acceleration",
+        "inner_wall_jerk",
+        "inner_wall_speed",
+        "internal_bridge_speed",
+        "internal_solid_infill_acceleration",
+        "internal_solid_infill_pattern",
+        "internal_solid_infill_speed",
+        "ironing_speed",
+        "layer_change_gcode",
+        "machine_end_gcode",
+        "machine_start_gcode",
+        "max_bridge_length",
+        "max_volumetric_extrusion_rate_slope",
+        "max_volumetric_extrusion_rate_slope_segment_length",
+        "min_width_top_surface",
+        "outer_wall_acceleration",
+        "outer_wall_jerk",
+        "outer_wall_speed",
+        "overhang_1_4_speed",
+        "overhang_2_4_speed",
+        "overhang_3_4_speed",
+        "overhang_4_4_speed",
+        "raft_first_layer_expansion",
+        "seam_gap",
+        "slow_down_layers",
+        "slowdown_for_curled_perimeters",
+        "small_area_infill_flow_compensation_model",
+        "small_perimeter_speed",
+        "small_perimeter_threshold",
+        "sparse_infill_acceleration",
+        "sparse_infill_speed",
+        "support_interface_speed",
+        "support_speed",
+        "top_surface_acceleration",
+        "top_surface_jerk",
+        "top_surface_speed",
+        "travel_acceleration",
+        "travel_jerk",
+        "travel_speed",
+        "tree_support_branch_angle_organic",
+        "version",
+        "wipe_speed",
+        "mixed_filament_definitions",
+        "adaptive_layer_height",
+        "different_settings_to_system"
+      ],
+      "second_generation_changed_keys": [],
+      "second_generation_settings_equal": true
+    },
+    "fuzzy": {
+      "initial_load_changed_keys": [
+        "accel_to_decel_enable",
+        "accel_to_decel_factor",
+        "bridge_acceleration",
+        "bridge_density",
+        "bridge_speed",
+        "change_filament_gcode",
+        "default_acceleration",
+        "default_filament_profile",
+        "default_jerk",
+        "default_junction_deviation",
+        "default_print_profile",
+        "enable_overhang_speed",
+        "extruder_colour",
+        "extrusion_rate_smoothing_external_perimeter_only",
+        "filament_end_gcode",
+        "filament_ids",
+        "filament_settings_id",
+        "filament_start_gcode",
+        "gap_infill_speed",
+        "independent_support_layer_height",
+        "infill_jerk",
+        "initial_layer_acceleration",
+        "initial_layer_infill_speed",
+        "initial_layer_jerk",
+        "initial_layer_speed",
+        "initial_layer_travel_speed",
+        "inner_wall_acceleration",
+        "inner_wall_jerk",
+        "inner_wall_speed",
+        "internal_bridge_speed",
+        "internal_solid_infill_acceleration",
+        "internal_solid_infill_pattern",
+        "internal_solid_infill_speed",
+        "ironing_speed",
+        "layer_change_gcode",
+        "machine_end_gcode",
+        "machine_start_gcode",
+        "max_bridge_length",
+        "max_volumetric_extrusion_rate_slope",
+        "max_volumetric_extrusion_rate_slope_segment_length",
+        "min_width_top_surface",
+        "outer_wall_acceleration",
+        "outer_wall_jerk",
+        "outer_wall_speed",
+        "overhang_1_4_speed",
+        "overhang_2_4_speed",
+        "overhang_3_4_speed",
+        "overhang_4_4_speed",
+        "raft_first_layer_expansion",
+        "seam_gap",
+        "slow_down_layers",
+        "slowdown_for_curled_perimeters",
+        "small_area_infill_flow_compensation_model",
+        "small_perimeter_speed",
+        "small_perimeter_threshold",
+        "sparse_infill_acceleration",
+        "sparse_infill_speed",
+        "support_interface_speed",
+        "support_speed",
+        "top_surface_acceleration",
+        "top_surface_jerk",
+        "top_surface_speed",
+        "travel_acceleration",
+        "travel_jerk",
+        "travel_speed",
+        "tree_support_branch_angle_organic",
+        "version",
+        "wipe_speed",
+        "mixed_filament_definitions",
+        "adaptive_layer_height",
+        "different_settings_to_system"
+      ],
+      "second_generation_changed_keys": [],
+      "second_generation_settings_equal": true
+    },
+    "enums": {
+      "initial_load_changed_keys": [
+        "accel_to_decel_enable",
+        "accel_to_decel_factor",
+        "bridge_acceleration",
+        "bridge_density",
+        "bridge_speed",
+        "change_filament_gcode",
+        "default_acceleration",
+        "default_filament_profile",
+        "default_jerk",
+        "default_junction_deviation",
+        "default_print_profile",
+        "enable_overhang_speed",
+        "extruder_colour",
+        "extrusion_rate_smoothing_external_perimeter_only",
+        "filament_end_gcode",
+        "filament_ids",
+        "filament_settings_id",
+        "filament_start_gcode",
+        "gap_infill_speed",
+        "independent_support_layer_height",
+        "infill_jerk",
+        "initial_layer_acceleration",
+        "initial_layer_infill_speed",
+        "initial_layer_jerk",
+        "initial_layer_speed",
+        "initial_layer_travel_speed",
+        "inner_wall_acceleration",
+        "inner_wall_jerk",
+        "inner_wall_speed",
+        "internal_bridge_speed",
+        "internal_solid_infill_acceleration",
+        "internal_solid_infill_pattern",
+        "internal_solid_infill_speed",
+        "ironing_speed",
+        "layer_change_gcode",
+        "machine_end_gcode",
+        "machine_start_gcode",
+        "max_bridge_length",
+        "max_volumetric_extrusion_rate_slope",
+        "max_volumetric_extrusion_rate_slope_segment_length",
+        "min_width_top_surface",
+        "outer_wall_acceleration",
+        "outer_wall_jerk",
+        "outer_wall_speed",
+        "overhang_1_4_speed",
+        "overhang_2_4_speed",
+        "overhang_3_4_speed",
+        "overhang_4_4_speed",
+        "raft_first_layer_expansion",
+        "seam_gap",
+        "slow_down_layers",
+        "slowdown_for_curled_perimeters",
+        "small_area_infill_flow_compensation_model",
+        "small_perimeter_speed",
+        "small_perimeter_threshold",
+        "sparse_infill_acceleration",
+        "sparse_infill_speed",
+        "support_interface_speed",
+        "support_speed",
+        "top_surface_acceleration",
+        "top_surface_jerk",
+        "top_surface_speed",
+        "travel_acceleration",
+        "travel_jerk",
+        "travel_speed",
+        "tree_support_branch_angle_organic",
+        "version",
+        "wipe_speed",
+        "mixed_filament_definitions",
+        "adaptive_layer_height",
+        "different_settings_to_system"
+      ],
+      "second_generation_changed_keys": [],
+      "second_generation_settings_equal": true
+    },
+    "parrot": {
+      "initial_load_changed_keys": [
+        "accel_to_decel_enable",
+        "accel_to_decel_factor",
+        "bridge_acceleration",
+        "bridge_density",
+        "bridge_speed",
+        "change_filament_gcode",
+        "default_acceleration",
+        "default_filament_profile",
+        "default_jerk",
+        "default_junction_deviation",
+        "default_print_profile",
+        "enable_overhang_speed",
+        "extruder_colour",
+        "extrusion_rate_smoothing_external_perimeter_only",
+        "filament_end_gcode",
+        "filament_ids",
+        "filament_settings_id",
+        "filament_start_gcode",
+        "gap_infill_speed",
+        "independent_support_layer_height",
+        "infill_jerk",
+        "initial_layer_acceleration",
+        "initial_layer_infill_speed",
+        "initial_layer_jerk",
+        "initial_layer_speed",
+        "initial_layer_travel_speed",
+        "inner_wall_acceleration",
+        "inner_wall_jerk",
+        "inner_wall_speed",
+        "internal_bridge_speed",
+        "internal_solid_infill_acceleration",
+        "internal_solid_infill_speed",
+        "ironing_speed",
+        "layer_change_gcode",
+        "machine_end_gcode",
+        "machine_start_gcode",
+        "max_bridge_length",
+        "max_volumetric_extrusion_rate_slope",
+        "max_volumetric_extrusion_rate_slope_segment_length",
+        "min_width_top_surface",
+        "outer_wall_acceleration",
+        "outer_wall_jerk",
+        "outer_wall_speed",
+        "overhang_1_4_speed",
+        "overhang_2_4_speed",
+        "overhang_3_4_speed",
+        "overhang_4_4_speed",
+        "seam_gap",
+        "slow_down_layers",
+        "slowdown_for_curled_perimeters",
+        "small_area_infill_flow_compensation_model",
+        "small_perimeter_speed",
+        "small_perimeter_threshold",
+        "sparse_infill_acceleration",
+        "sparse_infill_speed",
+        "support_interface_speed",
+        "support_speed",
+        "top_surface_acceleration",
+        "top_surface_jerk",
+        "top_surface_speed",
+        "travel_acceleration",
+        "travel_jerk",
+        "travel_speed",
+        "tree_support_branch_angle_organic",
+        "version",
+        "wipe_speed",
+        "mixed_filament_definitions",
+        "adaptive_layer_height",
+        "different_settings_to_system"
+      ],
+      "second_generation_changed_keys": [],
+      "second_generation_settings_equal": true
+    }
+  },
+  "toolpath_checks": {
+    "shared": [
+      {
+        "first_ingredient_share": {
+          "12.5mm": 0.3317692252015597,
+          "37.5mm": 0.6145321156149889,
+          "25mm": 0.49705726542402723
+        },
+        "physical_tools": {
+          "12.5mm": [
+            0,
+            1
+          ],
+          "37.5mm": [
+            0,
+            1
+          ],
+          "25mm": [
+            0,
+            1
+          ]
+        }
+      },
+      {
+        "first_ingredient_share": {
+          "12.5mm": 0.3317692252015597,
+          "37.5mm": 0.6145321156149889,
+          "25mm": 0.49705726542402723
+        },
+        "physical_tools": {
+          "12.5mm": [
+            0,
+            1
+          ],
+          "37.5mm": [
+            0,
+            1
+          ],
+          "25mm": [
+            0,
+            1
+          ]
+        }
+      },
+      {
+        "first_ingredient_share": {
+          "12.5mm": 0.3317692252015597,
+          "37.5mm": 0.6145321156149889,
+          "25mm": 0.49705726542402723
+        },
+        "physical_tools": {
+          "12.5mm": [
+            0,
+            1
+          ],
+          "37.5mm": [
+            0,
+            1
+          ],
+          "25mm": [
+            0,
+            1
+          ]
+        }
+      }
+    ],
+    "height": [
+      {
+        "first_ingredient_share": {
+          "12.5mm": 0.3317692252015597,
+          "37.5mm": 0.6145321156149889,
+          "25mm": 0.49705726542402723
+        },
+        "physical_tools": {
+          "12.5mm": [
+            0,
+            1
+          ],
+          "37.5mm": [
+            0,
+            1
+          ],
+          "25mm": [
+            0,
+            1
+          ]
+        }
+      },
+      {
+        "first_ingredient_share": {
+          "12.5mm": 0.3317692252015597,
+          "37.5mm": 0.6145321156149889,
+          "25mm": 0.49705726542402723
+        },
+        "physical_tools": {
+          "12.5mm": [
+            0,
+            1
+          ],
+          "37.5mm": [
+            0,
+            1
+          ],
+          "25mm": [
+            0,
+            1
+          ]
+        }
+      },
+      {
+        "first_ingredient_share": {
+          "12.5mm": 0.3317692252015597,
+          "37.5mm": 0.6145321156149889,
+          "25mm": 0.49705726542402723
+        },
+        "physical_tools": {
+          "12.5mm": [
+            0,
+            1
+          ],
+          "37.5mm": [
+            0,
+            1
+          ],
+          "25mm": [
+            0,
+            1
+          ]
+        }
+      }
+    ],
+    "painted": [
+      {
+        "first_ingredient_share": {
+          "12.5mm": 0.33177059495015093,
+          "37.5mm": 0.6145336309238247,
+          "25mm": 0.4970565777711562
+        },
+        "physical_tools": {
+          "12.5mm": [
+            0,
+            1
+          ],
+          "37.5mm": [
+            0,
+            1
+          ],
+          "25mm": [
+            0,
+            1
+          ]
+        },
+        "opposite_physical_zone_tools": {
+          "12.5mm": [
+            2
+          ],
+          "37.5mm": [
+            2
+          ],
+          "25mm": [
+            2
+          ]
+        }
+      },
+      {
+        "first_ingredient_share": {
+          "12.5mm": 0.33177059495015093,
+          "37.5mm": 0.6145336309238247,
+          "25mm": 0.4970565777711562
+        },
+        "physical_tools": {
+          "12.5mm": [
+            0,
+            1
+          ],
+          "37.5mm": [
+            0,
+            1
+          ],
+          "25mm": [
+            0,
+            1
+          ]
+        },
+        "opposite_physical_zone_tools": {
+          "12.5mm": [
+            2
+          ],
+          "37.5mm": [
+            2
+          ],
+          "25mm": [
+            2
+          ]
+        }
+      },
+      {
+        "first_ingredient_share": {
+          "12.5mm": 0.33177059495015093,
+          "37.5mm": 0.6145336309238247,
+          "25mm": 0.4970565777711562
+        },
+        "physical_tools": {
+          "12.5mm": [
+            0,
+            1
+          ],
+          "37.5mm": [
+            0,
+            1
+          ],
+          "25mm": [
+            0,
+            1
+          ]
+        },
+        "opposite_physical_zone_tools": {
+          "12.5mm": [
+            2
+          ],
+          "37.5mm": [
+            2
+          ],
+          "25mm": [
+            2
+          ]
+        }
+      }
+    ],
+    "fuzzy": [
+      {
+        "first_ingredient_share": {
+          "12.5mm": 0.3355886414096168,
+          "37.5mm": 0.6094396502519515,
+          "25mm": 0.49593152346799574
+        },
+        "physical_tools": {
+          "12.5mm": [
+            0,
+            1
+          ],
+          "37.5mm": [
+            0,
+            1
+          ],
+          "25mm": [
+            0,
+            1
+          ]
+        },
+        "texture": {
+          "12.5mm": {
+            "vertices": 5799,
+            "smooth_vertices": 165,
+            "outward_displaced_vertices": 1625
+          },
+          "37.5mm": {
+            "vertices": 5766,
+            "smooth_vertices": 165,
+            "outward_displaced_vertices": 1555
+          },
+          "25mm": {
+            "vertices": 5644,
+            "smooth_vertices": 162,
+            "outward_displaced_vertices": 1550
+          }
+        }
+      },
+      {
+        "first_ingredient_share": {
+          "12.5mm": 0.3354304627138897,
+          "37.5mm": 0.6119023771036421,
+          "25mm": 0.4955544403110093
+        },
+        "physical_tools": {
+          "12.5mm": [
+            0,
+            1
+          ],
+          "37.5mm": [
+            0,
+            1
+          ],
+          "25mm": [
+            0,
+            1
+          ]
+        },
+        "texture": {
+          "12.5mm": {
+            "vertices": 5792,
+            "smooth_vertices": 165,
+            "outward_displaced_vertices": 1619
+          },
+          "37.5mm": {
+            "vertices": 5797,
+            "smooth_vertices": 165,
+            "outward_displaced_vertices": 1574
+          },
+          "25mm": {
+            "vertices": 5607,
+            "smooth_vertices": 162,
+            "outward_displaced_vertices": 1584
+          }
+        }
+      },
+      {
+        "first_ingredient_share": {
+          "12.5mm": 0.33473295085527166,
+          "37.5mm": 0.6099305474535615,
+          "25mm": 0.49854617432257264
+        },
+        "physical_tools": {
+          "12.5mm": [
+            0,
+            1
+          ],
+          "37.5mm": [
+            0,
+            1
+          ],
+          "25mm": [
+            0,
+            1
+          ]
+        },
+        "texture": {
+          "12.5mm": {
+            "vertices": 5876,
+            "smooth_vertices": 165,
+            "outward_displaced_vertices": 1612
+          },
+          "37.5mm": {
+            "vertices": 5779,
+            "smooth_vertices": 165,
+            "outward_displaced_vertices": 1554
+          },
+          "25mm": {
+            "vertices": 5493,
+            "smooth_vertices": 162,
+            "outward_displaced_vertices": 1439
+          }
+        }
+      }
+    ],
+    "enums": [
+      {
+        "first_ingredient_share": {
+          "12.5mm": 0.3317692252015597,
+          "37.5mm": 0.6145321156149889,
+          "25mm": 0.49705726542402723
+        },
+        "physical_tools": {
+          "12.5mm": [
+            0,
+            1
+          ],
+          "37.5mm": [
+            0,
+            1
+          ],
+          "25mm": [
+            0,
+            1
+          ]
+        }
+      },
+      {
+        "first_ingredient_share": {
+          "12.5mm": 0.3317692252015597,
+          "37.5mm": 0.6145321156149889,
+          "25mm": 0.49705726542402723
+        },
+        "physical_tools": {
+          "12.5mm": [
+            0,
+            1
+          ],
+          "37.5mm": [
+            0,
+            1
+          ],
+          "25mm": [
+            0,
+            1
+          ]
+        }
+      },
+      {
+        "first_ingredient_share": {
+          "12.5mm": 0.3317692252015597,
+          "37.5mm": 0.6145321156149889,
+          "25mm": 0.49705726542402723
+        },
+        "physical_tools": {
+          "12.5mm": [
+            0,
+            1
+          ],
+          "37.5mm": [
+            0,
+            1
+          ],
+          "25mm": [
+            0,
+            1
+          ]
+        }
+      }
+    ],
+    "parrot": {
+      "outer_wall_tool_shares": [
+        {
+          "0": 0.17841184926459452,
+          "1": 0.3399714567803161,
+          "2": 0.20090729098735366,
+          "3": 0.2807094029677358
+        },
+        {
+          "0": 0.17841145807910572,
+          "1": 0.3399853251463689,
+          "2": 0.200923651868111,
+          "3": 0.2806795649064144
+        },
+        {
+          "0": 0.17838592660957553,
+          "1": 0.3399369146255385,
+          "2": 0.20103698152511584,
+          "3": 0.2806401772397702
+        }
+      ],
+      "maximum_share_difference": 0.00012969053776218376
+    }
+  },
+  "gui_actions": [
+    {
+      "action": "Open shared-gradient.3mf",
+      "cached_request_window": "Untitled - Snapmaker Orca Native Gradients"
+    },
+    {
+      "action": "Save As shared-1.3mf",
+      "observed": "Window: \"shared-1 - Snapmaker Orca Native Gradients\", App: snapmaker-orca.exe.\n\t0 pane shared-1 - Snapmaker Orca Native Gradients\n\t\t17 pane control ID: 3200\n\t\t18 pane ID: -31939\n\t\t\t180 pane panel ID: ",
+      "cached_request_title": "shared-gradient - Snapmaker Orca Native Gradients"
+    },
+    {
+      "action": "Fresh-process Open shared-1.3mf",
+      "cached_request_title": "Untitled - Snapmaker Orca Native Gradients"
+    },
+    {
+      "action": "Save As shared-2.3mf",
+      "cached_request_title": "shared-1 - Snapmaker Orca Native Gradients"
+    },
+    {
+      "action": "Open height-and-modifier.3mf",
+      "cached_request_title": "shared-2 - Snapmaker Orca Native Gradients"
+    },
+    {
+      "action": "Save As height-1.3mf",
+      "cached_request_title": "height-and-modifier - Snapmaker Orca Native Gradients"
+    },
+    {
+      "action": "Open height-1.3mf",
+      "cached_request_title": "height-1 - Snapmaker Orca Native Gradients"
+    },
+    {
+      "action": "Save As height-2.3mf",
+      "cached_request_title": "height-1 - Snapmaker Orca Native Gradients"
+    },
+    {
+      "action": "Open painted-zones-part.3mf",
+      "observed": "Window: \"painted-zones-part - Snapmaker Orca Native Gradients\", App: snapmaker-orca.exe."
+    },
+    {
+      "action": "Save As painted-1.3mf",
+      "observed": "Window: \"painted-1 - Snapmaker Orca Native Gradients\", App: snapmaker-orca.exe."
+    },
+    {
+      "action": "Open corrected painted-zones-part.3mf",
+      "observed": "Window: \"painted-zones-part - Snapmaker Orca Native Gradients\", App: snapmaker-orca.exe."
+    },
+    {
+      "action": "Save As painted-fixed-1.3mf",
+      "observed": "Window: \"painted-fixed-1 - Snapmaker Orca Native Gradients\", App: snapmaker-orca.exe."
+    },
+    {
+      "action": "Open painted-fixed-1.3mf",
+      "observed": "Window: \"painted-fixed-1 - Snapmaker Orca Native Gradients\", App: snapmaker-orca.exe."
+    },
+    {
+      "action": "Save As painted-fixed-2.3mf",
+      "observed": "Window: \"painted-fixed-2 - Snapmaker Orca Native Gradients\", App: snapmaker-orca.exe."
+    },
+    {
+      "action": "Open corrected fuzzy-painted-part.3mf",
+      "observed": "Window: \"fuzzy-painted-part - Snapmaker Orca Native Gradients\", App: snapmaker-orca.exe."
+    },
+    {
+      "action": "Save As fuzzy-1.3mf",
+      "observed": "Window: \"fuzzy-1 - Snapmaker Orca Native Gradients\", App: snapmaker-orca.exe."
+    },
+    {
+      "action": "Open fuzzy-1.3mf",
+      "observed": "Window: \"fuzzy-1 - Snapmaker Orca Native Gradients\", App: snapmaker-orca.exe."
+    },
+    {
+      "action": "Save As fuzzy-2.3mf"
+    },
+    {
+      "action": "Open declared enum-vectors.3mf",
+      "observed": "Window: \"enum-vectors - Snapmaker Orca Native Gradients\", App: snapmaker-orca.exe."
+    },
+    {
+      "action": "Save As enums-1.3mf",
+      "observed": "Window: \"enums-1 - Snapmaker Orca Native Gradients\", App: snapmaker-orca.exe."
+    },
+    {
+      "action": "Open enums-1.3mf",
+      "observed": "Window: \"enums-1 - Snapmaker Orca Native Gradients\", App: snapmaker-orca.exe."
+    },
+    {
+      "action": "Save As enums-2.3mf",
+      "observed": "Window: \"enums-2 - Snapmaker Orca Native Gradients\", App: snapmaker-orca.exe."
+    },
+    {
+      "action": "Open actual parrot session-native-gradient.3mf"
+    },
+    {
+      "action": "Save As parrot-1.3mf"
+    },
+    {
+      "action": "Open parrot-1.3mf"
+    },
+    {
+      "action": "Save As parrot-2.3mf",
+      "observed": "Window: \"parrot-2 - Snapmaker Orca Native Gradients\", App: snapmaker-orca.exe."
+    },
+    {
+      "action": "Open parrot-2.3mf"
+    },
+    {
+      "action": "Open enums-2.3mf"
+    },
+    {
+      "action": "Open fuzzy-2.3mf"
+    },
+    {
+      "action": "Open painted-fixed-2.3mf",
+      "observed": "Window: \"- Snapmaker Orca Native Gradients\", App: snapmaker-orca.exe."
+    },
+    {
+      "action": "Open height-2.3mf",
+      "observed": "Window: \"- Snapmaker Orca Native Gradients\", App: snapmaker-orca.exe."
+    },
+    {
+      "action": "Open shared-2.3mf"
+    },
+    {
+      "action": "Close owned GUI test process",
+      "observed": "No test-runtime windows remain"
+    }
+  ],
+  "native_tests": {
+    "returncode": 0,
+    "filter": "[native],[Config],[mixed_filament]",
+    "tail": "11:12:58.531219] [0x0000b808] [error]   Archive does not contain a valid model config\n===============================================================================\nAll tests passed (15710 assertions in 39 test cases)\n\n"
+  },
+  "python_tool_tests": [
+    {
+      "file": "test-gui-saved-project.py",
+      "returncode": 0,
+      "tests": 4
+    },
+    {
+      "file": "test-painted-gradient-tools.py",
+      "returncode": 0,
+      "tests": 3
+    },
+    {
+      "file": "test-cli-project-roundtrip.py",
+      "returncode": 0,
+      "tests": 3
+    },
+    {
+      "file": "test-verify-native-gradient-archives.py",
+      "returncode": 0,
+      "tests": 3
+    },
+    {
+      "file": "test-material-override-tools.py",
+      "returncode": 0,
+      "tests": 2
+    },
+    {
+      "file": "test-gradient-modifier-tools.py",
+      "returncode": 0,
+      "tests": 3
+    },
+    {
+      "file": "test-prepare-snapmaker-native-gradients.py",
+      "returncode": 0,
+      "tests": 2
+    },
+    {
+      "file": "test-verify-gradient-curves.py",
+      "returncode": 0,
+      "tests": 3
+    }
+  ],
+  "negative_controls": {
+    "misdeclared_painted_input": {
+      "source_sha256": "251f794133e2354b3f6939328044fb579404525789e6d2c0853d8a824d974d7a",
+      "gui_saved_sha256": "710e81e40023998a7193eae6db5f3035a78712e1ddc5c87290ca37214c1795cf",
+      "rejected_changes": {
+        "fuzzy_skin_point_distance": [
+          "0.6",
+          "0.3"
+        ],
+        "fuzzy_skin_thickness": [
+          "0.3",
+          "0.2"
+        ]
+      },
+      "repair": "Declare the unchanged fuzzy values in different_settings_to_system. Original fixtures remain unchanged."
+    },
+    "checker": "Changed material-table versions and process settings fail; curve values are compared by the independent parsed archive oracle."
+  },
+  "runtime_limit": {
+    "observations": 1,
+    "stack": [
+      "GLCanvas3D::render",
+      "wxGLCanvas::SwapBuffers",
+      "AMD OpenGL driver",
+      "SleepConditionVariableSRW"
+    ],
+    "outcome": "First saved shared-material file remained valid and reopened in a fresh process. The subsequent acceptance matrix completed without another stall. No graphics-driver repair is claimed."
+  },
+  "cleanup": "Owned GUI test instance closed through its UI; its transient preset edits were discarded without changing the saved test projects. No test-runtime windows remain.",
+  "screenshot": {
+    "path": "doc/developer-reference/images/gui-save-as-parrot.png in the native fork",
+    "sha256": "44151feaa36f192e1f19f1a2bbb16003fd2021e0390fe47f08c875d406b1d5bf"
+  },
+  "testing_choice": "Deterministic record ownership, collision and actual-file save/reload checks target this import defect. Existing independent G-code measurements check behavior. No fuzzing dependency was added. Bombadil targets browsers; this wxWidgets desktop journey used Windows Computer Use.",
+  "limits": [
+    "Windows native-fork persistence only; no other-OS, physical-print or optical-color acceptance.",
+    "The GUI can update undeclared base-preset values. Corrected GUI fixtures change override declarations only. This does not freeze every installed base-preset setting.",
+    "One unresolved AMD SwapBuffers stall occurred; the file acceptance does not establish graphics-driver reliability.",
+    "The parrot retains pre-existing support-tree and plate-exclusion diagnostics; support quality remains unqualified.",
+    "Production YAB JavaScript is unchanged. Earlier engine and Workbench test totals were not rerun for this tools/fixtures follow-up.",
+    "The exploratory 246-case native/legacy selection was stopped after an existing environment-dependent slicing skip and is not counted as a completed test run."
+  ],
+  "acceptance_tool_sha256_lf": {
+    "tools/check-gui-saved-project.py": "08638a0837571badc7c45b278f4374bebcc6dd69a6882971306b4b4e4494eadc",
+    "tools/check-gui-saved-toolpaths.py": "3c57930b007e523fb12c25c1c4dc0be36dcb4293cbe54bd7a9797c424d035e4e",
+    "tools/test-gui-saved-project.py": "17ad1cfb45f45aa7439963e78cadc66002bd4c470804b693b8090eb3d756aa9b",
+    "tools/prepare-painted-gradient-cases.py": "79743526235bbf6dcd41fcb8e63b3dbf24e5d2c22d41e55916bd4dc800510291",
+    "tools/test-painted-gradient-tools.py": "511cadefe480d9d552112c6332fc5a2be2bac90b3205d5f7afb0c9d219c94e1b",
+    "tests/fixtures/gui-project-save/prepare.py": "363d3b5bb9e1fcf6f95b10616f802b849198c2af2c9c565efd073d5c635293b7"
+  },
+  "native_commit": "eee1b2e37bcf4fdabc832e07569e483032cd4dc7"
+}

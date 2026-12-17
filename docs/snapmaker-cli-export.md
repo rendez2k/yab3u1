@@ -67,3 +67,6 @@ systems, physical prints and optical color remain unverified. The complex
 parrot retains the previously recorded support-tree and plate-exclusion
 diagnostics; successful export and slicing do not qualify its support quality.
 Earlier acceptance receipts retain their historical limitations.
+
+The later [GUI Save As acceptance](snapmaker-gui-save-as.md) covers native dialogs,
+GUI material import, repeated reopens and independent checks of GUI-produced files.

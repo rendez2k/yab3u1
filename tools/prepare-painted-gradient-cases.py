@@ -64,6 +64,10 @@ def prepare(source, output):
             setting(parts[obj.get('id')], 'fuzzy_skin', fuzzy)
         setting(owner, 'extruder', 3 if painted else 5)
         settings = {**project, 'fuzzy_skin':'none', 'fuzzy_skin_thickness':'0.3', 'fuzzy_skin_point_distance':'0.6'}
+        settings['different_settings_to_system'] = list(project['different_settings_to_system'])
+        settings['different_settings_to_system'][0] = ';'.join(sorted(
+            set(settings['different_settings_to_system'][0].split(';')) |
+            {'fuzzy_skin', 'fuzzy_skin_thickness', 'fuzzy_skin_point_distance'}))
         if not per_part:
             settings['mixed_filament_definitions'] = settings['mixed_filament_definitions'].replace(',rp1', ',rp0')
         if height:
