@@ -25,6 +25,8 @@ import { renderFilamentPicker } from './shared/filamentPicker.js';
 import { buildU1Profile, profileDescription, constrainLayers } from './shared/u1Profiles.js';
 import { initBatch } from "./batch-page.js";
 import {createTextureImport} from './shared/textureImport.js';
+import {mountPrinterTargets} from './shared/printerTargetsPanel.js';
+import {configurePrinterTarget} from './shared/printerTargets.js';
 
 const VERSION = "2.7.35";
 const LABELS = {snapmaker:"Snapmaker Orca (U1)", bambu:"Bambu Studio", orca:"OrcaSlicer", prusa:"PrusaSlicer", ...ORCA_FAMILY};
@@ -194,8 +196,9 @@ function renderOutput(entry) {
     list.className = "hint";
     for (const result of entry.multi) {
       const item = document.createElement("li");
-      item.textContent = result.skipped ? `${LABELS[result.target]}: not written. ${cap(result.skipped)}.`
-        : [`${LABELS[result.target]}: ${result.name}${result.sameAs ? ' (the OrcaSlicer project)' : ''}`, ...(result.sameAs ? [] : layerSummary(result.layers))].join(' ');
+      const label=result.label || LABELS[result.target];
+      item.textContent = result.skipped ? `${label}: not written. ${cap(result.skipped)}.`
+        : [`${label}: ${result.name}${result.sameAs ? ' (the OrcaSlicer project)' : ''}`, ...(result.sameAs ? [] : layerSummary(result.layers))].join(' ');
       list.appendChild(item);
     }
     out.appendChild(list);
@@ -597,7 +600,7 @@ function supportSentence(source, state) {
 
 /** Report the destination's reviewed settings and known omissions. The U1 uses
  *  a bundled profile; portable projects carry designer intent on each object. */
-let bambuPicker = null;
+let bambuPicker = null, savedTargetsPanel = null;
 function syncSettings() {
   bambuPicker?.refresh();
   const isU1 = session.target === "snapmaker";
@@ -622,6 +625,7 @@ function syncSettings() {
   const applied = enabled ? Object.entries(report.values).map(([key, value]) => ({ key, value })) : [];
   $("layouttower").disabled=session.supportInterface;
   $("carrysettings").checked = session.carrySettings;
+  $("nativegradientfork").checked = session.nativeGradientFork;
   $("preservesettings").checked = session.preserveSourceSettings;
   $("preservesettings").disabled = false;
   $("supportmode").value = session.supportMode;
@@ -656,6 +660,7 @@ function layoutPlanNow() {
 
 let quantityKey = '', fillFeedback = null;
 function syncLayout() {
+  savedTargetsPanel?.sync();
   $('printersetup').hidden = session.target !== 'snapmaker';
   printerPanel?.refresh();
   const objectMode = session.layout.arrangement === 'objects';
@@ -1179,6 +1184,7 @@ $("preservesettings").addEventListener("change", () => {
 // command line, now on the page.  Every change invalidates the open download, so a
 // file written before the tick cannot be saved after it.
 $('u1nozzle').addEventListener('change',()=>session.setU1Nozzle($('u1nozzle').value));
+$('nativegradientfork').addEventListener('change',()=>session.setNativeGradientFork($('nativegradientfork').checked));
 $("carrysettings").addEventListener("change", () => {
   session.setCarrySettings($("carrysettings").checked);
 });
@@ -1213,6 +1219,12 @@ bambuPicker = mountBambuPrinterPicker($('bambuprinter'), session, () => {
   syncCapacity();
   syncSettings();
 });
+savedTargetsPanel=mountPrinterTargets($('savedprintertargets'),session,{apply:settings=>{
+  configurePrinterTarget(session,settings);
+  $('converttarget').value=session.target;
+  bambuPicker.restore(session.target==='bambu'?session.bambuSetup:null);
+  renderAlsoTargets();syncCapacity();syncSettings();syncLayout();refreshPreview();
+}});
 
 $("converttarget").addEventListener("change", () => {
   // A different target writes different bytes (and a different layout origin);

@@ -4,7 +4,7 @@ export function mountBambuPrinterPicker(root, session, changed) {
   const profiles = new BambuProfiles();
   const model = root.querySelector('[data-model]'), nozzle = root.querySelector('[data-nozzle]');
   const status = root.querySelector('[role=status]'), retry = root.querySelector('button');
-  let catalogue = null, sequence = 0, lastKey = '';
+  let catalogue = null, sequence = 0, lastKey = '', restored = false;
   const option = (label,value) => new Option(label,value);
   const types = () => session.activeColourIds().map(id => session.state?.types[id-1] || 'PLA');
   function nozzles() {
@@ -17,11 +17,17 @@ export function mountBambuPrinterPicker(root, session, changed) {
   async function update(force = false) {
     root.hidden = session.target !== 'bambu';
     if (root.hidden) { sequence++; lastKey = ''; return; }
+    if(restored && session.bambuSetup) {
+      status.textContent=`Saved profile snapshot: ${session.bambuSetup.machine.name}. Use Load current printer choices to select another printer or nozzle.`;
+      retry.hidden=false;retry.textContent='Load current printer choices';
+      return;
+    }
     const key = JSON.stringify([session.epoch,model.value,nozzle.value,types().sort(),Boolean(session.filamentProfiles.some(Boolean))]);
     if (!force && lastKey === key) return;
     lastKey = key;
     const ticket = ++sequence;
     retry.hidden = true;
+    retry.textContent='Retry loading profiles';
     if (model.value === 'portable') {
       if (session.state?.negativeVolumes || session.filamentProfiles.some(Boolean)) {
         status.textContent = 'Cutout volumes and custom filament profiles need a complete project. Choose a Bambu printer and nozzle to preserve them.';
@@ -64,8 +70,17 @@ export function mountBambuPrinterPicker(root, session, changed) {
       changed();
     }
   }
-  model.addEventListener('change',()=>{nozzles(); update(true);});
-  nozzle.addEventListener('change',()=>update(true));
-  retry.addEventListener('click',()=>update(true));
-  return {refresh:update};
+  model.addEventListener('change',()=>{restored=false;nozzles(); update(true);});
+  nozzle.addEventListener('change',()=>{restored=false;update(true);});
+  retry.addEventListener('click',()=>{restored=false;update(true);});
+  return {refresh:update,restore(setup) {
+    sequence++;lastKey='';restored=Boolean(setup);
+    if(setup) {
+      const modelName=setup.machine.printer_model || setup.machine.name;
+      model.replaceChildren(option(modelName,modelName));model.value=modelName;
+      nozzle.replaceChildren(option(setup.machine.name,setup.machine.name));nozzle.value=setup.machine.name;nozzle.disabled=false;
+      catalogue=null;
+    }
+    update();
+  }};
 }

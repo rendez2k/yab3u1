@@ -1,0 +1,75 @@
+{
+  "source": "tests\\fixtures\\native-gradient-modifiers\\parts-reference.3mf",
+  "source_sha256": "70cc7c30fec6649fe8265dbe929e405e48cfb4cd9d5676ca58dabad43d43120e",
+  "records": [
+    {
+      "file": "shared-gradient.3mf",
+      "sha256": "49789d49facfbb528929069f2fcbf1cb66875502b29347ae6bb5e18ecaebf253",
+      "target": "snapmaker",
+      "material_config": {
+        "extruder": "5",
+        "wall_filament": "0",
+        "wall_loops": "4",
+        "sparse_infill_density": "80%"
+      }
+    },
+    {
+      "file": "walls-one.3mf",
+      "sha256": "898bc327e1f5bc0f3582415ce5b9b936d52efdb0114c2a0f78d20ad813439057",
+      "target": "snapmaker",
+      "material_config": {
+        "extruder": "5",
+        "wall_loops": "1"
+      }
+    },
+    {
+      "file": "walls-four.3mf",
+      "sha256": "0ea4d915286f23dae33da88cb31a9a16a3df7e432e8fb062497ddcc7f5cfae33",
+      "target": "snapmaker",
+      "material_config": {
+        "extruder": "5",
+        "wall_loops": "4"
+      }
+    },
+    {
+      "file": "density-low.3mf",
+      "sha256": "7e413fcc931bf0c6ec321505bce6bb908b88b4968018088abe97eebe69fb9c94",
+      "target": "snapmaker",
+      "material_config": {
+        "extruder": "5",
+        "sparse_infill_density": "15%"
+      }
+    },
+    {
+      "file": "density-high.3mf",
+      "sha256": "8921a1fc2e3715b5c2dfdae0eae2247ded9a20850556ffa12ee1b48adc00d45d",
+      "target": "snapmaker",
+      "material_config": {
+        "extruder": "5",
+        "sparse_infill_density": "80%"
+      }
+    },
+    {
+      "file": "physical.3mf",
+      "sha256": "fd7071443638a03541b488d242257be8b1eb7c8b8dce5ff2fa20cf966c6301fe",
+      "target": "snapmaker",
+      "material_config": {
+        "extruder": "3"
+      }
+    },
+    {
+      "file": "feature-gradient.3mf",
+      "sha256": "52b10293fc2f63f28e55f11186df3b8b4b0ccdb8f4e54661ee2e0e55fddded58",
+      "target": "snapmaker",
+      "material_config": {
+        "wall_filament": "5"
+      }
+    },
+    {
+      "file": "feature-local-control.3mf",
+      "sha256": "8c48bb4d68f0ccce9fa7db72e4b00129ada82a898d5dbaa519afb0821ec7adee",
+      "target": "snapmaker",
+      "local_control": true
+    }
+  ]
+}

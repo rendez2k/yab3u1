@@ -27,6 +27,7 @@ import {colourLimit,ORCA_FAMILY,engineTarget} from './targets.js';
 import {PlateCollection} from './plateCollection.js';
 import { writeZip } from '../zip.js';
 import { isStl, projectFileFor } from './stlImport.js';
+import {configurePrinterTarget} from './printerTargets.js';
 export const TYPED_3MF = "application/vnd.ms-package.3dmanufacturing-3dmodel+xml";
 
 export { identityRule };
@@ -55,6 +56,7 @@ export class ConvertSession {
     this.epoch = 0;
     this.revision = 0;
     this.target = "snapmaker";
+    this.nativeGradientFork = false;
     this.inputCapacities = { bambu: null, orca: null, prusa: null };
     this.bambuInputCapacities = {};
     this.bambuCapacityModel = '';
@@ -137,8 +139,8 @@ export class ConvertSession {
   }
 
   conversionPlan() {
-    return conversionPalette({colors:this.state.colours,types:this.state.types,filamentUsage:this.effectiveUsage()},
-      {target:this.target,mapping:this.rule,assignmentMode:this.assignmentMode,filamentProfiles:this.filamentProfiles,
+    return conversionPalette({colors:this.state.colours,types:this.state.types,filamentUsage:this.effectiveUsage(),nativeBlends:this.state.nativeBlends},
+      {target:this.target,nativeGradientFork:this.nativeGradientFork,mapping:this.rule,assignmentMode:this.assignmentMode,filamentProfiles:this.filamentProfiles,
        removeUnused:Boolean(this.state.filamentUsage),includeUnused:this.state.includeUnused,...this.interfaceOptions()});
   }
 
@@ -188,7 +190,7 @@ export class ConvertSession {
   }
 
   printerPalette() {
-    if (!this.state || this.target !== 'snapmaker' || this.state.mixtures?.length || this.capacityStatus().unresolved) return null;
+    if (!this.state || this.target !== 'snapmaker' || this.capacityStatus().unresolved) return null;
     try {
       const plan = this.conversionPlan();
       if (!plan.occupiedSlots.length || plan.physical.length > 4) return null;
@@ -206,6 +208,14 @@ export class ConvertSession {
   }
 
   capacityStatus() {
+    if(this.state?.nativeBlends?.present) {
+      const capacity=this.inputCapacity(),needed=this.state.nativeBlends.physicalIds.length;
+      let problem='';try{this.conversionPlan();}catch(error){problem=error.message;}
+      const excess=capacity==null?0:Math.max(0,needed-capacity);
+      const unresolved=Boolean(problem||excess);
+      const acknowledged=!problem&&unresolved&&this.keepAllSignature===this.capacitySignature();
+      return {needed,capacity,excess,outsideSlots:false,unresolved,acknowledged,reserved:0,problem,blocked:Boolean(problem)||(unresolved&&!acknowledged)};
+    }
     if(this.supportInterface && this.state) {
       const needed=new Set(this.activeColourIds().map(id=>this.rule[id]||id)).size;
       let problem=''; try { this.conversionPlan(); } catch(error) { problem=error.message; }
@@ -385,7 +395,7 @@ export class ConvertSession {
   conversionOptions(target) {
     return { removeUnused: true, selectionAware: Boolean(this.selectionAware), ...this.interfaceOptions(),
       includeUnused: this.state.includeUnused.slice(), layout: this.planningLayout(),
-      preserveSourceSettings: this.preserveSourceSettings, u1Nozzle: this.u1Nozzle,
+      preserveSourceSettings: this.preserveSourceSettings, u1Nozzle: this.u1Nozzle, nativeGradientFork:this.nativeGradientFork,
       bambuSetup: target === "bambu" ? structuredClone(this.bambuSetup) : null,
       filamentProfiles: structuredClone(this.filamentProfiles), carrySettings: this.carrySettings,
       supportMode: this.supportMode, assignmentMode: this.assignmentMode };
@@ -617,6 +627,12 @@ export class ConvertSession {
     this.u1Nozzle=value; this.invalidate(); this.hooks.settings?.(); return true;
   }
 
+  setNativeGradientFork(enabled) {
+    const next=enabled===true;
+    if(next===this.nativeGradientFork)return false;
+    this.nativeGradientFork=next;this.invalidate();this.hooks.settings?.();return true;
+  }
+
   setSupportMode(mode) {
     const next = ["auto", "on", "off"].includes(mode) ? mode : "auto";
     if (next === this.supportMode) return false;
@@ -696,6 +712,7 @@ export class ConvertSession {
         negativeVolumes: Boolean(reply.meta.negativeVolumes),
         customLayerActions: Boolean(reply.meta.customLayerActions),
         mixtures: (reply.summary && reply.summary.mixtures) || [],
+        nativeBlends: reply.summary?.nativeBlends || reply.meta.nativeBlends || null,
         plates: reply.meta.plates.map((entry) => ({ id: entry.id, name: entry.name, objectIds:entry.objectIds })),
         plateId: reply.meta.plates.length ? reply.meta.plates[0].id : null,
         coloursUsed: reply.summary ? (reply.summary.triangles || 0) : 0,
@@ -714,6 +731,7 @@ export class ConvertSession {
         summary: reply.summary || null,
       };
       const count = this.state.colours.length;
+      if(this.state.nativeBlends?.present)this.assignmentMode=REPAINT;
       this.rules = { [SLOTS]: identityRule(count), [REPAINT]: identityRule(count) };
       // A fresh file starts from a single copy. Keep the user's generic planning
       // area separately so it can never replace the U1 destination bed.
@@ -769,7 +787,7 @@ export class ConvertSession {
     // Each plate keeps its own hand-placed positions.
     if (saved?.layout?.manual) this.layout.manual = {...saved.layout.manual}; else delete this.layout.manual;
     this.rules = saved?.rules || {[SLOTS]:identityRule(this.state.colours.length),[REPAINT]:identityRule(this.state.colours.length)};
-    this.assignmentMode=saved?.assignmentMode || SLOTS;
+    this.assignmentMode=saved?.assignmentMode || (this.state.nativeBlends?.present ? REPAINT : SLOTS);
     this.state.includeUnused=saved?.includeUnused || [];
     this.selectionSlotsKey='';this.layoutProblem='';
     this.invalidate();
@@ -953,6 +971,53 @@ export class ConvertSession {
     return entry;
   }
 
+  /** One isolated conversion per saved printer, including repeated slicer formats. */
+  async convertSavedTargets(targets, plateId, groupName='Saved targets') {
+    if(!this.state || !this.worker || this.busy || this.closed || this.boundsPending)return null;
+    if(!Array.isArray(targets) || !targets.length || targets.length>100)throw Error('Choose 1 to 100 saved targets.');
+    const wanted=structuredClone(targets), token=this.epoch, revision=this.revision;
+    const worker=this.worker, state=structuredClone(this.state), title=this.state.title;
+    const source={};
+    for(const key of ['rules','assignmentMode','layout','genericArea','layoutEdited','selectionAware',
+      'supportInterface','interfaceSlot','interfaceColor','speckWidth']) source[key]=structuredClone(this[key]);
+    const current=()=>token===this.epoch && revision===this.revision && worker===this.worker && !this.closed;
+    const files=[], results=[];let total=0;
+    this.dropOutput();this.busy=true;this.hooks.busy?.(true);
+    try {
+      for(const [index,target] of wanted.entries()) {
+        if(!current())return null;
+        this.setStatus(`Preparing ${index+1} of ${wanted.length}: ${target.name}`);
+        const result={id:target.id,label:target.name,target:target.settings?.target};
+        try {
+          const child=new ConvertSession(()=>worker,{}, {create:()=>'',revoke(){}});
+          Object.assign(child,structuredClone(source),{state:structuredClone(state),worker,renderThumbnail:this.renderThumbnail});
+          configurePrinterTarget(child,target.settings);
+          const collect={};
+          const entry=await child.convert(child.target,plateId,{collect});
+          if(!current())return null;
+          if(!entry)throw Error(collect.error || 'This printer setup could not export the selected plate.');
+          if(total+entry.bytes>256*1024*1024)throw Error('Group output exceeds 256 MB; export fewer targets.');
+          const name=`${safeName(title)}-${index+1}-${safeName(target.name)}-${entry.target}.3mf`;
+          files.push({name,data:entry.data});total+=entry.bytes;
+          Object.assign(result,{name,bytes:entry.bytes,settings:entry.settings,layers:entry.layers});
+        } catch(error) {result.skipped=error.message || String(error);}
+        results.push(result);
+      }
+      if(!files.length)throw Error(`No saved target could be exported. ${results.map(r=>`${r.label}: ${r.skipped}`).join('; ')}`);
+      const report=[`YAB3D: ${groupName}`,`Selected source plate: ${plateId ?? state.plateId}`,'',
+        ...results.map(r=>r.skipped?`SKIPPED ${r.label} (${r.target}): ${r.skipped}`:`${r.label} (${r.target}): ${r.name}`)].join('\n');
+      const bytes=await writeZip([...files,{name:'export-report.txt',data:new TextEncoder().encode(report)}],{compress:false});
+      if(!current())return null;
+      const entry={url:this.urls.create(new Blob([bytes],{type:'application/zip'})),
+        name:`${safeName(title)}-${safeName(groupName)}-${files.length}-targets.zip`,target:this.target,
+        plateId:plateId ?? state.plateId,bytes:bytes.length,multi:results};
+      this.output=entry;this.hooks.output?.(entry);
+      this.setStatus(`${files.length} target projects prepared${results.some(r=>r.skipped)?'; review skipped targets in the export report':''}.`);
+      return entry;
+    } catch(error) {if(current())this.hooks.error?.(error.message);return null;}
+    finally {if(token===this.epoch && worker===this.worker){this.busy=false;this.hooks.busy?.(false);}}
+  }
+
   async convert(target, plateId, { collect = null } = {}) {
     if (!this.state || this.busy || this.closed || (this.exportingMany && !collect)) return null;
     if (!collect && (this.layoutProblem || this.boundsPending)) return null;
@@ -980,6 +1045,7 @@ export class ConvertSession {
       selectionAware: Boolean(this.selectionAware),
       layout: this.planningLayout(),
       preserveSourceSettings: this.preserveSourceSettings,
+      nativeGradientFork: this.nativeGradientFork,
       carrySettings: this.carrySettings,
       supportMode: this.supportMode,
       specks: this.speckWidth && String(target) !== "prusa" ? { width: this.speckWidth } : null,
@@ -1028,6 +1094,7 @@ export class ConvertSession {
                                                     layout: snapshot.layout,
                                                     preserveSourceSettings:
                                                       snapshot.preserveSourceSettings,
+                                                    nativeGradientFork: snapshot.nativeGradientFork,
                                                     u1Nozzle: snapshot.u1Nozzle,
                                                     bambuSetup: snapshot.target === "bambu" ? snapshot.bambuSetup : null,
                                                     filamentProfiles: snapshot.filamentProfiles,

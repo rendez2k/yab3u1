@@ -1,0 +1,1608 @@
+{
+  "date": "2026-12-17",
+  "scope": "Shared native material records and part bindings in 3MF; core save/reload/slice and explicit fork-only YAB preservation. No GUI, browser UI, physical-print or optical-color acceptance.",
+  "native_commit": "2727169d2591a5ee00e10cbfbcc508d0d62ee467",
+  "yab_base_commit": "8100eb2f15e1c43319384eeb8966de284e719d91",
+  "native_source_sha256_lf": {
+    "src/libslic3r/Format/bbs_3mf.cpp": "20a3d9e3721dbed824dd3cc3f7c0c8e754c668fd04eeac11e249940fc6a927d7",
+    "tests/libslic3r/test_native_gradient.cpp": "35862fc3ecc7798512266ceb9c04d28c7014a0083819f3c081664d1c70d14420"
+  },
+  "yab_source_sha256_lf": {
+    "web/shared/project.js": "9ac472616e84a45737f5a4c4fb3265388ff4fd33886ea2702cd4620a70c8cdc2",
+    "web/shared/modelMaterials.js": "7c80544750674ed8c774ba206ddc37b9f48500f787a21a0ec5ecb41072e4573b",
+    "web/shared/volumeSettings.js": "15026f7467688ccdfedd5523b1a0b775a76728605f1b29c17102afc1bf66b0d4",
+    "web/tests/material-overrides.test.mjs": "7c99166d29d781e3300b1b1d79cd59453911f1c30575a580e1315407028f8824",
+    "tools/verify-material-overrides.py": "f7c7f85b4bbfe2c2a3f8ece508d3a327b11ac2d67072b233d2413a45006b4e39",
+    "tools/verify-native-gradient-archives.py": "09d1c5b96e09c8f465cc09bd8c384d38de5af9e701f1851e7dfd82924e561bf8"
+  },
+  "runtime": {
+    "executable": "snapmaker-orca.exe",
+    "executable_sha256": "28b2e46467149dbed8657a35806810bf7c1bae9a21569f4e932ae20455b74cfc",
+    "dll_sha256": {
+      "freetype.dll": "364825ef289fcdd74e985537d18a0a088ad3965f1a4731d292b34a695d30392e",
+      "libgmp-10.dll": "fec43cb18ce0ec8a5dd6ad1db745747167310ccb92b5acff0d445a8b3013f009",
+      "libmpfr-4.dll": "09b3b868b96433991fc15c9c5ae6f9a44c62d2e21194110442607917391ed927",
+      "sentry.dll": "600a98d98a5d44301bf026c11101ca40b9ef7e439d07f7ec919ee561016cfc9d",
+      "Snapmaker_Orca.dll": "7020de2d2f19b83de90f2daacf47316eec2c6a85b4b7fd1dd1c39c4a34c4fac2",
+      "TKBO.dll": "0e272b11710883f7e6ca05d6ac97335aed32bc1d720f9135d80427c7ec166e4f",
+      "TKBRep.dll": "b266aadcc1d1b53114a11ea8045c6d59c8dcf6dcb29e913f03a1e60824aaa6b5",
+      "TKCAF.dll": "f6ac19996c2641f1adf1be897189285931dd1b7221372b20e0722f43d0b1fb73",
+      "TKCDF.dll": "1c5be4da608ce9c172cfcf71c98a7906d1f1d5f5cc32aa3a96a1b857d3677754",
+      "TKernel.dll": "fa3bb4b96387404b7a8479f719a0b9801c516e76b17ec01e8fe23e75287adc09",
+      "TKG2d.dll": "5de8d90f390c695f6c32b1c459f27a42192c9f37e3207d3bfda24ed75151d59b",
+      "TKG3d.dll": "88e49232242e208565fcb53405b15c0160d5d7ec88c2e7b3d0bf215960ed9581",
+      "TKGeomAlgo.dll": "45ba7f5e1a4d1f8d610848a223508a45547baea983d44da76f7a37da002fc402",
+      "TKGeomBase.dll": "273ed8d50ca36dc3c044d64ec04b02977e58ecc896e43cc4bf09e57a4e6bc546",
+      "TKHLR.dll": "b5293b030235e97993568b8c68cbd8f09b9749e7670eb7bfc79657d2ba5e341a",
+      "TKLCAF.dll": "be70a57b572d7564ce97be426aee18b7ac64e3c44204cf91d7bd569ba44c065a",
+      "TKMath.dll": "ce4f3bb99802aadda86d54f91b7da3c65d8feb9ce5f073b2010b51c6f0456c1a",
+      "TKMesh.dll": "07fa75b01f0d2dd0f9e191178c4de5e5ab341fafa3376b83bbcb2dda8eadba60",
+      "TKPrim.dll": "6ff43c6f023a595757c6a34fb18ed737bc342d7cc38a4df2b5feec882f4b064f",
+      "TKService.dll": "d90e39a2a883478fbb3754c163ae29b4ef8c248c110ae204c6471170d783b766",
+      "TKShHealing.dll": "2c16999139dba021e854ecdf932061b1f7b4abed0ec31198ecc2511b0e9ca38e",
+      "TKSTEP.dll": "9dd308e92c063553c56d28839bd4f3d4e2cc64d69c73a0d2ab8469a7d1a9ef6b",
+      "TKSTEP209.dll": "35f5cd89a6fc731eeccd63a76da38f456de11a1344c0c8780ceb85a643aab839",
+      "TKSTEPAttr.dll": "d73c26fa038b467c2ea24f43afd6ad89782e5916f1039538adfb680d883eb544",
+      "TKSTEPBase.dll": "edca671cc85743bfc32b32f2da8f21021364b8f9582b45208175d783e38d935c",
+      "TKTopAlgo.dll": "d4f3cdd4842ee7099feb3938a2a4e36fadc5c9af3663c5196f453cc4a9345801",
+      "TKV3d.dll": "ad16f0ebca0df63c8b297acf5d050ee8b4c086644098678483e38893716675f9",
+      "TKVCAF.dll": "11b5fa296e5657b7c6e714dc160d7a10a57f1b9582cd917f14f353cddb085da1",
+      "TKXCAF.dll": "d3048820e2697ec187428a7e5c9f4ccd1896674b483d7d41716501d91c3a17c1",
+      "TKXDESTEP.dll": "484deb33724185c07f6eaacc275037a617a6d1ef6ef8f68a834d40bafd22c221",
+      "TKXSBase.dll": "b455586e1ada0b5155c9d382c430b4a490524e5a69bb124929b7f77e05acade5",
+      "WebView2Loader.dll": "2d64a312551930dc56612cf358fcfd23133c0596a88c3ec1c467c392ff00b493"
+    },
+    "windows_build_returncode": 0
+  },
+  "input_manifest": {
+    "source": "tests\\fixtures\\native-gradient-modifiers\\parts-reference.3mf",
+    "source_sha256": "70cc7c30fec6649fe8265dbe929e405e48cfb4cd9d5676ca58dabad43d43120e",
+    "records": [
+      {
+        "file": "shared-gradient.3mf",
+        "sha256": "49789d49facfbb528929069f2fcbf1cb66875502b29347ae6bb5e18ecaebf253",
+        "target": "snapmaker",
+        "material_config": {
+          "extruder": "5",
+          "wall_filament": "0",
+          "wall_loops": "4",
+          "sparse_infill_density": "80%"
+        }
+      },
+      {
+        "file": "walls-one.3mf",
+        "sha256": "898bc327e1f5bc0f3582415ce5b9b936d52efdb0114c2a0f78d20ad813439057",
+        "target": "snapmaker",
+        "material_config": {
+          "extruder": "5",
+          "wall_loops": "1"
+        }
+      },
+      {
+        "file": "walls-four.3mf",
+        "sha256": "0ea4d915286f23dae33da88cb31a9a16a3df7e432e8fb062497ddcc7f5cfae33",
+        "target": "snapmaker",
+        "material_config": {
+          "extruder": "5",
+          "wall_loops": "4"
+        }
+      },
+      {
+        "file": "density-low.3mf",
+        "sha256": "7e413fcc931bf0c6ec321505bce6bb908b88b4968018088abe97eebe69fb9c94",
+        "target": "snapmaker",
+        "material_config": {
+          "extruder": "5",
+          "sparse_infill_density": "15%"
+        }
+      },
+      {
+        "file": "density-high.3mf",
+        "sha256": "8921a1fc2e3715b5c2dfdae0eae2247ded9a20850556ffa12ee1b48adc00d45d",
+        "target": "snapmaker",
+        "material_config": {
+          "extruder": "5",
+          "sparse_infill_density": "80%"
+        }
+      },
+      {
+        "file": "physical.3mf",
+        "sha256": "fd7071443638a03541b488d242257be8b1eb7c8b8dce5ff2fa20cf966c6301fe",
+        "target": "snapmaker",
+        "material_config": {
+          "extruder": "3"
+        }
+      },
+      {
+        "file": "feature-gradient.3mf",
+        "sha256": "52b10293fc2f63f28e55f11186df3b8b4b0ccdb8f4e54661ee2e0e55fddded58",
+        "target": "snapmaker",
+        "material_config": {
+          "wall_filament": "5"
+        }
+      },
+      {
+        "file": "feature-local-control.3mf",
+        "sha256": "8c48bb4d68f0ccce9fa7db72e4b00129ada82a898d5dbaa519afb0821ec7adee",
+        "target": "snapmaker",
+        "local_control": true
+      }
+    ]
+  },
+  "material_runs": [
+    {
+      "file": "shared-gradient.3mf",
+      "sha256": "49789d49facfbb528929069f2fcbf1cb66875502b29347ae6bb5e18ecaebf253",
+      "target": "snapmaker",
+      "material_config": {
+        "extruder": "5",
+        "wall_filament": "0",
+        "wall_loops": "4",
+        "sparse_infill_density": "80%"
+      },
+      "exit_code": 0,
+      "seconds": 7.76,
+      "gcode_exists": true,
+      "gcode_sha256": "cee202a2d10c3d40c4e00c1780f148de10eefd96496652ac9cfeb4937e1d5fe3"
+    },
+    {
+      "file": "walls-one.3mf",
+      "sha256": "898bc327e1f5bc0f3582415ce5b9b936d52efdb0114c2a0f78d20ad813439057",
+      "target": "snapmaker",
+      "material_config": {
+        "extruder": "5",
+        "wall_loops": "1"
+      },
+      "exit_code": 0,
+      "seconds": 4.4,
+      "gcode_exists": true,
+      "gcode_sha256": "2654971ebf169254d65da4a6b7e22773f4cde7108ab38f67552f58c858fdabb6"
+    },
+    {
+      "file": "walls-four.3mf",
+      "sha256": "0ea4d915286f23dae33da88cb31a9a16a3df7e432e8fb062497ddcc7f5cfae33",
+      "target": "snapmaker",
+      "material_config": {
+        "extruder": "5",
+        "wall_loops": "4"
+      },
+      "exit_code": 0,
+      "seconds": 3.3,
+      "gcode_exists": true,
+      "gcode_sha256": "f870e75cf4131ad2b9ff29b37ed872578c93d59c0b8950cf17eb58f33175e5ee"
+    },
+    {
+      "file": "density-low.3mf",
+      "sha256": "7e413fcc931bf0c6ec321505bce6bb908b88b4968018088abe97eebe69fb9c94",
+      "target": "snapmaker",
+      "material_config": {
+        "extruder": "5",
+        "sparse_infill_density": "15%"
+      },
+      "exit_code": 0,
+      "seconds": 3.32,
+      "gcode_exists": true,
+      "gcode_sha256": "db74e5ae3697d666846d811f4fa67b87ae1817b7e670b6fd5c0642583d042e05"
+    },
+    {
+      "file": "density-high.3mf",
+      "sha256": "8921a1fc2e3715b5c2dfdae0eae2247ded9a20850556ffa12ee1b48adc00d45d",
+      "target": "snapmaker",
+      "material_config": {
+        "extruder": "5",
+        "sparse_infill_density": "80%"
+      },
+      "exit_code": 0,
+      "seconds": 7.37,
+      "gcode_exists": true,
+      "gcode_sha256": "3be4758239f93d3595a5d526c4ffd72cd55bc979dded9a4688f54b523e64895e"
+    },
+    {
+      "file": "physical.3mf",
+      "sha256": "fd7071443638a03541b488d242257be8b1eb7c8b8dce5ff2fa20cf966c6301fe",
+      "target": "snapmaker",
+      "material_config": {
+        "extruder": "3"
+      },
+      "exit_code": 0,
+      "seconds": 1.23,
+      "gcode_exists": true,
+      "gcode_sha256": "90ecf1fe92d432e607e50ee82bef0c56de39e446d458d90c7896476914553305"
+    },
+    {
+      "file": "feature-gradient.3mf",
+      "sha256": "52b10293fc2f63f28e55f11186df3b8b4b0ccdb8f4e54661ee2e0e55fddded58",
+      "target": "snapmaker",
+      "material_config": {
+        "wall_filament": "5"
+      },
+      "exit_code": 0,
+      "seconds": 3.14,
+      "gcode_exists": true,
+      "gcode_sha256": "1ea00aa635658b4fbea392e9f53c1a42963d42439069a5d0bf8dfa48e35b1610"
+    },
+    {
+      "file": "feature-local-control.3mf",
+      "sha256": "8c48bb4d68f0ccce9fa7db72e4b00129ada82a898d5dbaa519afb0821ec7adee",
+      "target": "snapmaker",
+      "local_control": true,
+      "exit_code": 0,
+      "seconds": 2.87,
+      "gcode_exists": true,
+      "gcode_sha256": "826509cd3543cf96766954f670556900faeaef5c7953e7730caace81a6d48c5b"
+    }
+  ],
+  "material_measurements": {
+    "cases": 8,
+    "gradient_shares": {
+      "shared-gradient": {
+        "first_ingredient_share": {
+          "12.5mm": 0.3317692252015597,
+          "37.5mm": 0.6145321156149889,
+          "25mm": 0.49705726542402723
+        }
+      },
+      "walls-one": {
+        "first_ingredient_share": {
+          "12.5mm": 0.3317692252015597,
+          "37.5mm": 0.6145321156149889,
+          "25mm": 0.49705726542402723
+        }
+      },
+      "walls-four": {
+        "first_ingredient_share": {
+          "12.5mm": 0.3317692252015597,
+          "37.5mm": 0.6145321156149889,
+          "25mm": 0.49705726542402723
+        }
+      },
+      "density-low": {
+        "first_ingredient_share": {
+          "12.5mm": 0.3317692252015597,
+          "37.5mm": 0.6145321156149889,
+          "25mm": 0.49705726542402723
+        }
+      },
+      "density-high": {
+        "first_ingredient_share": {
+          "12.5mm": 0.3317692252015597,
+          "37.5mm": 0.6145321156149889,
+          "25mm": 0.49705726542402723
+        }
+      },
+      "feature-gradient": {
+        "first_ingredient_share": {
+          "12.5mm": 0.3317692252015597,
+          "37.5mm": 0.6145321156149889,
+          "25mm": 0.49705726542402723
+        }
+      }
+    },
+    "wall_extrusion": {
+      "walls-one": {
+        "12.5mm": 45.31656000000001,
+        "37.5mm": 45.711720000000014,
+        "25mm": 44.02028000000001
+      },
+      "walls-four": {
+        "12.5mm": 182.53855999999988,
+        "37.5mm": 184.1306000000001,
+        "25mm": 177.3175999999999
+      }
+    },
+    "sparse_infill_extrusion": {
+      "density-low": {
+        "12.5mm": 109.61456999999888,
+        "37.5mm": 110.52770999999929,
+        "25mm": 106.72732999999988
+      },
+      "density-high": {
+        "12.5mm": 498.7003900000882,
+        "37.5mm": 501.13944000006506,
+        "25mm": 477.0950899999584
+      }
+    },
+    "physical_override_and_equivalent_feature_control_retained": true,
+    "gcode_sha256": {
+      "shared-gradient": "cee202a2d10c3d40c4e00c1780f148de10eefd96496652ac9cfeb4937e1d5fe3",
+      "walls-one": "2654971ebf169254d65da4a6b7e22773f4cde7108ab38f67552f58c858fdabb6",
+      "walls-four": "f870e75cf4131ad2b9ff29b37ed872578c93d59c0b8950cf17eb58f33175e5ee",
+      "density-low": "db74e5ae3697d666846d811f4fa67b87ae1817b7e670b6fd5c0642583d042e05",
+      "density-high": "3be4758239f93d3595a5d526c4ffd72cd55bc979dded9a4688f54b523e64895e",
+      "physical": "90ecf1fe92d432e607e50ee82bef0c56de39e446d458d90c7896476914553305",
+      "feature-gradient": "1ea00aa635658b4fbea392e9f53c1a42963d42439069a5d0bf8dfa48e35b1610",
+      "feature-local-control": "826509cd3543cf96766954f670556900faeaef5c7953e7730caace81a6d48c5b"
+    }
+  },
+  "downloads": {
+    "shared": [
+      {
+        "file": "session-native-gradient.3mf",
+        "target": "snapmaker",
+        "sha256": "4a74027993df6bd60a54abd0ec55ed3147fb5f771fefad6383cc648e3315530b",
+        "source_file": "shared-gradient.3mf",
+        "source_sha256": "49789d49facfbb528929069f2fcbf1cb66875502b29347ae6bb5e18ecaebf253",
+        "exit_code": 0,
+        "seconds": 6.99,
+        "gcode_exists": true,
+        "gcode_sha256": "a0a456095b6c8a05d3ce7b8e9159cc29eba6cf8c89326cbc303380f75343838b"
+      }
+    ],
+    "feature": [
+      {
+        "file": "session-native-gradient.3mf",
+        "target": "snapmaker",
+        "sha256": "0794e3d34465fabd5da63dd49ba5326dd3bea8ecbf3412c81dd6ace665500de2",
+        "source_file": "feature-gradient.3mf",
+        "source_sha256": "52b10293fc2f63f28e55f11186df3b8b4b0ccdb8f4e54661ee2e0e55fddded58",
+        "exit_code": 0,
+        "seconds": 2.91,
+        "gcode_exists": true,
+        "gcode_sha256": "c9a8845315560090c90b171a2d0feb54cdffa7743fad7b641bae5ebfba327254"
+      }
+    ]
+  },
+  "independent_archive_comparisons": [
+    {
+      "triangles": 36,
+      "materials": 2,
+      "gradients": 1,
+      "xy_translation_mm": [
+        -40.599998,
+        31.0
+      ],
+      "maximum_coordinate_error_mm": 0.0,
+      "source_sha256": "49789d49facfbb528929069f2fcbf1cb66875502b29347ae6bb5e18ecaebf253",
+      "output_sha256": "4a74027993df6bd60a54abd0ec55ed3147fb5f771fefad6383cc648e3315530b"
+    },
+    {
+      "triangles": 36,
+      "materials": 2,
+      "gradients": 1,
+      "xy_translation_mm": [
+        -40.599998,
+        31.0
+      ],
+      "maximum_coordinate_error_mm": 0.0,
+      "source_sha256": "52b10293fc2f63f28e55f11186df3b8b4b0ccdb8f4e54661ee2e0e55fddded58",
+      "output_sha256": "0794e3d34465fabd5da63dd49ba5326dd3bea8ecbf3412c81dd6ace665500de2"
+    },
+    {
+      "triangles": 36,
+      "materials": 2,
+      "gradients": 1,
+      "xy_translation_mm": [
+        0.0,
+        -9.999999406318238e-08
+      ],
+      "maximum_coordinate_error_mm": 1.9999998812636477e-07,
+      "source_sha256": "0f6ebc71a0477b6122c23b7d47e59ce42a217a38318993866e4837e1354c8c1b",
+      "output_sha256": "d9cd584641fb945a1d9f65a74fa6c79017603e46959421769782eb8e767fc9ba"
+    }
+  ],
+  "regressions": {
+    "modifier_runs": [
+      {
+        "file": "parts-reference.3mf",
+        "sha256": "70cc7c30fec6649fe8265dbe929e405e48cfb4cd9d5676ca58dabad43d43120e",
+        "target": "snapmaker",
+        "modifiers": [],
+        "height_ranges": [],
+        "physical_base": false,
+        "per_part": true,
+        "exit_code": 0,
+        "seconds": 3.31,
+        "gcode_exists": true,
+        "gcode_sha256": "bfca665f212b0a29c3457767a3b247b43a6ec3172a7a93529133eaccf7ea9fed"
+      },
+      {
+        "file": "parts-object-control.3mf",
+        "sha256": "dfef64323dcb181df1409484226defc5ea9674d02f6df8118ccc557b3d031de9",
+        "target": "snapmaker",
+        "modifiers": [],
+        "height_ranges": [],
+        "physical_base": false,
+        "per_part": false,
+        "exit_code": 0,
+        "seconds": 2.14,
+        "gcode_exists": true,
+        "gcode_sha256": "55294a2374b19c33d5f8c1ad1ed6abe797f24a8c5eb24133bf1da15d8027fa41"
+      },
+      {
+        "file": "modifier-density-15.3mf",
+        "sha256": "f3a615fb7ca202197a6442be6a30e0d37473a4153655aa4f7b36097c1ba7e271",
+        "target": "snapmaker",
+        "modifiers": [
+          [
+            5,
+            9,
+            {
+              "sparse_infill_density": "15%"
+            }
+          ]
+        ],
+        "height_ranges": [],
+        "physical_base": false,
+        "per_part": true,
+        "exit_code": 0,
+        "seconds": 3.96,
+        "gcode_exists": true,
+        "gcode_sha256": "c5426f28729292bd4accc88d56b5bc914ed090b0a7c6ba41de5e5b56932625b7"
+      },
+      {
+        "file": "modifier-density-80.3mf",
+        "sha256": "4387554e4e3a18273b49b6907281258a5942fd47f32e36b011e74fa40ad552c0",
+        "target": "snapmaker",
+        "modifiers": [
+          [
+            5,
+            9,
+            {
+              "sparse_infill_density": "80%"
+            }
+          ]
+        ],
+        "height_ranges": [],
+        "physical_base": false,
+        "per_part": true,
+        "exit_code": 0,
+        "seconds": 4.18,
+        "gcode_exists": true,
+        "gcode_sha256": "7eea0aa806e6c60ed9063ace109709c3a3dca20572c1efccbf0d97d48b38e92c"
+      },
+      {
+        "file": "modifier-physical-bottom.3mf",
+        "sha256": "da2620025a6ceadddc7e4c5d0e47bdee00f5cb11c49b9db1f29124a8af5bea96",
+        "target": "snapmaker",
+        "modifiers": [
+          [
+            0,
+            4,
+            {
+              "extruder": 3
+            }
+          ]
+        ],
+        "height_ranges": [],
+        "physical_base": false,
+        "per_part": true,
+        "exit_code": 0,
+        "seconds": 3.11,
+        "gcode_exists": true,
+        "gcode_sha256": "317183c680ed82a473579247538e910fcdf76c473ccee82cb0afabcf41a3d831"
+      },
+      {
+        "file": "modifier-introduced.3mf",
+        "sha256": "e67ea3515e9d5a34085c5890562356527e05555166a3262cc9ade1281e4db5ac",
+        "target": "snapmaker",
+        "modifiers": [
+          [
+            4,
+            12,
+            {
+              "extruder": 5
+            }
+          ]
+        ],
+        "height_ranges": [],
+        "physical_base": true,
+        "per_part": true,
+        "exit_code": 0,
+        "seconds": 1.98,
+        "gcode_exists": true,
+        "gcode_sha256": "bca51b8904e4c07244554ae44c15d95f43cd531424fc1fb49450cc2acb1f35c2"
+      },
+      {
+        "file": "height-density-15.3mf",
+        "sha256": "133c2c5922a6a4405370fc286f35a5e17fc0a917425665d9246f137302556097",
+        "target": "snapmaker",
+        "modifiers": [],
+        "height_ranges": [
+          [
+            5,
+            9,
+            {
+              "sparse_infill_density": "15%"
+            }
+          ]
+        ],
+        "physical_base": false,
+        "per_part": true,
+        "exit_code": 0,
+        "seconds": 3.9,
+        "gcode_exists": true,
+        "gcode_sha256": "5525c2da27bb223e40dc80818d73b1333ad5b90f4f4019061cdee2c4f2ad0d85"
+      },
+      {
+        "file": "height-density-80.3mf",
+        "sha256": "ba88b440abeb31159d1e0a85fbf56ccfd2a9bb064a28354f530595b936e6b619",
+        "target": "snapmaker",
+        "modifiers": [],
+        "height_ranges": [
+          [
+            5,
+            9,
+            {
+              "sparse_infill_density": "80%"
+            }
+          ]
+        ],
+        "physical_base": false,
+        "per_part": true,
+        "exit_code": 0,
+        "seconds": 4.23,
+        "gcode_exists": true,
+        "gcode_sha256": "dfd567637d37cc650a56512959b73ed63262867eb7bcf3c706f8c3a02d233258"
+      },
+      {
+        "file": "height-physical-bottom.3mf",
+        "sha256": "b6c33ddb5acc0a42aeaedcff4b03d2421da86fb3cd60b1fbb84e9267458f0051",
+        "target": "snapmaker",
+        "modifiers": [],
+        "height_ranges": [
+          [
+            0,
+            4,
+            {
+              "extruder": 3
+            }
+          ]
+        ],
+        "physical_base": false,
+        "per_part": true,
+        "exit_code": 0,
+        "seconds": 3.05,
+        "gcode_exists": true,
+        "gcode_sha256": "6b00af1838b57a3fd345030c0e3006acdc112da739a094cb3c0722e52beac0f8"
+      },
+      {
+        "file": "height-introduced.3mf",
+        "sha256": "9898a7bf18354de4ebdff86a4046599da375067f6f46584ed373988d0ad5408d",
+        "target": "snapmaker",
+        "modifiers": [],
+        "height_ranges": [
+          [
+            4,
+            12,
+            {
+              "extruder": 5
+            }
+          ]
+        ],
+        "physical_base": true,
+        "per_part": true,
+        "exit_code": 0,
+        "seconds": 1.85,
+        "gcode_exists": true,
+        "gcode_sha256": "cbf9fa7668b1e5d7eee6a92a1169d36588bebc35bd821fcc18df262a9f2b1364"
+      },
+      {
+        "file": "modifier-nested.3mf",
+        "sha256": "318db8f55d88e629447210064e0f77a131d30b1868290edb60079f3eedfad4b1",
+        "target": "snapmaker",
+        "modifiers": [
+          [
+            4,
+            12,
+            {
+              "extruder": 5
+            }
+          ],
+          [
+            5,
+            9,
+            {
+              "wall_filament": 5,
+              "sparse_infill_density": "80%"
+            }
+          ]
+        ],
+        "height_ranges": [],
+        "physical_base": true,
+        "per_part": true,
+        "exit_code": 0,
+        "seconds": 2.56,
+        "gcode_exists": true,
+        "gcode_sha256": "ffaaa4ad88294258d07a572bbc26bae91596635913e8f333b26e3061268b893c"
+      },
+      {
+        "file": "height-and-modifier.3mf",
+        "sha256": "07684e95a364906ebf27c983dcf2179cd87730cfb846fdac7687b729b9a78151",
+        "target": "snapmaker",
+        "modifiers": [
+          [
+            5,
+            9,
+            {
+              "sparse_infill_density": "80%"
+            }
+          ]
+        ],
+        "height_ranges": [
+          [
+            0,
+            4,
+            {
+              "extruder": 3
+            }
+          ]
+        ],
+        "physical_base": false,
+        "per_part": true,
+        "exit_code": 0,
+        "seconds": 3.84,
+        "gcode_exists": true,
+        "gcode_sha256": "b2c2b6c5509eb8b03165a8a3b8d209cae1efc0b5014681361fad1a44d67e083d"
+      }
+    ],
+    "modifier_measured_reference": {
+      "accepted_cases": 12,
+      "comparisons": [
+        {
+          "case": "modifier-density-15",
+          "first_ingredient_share": {
+            "12.5mm": 0.3317692252015597,
+            "37.5mm": 0.6145321156149889,
+            "25mm": 0.49705726542402723
+          },
+          "reference": {
+            "12.5mm": 0.3317692252015597,
+            "37.5mm": 0.6145321156149889,
+            "25mm": 0.49705726542402723
+          }
+        },
+        {
+          "case": "modifier-density-80",
+          "first_ingredient_share": {
+            "12.5mm": 0.3317692252015597,
+            "37.5mm": 0.6145321156149889,
+            "25mm": 0.49705726542402723
+          },
+          "reference": {
+            "12.5mm": 0.3317692252015597,
+            "37.5mm": 0.6145321156149889,
+            "25mm": 0.49705726542402723
+          }
+        },
+        {
+          "case": "modifier-physical-bottom",
+          "first_ingredient_share": {
+            "12.5mm": 0.3317692252015597,
+            "37.5mm": 0.6145321156149889,
+            "25mm": 0.49705726542402723
+          },
+          "reference": {
+            "12.5mm": 0.3317692252015597,
+            "37.5mm": 0.6145321156149889,
+            "25mm": 0.49705726542402723
+          },
+          "physical_override_tools": {
+            "12.5mm": [
+              2
+            ],
+            "37.5mm": [
+              2
+            ],
+            "25mm": [
+              2
+            ]
+          }
+        },
+        {
+          "case": "modifier-introduced",
+          "first_ingredient_share": {
+            "12.5mm": 0.3317692252015597,
+            "37.5mm": 0.6145321156149889,
+            "25mm": 0.49705726542402723
+          },
+          "reference": {
+            "12.5mm": 0.3317692252015597,
+            "37.5mm": 0.6145321156149889,
+            "25mm": 0.49705726542402723
+          },
+          "physical_base_retained": true
+        },
+        {
+          "case": "height-density-15",
+          "first_ingredient_share": {
+            "12.5mm": 0.3317692252015597,
+            "37.5mm": 0.6145321156149889,
+            "25mm": 0.49705726542402723
+          },
+          "reference": {
+            "12.5mm": 0.3317692252015597,
+            "37.5mm": 0.6145321156149889,
+            "25mm": 0.49705726542402723
+          }
+        },
+        {
+          "case": "height-density-80",
+          "first_ingredient_share": {
+            "12.5mm": 0.3317692252015597,
+            "37.5mm": 0.6145321156149889,
+            "25mm": 0.49705726542402723
+          },
+          "reference": {
+            "12.5mm": 0.3317692252015597,
+            "37.5mm": 0.6145321156149889,
+            "25mm": 0.49705726542402723
+          }
+        },
+        {
+          "case": "height-physical-bottom",
+          "first_ingredient_share": {
+            "12.5mm": 0.3317692252015597,
+            "37.5mm": 0.6145321156149889,
+            "25mm": 0.49705726542402723
+          },
+          "reference": {
+            "12.5mm": 0.3317692252015597,
+            "37.5mm": 0.6145321156149889,
+            "25mm": 0.49705726542402723
+          },
+          "physical_override_tools": {
+            "12.5mm": [
+              2
+            ],
+            "37.5mm": [
+              2
+            ],
+            "25mm": [
+              2
+            ]
+          }
+        },
+        {
+          "case": "height-introduced",
+          "first_ingredient_share": {
+            "12.5mm": 0.3317692252015597,
+            "37.5mm": 0.6145321156149889,
+            "25mm": 0.49705726542402723
+          },
+          "reference": {
+            "12.5mm": 0.3317692252015597,
+            "37.5mm": 0.6145321156149889,
+            "25mm": 0.49705726542402723
+          },
+          "physical_base_retained": true
+        },
+        {
+          "case": "modifier-nested",
+          "first_ingredient_share": {
+            "12.5mm": 0.3317692252015597,
+            "37.5mm": 0.6145321156149889,
+            "25mm": 0.49705726542402723
+          },
+          "reference": {
+            "12.5mm": 0.3317692252015597,
+            "37.5mm": 0.6145321156149889,
+            "25mm": 0.49705726542402723
+          },
+          "physical_base_retained": true
+        },
+        {
+          "case": "height-and-modifier",
+          "first_ingredient_share": {
+            "12.5mm": 0.3317692252015597,
+            "37.5mm": 0.6145321156149889,
+            "25mm": 0.49705726542402723
+          },
+          "reference": {
+            "12.5mm": 0.3317692252015597,
+            "37.5mm": 0.6145321156149889,
+            "25mm": 0.49705726542402723
+          }
+        },
+        {
+          "modifier_kind": "modifier",
+          "sparse_infill_extrusion": {
+            "15": {
+              "12.5mm": 109.61456999999888,
+              "37.5mm": 110.52770999999929,
+              "25mm": 106.72732999999988
+            },
+            "80": {
+              "12.5mm": 469.9614100000239,
+              "37.5mm": 481.67555000005694,
+              "25mm": 460.8234399999666
+            }
+          }
+        },
+        {
+          "modifier_kind": "height",
+          "sparse_infill_extrusion": {
+            "15": {
+              "12.5mm": 109.61456999999888,
+              "37.5mm": 110.52770999999929,
+              "25mm": 106.72732999999988
+            },
+            "80": {
+              "12.5mm": 498.7003900000882,
+              "37.5mm": 501.13944000006506,
+              "25mm": 477.0950899999584
+            }
+          }
+        }
+      ],
+      "gcode_sha256": {
+        "parts-object-control": "23ee817691759f2d4e589d8f49adabe2174ce984c695b612cd3eeea1895703f6",
+        "parts-reference": "4dc335b535a6803106e0270a9ba42560409fa853901813c3ea22b86fdfa96aeb",
+        "height-introduced": "26ae3dbe544975689dfedadf486e18c62ac0439aff7b0a9b1368e002c18801b4",
+        "modifier-nested": "ac8633242d73d210f84becdfdd65e37a45106227819d06deb1e0fd2ec3eff84e",
+        "height-density-15": "ba268a7d0af28285bcf5ea06e6d71a8f4cf992be88d67603e984041989da596f",
+        "height-and-modifier": "f3c0ca924571f1b323c6c2795bd0548bfe0234d731e0189768f8849c3e5ba693",
+        "modifier-introduced": "e568d39f6cab5a0676a29915c07900748f6e79d64e851645b5a6dad1fe818721",
+        "height-physical-bottom": "ae2b7210081cf50153bde9e7e988eea30797cbdf00eec3b30d2502c8d2647488",
+        "modifier-physical-bottom": "350155d68f8d1f511ed277fb8cb6c199c1ec8752e8272a49246a6d438bae8180",
+        "modifier-density-80": "dc35110802132bcdcff03eb8f20587f9384917d9ad9db71f8dfecb9bd9f41a09",
+        "height-density-80": "aa55844c9dd38574fb656090139651d691b620d8bb89f304fbcde41924fb4ef4",
+        "modifier-density-15": "7957fcb07ad7f2e3cc7f9845fdbd3244e30674d4fd3e1ee1dc4d5190f568a7a5"
+      }
+    },
+    "execution_comparison": {
+      "modifier": {
+        "parts-reference.3mf": {
+          "execution_sha256": "1f531c52407242effa486206ef2dea706cd8e8d656d31912bf831d546a6fafc1",
+          "gcode_sha256": "bfca665f212b0a29c3457767a3b247b43a6ec3172a7a93529133eaccf7ea9fed"
+        },
+        "parts-object-control.3mf": {
+          "execution_sha256": "c3659d5b3efc369460d34a64b9950ab7f4d7f0f137df55b654a2cb56b61a51e6",
+          "gcode_sha256": "55294a2374b19c33d5f8c1ad1ed6abe797f24a8c5eb24133bf1da15d8027fa41"
+        },
+        "modifier-density-15.3mf": {
+          "execution_sha256": "1f531c52407242effa486206ef2dea706cd8e8d656d31912bf831d546a6fafc1",
+          "gcode_sha256": "c5426f28729292bd4accc88d56b5bc914ed090b0a7c6ba41de5e5b56932625b7"
+        },
+        "modifier-density-80.3mf": {
+          "execution_sha256": "0b7f217ad71433b3c31cc99e532181cb43324de4d56327a180db0e5a8351f523",
+          "gcode_sha256": "7eea0aa806e6c60ed9063ace109709c3a3dca20572c1efccbf0d97d48b38e92c"
+        },
+        "modifier-physical-bottom.3mf": {
+          "execution_sha256": "0244835ad275ace3d711e58afe724ddb87a9f1b7b5e4db344c290be1109abf41",
+          "gcode_sha256": "317183c680ed82a473579247538e910fcdf76c473ccee82cb0afabcf41a3d831"
+        },
+        "modifier-introduced.3mf": {
+          "execution_sha256": "bd773cd4eefe8aa3f282177eb8759c318217d8de9ccef85d1fe7148f36866045",
+          "gcode_sha256": "bca51b8904e4c07244554ae44c15d95f43cd531424fc1fb49450cc2acb1f35c2"
+        },
+        "height-density-15.3mf": {
+          "execution_sha256": "1f531c52407242effa486206ef2dea706cd8e8d656d31912bf831d546a6fafc1",
+          "gcode_sha256": "5525c2da27bb223e40dc80818d73b1333ad5b90f4f4019061cdee2c4f2ad0d85"
+        },
+        "height-density-80.3mf": {
+          "execution_sha256": "b0d38043da51c6df18c765d209aa7e99c14aa37b7b0495efbb9bda2093535072",
+          "gcode_sha256": "dfd567637d37cc650a56512959b73ed63262867eb7bcf3c706f8c3a02d233258"
+        },
+        "height-physical-bottom.3mf": {
+          "execution_sha256": "32f3396f258bff94ab2126019b722074442357ae4c8296ec5f78fbd4a6ee75aa",
+          "gcode_sha256": "6b00af1838b57a3fd345030c0e3006acdc112da739a094cb3c0722e52beac0f8"
+        },
+        "height-introduced.3mf": {
+          "execution_sha256": "f39d45b88ad03ea5bff68ddf39fa9e73effc97b6d0cb0f1ff14a803983ae4a80",
+          "gcode_sha256": "cbf9fa7668b1e5d7eee6a92a1169d36588bebc35bd821fcc18df262a9f2b1364"
+        },
+        "modifier-nested.3mf": {
+          "execution_sha256": "dde8ee6ad6e17ba8b03bb463a4e7939bcf8726080294c562d3b018a2c9584ba9",
+          "gcode_sha256": "ffaaa4ad88294258d07a572bbc26bae91596635913e8f333b26e3061268b893c"
+        },
+        "height-and-modifier.3mf": {
+          "execution_sha256": "8cb9f5c8c9c5a4591792b152a84094475ce407514df2cc2b797c1c4465ab3b83",
+          "gcode_sha256": "b2c2b6c5509eb8b03165a8a3b8d209cae1efc0b5014681361fad1a44d67e083d"
+        }
+      },
+      "materials": {
+        "shared-gradient.3mf": {
+          "execution_sha256": "91fb82fcbbd2ad877518a5eaf6bb00d8cc280f5924b10c77bd27f51fdc652298",
+          "gcode_sha256": "cee202a2d10c3d40c4e00c1780f148de10eefd96496652ac9cfeb4937e1d5fe3"
+        },
+        "walls-one.3mf": {
+          "execution_sha256": "f558d7f87622d2b309f8772446965ac123628588df887c2445d3289dbdc0ef1c",
+          "gcode_sha256": "2654971ebf169254d65da4a6b7e22773f4cde7108ab38f67552f58c858fdabb6"
+        },
+        "walls-four.3mf": {
+          "execution_sha256": "b8f62d23beed01c197d7d0bf5412d229f11949160d46861a6e59336cd358a36d",
+          "gcode_sha256": "f870e75cf4131ad2b9ff29b37ed872578c93d59c0b8950cf17eb58f33175e5ee"
+        },
+        "density-low.3mf": {
+          "execution_sha256": "1f531c52407242effa486206ef2dea706cd8e8d656d31912bf831d546a6fafc1",
+          "gcode_sha256": "db74e5ae3697d666846d811f4fa67b87ae1817b7e670b6fd5c0642583d042e05"
+        },
+        "density-high.3mf": {
+          "execution_sha256": "819145cd7896f111a8276f8bd04a285a224e1163640d4b4e83c0825b59b730b5",
+          "gcode_sha256": "3be4758239f93d3595a5d526c4ffd72cd55bc979dded9a4688f54b523e64895e"
+        },
+        "physical.3mf": {
+          "execution_sha256": "632e01afc4d1a2b75f56049e552c346f645699e3502ceed251072c69d840e851",
+          "gcode_sha256": "90ecf1fe92d432e607e50ee82bef0c56de39e446d458d90c7896476914553305"
+        },
+        "feature-gradient.3mf": {
+          "execution_sha256": "a01d4b3db2d40ce41be5c3688bd09f8a5c48e1bf0ba873ab596269b897d0248a",
+          "gcode_sha256": "1ea00aa635658b4fbea392e9f53c1a42963d42439069a5d0bf8dfa48e35b1610"
+        },
+        "feature-local-control.3mf": {
+          "execution_sha256": "a01d4b3db2d40ce41be5c3688bd09f8a5c48e1bf0ba873ab596269b897d0248a",
+          "gcode_sha256": "826509cd3543cf96766954f670556900faeaef5c7953e7730caace81a6d48c5b"
+        }
+      }
+    },
+    "painted_fuzzy_runs": [
+      {
+        "file": "parts-reference.3mf",
+        "target": "snapmaker",
+        "sha256": "252f3be48b359a60265ca1ebec960052fbd1d6412be2ea38b8f1450dc4c2cc57",
+        "per_part": true,
+        "painted": null,
+        "fuzzy": "none",
+        "fuzzy_paint": false,
+        "height": false,
+        "exit_code": 0,
+        "seconds": 3.59,
+        "gcode_exists": true,
+        "gcode_sha256": "287ccd7e8da4d305fe66a6d72092b60be87f90866589176e57d76bd410f4ac12"
+      },
+      {
+        "file": "parts-object-control.3mf",
+        "target": "snapmaker",
+        "sha256": "2b6e6d7e660790b841adfaec14f5e4ec3742e5a321c567f50fe62d00471010ea",
+        "per_part": false,
+        "painted": null,
+        "fuzzy": "none",
+        "fuzzy_paint": false,
+        "height": false,
+        "exit_code": 0,
+        "seconds": 2.13,
+        "gcode_exists": true,
+        "gcode_sha256": "945bab3d1aa64bc48cfd5c44e8fc702ffed9e955ec9922c0c50b6fd961227c57"
+      },
+      {
+        "file": "painted-part.3mf",
+        "target": "snapmaker",
+        "sha256": "558af5f85cc44ecf89972b8ada4f5f36069b508a91b85876373274352b9f346d",
+        "per_part": true,
+        "painted": "all",
+        "fuzzy": "none",
+        "fuzzy_paint": false,
+        "height": false,
+        "exit_code": 0,
+        "seconds": 3.06,
+        "gcode_exists": true,
+        "gcode_sha256": "ff1c1a20905116eb517dc6f48e2dada123f363631b12676f0810469ad61ea541"
+      },
+      {
+        "file": "painted-object-control.3mf",
+        "target": "snapmaker",
+        "sha256": "26a3d1f21cff17dab6ce239403219e2deb336bc9d878b7bb367e169d43fdb8ab",
+        "per_part": false,
+        "painted": "all",
+        "fuzzy": "none",
+        "fuzzy_paint": false,
+        "height": false,
+        "exit_code": 0,
+        "seconds": 2.02,
+        "gcode_exists": true,
+        "gcode_sha256": "b9ce22c75e8a0b70cb9b6fe27f5e94a9dadafa267129ec9e46fd9b762570c798"
+      },
+      {
+        "file": "painted-zones-part.3mf",
+        "target": "snapmaker",
+        "sha256": "251f794133e2354b3f6939328044fb579404525789e6d2c0853d8a824d974d7a",
+        "per_part": true,
+        "painted": "zones",
+        "fuzzy": "none",
+        "fuzzy_paint": false,
+        "height": false,
+        "exit_code": 0,
+        "seconds": 3.78,
+        "gcode_exists": true,
+        "gcode_sha256": "e80d44fa74856ccd3bb61cc6f812be132d025f2c582d4f87b435257962ff14bb"
+      },
+      {
+        "file": "fuzzy-external-part.3mf",
+        "target": "snapmaker",
+        "sha256": "c839e6b2fdbe59f83936eff5a0013ca03615106d6684f98687e07a6652381570",
+        "per_part": true,
+        "painted": null,
+        "fuzzy": "external",
+        "fuzzy_paint": false,
+        "height": false,
+        "exit_code": 0,
+        "seconds": 3.97,
+        "gcode_exists": true,
+        "gcode_sha256": "acb5f9f152ded2a295a9c25ff3768a71f814daf1dfc3496c590004b5b546ca35"
+      },
+      {
+        "file": "fuzzy-external-object-control.3mf",
+        "target": "snapmaker",
+        "sha256": "7d2cfdd01ff5e04c7771368b5b55a5831089e51423a45c0a09fdd43d7ad3cf85",
+        "per_part": false,
+        "painted": null,
+        "fuzzy": "external",
+        "fuzzy_paint": false,
+        "height": false,
+        "exit_code": 0,
+        "seconds": 2.96,
+        "gcode_exists": true,
+        "gcode_sha256": "675d48c06be99422edbffb7a20f5ec398a2976eb96efacfda8505ca8a303beeb"
+      },
+      {
+        "file": "fuzzy-all-part.3mf",
+        "target": "snapmaker",
+        "sha256": "7f2e54a7ebc4db21e7a9383df597cb95f67507a3da77963449d7362cc96ac35e",
+        "per_part": true,
+        "painted": null,
+        "fuzzy": "all",
+        "fuzzy_paint": false,
+        "height": false,
+        "exit_code": 0,
+        "seconds": 4.0,
+        "gcode_exists": true,
+        "gcode_sha256": "4d3b2780db4498d5ba89d509cfbec9dacf566b36c2066e4a2be6bdbf383598d6"
+      },
+      {
+        "file": "fuzzy-painted-part.3mf",
+        "target": "snapmaker",
+        "sha256": "f3ae04ee3f269505df859b45948a5b44af245f95c50fef9594fd0ebbc67356ba",
+        "per_part": true,
+        "painted": null,
+        "fuzzy": "none",
+        "fuzzy_paint": true,
+        "height": false,
+        "exit_code": 0,
+        "seconds": 4.11,
+        "gcode_exists": true,
+        "gcode_sha256": "8a951082e2c4bbf641d4763f84496e92efd6fadba613dda7a38a258056ffdc4a"
+      },
+      {
+        "file": "painted-fuzzy-part.3mf",
+        "target": "snapmaker",
+        "sha256": "7e0ce567a310700d0140b98307df4de167b9bc68ab307faccdc286c6a13eb402",
+        "per_part": true,
+        "painted": "all",
+        "fuzzy": "external",
+        "fuzzy_paint": false,
+        "height": false,
+        "exit_code": 0,
+        "seconds": 4.24,
+        "gcode_exists": true,
+        "gcode_sha256": "359ab4754ef700c82b6b1b6dbba43579812db4fbc69f107f4787f338a310abb8"
+      },
+      {
+        "file": "fuzzy-height-part.3mf",
+        "target": "snapmaker",
+        "sha256": "1015922ef3bebb5dd4386ba3368486d85cd9f95a6a558b4bddd57f83e96f9250",
+        "per_part": true,
+        "painted": null,
+        "fuzzy": "none",
+        "fuzzy_paint": false,
+        "height": true,
+        "exit_code": 0,
+        "seconds": 3.33,
+        "gcode_exists": true,
+        "gcode_sha256": "eb887134d39efe23cf0b25dbdb1bd5b14de7c54b9cf7d64b32d21776e5a35ad2"
+      }
+    ],
+    "painted_fuzzy_measurements": {
+      "accepted_cases": 11,
+      "comparisons": [
+        {
+          "case": "parts-reference",
+          "first_ingredient_share": {
+            "12.5mm": 0.3317692252015597,
+            "37.5mm": 0.6145321156149889,
+            "25mm": 0.49705726542402723
+          },
+          "physical_tools": {
+            "12.5mm": [
+              0,
+              1
+            ],
+            "37.5mm": [
+              0,
+              1
+            ],
+            "25mm": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "case": "parts-object-control",
+          "first_ingredient_share": {
+            "12.5mm": 0.6145321156149889,
+            "37.5mm": 0.6145321156149889,
+            "25mm": 0.6145321156149889
+          },
+          "physical_tools": {
+            "12.5mm": [
+              0,
+              1
+            ],
+            "37.5mm": [
+              0,
+              1
+            ],
+            "25mm": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "case": "painted-part",
+          "first_ingredient_share": {
+            "12.5mm": 0.3317692252015597,
+            "37.5mm": 0.6145321156149889,
+            "25mm": 0.49705726542402723
+          },
+          "physical_tools": {
+            "12.5mm": [
+              0,
+              1
+            ],
+            "37.5mm": [
+              0,
+              1
+            ],
+            "25mm": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "case": "painted-object-control",
+          "first_ingredient_share": {
+            "12.5mm": 0.6145321156149889,
+            "37.5mm": 0.6145321156149889,
+            "25mm": 0.6145321156149889
+          },
+          "physical_tools": {
+            "12.5mm": [
+              0,
+              1
+            ],
+            "37.5mm": [
+              0,
+              1
+            ],
+            "25mm": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "case": "painted-zones-part",
+          "first_ingredient_share": {
+            "12.5mm": 0.33177059495015093,
+            "37.5mm": 0.6145336309238247,
+            "25mm": 0.4970565777711562
+          },
+          "physical_tools": {
+            "12.5mm": [
+              0,
+              1
+            ],
+            "37.5mm": [
+              0,
+              1
+            ],
+            "25mm": [
+              0,
+              1
+            ]
+          },
+          "opposite_physical_zone_tools": {
+            "12.5mm": [
+              2
+            ],
+            "37.5mm": [
+              2
+            ],
+            "25mm": [
+              2
+            ]
+          }
+        },
+        {
+          "case": "fuzzy-external-part",
+          "first_ingredient_share": {
+            "12.5mm": 0.3360433215156554,
+            "37.5mm": 0.6123581705113922,
+            "25mm": 0.49663866136242707
+          },
+          "physical_tools": {
+            "12.5mm": [
+              0,
+              1
+            ],
+            "37.5mm": [
+              0,
+              1
+            ],
+            "25mm": [
+              0,
+              1
+            ]
+          },
+          "texture": {
+            "12.5mm": {
+              "vertices": 5772,
+              "smooth_vertices": 120,
+              "outward_displaced_vertices": 1508
+            },
+            "37.5mm": {
+              "vertices": 5843,
+              "smooth_vertices": 120,
+              "outward_displaced_vertices": 1674
+            },
+            "25mm": {
+              "vertices": 5456,
+              "smooth_vertices": 116,
+              "outward_displaced_vertices": 1411
+            }
+          }
+        },
+        {
+          "case": "fuzzy-external-object-control",
+          "first_ingredient_share": {
+            "12.5mm": 0.6119896459759256,
+            "37.5mm": 0.6097067883329892,
+            "25mm": 0.611540064872418
+          },
+          "physical_tools": {
+            "12.5mm": [
+              0,
+              1
+            ],
+            "37.5mm": [
+              0,
+              1
+            ],
+            "25mm": [
+              0,
+              1
+            ]
+          },
+          "texture": {
+            "12.5mm": {
+              "vertices": 5680,
+              "smooth_vertices": 120,
+              "outward_displaced_vertices": 1547
+            },
+            "37.5mm": {
+              "vertices": 5762,
+              "smooth_vertices": 120,
+              "outward_displaced_vertices": 1531
+            },
+            "25mm": {
+              "vertices": 5874,
+              "smooth_vertices": 116,
+              "outward_displaced_vertices": 1610
+            }
+          }
+        },
+        {
+          "case": "fuzzy-all-part",
+          "first_ingredient_share": {
+            "12.5mm": 0.33505990397054974,
+            "37.5mm": 0.6100742268472342,
+            "25mm": 0.4963518790586185
+          },
+          "physical_tools": {
+            "12.5mm": [
+              0,
+              1
+            ],
+            "37.5mm": [
+              0,
+              1
+            ],
+            "25mm": [
+              0,
+              1
+            ]
+          },
+          "texture": {
+            "12.5mm": {
+              "vertices": 5722,
+              "smooth_vertices": 120,
+              "outward_displaced_vertices": 1593
+            },
+            "37.5mm": {
+              "vertices": 5843,
+              "smooth_vertices": 120,
+              "outward_displaced_vertices": 1655
+            },
+            "25mm": {
+              "vertices": 5541,
+              "smooth_vertices": 116,
+              "outward_displaced_vertices": 1465
+            }
+          }
+        },
+        {
+          "case": "fuzzy-painted-part",
+          "first_ingredient_share": {
+            "12.5mm": 0.3349040948568166,
+            "37.5mm": 0.6110622669856991,
+            "25mm": 0.4963054894606235
+          },
+          "physical_tools": {
+            "12.5mm": [
+              0,
+              1
+            ],
+            "37.5mm": [
+              0,
+              1
+            ],
+            "25mm": [
+              0,
+              1
+            ]
+          },
+          "texture": {
+            "12.5mm": {
+              "vertices": 5928,
+              "smooth_vertices": 120,
+              "outward_displaced_vertices": 1675
+            },
+            "37.5mm": {
+              "vertices": 5659,
+              "smooth_vertices": 120,
+              "outward_displaced_vertices": 1429
+            },
+            "25mm": {
+              "vertices": 5500,
+              "smooth_vertices": 116,
+              "outward_displaced_vertices": 1497
+            }
+          }
+        },
+        {
+          "case": "painted-fuzzy-part",
+          "first_ingredient_share": {
+            "12.5mm": 0.3340655559659935,
+            "37.5mm": 0.6098222845215973,
+            "25mm": 0.4957330323629849
+          },
+          "physical_tools": {
+            "12.5mm": [
+              0,
+              1
+            ],
+            "37.5mm": [
+              0,
+              1
+            ],
+            "25mm": [
+              0,
+              1
+            ]
+          },
+          "texture": {
+            "12.5mm": {
+              "vertices": 5707,
+              "smooth_vertices": 120,
+              "outward_displaced_vertices": 1537
+            },
+            "37.5mm": {
+              "vertices": 5733,
+              "smooth_vertices": 120,
+              "outward_displaced_vertices": 1566
+            },
+            "25mm": {
+              "vertices": 5670,
+              "smooth_vertices": 116,
+              "outward_displaced_vertices": 1577
+            }
+          }
+        },
+        {
+          "case": "fuzzy-height-part",
+          "first_ingredient_share": {
+            "12.5mm": 0.335694624020107,
+            "37.5mm": 0.6097418568080883,
+            "25mm": 0.4942442813806679
+          },
+          "physical_tools": {
+            "12.5mm": [
+              0,
+              1
+            ],
+            "37.5mm": [
+              0,
+              1
+            ],
+            "25mm": [
+              0,
+              1
+            ]
+          },
+          "texture": {
+            "12.5mm": {
+              "vertices": 5731,
+              "smooth_vertices": 120,
+              "outward_displaced_vertices": 1517
+            },
+            "37.5mm": {
+              "vertices": 5717,
+              "smooth_vertices": 120,
+              "outward_displaced_vertices": 1526
+            },
+            "25mm": {
+              "vertices": 5570,
+              "smooth_vertices": 116,
+              "outward_displaced_vertices": 1557
+            }
+          }
+        }
+      ],
+      "gcode_sha256": {
+        "parts-reference": "287ccd7e8da4d305fe66a6d72092b60be87f90866589176e57d76bd410f4ac12",
+        "parts-object-control": "945bab3d1aa64bc48cfd5c44e8fc702ffed9e955ec9922c0c50b6fd961227c57",
+        "fuzzy-external-object-control": "675d48c06be99422edbffb7a20f5ec398a2976eb96efacfda8505ca8a303beeb",
+        "fuzzy-external-part": "acb5f9f152ded2a295a9c25ff3768a71f814daf1dfc3496c590004b5b546ca35",
+        "painted-object-control": "b9ce22c75e8a0b70cb9b6fe27f5e94a9dadafa267129ec9e46fd9b762570c798",
+        "fuzzy-height-part": "eb887134d39efe23cf0b25dbdb1bd5b14de7c54b9cf7d64b32d21776e5a35ad2",
+        "painted-part": "ff1c1a20905116eb517dc6f48e2dada123f363631b12676f0810469ad61ea541",
+        "fuzzy-painted-part": "8a951082e2c4bbf641d4763f84496e92efd6fadba613dda7a38a258056ffdc4a",
+        "painted-fuzzy-part": "359ab4754ef700c82b6b1b6dbba43579812db4fbc69f107f4787f338a310abb8",
+        "painted-zones-part": "e80d44fa74856ccd3bb61cc6f812be132d025f2c582d4f87b435257962ff14bb",
+        "fuzzy-all-part": "4d3b2780db4498d5ba89d509cfbec9dacf566b36c2066e4a2be6bdbf383598d6"
+      }
+    },
+    "method": "Final modifier and material G-code bytes match measured outputs after removing exactly one validated creation-timestamp line. Fuzzy output varies, so painted/fuzzy was measured again."
+  },
+  "tests": {
+    "native": {
+      "cases": 22,
+      "assertions": 13332,
+      "artifact_output_enabled": true
+    },
+    "native_and_legacy_selection": {
+      "cases": 58,
+      "assertions": 22281
+    },
+    "native_flags": "--order rand --warn NoAssertions --rng-seed 0xBEEF",
+    "node_engine_cases": 386,
+    "node_excludes": "real_file.test.mjs requires an explicit file argument",
+    "workbench_cases": 143,
+    "workbench_build": "passed; emitted modules match source after removing verified build import cache keys",
+    "python_tool_cases": 27,
+    "generated_xml_value_pairs": 49
+  },
+  "before": {
+    "native_serializer": "Qualified save/reload returned zero materials instead of two. Entire-default headless JSON crashes were excluded from this feature failure.",
+    "qualified_red_log_sha256": "3fcadab0bb7823497aa44eb99c5e14c3242b00d43be6f4562a6aaa25a001238c",
+    "old_runtime_runs": [
+      {
+        "file": "walls-one.3mf",
+        "sha256": "898bc327e1f5bc0f3582415ce5b9b936d52efdb0114c2a0f78d20ad813439057",
+        "target": "snapmaker",
+        "material_config": {
+          "extruder": "5",
+          "wall_loops": "1"
+        },
+        "exit_code": 4294967290,
+        "seconds": 1.15,
+        "gcode_exists": false,
+        "gcode_sha256": null
+      },
+      {
+        "file": "walls-four.3mf",
+        "sha256": "0ea4d915286f23dae33da88cb31a9a16a3df7e432e8fb062497ddcc7f5cfae33",
+        "target": "snapmaker",
+        "material_config": {
+          "extruder": "5",
+          "wall_loops": "4"
+        },
+        "exit_code": 4294967290,
+        "seconds": 0.86,
+        "gcode_exists": false,
+        "gcode_sha256": null
+      },
+      {
+        "file": "density-low.3mf",
+        "sha256": "7e413fcc931bf0c6ec321505bce6bb908b88b4968018088abe97eebe69fb9c94",
+        "target": "snapmaker",
+        "material_config": {
+          "extruder": "5",
+          "sparse_infill_density": "15%"
+        },
+        "exit_code": 4294967290,
+        "seconds": 0.85,
+        "gcode_exists": false,
+        "gcode_sha256": null
+      },
+      {
+        "file": "density-high.3mf",
+        "sha256": "8921a1fc2e3715b5c2dfdae0eae2247ded9a20850556ffa12ee1b48adc00d45d",
+        "target": "snapmaker",
+        "material_config": {
+          "extruder": "5",
+          "sparse_infill_density": "80%"
+        },
+        "exit_code": 4294967290,
+        "seconds": 0.82,
+        "gcode_exists": false,
+        "gcode_sha256": null
+      },
+      {
+        "file": "physical.3mf",
+        "sha256": "fd7071443638a03541b488d242257be8b1eb7c8b8dce5ff2fa20cf966c6301fe",
+        "target": "snapmaker",
+        "material_config": {
+          "extruder": "3"
+        },
+        "exit_code": 4294967290,
+        "seconds": 0.83,
+        "gcode_exists": false,
+        "gcode_sha256": null
+      }
+    ],
+    "old_runtime_dll_sha256": "8a1819c1ec2117e5d268040c1215c5571aa270aa6e919dea7fe796a61883ab85",
+    "ordinary_part_selectors": "Independent archive comparison rejected dropped grouped selectors before the reader fix."
+  },
+  "strict_validation_control": {
+    "input": {
+      "records": [
+        {
+          "file": "invalid-enum.3mf",
+          "target": "snapmaker",
+          "sha256": "3890e22efcd41a422fc30caa5bee21c1f293a8ab70dd45e8b1d0d6d74ef2af05"
+        }
+      ]
+    },
+    "before": [
+      {
+        "file": "invalid-enum.3mf",
+        "target": "snapmaker",
+        "sha256": "3890e22efcd41a422fc30caa5bee21c1f293a8ab70dd45e8b1d0d6d74ef2af05",
+        "exit_code": 0,
+        "seconds": 6.98,
+        "gcode_exists": true,
+        "gcode_sha256": "b5264450bfe4c651bff6cbee69d0244afd6a887d6859b03cb4d0f1fb5198e68c"
+      }
+    ],
+    "after": [
+      {
+        "file": "invalid-enum.3mf",
+        "target": "snapmaker",
+        "sha256": "3890e22efcd41a422fc30caa5bee21c1f293a8ab70dd45e8b1d0d6d74ef2af05",
+        "exit_code": 4294967290,
+        "seconds": 0.75,
+        "gcode_exists": false,
+        "gcode_sha256": null
+      }
+    ],
+    "result": "An invalid fuzzy_skin enum previously substituted a default and sliced. The final reader rejects it without G-code even with general forward compatibility enabled."
+  },
+  "limits": {
+    "cli_export_3mf": {
+      "control_results": [
+        {
+          "runtime": "painted",
+          "exit_code": 3221225477,
+          "saved": false
+        },
+        {
+          "runtime": "materials",
+          "exit_code": 3221225477,
+          "saved": false
+        }
+      ],
+      "meaning": "An unchanged no-material project crashes in both previous and new builds. Core store_bbs_3mf/load_bbs_3mf is tested; CLI full-project export remains unqualified."
+    },
+    "core_save_config": "Actual fixture setting subset; full defaults for slicing. Entire-default headless JSON export crashed before qualification.",
+    "feature_control": "Equivalent material and local selectors match wall and infill extrusion. Whole-domain mode did not establish physical infill isolation for a wall-only selector.",
+    "other_targets": "Material-table conversion to stock Snapmaker, Bambu, Orca and Prusa is refused.",
+    "not_rerun": "Older 18-case curve corpus, physical and GUI checks were not rerun for this increment."
+  },
+  "evidence_applicability": {
+    "previous_material_module_sha256_lf": "8554b3043ec34a5b6530b732933aea7c3290da2ed0bae78c5a503c08a23a450e",
+    "followup": "Removed a surplus blank line at EOF. No executable statements changed. All six focused material tests and the Workbench build pass again."
+  }
+}

@@ -38,3 +38,12 @@ test('a config with a tower gets the spot on every plate; one without is untouch
   const none = { enable_prime_tower: '1', wipe_tower_x: ['13'] };
   assert.equal(placePrimeTower(none), null); assert.deepEqual(none.wipe_tower_x, ['13']);
 });
+
+test('tower placement avoids the selected printer exclusion boxes',()=>{
+  const spot=primeTowerSpot({x0:0,x1:256,y0:0,y1:256},{x0:80,x1:194,y0:62,y1:192},
+    {width:35,keepoutBoxes:[{min:[0,0],max:[18,28]}]});
+  assert.ok(spot.clear);
+  assert.notDeepEqual([spot.x,spot.y],[16,16]);
+  assert.ok(spot.x-16>=18 || spot.y-16>=28);
+  assert.equal(primeTowerSpot({x0:0,x1:256,y0:0,y1:256},null,{keepoutBoxes:[{min:[0,0],max:[256,256]}]}),null);
+});

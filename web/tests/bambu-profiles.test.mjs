@@ -98,3 +98,14 @@ test('H3C exports nine project colours with extruder variants, not nine invented
     assert.equal(cfg.printer_settings_id,name);assert.equal(cfg.printable_height,'325');
   }
 });
+
+test('native Bambu archive places an enabled tower inside the selected printer bed',async()=>{
+  const source=readProject(await readZip(readFileSync(new URL('../../tests/fixtures/height-range-settings/cube-with-band.3mf',import.meta.url))),{allowNegative:true,allowModifiers:true});
+  const configured=structuredClone(setup);
+  Object.assign(configured.process,{enable_prime_tower:'1',prime_tower_width:'35'});
+  const output=convertProject(source,1,null,{target:'bambu',bambuSetup:configured,
+    layout:{width:256,depth:256,copies:1,tower:true},preserveSourceSettings:true});
+  const cfg=JSON.parse(new TextDecoder().decode(output.entries.get('Metadata/project_settings.config')));
+  assert.deepEqual(cfg.wipe_tower_x,['16']);assert.deepEqual(cfg.wipe_tower_y,['16']);
+  assert.ok(Number(cfg.wipe_tower_y[0])+120+16<=256,'tower growth and margin fit the actual bed');
+});

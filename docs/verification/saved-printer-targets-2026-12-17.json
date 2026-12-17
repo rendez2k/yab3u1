@@ -1,0 +1,957 @@
+{
+  "captured_utc": "2026-12-17T18:52:05.216157+00:00",
+  "base_commit": "ea86d0861ef9ba4d5c2d7ce6e0df1fa88903ccd5",
+  "source_sha256_lf": {
+    "web/shared/printerTargets.js": "39eea327da4808ceda6b332de4c968d4f48a4a21e6d6cd772e13e29d1596623f",
+    "web/shared/printerTargetsPanel.js": "74de47643592db18532eab50d9870ae3b5b16e21cbe59153eee7e3c346bf9fc3",
+    "web/shared/convertSession.js": "296bd286b366e37de31556619146b27fa57354c80d486fa0d898787a682db8fa",
+    "web/shared/bambuPrinterPicker.js": "83e62c2027cc018ab7de5937c21cb78476f7ebddf12e9fef8db5e491cfeed770",
+    "web/shared/primeTower.js": "e6d9f914775b52d879046822a8636873c45d397ccebf84609ed370402d4f82e4",
+    "web/shared/project.js": "e6249392fcfb80e1d636c53e12dfd00ce192532a0412d3e8310918250a972531",
+    "web/convert-page.js": "1d5ecf79ca2c7ecef14dbddbf24d1efab6219a89038485a779b1eec6e7311321",
+    "web/index.html": "feca1ee9d6b92d1f756fd7b905c78295f8a43a210f77eada3b21989c561972d9",
+    "web/tests/printer-targets.test.mjs": "1981e1955ad9557fea4784df28b2326bdc76c517fc5f75a279563d055e9b076e",
+    "web/tests/saved-target-export.test.mjs": "82eee86742f4401b7ca1c0ce79971bbf7122034603fe47a01c84960410a952c3",
+    "web/tests/bambu-profiles.test.mjs": "04afb392f2ed68b78482351a1e7e89927ae07b77fd29407bcbe97514745ca739",
+    "web/tests/prime-tower.test.mjs": "79e132e2a916ba9a854ffd331c7a6f6903dc01161b6d5115a7278b9e225a750c",
+    "experiments/workbench/printer-targets-panel.test.mjs": "cbb56c33f37ea3c4c7377bcfe7532d7e4d6e0f1009f028b26e1e8c00e02d0796",
+    "tools/check-saved-printer-targets.mjs": "86c7970c936a094d6d4f0d9bedfc9903fceec13fdb65960abaacb5fadef20b7c",
+    "tools/check-printer-targets-browser.mjs": "3399eb083c94309f635654339a273f0dbd143ffff927e24a35ff3fcc738fb55e",
+    "tools/verify-saved-printer-targets.py": "d53519d79415ee81ac2e2aa9431a97e9dfc4e9b19827c255d579aff77e1a6143"
+  },
+  "built_runtime_sha256": {
+    "shared/printerTargets.js": "39eea327da4808ceda6b332de4c968d4f48a4a21e6d6cd772e13e29d1596623f",
+    "shared/printerTargetsPanel.js": "74de47643592db18532eab50d9870ae3b5b16e21cbe59153eee7e3c346bf9fc3",
+    "shared/convertSession.js": "ab33cbfcb366a8116343cfe74979b82993d35b1775ed239749c29e8affb1015f",
+    "shared/bambuPrinterPicker.js": "8a6e6c8dab65774629ad241a05bbc2c778b030fe165753892907376d1cf9fc84",
+    "shared/primeTower.js": "f5a55e1b456141fc61c920d364bbd557dfd523392f08f869e1e444ace7b43d49",
+    "shared/project.js": "16c196b6985c233744f610b8d480889cc40c78e61d9a21cdb1865aa105a37223",
+    "convert-page.js": "f7dbe46ee7b4faf84f5f7dbefcfc05d38cf7e854d370bc6310f35c41e7aed3d9",
+    "index.html": "a6a09b5668f6b328c82feaaa35a3262205defd5c7537a245d7284a10ac560653"
+  },
+  "native_runtime_sha256": {
+    "C:/Program Files/Bambu Studio/bambu-studio.exe": "73e626fc06484a38f2b26a5e4e21a1a7d80ba2969ad3993d497bc7d21b34a129",
+    "C:/Program Files/Bambu Studio/BambuStudio.dll": "159143038f5e71f8de0d08e19419b2f4495a8783c82ea4dfcc36f9d77934675d",
+    "analysis-previews/bambu-snapmaker-20261216/snapmaker-runtime/snapmaker-orca.exe": "011109a220f16ba64e8d60d6bd0dc419b34ca1c3cbc2b76d7c097788f3ef9d75",
+    "analysis-previews/bambu-snapmaker-20261216/snapmaker-runtime/Snapmaker_Orca.dll": "35181a58f49f765eae126639a399f1961117f126f69fca2a2897e20c23a38f57"
+  },
+  "browser": {
+    "browser": "159.0.4402.55",
+    "playwright": "1.58.2",
+    "boundary": "built local converter with real browser workers, localStorage, backup/restore, native download and thumbnails",
+    "steps": [
+      "saved two same-slicer printers with distinct nozzles and one named group",
+      "reloaded page and source file; targets and membership persisted",
+      "exported two distinct projects with real worker-rendered thumbnails; current setup retained",
+      "downloaded library backup and restored it after an edit",
+      "refused incompatible restore without replacing the saved library",
+      "restored two native Bambu snapshots and exported a four-printer group without changing the visible P1S setup"
+    ],
+    "bundle": "cube-with-band-Workshop-2-targets.zip",
+    "errors": []
+  },
+  "worker": {
+    "targets": [
+      {
+        "id": "x1",
+        "name": "Workshop X1",
+        "target": "bambu",
+        "nozzle": "auto",
+        "machine": "Bambu Lab X1 Carbon 0.4 nozzle"
+      },
+      {
+        "id": "p1",
+        "name": "Workshop P1S",
+        "target": "bambu",
+        "nozzle": "auto",
+        "machine": "Bambu Lab P1S 0.4 nozzle"
+      },
+      {
+        "id": "u0",
+        "name": "U1 0.4",
+        "target": "snapmaker",
+        "nozzle": "0.4"
+      },
+      {
+        "id": "u1",
+        "name": "U1 0.6",
+        "target": "snapmaker",
+        "nozzle": "0.6"
+      }
+    ],
+    "library_sha256": "911c594330ae84f67b8441c0dc97900c439d7aa2a08fe403c35c9622f2dbef3a",
+    "cases": [
+      {
+        "source": "tests/fixtures/height-range-settings/cube-with-band.3mf",
+        "source_sha256": "6c82f2ca9c919f1513a4cf9f653018553e8947f35bab5de9983a8e8b39bb6d14",
+        "folder": "case-0",
+        "bundle": "cube-with-band-Workshop-4-targets.zip",
+        "exports": [
+          {
+            "id": "x1",
+            "file": "cube-with-band-1-Workshop-X1-bambu.3mf",
+            "sha256": "dec84083ffa0592d65ab60f331c03df995a923f708586405d02085f387de665a",
+            "target": "bambu",
+            "printer": "Bambu Lab X1 Carbon 0.4 nozzle",
+            "nozzle": [
+              "0.4"
+            ]
+          },
+          {
+            "id": "p1",
+            "file": "cube-with-band-2-Workshop-P1S-bambu.3mf",
+            "sha256": "f292739336e62b317859f1711ddbf713457a71d95a3d1f535f74de7d68aa738a",
+            "target": "bambu",
+            "printer": "Bambu Lab P1S 0.4 nozzle",
+            "nozzle": [
+              "0.4"
+            ]
+          },
+          {
+            "id": "u0",
+            "file": "cube-with-band-3-U1-0.4-snapmaker.3mf",
+            "sha256": "27d8d9c54f1d23b6d63f77c9c5bc4274896aaf2305a89e2bc80d7ee3133619d9",
+            "target": "snapmaker",
+            "printer": "Snapmaker U1 (0.4 nozzle)",
+            "nozzle": [
+              "0.4"
+            ]
+          },
+          {
+            "id": "u1",
+            "file": "cube-with-band-4-U1-0.6-snapmaker.3mf",
+            "sha256": "4da87abd5a4c5699edc40e7cafb967662f0761d1a3e4753e0ed56f2c724a3c0f",
+            "target": "snapmaker",
+            "printer": "Snapmaker U1 (0.6 nozzle)",
+            "nozzle": [
+              "0.6"
+            ]
+          }
+        ],
+        "report": "YAB3D: Workshop\nSelected source plate: 1\n\nWorkshop X1 (bambu): cube-with-band-1-Workshop-X1-bambu.3mf\nWorkshop P1S (bambu): cube-with-band-2-Workshop-P1S-bambu.3mf\nU1 0.4 (snapmaker): cube-with-band-3-U1-0.4-snapmaker.3mf\nU1 0.6 (snapmaker): cube-with-band-4-U1-0.6-snapmaker.3mf"
+      },
+      {
+        "source": "analysis-previews/painted-fuzzy-gradients-20261217/download-parrot/session-native-gradient.3mf",
+        "source_sha256": "baaa0cf7053414a20591a4809f47f03ee557cd246f70d9cf2ec5a405b11fbeb8",
+        "folder": "case-1",
+        "bundle": "painted-custom-Workshop-2-targets.zip",
+        "exports": [
+          {
+            "id": "x1",
+            "file": "painted-custom-1-Workshop-X1-bambu.3mf",
+            "sha256": "4e58d90f6b46f6f8e2a752bb78ddfc84a0f6a1550444ee7ffa9622a2fb95eacb",
+            "target": "bambu",
+            "printer": "Bambu Lab X1 Carbon 0.4 nozzle",
+            "nozzle": [
+              "0.4"
+            ]
+          },
+          {
+            "id": "p1",
+            "file": "painted-custom-2-Workshop-P1S-bambu.3mf",
+            "sha256": "8257b9792a30653bab4b46288d5092424e5b22994ad099f0598a425fcb212533",
+            "target": "bambu",
+            "printer": "Bambu Lab P1S 0.4 nozzle",
+            "nozzle": [
+              "0.4"
+            ]
+          },
+          {
+            "id": "u0",
+            "skipped": "Native blends: this project requires the Snapmaker Native Gradients fork. Select that fork explicitly."
+          },
+          {
+            "id": "u1",
+            "skipped": "Native blends: this project requires the Snapmaker Native Gradients fork. Select that fork explicitly."
+          }
+        ],
+        "report": "YAB3D: Workshop\nSelected source plate: 1\n\nWorkshop X1 (bambu): painted-custom-1-Workshop-X1-bambu.3mf\nWorkshop P1S (bambu): painted-custom-2-Workshop-P1S-bambu.3mf\nSKIPPED U1 0.4 (snapmaker): Native blends: this project requires the Snapmaker Native Gradients fork. Select that fork explicitly.\nSKIPPED U1 0.6 (snapmaker): Native blends: this project requires the Snapmaker Native Gradients fork. Select that fork explicitly."
+      }
+    ]
+  },
+  "checks": {
+    "archives": [
+      {
+        "boundary": "production worker",
+        "file": "cube-with-band-1-Workshop-X1-bambu.3mf",
+        "triangles": 36,
+        "filament_leaves": {
+          "1": 12
+        },
+        "max_coordinate_error_mm": 2.162500578606341e-08,
+        "translation_mm": [
+          8.000000008223651e-06,
+          8.000000008223651e-06,
+          0
+        ],
+        "source_sha256": "6c82f2ca9c919f1513a4cf9f653018553e8947f35bab5de9983a8e8b39bb6d14",
+        "output_sha256": "dec84083ffa0592d65ab60f331c03df995a923f708586405d02085f387de665a"
+      },
+      {
+        "boundary": "production worker",
+        "file": "cube-with-band-2-Workshop-P1S-bambu.3mf",
+        "triangles": 36,
+        "filament_leaves": {
+          "1": 12
+        },
+        "max_coordinate_error_mm": 2.162500578606341e-08,
+        "translation_mm": [
+          8.000000008223651e-06,
+          8.000000008223651e-06,
+          0
+        ],
+        "source_sha256": "6c82f2ca9c919f1513a4cf9f653018553e8947f35bab5de9983a8e8b39bb6d14",
+        "output_sha256": "f292739336e62b317859f1711ddbf713457a71d95a3d1f535f74de7d68aa738a"
+      },
+      {
+        "boundary": "production worker",
+        "file": "cube-with-band-3-U1-0.4-snapmaker.3mf",
+        "triangles": 36,
+        "filament_leaves": {
+          "1": 12
+        },
+        "max_coordinate_error_mm": 2.162500578606341e-08,
+        "translation_mm": [
+          7.500008000000008,
+          8.000008000000008,
+          0
+        ],
+        "source_sha256": "6c82f2ca9c919f1513a4cf9f653018553e8947f35bab5de9983a8e8b39bb6d14",
+        "output_sha256": "27d8d9c54f1d23b6d63f77c9c5bc4274896aaf2305a89e2bc80d7ee3133619d9"
+      },
+      {
+        "boundary": "production worker",
+        "file": "cube-with-band-4-U1-0.6-snapmaker.3mf",
+        "triangles": 36,
+        "filament_leaves": {
+          "1": 12
+        },
+        "max_coordinate_error_mm": 2.162500578606341e-08,
+        "translation_mm": [
+          7.500008000000008,
+          8.000008000000008,
+          0
+        ],
+        "source_sha256": "6c82f2ca9c919f1513a4cf9f653018553e8947f35bab5de9983a8e8b39bb6d14",
+        "output_sha256": "4da87abd5a4c5699edc40e7cafb967662f0761d1a3e4753e0ed56f2c724a3c0f"
+      },
+      {
+        "boundary": "production worker",
+        "file": "painted-custom-1-Workshop-X1-bambu.3mf",
+        "triangles": 81686,
+        "materials": 0,
+        "gradients": 5,
+        "xy_translation_mm": [
+          -35.92669279331864,
+          -8.0
+        ],
+        "maximum_coordinate_error_mm": 1.4210854715202004e-14,
+        "coordinate_tolerance_mm": 1e-06,
+        "source_sha256": "baaa0cf7053414a20591a4809f47f03ee557cd246f70d9cf2ec5a405b11fbeb8",
+        "output_sha256": "4e58d90f6b46f6f8e2a752bb78ddfc84a0f6a1550444ee7ffa9622a2fb95eacb"
+      },
+      {
+        "boundary": "production worker",
+        "file": "painted-custom-2-Workshop-P1S-bambu.3mf",
+        "triangles": 81686,
+        "materials": 0,
+        "gradients": 5,
+        "xy_translation_mm": [
+          -35.92669279331864,
+          -8.0
+        ],
+        "maximum_coordinate_error_mm": 1.4210854715202004e-14,
+        "coordinate_tolerance_mm": 1e-06,
+        "source_sha256": "baaa0cf7053414a20591a4809f47f03ee557cd246f70d9cf2ec5a405b11fbeb8",
+        "output_sha256": "8257b9792a30653bab4b46288d5092424e5b22994ad099f0598a425fcb212533"
+      },
+      {
+        "boundary": "browser download",
+        "file": "cube-with-band-1-Workshop-fine-snapmaker.3mf",
+        "sha256": "3ac24083bff609efb0f7b2c0746218fdf44e2f4ed422be8a68fa5d2ad0534c20",
+        "triangles": 36,
+        "filament_leaves": {
+          "1": 12
+        },
+        "max_coordinate_error_mm": 2.162500578606341e-08,
+        "translation_mm": [
+          7.500008000000008,
+          8.000008000000008,
+          0
+        ],
+        "source_sha256": "6c82f2ca9c919f1513a4cf9f653018553e8947f35bab5de9983a8e8b39bb6d14",
+        "output_sha256": "3ac24083bff609efb0f7b2c0746218fdf44e2f4ed422be8a68fa5d2ad0534c20"
+      },
+      {
+        "boundary": "browser download",
+        "file": "cube-with-band-2-Workshop-fast-snapmaker.3mf",
+        "sha256": "e69f8ed1222c38363b380385092d56c3174ef2d77e0b4b2056589dc857e62dce",
+        "triangles": 36,
+        "filament_leaves": {
+          "1": 12
+        },
+        "max_coordinate_error_mm": 2.162500578606341e-08,
+        "translation_mm": [
+          7.500008000000008,
+          8.000008000000008,
+          0
+        ],
+        "source_sha256": "6c82f2ca9c919f1513a4cf9f653018553e8947f35bab5de9983a8e8b39bb6d14",
+        "output_sha256": "e69f8ed1222c38363b380385092d56c3174ef2d77e0b4b2056589dc857e62dce"
+      },
+      {
+        "boundary": "browser download",
+        "file": "cube-with-band-1-Workshop-X1-bambu.3mf",
+        "sha256": "b050b2edcd970984fa8df7a5031caefaa502f25a9dad66cb51083f90515e2ae6",
+        "triangles": 36,
+        "filament_leaves": {
+          "1": 12
+        },
+        "max_coordinate_error_mm": 2.162500578606341e-08,
+        "translation_mm": [
+          8.000000008223651e-06,
+          8.000000008223651e-06,
+          0
+        ],
+        "source_sha256": "6c82f2ca9c919f1513a4cf9f653018553e8947f35bab5de9983a8e8b39bb6d14",
+        "output_sha256": "b050b2edcd970984fa8df7a5031caefaa502f25a9dad66cb51083f90515e2ae6"
+      },
+      {
+        "boundary": "browser download",
+        "file": "cube-with-band-2-Workshop-P1S-bambu.3mf",
+        "sha256": "c47106b2273b029f6581fcc06e3d27031f30df0e0213c6f8fd465e5b3c5c2b14",
+        "triangles": 36,
+        "filament_leaves": {
+          "1": 12
+        },
+        "max_coordinate_error_mm": 2.162500578606341e-08,
+        "translation_mm": [
+          8.000000008223651e-06,
+          8.000000008223651e-06,
+          0
+        ],
+        "source_sha256": "6c82f2ca9c919f1513a4cf9f653018553e8947f35bab5de9983a8e8b39bb6d14",
+        "output_sha256": "c47106b2273b029f6581fcc06e3d27031f30df0e0213c6f8fd465e5b3c5c2b14"
+      },
+      {
+        "boundary": "browser download",
+        "file": "cube-with-band-3-U1-0.4-snapmaker.3mf",
+        "sha256": "55a4d6147db9b5025ccc0eaac29bd82b5b4bd50b5e9f395c2b5de8fe3384421a",
+        "triangles": 36,
+        "filament_leaves": {
+          "1": 12
+        },
+        "max_coordinate_error_mm": 2.162500578606341e-08,
+        "translation_mm": [
+          7.500008000000008,
+          8.000008000000008,
+          0
+        ],
+        "source_sha256": "6c82f2ca9c919f1513a4cf9f653018553e8947f35bab5de9983a8e8b39bb6d14",
+        "output_sha256": "55a4d6147db9b5025ccc0eaac29bd82b5b4bd50b5e9f395c2b5de8fe3384421a"
+      },
+      {
+        "boundary": "browser download",
+        "file": "cube-with-band-4-U1-0.6-snapmaker.3mf",
+        "sha256": "c5d975dbd4f9e422b37133f32f20c11911b46dc29bcfb95b2a47c03f77552ff6",
+        "triangles": 36,
+        "filament_leaves": {
+          "1": 12
+        },
+        "max_coordinate_error_mm": 2.162500578606341e-08,
+        "translation_mm": [
+          7.500008000000008,
+          8.000008000000008,
+          0
+        ],
+        "source_sha256": "6c82f2ca9c919f1513a4cf9f653018553e8947f35bab5de9983a8e8b39bb6d14",
+        "output_sha256": "c5d975dbd4f9e422b37133f32f20c11911b46dc29bcfb95b2a47c03f77552ff6"
+      }
+    ],
+    "browser_thumbnails": [
+      {
+        "file": "cube-with-band-1-Workshop-fine-snapmaker.3mf",
+        "member": "Metadata/plate_1.png",
+        "size": [
+          512,
+          512
+        ]
+      },
+      {
+        "file": "cube-with-band-1-Workshop-fine-snapmaker.3mf",
+        "member": "Metadata/plate_1_small.png",
+        "size": [
+          128,
+          128
+        ]
+      },
+      {
+        "file": "cube-with-band-2-Workshop-fast-snapmaker.3mf",
+        "member": "Metadata/plate_1.png",
+        "size": [
+          512,
+          512
+        ]
+      },
+      {
+        "file": "cube-with-band-2-Workshop-fast-snapmaker.3mf",
+        "member": "Metadata/plate_1_small.png",
+        "size": [
+          128,
+          128
+        ]
+      },
+      {
+        "file": "cube-with-band-1-Workshop-X1-bambu.3mf",
+        "member": "Metadata/plate_1.png",
+        "size": [
+          512,
+          512
+        ]
+      },
+      {
+        "file": "cube-with-band-1-Workshop-X1-bambu.3mf",
+        "member": "Metadata/plate_1_small.png",
+        "size": [
+          128,
+          128
+        ]
+      },
+      {
+        "file": "cube-with-band-2-Workshop-P1S-bambu.3mf",
+        "member": "Metadata/plate_1.png",
+        "size": [
+          512,
+          512
+        ]
+      },
+      {
+        "file": "cube-with-band-2-Workshop-P1S-bambu.3mf",
+        "member": "Metadata/plate_1_small.png",
+        "size": [
+          128,
+          128
+        ]
+      },
+      {
+        "file": "cube-with-band-3-U1-0.4-snapmaker.3mf",
+        "member": "Metadata/plate_1.png",
+        "size": [
+          512,
+          512
+        ]
+      },
+      {
+        "file": "cube-with-band-3-U1-0.4-snapmaker.3mf",
+        "member": "Metadata/plate_1_small.png",
+        "size": [
+          128,
+          128
+        ]
+      },
+      {
+        "file": "cube-with-band-4-U1-0.6-snapmaker.3mf",
+        "member": "Metadata/plate_1.png",
+        "size": [
+          512,
+          512
+        ]
+      },
+      {
+        "file": "cube-with-band-4-U1-0.6-snapmaker.3mf",
+        "member": "Metadata/plate_1_small.png",
+        "size": [
+          128,
+          128
+        ]
+      }
+    ],
+    "slices": [
+      {
+        "file": "worker-0-x1",
+        "target": "bambu",
+        "exit_code": 0,
+        "seconds": 0.62,
+        "engine_sha256": "73e626fc06484a38f2b26a5e4e21a1a7d80ba2969ad3993d497bc7d21b34a129",
+        "project_sha256": "dec84083ffa0592d65ab60f331c03df995a923f708586405d02085f387de665a",
+        "gcode_sha256": "57b0559f0becc54423da945242594141a87b8da4f3fefd2627cf32414a60c152",
+        "model_tools": [
+          "0"
+        ],
+        "feature_extrusion_mm": {
+          "Bottom surface|T0": 15.552860000000019,
+          "Bridge|T0": 65.38607,
+          "Floating vertical shell|T0": 31.497229999999988,
+          "Gap infill|T0": 24.620619999999953,
+          "Inner wall|T0": 1061.8111499999857,
+          "Internal solid infill|T0": 132.4594200000006,
+          "Outer wall|T0": 447.03933000000035,
+          "Overhang wall|T0": 2.50776,
+          "Sparse infill|T0": 1981.1451400000353,
+          "Top surface|T0": 33.656969999999994
+        },
+        "header": [
+          "; HEADER_BLOCK_START",
+          "; BambuStudio 02.09.01.70"
+        ]
+      },
+      {
+        "file": "worker-0-p1",
+        "target": "bambu",
+        "exit_code": 0,
+        "seconds": 0.56,
+        "engine_sha256": "73e626fc06484a38f2b26a5e4e21a1a7d80ba2969ad3993d497bc7d21b34a129",
+        "project_sha256": "f292739336e62b317859f1711ddbf713457a71d95a3d1f535f74de7d68aa738a",
+        "gcode_sha256": "3214ef0e1a9e2181d2b47dabef5d2051a9a2eb8a1ecb3ee24e472ea14c16f025",
+        "model_tools": [
+          "0"
+        ],
+        "feature_extrusion_mm": {
+          "Bottom surface|T0": 15.552860000000019,
+          "Bridge|T0": 65.38607,
+          "Floating vertical shell|T0": 31.497229999999988,
+          "Gap infill|T0": 24.620619999999953,
+          "Inner wall|T0": 1061.8111499999857,
+          "Internal solid infill|T0": 132.4594200000006,
+          "Outer wall|T0": 447.03933000000035,
+          "Overhang wall|T0": 2.50776,
+          "Sparse infill|T0": 1981.1451400000353,
+          "Top surface|T0": 33.656969999999994
+        },
+        "header": [
+          "; HEADER_BLOCK_START",
+          "; BambuStudio 02.09.01.70"
+        ]
+      },
+      {
+        "file": "worker-0-u0",
+        "target": "snapmaker",
+        "exit_code": 0,
+        "seconds": 1.04,
+        "engine_sha256": "011109a220f16ba64e8d60d6bd0dc419b34ca1c3cbc2b76d7c097788f3ef9d75",
+        "project_sha256": "27d8d9c54f1d23b6d63f77c9c5bc4274896aaf2305a89e2bc80d7ee3133619d9",
+        "gcode_sha256": "82efecb71cf8bb3fb7d974d6a2eea73d3a13b1506de02f4c4fca2f361e23d48f",
+        "model_tools": [
+          "0"
+        ],
+        "feature_extrusion_mm": {
+          "Bottom surface|T0": 15.790369999999985,
+          "Bridge|T0": 8.12266,
+          "Gap infill|T0": 24.616879999999995,
+          "Inner wall|T0": 1061.807759999975,
+          "Internal Bridge|T0": 47.661549999999984,
+          "Internal solid infill|T0": 164.88882,
+          "Outer wall|T0": 447.0366999999971,
+          "Overhang wall|T0": 2.0060999999999987,
+          "Sparse infill|T0": 2015.2723800000272,
+          "Support interface|T0": 56.172230000000056,
+          "Support transition|T0": 95.29151999999968,
+          "Support|T0": 617.456120000002,
+          "Top surface|T0": 34.31364000000001
+        },
+        "header": [
+          "; HEADER_BLOCK_START",
+          "; generated by Snapmaker Orca 2.4.2 on 2026-12-17 at 12:47:22"
+        ]
+      },
+      {
+        "file": "worker-0-u1",
+        "target": "snapmaker",
+        "exit_code": 0,
+        "seconds": 1.02,
+        "engine_sha256": "011109a220f16ba64e8d60d6bd0dc419b34ca1c3cbc2b76d7c097788f3ef9d75",
+        "project_sha256": "4da87abd5a4c5699edc40e7cafb967662f0761d1a3e4753e0ed56f2c724a3c0f",
+        "gcode_sha256": "33826a82aeb3b83ca0681a78514133c13f0c723958f6afb9d2441c7ffd32259b",
+        "model_tools": [
+          "0"
+        ],
+        "feature_extrusion_mm": {
+          "Bottom surface|T0": 13.972560000000009,
+          "Bridge|T0": 7.555480000000001,
+          "Gap infill|T0": 47.163339999999906,
+          "Inner wall|T0": 1311.74795999999,
+          "Internal Bridge|T0": 83.04585999999993,
+          "Internal solid infill|T0": 156.02880000000005,
+          "Outer wall|T0": 677.3438899999956,
+          "Overhang wall|T0": 3.526890000000002,
+          "Sparse infill|T0": 1952.266239999939,
+          "Support interface|T0": 57.511779999999995,
+          "Support transition|T0": 107.49861999999996,
+          "Support|T0": 867.335190000004,
+          "Top surface|T0": 33.15368
+        },
+        "header": [
+          "; HEADER_BLOCK_START",
+          "; generated by Snapmaker Orca 2.4.2 on 2026-12-17 at 12:47:23"
+        ]
+      },
+      {
+        "file": "worker-1-x1",
+        "target": "bambu",
+        "exit_code": 0,
+        "seconds": 36.46,
+        "engine_sha256": "73e626fc06484a38f2b26a5e4e21a1a7d80ba2969ad3993d497bc7d21b34a129",
+        "project_sha256": "4e58d90f6b46f6f8e2a752bb78ddfc84a0f6a1550444ee7ffa9622a2fb95eacb",
+        "gcode_sha256": "c577c15a7184e016b96ff198a709281adb9efcfb4d13bda5c4da0d77a96639a8",
+        "model_tools": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "feature_extrusion_mm": {
+          "Bridge|T0": 21.269850000000023,
+          "Bridge|T1": 33.78941999999994,
+          "Bridge|T2": 305.6034099999996,
+          "Bridge|T3": 28.02129,
+          "Floating vertical shell|T0": 459.63110000000484,
+          "Floating vertical shell|T1": 1959.9281000000542,
+          "Floating vertical shell|T2": 768.4658699999993,
+          "Floating vertical shell|T3": 658.133040000004,
+          "Gap infill|T0": 36.434169999999924,
+          "Gap infill|T1": 37.86461999999999,
+          "Gap infill|T2": 10.618099999999997,
+          "Gap infill|T3": 23.176639999999985,
+          "Inner wall|T0": 1477.550830000002,
+          "Inner wall|T1": 2756.312609999981,
+          "Inner wall|T2": 1530.4139799999941,
+          "Inner wall|T3": 2175.976040000001,
+          "Internal solid infill|T0": 711.9455900000147,
+          "Internal solid infill|T1": 1319.6215600000605,
+          "Internal solid infill|T2": 1177.5773500000093,
+          "Internal solid infill|T3": 359.39913999999686,
+          "Outer wall|T0": 1543.7745499999596,
+          "Outer wall|T1": 2732.4295400001074,
+          "Outer wall|T2": 1612.3173499999398,
+          "Outer wall|T3": 2198.096539999901,
+          "Overhang wall|T0": 6.8231899999999985,
+          "Overhang wall|T1": 25.71108999999999,
+          "Overhang wall|T2": 18.314570000000014,
+          "Overhang wall|T3": 12.78794999999999,
+          "Sparse infill|T0": 739.5663800000037,
+          "Sparse infill|T1": 1330.0678400000345,
+          "Sparse infill|T2": 3939.642469999841,
+          "Sparse infill|T3": 1546.8698800000234,
+          "Support interface|T0": 31.909930000000006,
+          "Support interface|T1": 277.669249999999,
+          "Support interface|T2": 3.4384900000000003,
+          "Support|T0": 942.9387900000073,
+          "Support|T1": 2586.9659399999196,
+          "Support|T2": 1060.952680000006,
+          "Top surface|T0": 2.881530000000001,
+          "Top surface|T1": 28.102999999999977,
+          "Top surface|T2": 41.77384,
+          "Top surface|T3": 5.048519999999998
+        },
+        "header": [
+          "; HEADER_BLOCK_START",
+          "; BambuStudio 02.09.01.70"
+        ]
+      },
+      {
+        "file": "worker-1-p1",
+        "target": "bambu",
+        "exit_code": 0,
+        "seconds": 34.78,
+        "engine_sha256": "73e626fc06484a38f2b26a5e4e21a1a7d80ba2969ad3993d497bc7d21b34a129",
+        "project_sha256": "8257b9792a30653bab4b46288d5092424e5b22994ad099f0598a425fcb212533",
+        "gcode_sha256": "3e506ecf6d0ea4f405ac558d997073dc94feb5da635de8cfa68e972e3e7933b4",
+        "model_tools": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "feature_extrusion_mm": {
+          "Bridge|T0": 21.269850000000023,
+          "Bridge|T1": 33.78941999999994,
+          "Bridge|T2": 305.6034099999991,
+          "Bridge|T3": 28.02129,
+          "Floating vertical shell|T0": 459.63110000000484,
+          "Floating vertical shell|T1": 1959.8500500000541,
+          "Floating vertical shell|T2": 768.4658699999993,
+          "Floating vertical shell|T3": 658.133040000004,
+          "Gap infill|T0": 36.434169999999924,
+          "Gap infill|T1": 37.864629999999984,
+          "Gap infill|T2": 10.618099999999997,
+          "Gap infill|T3": 23.176639999999985,
+          "Inner wall|T0": 1477.550850000002,
+          "Inner wall|T1": 2756.3125399999803,
+          "Inner wall|T2": 1530.4141399999944,
+          "Inner wall|T3": 2175.976040000001,
+          "Internal solid infill|T0": 711.9455900000147,
+          "Internal solid infill|T1": 1319.6217100000606,
+          "Internal solid infill|T2": 1177.5773500000091,
+          "Internal solid infill|T3": 359.39913999999686,
+          "Outer wall|T0": 1543.7867899999592,
+          "Outer wall|T1": 2732.4193800001076,
+          "Outer wall|T2": 1612.8171899999154,
+          "Outer wall|T3": 2198.096549999901,
+          "Overhang wall|T0": 6.8231899999999985,
+          "Overhang wall|T1": 25.71108999999999,
+          "Overhang wall|T2": 18.36675000000002,
+          "Overhang wall|T3": 12.78794999999999,
+          "Sparse infill|T0": 739.5663800000037,
+          "Sparse infill|T1": 1330.0678400000345,
+          "Sparse infill|T2": 3939.6424699998415,
+          "Sparse infill|T3": 1546.8698800000234,
+          "Support interface|T0": 31.909930000000006,
+          "Support interface|T1": 277.669249999999,
+          "Support interface|T2": 3.4384900000000003,
+          "Support|T0": 942.9387900000073,
+          "Support|T1": 2586.9659399999196,
+          "Support|T2": 1060.952680000006,
+          "Top surface|T0": 2.881530000000001,
+          "Top surface|T1": 28.102999999999977,
+          "Top surface|T2": 41.77384,
+          "Top surface|T3": 5.048519999999998
+        },
+        "header": [
+          "; HEADER_BLOCK_START",
+          "; BambuStudio 02.09.01.70"
+        ]
+      },
+      {
+        "file": "browser-0-0",
+        "target": "snapmaker",
+        "exit_code": 0,
+        "seconds": 1.08,
+        "engine_sha256": "011109a220f16ba64e8d60d6bd0dc419b34ca1c3cbc2b76d7c097788f3ef9d75",
+        "project_sha256": "3ac24083bff609efb0f7b2c0746218fdf44e2f4ed422be8a68fa5d2ad0534c20",
+        "gcode_sha256": "bcc04b991b0b04f028798b3b8ee0bd6efade715262d28546ee29d87f7901298e",
+        "model_tools": [
+          "0"
+        ],
+        "feature_extrusion_mm": {
+          "Bottom surface|T0": 15.790369999999985,
+          "Bridge|T0": 8.12266,
+          "Gap infill|T0": 24.616879999999995,
+          "Inner wall|T0": 1061.807759999975,
+          "Internal Bridge|T0": 47.661549999999984,
+          "Internal solid infill|T0": 164.88882,
+          "Outer wall|T0": 447.0366999999971,
+          "Overhang wall|T0": 2.0060999999999987,
+          "Sparse infill|T0": 2015.2723800000272,
+          "Support interface|T0": 56.17337000000003,
+          "Support transition|T0": 95.52910999999976,
+          "Support|T0": 605.5773500000004,
+          "Top surface|T0": 34.31364000000001
+        },
+        "header": [
+          "; HEADER_BLOCK_START",
+          "; generated by Snapmaker Orca 2.4.2 on 2026-12-17 at 12:48:13"
+        ]
+      },
+      {
+        "file": "browser-0-1",
+        "target": "snapmaker",
+        "exit_code": 0,
+        "seconds": 0.96,
+        "engine_sha256": "011109a220f16ba64e8d60d6bd0dc419b34ca1c3cbc2b76d7c097788f3ef9d75",
+        "project_sha256": "e69f8ed1222c38363b380385092d56c3174ef2d77e0b4b2056589dc857e62dce",
+        "gcode_sha256": "706040aca4171013235c6b66773622a77708fe3437d26a7a5655c6eb5a4c1720",
+        "model_tools": [
+          "0"
+        ],
+        "feature_extrusion_mm": {
+          "Bottom surface|T0": 13.972560000000009,
+          "Bridge|T0": 7.555480000000001,
+          "Gap infill|T0": 47.163339999999906,
+          "Inner wall|T0": 1311.74795999999,
+          "Internal Bridge|T0": 83.04585999999993,
+          "Internal solid infill|T0": 156.02880000000005,
+          "Outer wall|T0": 677.3438899999956,
+          "Overhang wall|T0": 3.526890000000002,
+          "Sparse infill|T0": 1952.266239999939,
+          "Support interface|T0": 82.09493999999995,
+          "Support transition|T0": 121.35301000000004,
+          "Support|T0": 851.3176500000117,
+          "Top surface|T0": 33.15368
+        },
+        "header": [
+          "; HEADER_BLOCK_START",
+          "; generated by Snapmaker Orca 2.4.2 on 2026-12-17 at 12:48:15"
+        ]
+      },
+      {
+        "file": "browser-1-0",
+        "target": "bambu",
+        "exit_code": 0,
+        "seconds": 0.63,
+        "engine_sha256": "73e626fc06484a38f2b26a5e4e21a1a7d80ba2969ad3993d497bc7d21b34a129",
+        "project_sha256": "b050b2edcd970984fa8df7a5031caefaa502f25a9dad66cb51083f90515e2ae6",
+        "gcode_sha256": "57b0559f0becc54423da945242594141a87b8da4f3fefd2627cf32414a60c152",
+        "model_tools": [
+          "0"
+        ],
+        "feature_extrusion_mm": {
+          "Bottom surface|T0": 15.552860000000019,
+          "Bridge|T0": 65.38607,
+          "Floating vertical shell|T0": 31.497229999999988,
+          "Gap infill|T0": 24.620619999999953,
+          "Inner wall|T0": 1061.8111499999857,
+          "Internal solid infill|T0": 132.4594200000006,
+          "Outer wall|T0": 447.03933000000035,
+          "Overhang wall|T0": 2.50776,
+          "Sparse infill|T0": 1981.1451400000353,
+          "Top surface|T0": 33.656969999999994
+        },
+        "header": [
+          "; HEADER_BLOCK_START",
+          "; BambuStudio 02.09.01.70"
+        ]
+      },
+      {
+        "file": "browser-1-1",
+        "target": "bambu",
+        "exit_code": 0,
+        "seconds": 0.54,
+        "engine_sha256": "73e626fc06484a38f2b26a5e4e21a1a7d80ba2969ad3993d497bc7d21b34a129",
+        "project_sha256": "c47106b2273b029f6581fcc06e3d27031f30df0e0213c6f8fd465e5b3c5c2b14",
+        "gcode_sha256": "3214ef0e1a9e2181d2b47dabef5d2051a9a2eb8a1ecb3ee24e472ea14c16f025",
+        "model_tools": [
+          "0"
+        ],
+        "feature_extrusion_mm": {
+          "Bottom surface|T0": 15.552860000000019,
+          "Bridge|T0": 65.38607,
+          "Floating vertical shell|T0": 31.497229999999988,
+          "Gap infill|T0": 24.620619999999953,
+          "Inner wall|T0": 1061.8111499999857,
+          "Internal solid infill|T0": 132.4594200000006,
+          "Outer wall|T0": 447.03933000000035,
+          "Overhang wall|T0": 2.50776,
+          "Sparse infill|T0": 1981.1451400000353,
+          "Top surface|T0": 33.656969999999994
+        },
+        "header": [
+          "; HEADER_BLOCK_START",
+          "; BambuStudio 02.09.01.70"
+        ]
+      },
+      {
+        "file": "browser-1-2",
+        "target": "snapmaker",
+        "exit_code": 0,
+        "seconds": 1.1,
+        "engine_sha256": "011109a220f16ba64e8d60d6bd0dc419b34ca1c3cbc2b76d7c097788f3ef9d75",
+        "project_sha256": "55a4d6147db9b5025ccc0eaac29bd82b5b4bd50b5e9f395c2b5de8fe3384421a",
+        "gcode_sha256": "9e8629d0e305f10b36f64f33c4daa4962e8f90600806950f4c3e1a39c421cb4e",
+        "model_tools": [
+          "0"
+        ],
+        "feature_extrusion_mm": {
+          "Bottom surface|T0": 15.790369999999985,
+          "Bridge|T0": 8.12266,
+          "Gap infill|T0": 24.616879999999995,
+          "Inner wall|T0": 1061.807759999975,
+          "Internal Bridge|T0": 47.661549999999984,
+          "Internal solid infill|T0": 164.88882,
+          "Outer wall|T0": 447.0366999999971,
+          "Overhang wall|T0": 2.0060999999999987,
+          "Sparse infill|T0": 2015.2723800000272,
+          "Support interface|T0": 56.153410000000044,
+          "Support transition|T0": 97.25051999999982,
+          "Support|T0": 610.0562000000011,
+          "Top surface|T0": 34.31364000000001
+        },
+        "header": [
+          "; HEADER_BLOCK_START",
+          "; generated by Snapmaker Orca 2.4.2 on 2026-12-17 at 12:48:16"
+        ]
+      },
+      {
+        "file": "browser-1-3",
+        "target": "snapmaker",
+        "exit_code": 0,
+        "seconds": 0.91,
+        "engine_sha256": "011109a220f16ba64e8d60d6bd0dc419b34ca1c3cbc2b76d7c097788f3ef9d75",
+        "project_sha256": "c5d975dbd4f9e422b37133f32f20c11911b46dc29bcfb95b2a47c03f77552ff6",
+        "gcode_sha256": "09040c2a78461e8e36c18d789b4fb8e864cce43c5cb89065dc76e1d78858a3d0",
+        "model_tools": [
+          "0"
+        ],
+        "feature_extrusion_mm": {
+          "Bottom surface|T0": 13.972560000000009,
+          "Bridge|T0": 7.555480000000001,
+          "Gap infill|T0": 47.163339999999906,
+          "Inner wall|T0": 1311.74795999999,
+          "Internal Bridge|T0": 83.04585999999993,
+          "Internal solid infill|T0": 156.02880000000005,
+          "Outer wall|T0": 677.3438899999956,
+          "Overhang wall|T0": 3.526890000000002,
+          "Sparse infill|T0": 1952.266239999939,
+          "Support interface|T0": 82.09235999999994,
+          "Support transition|T0": 120.80958000000005,
+          "Support|T0": 840.5276000000057,
+          "Top surface|T0": 33.15368
+        },
+        "header": [
+          "; HEADER_BLOCK_START",
+          "; generated by Snapmaker Orca 2.4.2 on 2026-12-17 at 12:48:17"
+        ]
+      }
+    ]
+  },
+  "before": {
+    "missing_group_export_method_failures": 3,
+    "missing_bambu_tower_coordinates_regression_failures": 1,
+    "printer_keepout_regression_failures": 1,
+    "native_failures": [
+      {
+        "stage": "saved-targets-final-20261217",
+        "file": "worker-1-x1",
+        "project_sha256": "b534f7e1971deb6dd6a8d48d8c0d853e2a035d09a90c435f97f68d6a5504b75b",
+        "gcode_sha256": "f63a6706d3025cd73e4a17ee57da57678e336f35ebaa26c0b9678de334aa47ba",
+        "return_code": -104,
+        "error_string": "Found G-code outside of the printable area. The issue may be caused by support, wipe tower, brim, or skirt. If the file slices normally in Bambu Studio, try moving the wipe tower further inside the build plate, as we use more conservative parameters for it during upload."
+      },
+      {
+        "stage": "saved-targets-final-20261217",
+        "file": "worker-1-p1",
+        "project_sha256": "8f3dbf1083f01997e53d4358736c7b7612b0d8a47aa4c09f9c1d723c54909c55",
+        "gcode_sha256": "2c5b9450d9e1d25ecdc650e96790c93adf07340f33ffb7a9bb7a77dad379a74a",
+        "return_code": -104,
+        "error_string": "Found G-code outside of the printable area. The issue may be caused by support, wipe tower, brim, or skirt. If the file slices normally in Bambu Studio, try moving the wipe tower further inside the build plate, as we use more conservative parameters for it during upload."
+      },
+      {
+        "stage": "saved-targets-qualified-20261217",
+        "file": "worker-1-x1",
+        "project_sha256": "d3acfa5618bfa5f47fa5394b2f115c8dfe39d0d9b4ad0b370726255466e1cc1a",
+        "gcode_sha256": null,
+        "return_code": -64,
+        "error_string": "Object conflicts were detected. Please verify the slicing of all plates in Bambu Studio before uploading."
+      },
+      {
+        "stage": "saved-targets-qualified-20261217",
+        "file": "worker-1-p1",
+        "project_sha256": "bd1342c39648068f088be1dcde7a1a6ac3c921280248df7be97c4b446f37f435",
+        "gcode_sha256": null,
+        "return_code": -64,
+        "error_string": "Object conflicts were detected. Please verify the slicing of all plates in Bambu Studio before uploading."
+      }
+    ],
+    "original_prime_tower_max_y_mm": 260.981
+  },
+  "tests": {
+    "engine_passed": 402,
+    "workbench_passed": 145,
+    "workbench_build_exit": 0,
+    "excluded_engine_cli": "real_file.test.mjs requires a model argument",
+    "bounded_properties": "Membership remains valid while deleting targets across 25 library sizes; corrupt/future imports, failed writes and concurrent tabs preserve the previous library"
+  },
+  "evidence_sha256": {
+    "browser_screenshot": "802e48f44eb4aebf33138823127988033b48a6edc1a2390bdafa77569bc797fa",
+    "target_library": "5f0ffb126bfcbbdf073c99e21aca18b979619583ceb4c21ff4617cb89cbc2e6d",
+    "worker_receipt": "0e5abd067531be31e9c38c43cadf2085c331e4d4d3a2fd7aff11b00f375c5216",
+    "browser_receipt": "03da47aed908e4ed779cf51f6ec4e9bdc2cf084126637ad1c4a38a6a450a27af",
+    "native_checks": "9e179c68770a20ba9b42ee149d171540b3caa5003c4b463b08be725d14e828b8"
+  },
+  "limits": [
+    "Selected source plate only; no per-target model rotation or automatic all-plate group export",
+    "Orca/Prusa saved targets remain portable; no generic installed-printer adapter",
+    "No physical printer, optical-color or new native-GUI acceptance",
+    "AMD OpenGL stall remains tracked for future GUI recurrence",
+    "Not merged or deployed to the public site"
+  ]
+}

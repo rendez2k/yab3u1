@@ -1,0 +1,1104 @@
+{
+  "date": "2026-12-16",
+  "base_commit": "9ff48326193f97ea94d27e7b3062fdfca3108c2c",
+  "scope": "Native archive conversion and actual slicer CLI acceptance. No browser automation, commercial Translator execution or physical print.",
+  "engine_files_sha256": {
+    "web/shared/nativeMixing.js": "9efd91c7ffb4f9693bf30bbbee64235a937d5913f8562f6acc0700c8df549f47",
+    "web/shared/nativeBlends.js": "2b0ef431f8938708a5e2eb320a3ccb2caa5c210661d01e1d87ed64319def9449",
+    "web/shared/project.js": "ce27b60b75a5a24d2a570c9641a7424d9e669b319ce306e8fff7f41aab80d3a4"
+  },
+  "preparation": {
+    "source": "snapmaker-CubeLines.3mf",
+    "source_sha256": "798cc5f64268426829419bfd9473f181cbbb6a8bcf97be7201e9bca8a3cf0c1f",
+    "records": [
+      {
+        "file": "official-local-z-bambu.3mf",
+        "sha256": "deaec3136e9fd7ba8e1ff35102dfb31a4d73bc38dd96a22e77b4321884345b2d",
+        "target": "bambu",
+        "case": "official-local-z",
+        "notes": []
+      },
+      {
+        "file": "official-local-z-orca.3mf",
+        "sha256": "eafd130061f91fa9aae9bb6da9ea30331c6df0534c72c61b3cc8bf9fa3545783",
+        "target": "orca",
+        "case": "official-local-z",
+        "notes": []
+      },
+      {
+        "file": "source-gradient-snapmaker.3mf",
+        "sha256": "044757e503a83ffb7c5a2a53b3a2913ea0dfc0682ffeb5d29feba0dccb6b15e1",
+        "case": "controlled derivative: uniform virtual filament 5, linear 80% to 20% first-component gradient"
+      },
+      {
+        "file": "gradient-bambu.3mf",
+        "sha256": "df2b9f9241c2d491ca812aa244babcec00732f5e6a5ff0fef9873672999884f1",
+        "target": "bambu",
+        "case": "gradient",
+        "notes": []
+      },
+      {
+        "file": "gradient-orca.3mf",
+        "sha256": "fa7c8b9837411eccc352e75339e29c5f336dc46838c1334058e13c0d027da446",
+        "target": "orca",
+        "case": "gradient",
+        "notes": []
+      },
+      {
+        "file": "source-gradient-bambu.3mf",
+        "sha256": "df2b9f9241c2d491ca812aa244babcec00732f5e6a5ff0fef9873672999884f1",
+        "case": "native Bambu input derived from the controlled real cube"
+      },
+      {
+        "file": "gradient-reimport-snapmaker.3mf",
+        "sha256": "29e3593cfb39fb0f019e1901901fb1c8f9af1701341b0d9d5e9936c48547af28",
+        "target": "snapmaker",
+        "case": "gradient-reimport",
+        "notes": [
+          "Source uses 0.4 mm. Check this matches the nozzle fitted to your U1.",
+          "Layer height: 0.2 mm \u00e2\u2020\u2019 0.2 mm (custom height)."
+        ]
+      },
+      {
+        "file": "source-three-bambu.3mf",
+        "sha256": "762081ea35b51c3a6784afeb1413da05d999119fb4f5391d143519d4bdef8856",
+        "case": "controlled derivative: three ingredients at 25/35/40 percent, subdivision enabled"
+      },
+      {
+        "file": "three-snapmaker.3mf",
+        "sha256": "1eb1a409d225aa6848f6518f8f79adfb068bfc481c07733635ddc65c79e72e37",
+        "target": "snapmaker",
+        "case": "three",
+        "notes": [
+          "Source uses 0.4 mm. Check this matches the nozzle fitted to your U1.",
+          "Layer height: 0.2 mm \u00e2\u2020\u2019 0.2 mm (custom height)."
+        ]
+      },
+      {
+        "file": "three-bambu.3mf",
+        "sha256": "59a4b5cfd2b6a3f0e0059aa14faa48466561531e5fb9c834d83b587e163f3d12",
+        "target": "bambu",
+        "case": "three",
+        "notes": []
+      },
+      {
+        "file": "three-orca.3mf",
+        "sha256": "20e6a6336b6c203ec90e26dba07a86db86447f55fa205f017c40149414d89857",
+        "target": "orca",
+        "case": "three",
+        "notes": []
+      },
+      {
+        "file": "gradient-bambu-disabled.3mf",
+        "sha256": "9fe8fde9faef7924b88311f9e2c260f107453d885984b1f8cd8a5e348feb20ed",
+        "target": "bambu",
+        "case": "gradient",
+        "negative_control": true,
+        "change": "Gradient disabled, subdivision and recipe retained"
+      },
+      {
+        "file": "gradient-orca-disabled.3mf",
+        "sha256": "b1207990ff1949dc8adc457d982da221cb4fcd2cd9b5393b85529efa4c0d032a",
+        "target": "orca",
+        "case": "gradient",
+        "negative_control": true,
+        "change": "Gradient disabled, subdivision and recipe retained"
+      },
+      {
+        "file": "gradient-reimport-snapmaker-disabled.3mf",
+        "sha256": "495b02600b0232469d2055d284456d6e69cd786a3715a8d02f8afc1cfc3584fb",
+        "target": "snapmaker",
+        "case": "gradient-reimport",
+        "negative_control": true,
+        "change": "Gradient disabled, subdivision and recipe retained"
+      },
+      {
+        "file": "three-snapmaker-disabled.3mf",
+        "sha256": "b03a255507d22aebd3a0c4c946f9b2f2b478efe18348682722e83feac4679535",
+        "target": "snapmaker",
+        "case": "three",
+        "negative_control": true,
+        "change": "Subdivision disabled, recipe retained"
+      },
+      {
+        "file": "three-bambu-disabled.3mf",
+        "sha256": "14537f743f5ccdb4aee97548af1ef6d448dcd380e0a8aa050c962f0569d1eef2",
+        "target": "bambu",
+        "case": "three",
+        "negative_control": true,
+        "change": "Subdivision disabled, recipe retained"
+      },
+      {
+        "file": "three-orca-disabled.3mf",
+        "sha256": "9f4100a8b41fe30a15d89a59f07f89a3edc5339522d0237ca8b3c378485d8450",
+        "target": "orca",
+        "case": "three",
+        "negative_control": true,
+        "change": "Subdivision disabled, recipe retained"
+      }
+    ]
+  },
+  "slice_runs": [
+    {
+      "file": "official-local-z-bambu.3mf",
+      "sha256": "deaec3136e9fd7ba8e1ff35102dfb31a4d73bc38dd96a22e77b4321884345b2d",
+      "target": "bambu",
+      "case": "official-local-z",
+      "notes": [],
+      "exit_code": 0,
+      "elapsed_seconds": 1.24,
+      "gcode": [
+        "plate_1.gcode"
+      ],
+      "gcode_sha256": "63d8ff519f94d9ee24a80443bf10e6e73b3025508c42ecc2a73c47f4b2a9e1ed",
+      "gcode_bytes": 2154639,
+      "diagnostics": []
+    },
+    {
+      "file": "official-local-z-orca.3mf",
+      "sha256": "eafd130061f91fa9aae9bb6da9ea30331c6df0534c72c61b3cc8bf9fa3545783",
+      "target": "orca",
+      "case": "official-local-z",
+      "notes": [],
+      "exit_code": 0,
+      "elapsed_seconds": 1.93,
+      "gcode": [
+        "plate_1.gcode"
+      ],
+      "gcode_sha256": "fa287b4e96e55237ed608ab9b13344e484d8774c2e167c842970b3984cfe3c59",
+      "gcode_bytes": 2145359,
+      "diagnostics": []
+    },
+    {
+      "file": "gradient-bambu.3mf",
+      "sha256": "df2b9f9241c2d491ca812aa244babcec00732f5e6a5ff0fef9873672999884f1",
+      "target": "bambu",
+      "case": "gradient",
+      "notes": [],
+      "exit_code": 0,
+      "elapsed_seconds": 1.06,
+      "gcode": [
+        "plate_1.gcode"
+      ],
+      "gcode_sha256": "78a726ef958bc4d0e2bdaedefa95d7f73ee8f9f3302f1d45b86cd880b51abd84",
+      "gcode_bytes": 1791762,
+      "diagnostics": []
+    },
+    {
+      "file": "gradient-orca.3mf",
+      "sha256": "fa7c8b9837411eccc352e75339e29c5f336dc46838c1334058e13c0d027da446",
+      "target": "orca",
+      "case": "gradient",
+      "notes": [],
+      "exit_code": 0,
+      "elapsed_seconds": 1.34,
+      "gcode": [
+        "plate_1.gcode"
+      ],
+      "gcode_sha256": "319a326566bd6d39c123dd514676ce3fb8b4fb047827ce03614381829877c1a5",
+      "gcode_bytes": 1665755,
+      "diagnostics": []
+    },
+    {
+      "file": "gradient-reimport-snapmaker.3mf",
+      "sha256": "29e3593cfb39fb0f019e1901901fb1c8f9af1701341b0d9d5e9936c48547af28",
+      "target": "snapmaker",
+      "case": "gradient-reimport",
+      "notes": [
+        "Source uses 0.4 mm. Check this matches the nozzle fitted to your U1.",
+        "Layer height: 0.2 mm \u00e2\u2020\u2019 0.2 mm (custom height)."
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.33,
+      "gcode": [
+        "plate_1.gcode"
+      ],
+      "gcode_sha256": "5369dfa23fc9bc09fdabdf9264d6f2f2e8190efbfcd35cf2f9aad51ce450bf17",
+      "gcode_bytes": 3289777,
+      "diagnostics": [
+        "Slic3r::GUI::PartPlate::calc_exclude_triangles:Unable to create exclude triangles"
+      ]
+    },
+    {
+      "file": "three-snapmaker.3mf",
+      "sha256": "1eb1a409d225aa6848f6518f8f79adfb068bfc481c07733635ddc65c79e72e37",
+      "target": "snapmaker",
+      "case": "three",
+      "notes": [
+        "Source uses 0.4 mm. Check this matches the nozzle fitted to your U1.",
+        "Layer height: 0.2 mm \u00e2\u2020\u2019 0.2 mm (custom height)."
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.67,
+      "gcode": [
+        "plate_1.gcode"
+      ],
+      "gcode_sha256": "58971b3c59cecc09095f6f3f00f53882c516b2d223b6264b404f6c7a25e6f061",
+      "gcode_bytes": 4925946,
+      "diagnostics": [
+        "Slic3r::GUI::PartPlate::calc_exclude_triangles:Unable to create exclude triangles"
+      ]
+    },
+    {
+      "file": "three-bambu.3mf",
+      "sha256": "59a4b5cfd2b6a3f0e0059aa14faa48466561531e5fb9c834d83b587e163f3d12",
+      "target": "bambu",
+      "case": "three",
+      "notes": [],
+      "exit_code": 0,
+      "elapsed_seconds": 1.25,
+      "gcode": [
+        "plate_1.gcode"
+      ],
+      "gcode_sha256": "973e3337edff2a8a7bc5198b46aa783103f75bc5319d0a310f7a5d74a28e54d6",
+      "gcode_bytes": 2468851,
+      "diagnostics": []
+    },
+    {
+      "file": "three-orca.3mf",
+      "sha256": "20e6a6336b6c203ec90e26dba07a86db86447f55fa205f017c40149414d89857",
+      "target": "orca",
+      "case": "three",
+      "notes": [],
+      "exit_code": 0,
+      "elapsed_seconds": 1.52,
+      "gcode": [
+        "plate_1.gcode"
+      ],
+      "gcode_sha256": "10aea3d8d27a4f0f213997fab03b7d5b566e3d043465e302b107aaad2fae7368",
+      "gcode_bytes": 2260389,
+      "diagnostics": []
+    },
+    {
+      "file": "gradient-bambu-disabled.3mf",
+      "sha256": "9fe8fde9faef7924b88311f9e2c260f107453d885984b1f8cd8a5e348feb20ed",
+      "target": "bambu",
+      "case": "gradient",
+      "negative_control": true,
+      "change": "Gradient disabled, subdivision and recipe retained",
+      "exit_code": 0,
+      "elapsed_seconds": 1.11,
+      "gcode": [
+        "plate_1.gcode"
+      ],
+      "gcode_sha256": "a267bd5870392eff239641dec105cb545e60ab9b9610c7ff68794617b8071bfe",
+      "gcode_bytes": 1788714,
+      "diagnostics": []
+    },
+    {
+      "file": "gradient-orca-disabled.3mf",
+      "sha256": "b1207990ff1949dc8adc457d982da221cb4fcd2cd9b5393b85529efa4c0d032a",
+      "target": "orca",
+      "case": "gradient",
+      "negative_control": true,
+      "change": "Gradient disabled, subdivision and recipe retained",
+      "exit_code": 0,
+      "elapsed_seconds": 1.44,
+      "gcode": [
+        "plate_1.gcode"
+      ],
+      "gcode_sha256": "7e79b1bcfafab40a5a9c34423d13e1e79b2d6628cf2e144ec78bc02f85fe8d6b",
+      "gcode_bytes": 1662789,
+      "diagnostics": []
+    },
+    {
+      "file": "gradient-reimport-snapmaker-disabled.3mf",
+      "sha256": "495b02600b0232469d2055d284456d6e69cd786a3715a8d02f8afc1cfc3584fb",
+      "target": "snapmaker",
+      "case": "gradient-reimport",
+      "negative_control": true,
+      "change": "Gradient disabled, subdivision and recipe retained",
+      "exit_code": 0,
+      "elapsed_seconds": 1.32,
+      "gcode": [
+        "plate_1.gcode"
+      ],
+      "gcode_sha256": "9a966360c94ab105012f4ff8c546b22e9ae2d1269de7c649170196ddc5e89b6e",
+      "gcode_bytes": 3294753,
+      "diagnostics": [
+        "Slic3r::GUI::PartPlate::calc_exclude_triangles:Unable to create exclude triangles"
+      ]
+    },
+    {
+      "file": "three-snapmaker-disabled.3mf",
+      "sha256": "b03a255507d22aebd3a0c4c946f9b2f2b478efe18348682722e83feac4679535",
+      "target": "snapmaker",
+      "case": "three",
+      "negative_control": true,
+      "change": "Subdivision disabled, recipe retained",
+      "exit_code": 0,
+      "elapsed_seconds": 0.94,
+      "gcode": [
+        "plate_1.gcode"
+      ],
+      "gcode_sha256": "851ffd3493d109a4fcc392b7854235e957d77050fd495921f538200197f3f77c",
+      "gcode_bytes": 1707081,
+      "diagnostics": [
+        "Slic3r::GUI::PartPlate::calc_exclude_triangles:Unable to create exclude triangles"
+      ]
+    },
+    {
+      "file": "three-bambu-disabled.3mf",
+      "sha256": "14537f743f5ccdb4aee97548af1ef6d448dcd380e0a8aa050c962f0569d1eef2",
+      "target": "bambu",
+      "case": "three",
+      "negative_control": true,
+      "change": "Subdivision disabled, recipe retained",
+      "exit_code": 0,
+      "elapsed_seconds": 0.85,
+      "gcode": [
+        "plate_1.gcode"
+      ],
+      "gcode_sha256": "6f6602fd8557d32ed20ae5e0dd52783057d0cdbaed53a4e48b851a85f5a7b816",
+      "gcode_bytes": 1116007,
+      "diagnostics": []
+    },
+    {
+      "file": "three-orca-disabled.3mf",
+      "sha256": "9f4100a8b41fe30a15d89a59f07f89a3edc5339522d0237ca8b3c378485d8450",
+      "target": "orca",
+      "case": "three",
+      "negative_control": true,
+      "change": "Subdivision disabled, recipe retained",
+      "exit_code": 0,
+      "elapsed_seconds": 1.28,
+      "gcode": [
+        "plate_1.gcode"
+      ],
+      "gcode_sha256": "a0b0c5d1103076e00fc492df058e84b2599d2b47c4eb08ca18bf4297d456cf29",
+      "gcode_bytes": 1055755,
+      "diagnostics": []
+    },
+    {
+      "file": "source-gradient-snapmaker.3mf",
+      "target": "snapmaker",
+      "case": "native-gradient-reference",
+      "exit_code": 0,
+      "elapsed_seconds": 1.39,
+      "gcode": [
+        "plate_1.gcode"
+      ],
+      "gcode_sha256": "3090324b9552052b1c6eb71e6ce2b735ede4bb520e5a99e07d58e925a8bececf",
+      "gcode_bytes": 3297162,
+      "diagnostics": [
+        "Slic3r::GUI::PartPlate::calc_exclude_triangles:Unable to create exclude triangles"
+      ]
+    }
+  ],
+  "archive_comparisons": [
+    {
+      "source": "snapmaker-CubeLines.3mf",
+      "output": "official-local-z-bambu.3mf",
+      "triangles": 12,
+      "translation_mm": [
+        -7.5,
+        -8.0,
+        0
+      ],
+      "maximum_coordinate_error_mm": 0,
+      "recipes": 3,
+      "sampled_execution": [
+        [
+          [
+            "blend",
+            [
+              [
+                "#008CB3",
+                0.5
+              ],
+              [
+                "#AC4A74",
+                0.5
+              ]
+            ]
+          ],
+          true,
+          []
+        ],
+        [
+          [
+            "blend",
+            [
+              [
+                "#008CB3",
+                0.65
+              ],
+              [
+                "#AC4A74",
+                0.35
+              ]
+            ]
+          ],
+          true,
+          []
+        ],
+        [
+          [
+            "blend",
+            [
+              [
+                "#008CB3",
+                0.74
+              ],
+              [
+                "#AC4A74",
+                0.26
+              ]
+            ]
+          ],
+          true,
+          []
+        ]
+      ],
+      "source_sha256": "798cc5f64268426829419bfd9473f181cbbb6a8bcf97be7201e9bca8a3cf0c1f",
+      "output_sha256": "deaec3136e9fd7ba8e1ff35102dfb31a4d73bc38dd96a22e77b4321884345b2d"
+    },
+    {
+      "source": "snapmaker-CubeLines.3mf",
+      "output": "official-local-z-orca.3mf",
+      "triangles": 12,
+      "translation_mm": [
+        0.0,
+        0.0,
+        0
+      ],
+      "maximum_coordinate_error_mm": 0,
+      "recipes": 3,
+      "sampled_execution": [
+        [
+          [
+            "blend",
+            [
+              [
+                "#008CB3",
+                0.5
+              ],
+              [
+                "#AC4A74",
+                0.5
+              ]
+            ]
+          ],
+          true,
+          []
+        ],
+        [
+          [
+            "blend",
+            [
+              [
+                "#008CB3",
+                0.65
+              ],
+              [
+                "#AC4A74",
+                0.35
+              ]
+            ]
+          ],
+          true,
+          []
+        ],
+        [
+          [
+            "blend",
+            [
+              [
+                "#008CB3",
+                0.74
+              ],
+              [
+                "#AC4A74",
+                0.26
+              ]
+            ]
+          ],
+          true,
+          []
+        ]
+      ],
+      "source_sha256": "798cc5f64268426829419bfd9473f181cbbb6a8bcf97be7201e9bca8a3cf0c1f",
+      "output_sha256": "eafd130061f91fa9aae9bb6da9ea30331c6df0534c72c61b3cc8bf9fa3545783"
+    },
+    {
+      "source": "source-gradient-snapmaker.3mf",
+      "output": "gradient-bambu.3mf",
+      "triangles": 12,
+      "translation_mm": [
+        -7.5,
+        -8.0,
+        0
+      ],
+      "maximum_coordinate_error_mm": 0,
+      "recipes": 1,
+      "sampled_execution": [
+        [
+          [
+            "blend",
+            [
+              [
+                "#008CB3",
+                0.5
+              ],
+              [
+                "#AC4A74",
+                0.5
+              ]
+            ]
+          ],
+          true,
+          [
+            0.8,
+            0.65,
+            0.5,
+            0.35,
+            0.2
+          ]
+        ]
+      ],
+      "source_sha256": "044757e503a83ffb7c5a2a53b3a2913ea0dfc0682ffeb5d29feba0dccb6b15e1",
+      "output_sha256": "df2b9f9241c2d491ca812aa244babcec00732f5e6a5ff0fef9873672999884f1"
+    },
+    {
+      "source": "source-gradient-snapmaker.3mf",
+      "output": "gradient-orca.3mf",
+      "triangles": 12,
+      "translation_mm": [
+        0.0,
+        0.0,
+        0
+      ],
+      "maximum_coordinate_error_mm": 0,
+      "recipes": 1,
+      "sampled_execution": [
+        [
+          [
+            "blend",
+            [
+              [
+                "#008CB3",
+                0.5
+              ],
+              [
+                "#AC4A74",
+                0.5
+              ]
+            ]
+          ],
+          true,
+          [
+            0.8,
+            0.65,
+            0.5,
+            0.35,
+            0.2
+          ]
+        ]
+      ],
+      "source_sha256": "044757e503a83ffb7c5a2a53b3a2913ea0dfc0682ffeb5d29feba0dccb6b15e1",
+      "output_sha256": "fa7c8b9837411eccc352e75339e29c5f336dc46838c1334058e13c0d027da446"
+    },
+    {
+      "source": "source-gradient-bambu.3mf",
+      "output": "gradient-reimport-snapmaker.3mf",
+      "triangles": 12,
+      "translation_mm": [
+        0.0,
+        0.0,
+        0
+      ],
+      "maximum_coordinate_error_mm": 0,
+      "recipes": 1,
+      "sampled_execution": [
+        [
+          [
+            "blend",
+            [
+              [
+                "#008CB3",
+                0.5
+              ],
+              [
+                "#AC4A74",
+                0.5
+              ]
+            ]
+          ],
+          true,
+          [
+            0.8,
+            0.65,
+            0.5,
+            0.35,
+            0.2
+          ]
+        ]
+      ],
+      "source_sha256": "df2b9f9241c2d491ca812aa244babcec00732f5e6a5ff0fef9873672999884f1",
+      "output_sha256": "29e3593cfb39fb0f019e1901901fb1c8f9af1701341b0d9d5e9936c48547af28"
+    },
+    {
+      "source": "source-three-bambu.3mf",
+      "output": "three-snapmaker.3mf",
+      "triangles": 12,
+      "translation_mm": [
+        0.0,
+        0.0,
+        0
+      ],
+      "maximum_coordinate_error_mm": 0,
+      "recipes": 1,
+      "sampled_execution": [
+        [
+          [
+            "blend",
+            [
+              [
+                "#008CB3",
+                0.25
+              ],
+              [
+                "#AC4A74",
+                0.35
+              ],
+              [
+                "#CBAC00",
+                0.4
+              ]
+            ]
+          ],
+          true,
+          []
+        ]
+      ],
+      "source_sha256": "762081ea35b51c3a6784afeb1413da05d999119fb4f5391d143519d4bdef8856",
+      "output_sha256": "1eb1a409d225aa6848f6518f8f79adfb068bfc481c07733635ddc65c79e72e37"
+    },
+    {
+      "source": "source-three-bambu.3mf",
+      "output": "three-bambu.3mf",
+      "triangles": 12,
+      "translation_mm": [
+        0.0,
+        0.0,
+        0
+      ],
+      "maximum_coordinate_error_mm": 0,
+      "recipes": 1,
+      "sampled_execution": [
+        [
+          [
+            "blend",
+            [
+              [
+                "#008CB3",
+                0.25
+              ],
+              [
+                "#AC4A74",
+                0.35
+              ],
+              [
+                "#CBAC00",
+                0.4
+              ]
+            ]
+          ],
+          true,
+          []
+        ]
+      ],
+      "source_sha256": "762081ea35b51c3a6784afeb1413da05d999119fb4f5391d143519d4bdef8856",
+      "output_sha256": "59a4b5cfd2b6a3f0e0059aa14faa48466561531e5fb9c834d83b587e163f3d12"
+    },
+    {
+      "source": "source-three-bambu.3mf",
+      "output": "three-orca.3mf",
+      "triangles": 12,
+      "translation_mm": [
+        0.0,
+        0.0,
+        0
+      ],
+      "maximum_coordinate_error_mm": 0,
+      "recipes": 1,
+      "sampled_execution": [
+        [
+          [
+            "blend",
+            [
+              [
+                "#008CB3",
+                0.25
+              ],
+              [
+                "#AC4A74",
+                0.35
+              ],
+              [
+                "#CBAC00",
+                0.4
+              ]
+            ]
+          ],
+          true,
+          []
+        ]
+      ],
+      "source_sha256": "762081ea35b51c3a6784afeb1413da05d999119fb4f5391d143519d4bdef8856",
+      "output_sha256": "20e6a6336b6c203ec90e26dba07a86db86447f55fa205f017c40149414d89857"
+    }
+  ],
+  "slice_comparisons": [
+    {
+      "case": "gradient-bambu",
+      "kind": "gradient",
+      "present": {
+        "model_z_mm": [
+          0.2,
+          27.0
+        ],
+        "lower_third_tool0_share": 0.7352821631727704,
+        "upper_third_tool0_share": 0.27818035291983767,
+        "gradient_drop": 0.4571018102529327,
+        "maximum_tools_per_nominal_layer": 2,
+        "layers_with_three_tools": 0,
+        "model_z_levels": 269,
+        "model_extrusion_shares_after_first_layer": {
+          "0": 0.4822309693181355,
+          "1": 0.5177690306818645
+        }
+      },
+      "disabled": {
+        "model_z_mm": [
+          0.2,
+          27.0
+        ],
+        "lower_third_tool0_share": 0.5393069053400746,
+        "upper_third_tool0_share": 0.5,
+        "gradient_drop": 0.03930690534007464,
+        "maximum_tools_per_nominal_layer": 2,
+        "layers_with_three_tools": 0,
+        "model_z_levels": 269,
+        "model_extrusion_shares_after_first_layer": {
+          "0": 0.5,
+          "1": 0.5
+        }
+      },
+      "present_gcode_sha256": "78a726ef958bc4d0e2bdaedefa95d7f73ee8f9f3302f1d45b86cd880b51abd84",
+      "disabled_gcode_sha256": "a267bd5870392eff239641dec105cb545e60ab9b9610c7ff68794617b8071bfe"
+    },
+    {
+      "case": "gradient-orca",
+      "kind": "gradient",
+      "present": {
+        "model_z_mm": [
+          0.2,
+          27.0
+        ],
+        "lower_third_tool0_share": 0.7349802172333922,
+        "upper_third_tool0_share": 0.2782883894447563,
+        "gradient_drop": 0.45669182778863593,
+        "maximum_tools_per_nominal_layer": 2,
+        "layers_with_three_tools": 0,
+        "model_z_levels": 269,
+        "model_extrusion_shares_after_first_layer": {
+          "0": 0.4821295964164175,
+          "1": 0.5178704035835824
+        }
+      },
+      "disabled": {
+        "model_z_mm": [
+          0.2,
+          27.0
+        ],
+        "lower_third_tool0_share": 0.5391031347380146,
+        "upper_third_tool0_share": 0.5,
+        "gradient_drop": 0.03910313473801463,
+        "maximum_tools_per_nominal_layer": 2,
+        "layers_with_three_tools": 0,
+        "model_z_levels": 269,
+        "model_extrusion_shares_after_first_layer": {
+          "0": 0.5,
+          "1": 0.5
+        }
+      },
+      "present_gcode_sha256": "319a326566bd6d39c123dd514676ce3fb8b4fb047827ce03614381829877c1a5",
+      "disabled_gcode_sha256": "7e79b1bcfafab40a5a9c34423d13e1e79b2d6628cf2e144ec78bc02f85fe8d6b"
+    },
+    {
+      "case": "gradient-reimport-snapmaker",
+      "kind": "gradient",
+      "present": {
+        "model_z_mm": [
+          0.1,
+          27.1
+        ],
+        "lower_third_tool0_share": 0.7241195663555038,
+        "upper_third_tool0_share": 0.2838149118124799,
+        "gradient_drop": 0.44030465454302387,
+        "maximum_tools_per_nominal_layer": 2,
+        "layers_with_three_tools": 0,
+        "model_z_levels": 275,
+        "model_extrusion_shares_after_first_layer": {
+          "0": 0.4967642494669132,
+          "1": 0.5032357505330867
+        }
+      },
+      "disabled": {
+        "model_z_mm": [
+          0.1,
+          27.1
+        ],
+        "lower_third_tool0_share": 0.5164147091640781,
+        "upper_third_tool0_share": 0.5042429128052192,
+        "gradient_drop": 0.0121717963588589,
+        "maximum_tools_per_nominal_layer": 2,
+        "layers_with_three_tools": 0,
+        "model_z_levels": 271,
+        "model_extrusion_shares_after_first_layer": {
+          "0": 0.506135038444917,
+          "1": 0.4938649615550831
+        }
+      },
+      "present_gcode_sha256": "5369dfa23fc9bc09fdabdf9264d6f2f2e8190efbfcd35cf2f9aad51ce450bf17",
+      "disabled_gcode_sha256": "9a966360c94ab105012f4ff8c546b22e9ae2d1269de7c649170196ddc5e89b6e"
+    },
+    {
+      "case": "three-snapmaker",
+      "kind": "subdivision",
+      "present": {
+        "model_z_mm": [
+          0.1,
+          27.1
+        ],
+        "lower_third_tool0_share": 0.4203136099230945,
+        "upper_third_tool0_share": 0.4207921645174157,
+        "gradient_drop": -0.00047855459432116776,
+        "maximum_tools_per_nominal_layer": 3,
+        "layers_with_three_tools": 134,
+        "model_z_levels": 406,
+        "model_extrusion_shares_after_first_layer": {
+          "0": 0.25734100565777457,
+          "1": 0.34853212713367787,
+          "2": 0.39412686720854756
+        }
+      },
+      "disabled": {
+        "model_z_mm": [
+          0.1,
+          27.1
+        ],
+        "lower_third_tool0_share": 0.40491270429437876,
+        "upper_third_tool0_share": 0.3769833208296735,
+        "gradient_drop": 0.02792938346470525,
+        "maximum_tools_per_nominal_layer": 1,
+        "layers_with_three_tools": 0,
+        "model_z_levels": 136,
+        "model_extrusion_shares_after_first_layer": {
+          "0": 0.2447809291472383,
+          "1": 0.3668678666913671,
+          "2": 0.3883512041613945
+        }
+      },
+      "present_gcode_sha256": "58971b3c59cecc09095f6f3f00f53882c516b2d223b6264b404f6c7a25e6f061",
+      "disabled_gcode_sha256": "851ffd3493d109a4fcc392b7854235e957d77050fd495921f538200197f3f77c"
+    },
+    {
+      "case": "three-bambu",
+      "kind": "subdivision",
+      "present": {
+        "model_z_mm": [
+          0.2,
+          27.0
+        ],
+        "lower_third_tool0_share": 0.41666194888797503,
+        "upper_third_tool0_share": 0.4126059983563957,
+        "gradient_drop": 0.004055950531579311,
+        "maximum_tools_per_nominal_layer": 3,
+        "layers_with_three_tools": 134,
+        "model_z_levels": 403,
+        "model_extrusion_shares_after_first_layer": {
+          "0": 0.24999589039189798,
+          "1": 0.35000057447908534,
+          "2": 0.40000353512901665
+        }
+      },
+      "disabled": {
+        "model_z_mm": [
+          0.2,
+          27.0
+        ],
+        "lower_third_tool0_share": 0.4540292925359086,
+        "upper_third_tool0_share": 0.37587212105676493,
+        "gradient_drop": 0.0781571714791437,
+        "maximum_tools_per_nominal_layer": 1,
+        "layers_with_three_tools": 0,
+        "model_z_levels": 135,
+        "model_extrusion_shares_after_first_layer": {
+          "0": 0.25573158955010167,
+          "1": 0.35978306305913965,
+          "2": 0.3844853473907587
+        }
+      },
+      "present_gcode_sha256": "973e3337edff2a8a7bc5198b46aa783103f75bc5319d0a310f7a5d74a28e54d6",
+      "disabled_gcode_sha256": "6f6602fd8557d32ed20ae5e0dd52783057d0cdbaed53a4e48b851a85f5a7b816"
+    },
+    {
+      "case": "three-orca",
+      "kind": "subdivision",
+      "present": {
+        "model_z_mm": [
+          0.2,
+          27.0
+        ],
+        "lower_third_tool0_share": 0.416667598079378,
+        "upper_third_tool0_share": 0.4126062047387788,
+        "gradient_drop": 0.004061393340599184,
+        "maximum_tools_per_nominal_layer": 3,
+        "layers_with_three_tools": 134,
+        "model_z_levels": 403,
+        "model_extrusion_shares_after_first_layer": {
+          "0": 0.25000043362385516,
+          "1": 0.34999910984385996,
+          "2": 0.40000045653228494
+        }
+      },
+      "disabled": {
+        "model_z_mm": [
+          0.2,
+          27.0
+        ],
+        "lower_third_tool0_share": 0.45385944533529105,
+        "upper_third_tool0_share": 0.37562406815113314,
+        "gradient_drop": 0.0782353771841579,
+        "maximum_tools_per_nominal_layer": 1,
+        "layers_with_three_tools": 0,
+        "model_z_levels": 135,
+        "model_extrusion_shares_after_first_layer": {
+          "0": 0.25527878243526475,
+          "1": 0.3593616348913562,
+          "2": 0.38535958267337905
+        }
+      },
+      "present_gcode_sha256": "10aea3d8d27a4f0f213997fab03b7d5b566e3d043465e302b107aaad2fae7368",
+      "disabled_gcode_sha256": "a0b0c5d1103076e00fc492df058e84b2599d2b47c4eb08ca18bf4297d456cf29"
+    }
+  ],
+  "snapmaker_native_roundtrip": {
+    "reference_sha256": "3090324b9552052b1c6eb71e6ce2b735ede4bb520e5a99e07d58e925a8bececf",
+    "converted_sha256": "5369dfa23fc9bc09fdabdf9264d6f2f2e8190efbfcd35cf2f9aad51ce450bf17",
+    "tolerance_mm": 0.25,
+    "maximum_extrusion_difference_mm": 0.054950000000047794,
+    "reference": {
+      "Bottom surface|T0": 25.468029999999985,
+      "Inner wall|T0": 231.29387000000003,
+      "Inner wall|T1": 229.32635999999982,
+      "Internal Bridge|T0": 8.131910000000001,
+      "Internal Bridge|T1": 28.85687999999998,
+      "Internal solid infill|T0": 200.85503,
+      "Internal solid infill|T1": 172.7055699999998,
+      "Outer wall|T0": 221.5862299999999,
+      "Outer wall|T1": 221.4897999999999,
+      "Sparse infill|T0": 547.0876199999927,
+      "Sparse infill|T1": 547.0322100000044,
+      "Top surface|T0": 11.439490000000003,
+      "Top surface|T1": 45.134620000000034
+    },
+    "converted": {
+      "Bottom surface|T0": 25.468029999999985,
+      "Inner wall|T0": 231.29387000000003,
+      "Inner wall|T1": 229.32635999999982,
+      "Internal Bridge|T0": 8.131910000000001,
+      "Internal Bridge|T1": 28.85687999999998,
+      "Internal solid infill|T0": 200.80007999999995,
+      "Internal solid infill|T1": 172.65874999999983,
+      "Outer wall|T0": 221.5862299999999,
+      "Outer wall|T1": 221.4897999999999,
+      "Sparse infill|T0": 547.0876199999927,
+      "Sparse infill|T1": 547.0322100000044,
+      "Top surface|T0": 11.439490000000003,
+      "Top surface|T1": 45.134620000000034
+    }
+  },
+  "runtimes": {
+    "bambu": {
+      "version": "2.9.1.70",
+      "printer": "X1 Carbon 0.4 mm",
+      "process": "0.20 mm Standard / Generic PLA"
+    },
+    "orca": {
+      "version": "2.5.3",
+      "printer": "X1 Carbon 0.4 mm, resolved configuration inserted for CLI testing",
+      "process": "0.20 mm Standard / Generic PLA"
+    },
+    "snapmaker": {
+      "version": "2.4.2",
+      "printer": "U1 0.4 mm",
+      "process": "0.20 mm Standard / PLA"
+    }
+  },
+  "reference_sources": [
+    {
+      "url": "https://github.com/Snapmaker/OrcaSlicer/blob/e8f1aa06d6881c87083fcb79c674479dae22b6a7/src/libslic3r/PrintObjectSlice.cpp",
+      "sha256": "50bdc1eb7a2da29403bc83b48620f5e390f9150bb2717c18cb5a000cb7dc4f7b"
+    },
+    {
+      "url": "https://github.com/SoftFever/OrcaSlicer/blob/580338b4b534a4bf68f01e56ef797e42aa1ca424/src/libslic3r/GCode/ToolOrdering.cpp",
+      "sha256": "d1e6b7d24ba2429f3128c077de4b0c926643fd72eace954c44ce8856316c68d2"
+    }
+  ],
+  "actual_refusals": [
+    {
+      "source": "sea-slug.3mf",
+      "sha256": "01258c57d0e5cd47cdd5f4aa7f36ff1654d36c731bccb5c561de11b6dcde5dc4",
+      "dialect": "snapmaker",
+      "physical": 4,
+      "recipes": 11,
+      "outputs": [
+        {
+          "plate": 1,
+          "target": "bambu",
+          "refused": "Native blends: mixed whole-layer and gradient-only subdivision needs per-recipe subdivision, which Bambu/Orca cannot encode."
+        },
+        {
+          "plate": 1,
+          "target": "orca",
+          "refused": "Native blends: mixed whole-layer and gradient-only subdivision needs per-recipe subdivision, which Bambu/Orca cannot encode."
+        }
+      ]
+    },
+    {
+      "source": "orca-17350.3mf",
+      "sha256": "bc2fbec0d2e3420ed822244bef68a5218021d5b32d93e3d649d2965932aa7c8a",
+      "dialect": "bambu",
+      "physical": 4,
+      "recipes": 1,
+      "outputs": [
+        {
+          "plate": 1,
+          "target": "snapmaker",
+          "refused": "Native blends: an inactive stored gradient curve/range cannot be preserved in Snapmaker output."
+        }
+      ]
+    }
+  ],
+  "validation": {
+    "engine_tests": 369,
+    "workbench_tests": 142,
+    "python_tool_tests": 11,
+    "workbench_build": "pass",
+    "python_suite": {
+      "run": 178,
+      "skipped": 12,
+      "pre_existing_site_build_failures": 4
+    }
+  },
+  "limits": [
+    "Only the official local-Z file is unchanged; uniform gradient and three-component inputs are documented derivatives of its real mesh.",
+    "Source rows requiring per-recipe subdivision, custom/per-part curves, explicit sequences and incompatible height controls are refused.",
+    "Different slicers choose their own first-layer, gradient-run and pass-order policy.",
+    "Snapmaker native reference and return both emit model paths over Z 0.1..27.1 mm for the 27 mm mesh. Its bed-exclusion diagnostic remains.",
+    "No printed-color or print-readiness claim."
+  ]
+}
