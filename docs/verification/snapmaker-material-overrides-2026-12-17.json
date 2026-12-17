@@ -9,7 +9,7 @@
   },
   "yab_source_sha256_lf": {
     "web/shared/project.js": "9ac472616e84a45737f5a4c4fb3265388ff4fd33886ea2702cd4620a70c8cdc2",
-    "web/shared/modelMaterials.js": "8554b3043ec34a5b6530b732933aea7c3290da2ed0bae78c5a503c08a23a450e",
+    "web/shared/modelMaterials.js": "7c80544750674ed8c774ba206ddc37b9f48500f787a21a0ec5ecb41072e4573b",
     "web/shared/volumeSettings.js": "15026f7467688ccdfedd5523b1a0b775a76728605f1b29c17102afc1bf66b0d4",
     "web/tests/material-overrides.test.mjs": "7c99166d29d781e3300b1b1d79cd59453911f1c30575a580e1315407028f8824",
     "tools/verify-material-overrides.py": "f7c7f85b4bbfe2c2a3f8ece508d3a327b11ac2d67072b233d2413a45006b4e39",
@@ -1600,5 +1600,9 @@
     "feature_control": "Equivalent material and local selectors match wall and infill extrusion. Whole-domain mode did not establish physical infill isolation for a wall-only selector.",
     "other_targets": "Material-table conversion to stock Snapmaker, Bambu, Orca and Prusa is refused.",
     "not_rerun": "Older 18-case curve corpus, physical and GUI checks were not rerun for this increment."
+  },
+  "evidence_applicability": {
+    "previous_material_module_sha256_lf": "8554b3043ec34a5b6530b732933aea7c3290da2ed0bae78c5a503c08a23a450e",
+    "followup": "Removed a surplus blank line at EOF. No executable statements changed. All six focused material tests and the Workbench build pass again."
   }
 }

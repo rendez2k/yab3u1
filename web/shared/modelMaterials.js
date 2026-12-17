@@ -97,4 +97,3 @@ export function writeModelMaterials(materials,remap) {
   }).join('\n');
   return `<materials version="1">\n${body}\n</materials>\n`;
 }
-
