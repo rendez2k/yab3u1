@@ -52,7 +52,7 @@ local settings. It passed all ten source conversions and six return conversions,
 including the 81,686-triangle painted parrot. Its negative controls detect changed anchors,
 lost per-part flags and reversed ingredients.
 
-The converter has passed 375 engine tests and 143 Workbench tests. The
+The converter has passed 377 engine tests and 143 Workbench tests. The
 Workbench build passes. The Python suite ran 178 tests with 12 skips and the
 same four pre-existing site-build failures. Both legacy linear controls sliced
 in stock Snapmaker 2.4.2. The standalone native curve target passed 13,134
@@ -96,6 +96,20 @@ zero. The paired regression verifies the unsplit first layer and bounded later
 subdivision, while a 0.15 mm upper bound still fails without G-code. The native
 repository keeps this reusable check in `tests/gradient_curve/check_first_layer.py`.
 
+Two download/session regressions failed before repair. The fork selection now
+survives the download snapshot and worker-client message. Unvisited native-blend
+plates default to preservation mode and retain saved per-plate choices. The
+download test executes the production session, worker client and worker engine
+across real Node worker threads. An actual cube download passed independent
+archive verification and produced G-code in the native fork. DOM/browser UI
+acceptance remains outside these checks.
+
+```powershell
+node tools/check-native-gradient-download.mjs <advanced-native.3mf> <fresh-download-directory>
+```
+
+This writes the downloaded project and a manifest that the slice runner accepts.
+
 Run the prepared corpus against explicit executable paths in a fresh directory:
 
 ```powershell
@@ -115,6 +129,6 @@ The native curve tests enumerate generated curves and sample positions, check
 anchor interpolation and bounds, and reject malformed input. Focused native
 integration tests cover part domains, feature selectors, inactive data,
 modifiers and capacity. These checks target the parser and slicing engine.
-Bombadil was not selected because this acceptance boundary is native C++ and
-slicer CLI execution. No browser acceptance, physical print or optical color
+Bombadil was not selected because these checks target native C++, slicer CLI
+execution and the Node worker protocol. No browser acceptance, physical print or optical color
 measurement is claimed.

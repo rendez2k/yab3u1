@@ -2,7 +2,7 @@
   "date": "2026-12-16",
   "scope": "Native Hermite execution, per-part domains, conversion, serialization and physical-tool G-code measurement. No physical print or optical color validation.",
   "yab_base_commit": "fd2027679d3f395665157360bb28fc0b5ecb4bc4",
-  "yab_implementation_commit": "7a1a0340cb38cf0f30c36c9d57fd39c3c02e2119",
+  "yab_implementation_commit": "8c3cdc317d4f7e53e405ff9bed46133984ad2d25",
   "native_build": {
     "source_commit": "b7980b419c87a00841e59b3c9f878151b05ffec7",
     "base_commit": "5e55489d183760c465c1fa114989c421c64e9b6c",
@@ -25,7 +25,13 @@
     "web/shared/project.js": "a1fd3f3faffe69900721728be9d52ae3da0bfe6f2d9f35bf130d6d6467b3a322",
     "tools/prepare-snapmaker-native-gradients.mjs": "f79156ee6a7dd8ca0a6af16fd66d721858c8e22b68f5e0ae685b41550fcb1ae1",
     "tools/verify-native-gradient-archives.py": "6cbd88659a9aba73a3dea6e819d8323c5cdaf2aa3c693aecd837761f472a9a03",
-    "tools/verify-snapmaker-native-gradients.py": "c9431cda3bfcec6f461c15036257f3bc942e4ec5b1c7f90dc59b606351599595"
+    "tools/verify-snapmaker-native-gradients.py": "c9431cda3bfcec6f461c15036257f3bc942e4ec5b1c7f90dc59b606351599595",
+    "web/shared/convertSession.js": "b88f75638bb5c1637e60a82c8b5f8f461c97cfa107d339602b5727dd7d378cdd",
+    "web/shared/workerClient.js": "221e872e4cd3bfba4443b11f5a8a833a8baf8d59c3e6dead99369ae7e43f9840",
+    "web/shared/recolour-worker.js": "a153b4b238d6702670110dc791e4ac37465c45f05a71a6d5bf5d69f9273552d0",
+    "web/tests/snapmaker-native-gradients.test.mjs": "9a8def692a4818478afc2ec0a8d096d3794486bf9670623f71fc5af1d000aa62",
+    "web/tests/helpers/browser-worker.mjs": "2ab984e6bfdbe8566fa01fb226756a112098646b50eeb42af7bd62f537f86dcd",
+    "tools/check-native-gradient-download.mjs": "55a30401aa6d7d40fabd654ad661ffab93985eaef506a54d149d3962ade165e6"
   },
   "preparation": {
     "sources": [
@@ -1141,11 +1147,14 @@
   ],
   "automated_tests": {
     "engine": {
-      "passed": 375
+      "passed": 377,
+      "source_commit": "8c3cdc317d4f7e53e405ff9bed46133984ad2d25",
+      "command": "node --test <web/tests/*.test.mjs excluding the CLI harness real_file.test.mjs>"
     },
     "workbench": {
       "passed": 143,
-      "build": "passed"
+      "build": "passed",
+      "source_commit": "8c3cdc317d4f7e53e405ff9bed46133984ad2d25"
     },
     "python_tools": {
       "passed": 17
@@ -1184,9 +1193,10 @@
     "imported_custom_preview": "observed",
     "per_part_apply_and_editor_reopen": "retained custom curve and checked per-part flag",
     "saved_file_persistence": "unverified; Windows Save As automation timed out",
-    "official_update_guard": "compiled; GUI action not verified after rebuild"
+    "official_update_guard": "compiled; GUI action not verified after rebuild",
+    "applicability": "Native dialog controls were observed before the first-layer fix; the dialog/Apply code was unchanged by that fix. The download transport check is recorded separately and is not a DOM/browser UI test."
   },
-  "properties": "Generated curve samples check interpolation and bounds; malformed-input controls check parsing; archive negative controls detect lost curve, part flag and ingredient order. Native UI and slicer CLI boundary, so Bombadil was not selected.",
+  "properties": "Generated curve samples and malformed-input controls check the parser; independent archive controls detect lost anchors, part flags and ingredient order. The download integration test exercises production session/client/worker code over real structured-clone and transfer boundaries in Node threads. Native C++, CLI and worker-protocol boundaries were tested; Bombadil browser exploration was not selected. No DOM or browser UI acceptance is claimed.",
   "limits": [
     "Requires the experimental native fork. Stock Snapmaker 2.4.2 retains its unsupported-feature refusal.",
     "Native layer progress and planning need not yield identical G-code across slicers.",
@@ -1204,7 +1214,9 @@
     "Initial build used a duplicated upstream 2.4.2 runtime identity and rejected 2.5 projects. CMake now generates a shared identity header and final G-code verifies 2.5.0-native-gradients.1.",
     "Initial return-profile preparation used an unsuitable flat config. Final inputs use the pinned destination setup snapshot.",
     "Initial inactive-control oracle assumed 50/50 inside a narrow Z window. Native LayerCycle quantization requires a whole-model measured-pass bound; the two inactive curves also produce identical physical outer-wall paths.",
-    "Review found false bound rejection on the existing unsplit first layer. A 0.3 mm first layer with 0.2 mm later layers and a 0.2 mm upper bound failed before the fix and passes afterward; a 0.15 mm upper bound still rejects a later sublayer without G-code."
+    "Review found false bound rejection on the existing unsplit first layer. A 0.3 mm first layer with 0.2 mm later layers and a 0.2 mm upper bound failed before the fix and passes afterward; a 0.15 mm upper bound still rejects a later sublayer without G-code.",
+    "Fork capability was dropped by the download snapshot and explicit worker-client payload. A real worker-thread transport test reproduced the failure, then passed with the flag carried through both hops. The actual-file downloaded archive also passed independent semantic/geometry verification and native CLI slicing.",
+    "An unvisited plate reset native-blend projects to slots mode. New plates now default to repaint preservation; saved per-plate mode choices still take precedence."
   ],
   "prior_native_build": {
     "source_commit": "48c97c872989afcea05a4eec90b0bcdc9dcdc2f9",
@@ -1278,5 +1290,51 @@
   "native_changed_files_sha256_lf": {
     "src/libslic3r/PrintObjectSlice.cpp": "404d63a24e8fd6774da1a9e967833ad3cd08bdf5340dc02af61312e2766ba6b8",
     "tests/gradient_curve/check_first_layer.py": "d000a4c3bd073f10b6e431d9663a98de29b8fb06e9e11a35138df69fb0002b58"
+  },
+  "prior_yab_implementation_commit": "7a1a0340cb38cf0f30c36c9d57fd39c3c02e2119",
+  "download_transport": {
+    "source_commit": "8c3cdc317d4f7e53e405ff9bed46133984ad2d25",
+    "download": {
+      "file": "session-native-gradient.3mf",
+      "target": "snapmaker",
+      "sha256": "bfb3a41870e4e33b1a75c7a8e5910ac2067f199a7b506ffb16ab858c86688c47",
+      "source_file": "cube-custom-object-bambu.3mf",
+      "source_sha256": "3d646e5ed0f78b130595366b9066ce2197fb6ac14c9a535455b992246b240aa2",
+      "stock_refused": true,
+      "fork_downloaded": true,
+      "assignmentMode": "repaint",
+      "version": "2.5.0.0",
+      "mixed_filament_definitions": "1,2,1,1,50,0,g,w,m0,z0,xa0,xb0,d0,o0,u1,cm3,r1/0.8/0.2,rc0:0.8:0:0|0.4:0.35:0:0|1:0.2:0:0",
+      "boundary": "Production session, client and worker in Node threads with structured-clone/transfer. No DOM or browser UI acceptance."
+    },
+    "archive_comparison": {
+      "triangles": 12,
+      "gradients": 1,
+      "xy_translation_mm": [
+        7.5,
+        8.0
+      ],
+      "maximum_coordinate_error_mm": 0.0,
+      "source_sha256": "3d646e5ed0f78b130595366b9066ce2197fb6ac14c9a535455b992246b240aa2",
+      "output_sha256": "bfb3a41870e4e33b1a75c7a8e5910ac2067f199a7b506ffb16ab858c86688c47"
+    },
+    "slice": {
+      "file": "session-native-gradient.3mf",
+      "target": "snapmaker",
+      "sha256": "bfb3a41870e4e33b1a75c7a8e5910ac2067f199a7b506ffb16ab858c86688c47",
+      "source_file": "cube-custom-object-bambu.3mf",
+      "source_sha256": "3d646e5ed0f78b130595366b9066ce2197fb6ac14c9a535455b992246b240aa2",
+      "exit_code": 0,
+      "seconds": 1.13,
+      "gcode_exists": true,
+      "gcode_sha256": "488c910a5ac51d8364d57b9db9f4bc4820107e99f9a1a829dc32b06b3c01a0be"
+    },
+    "native_source_commit": "b7980b419c87a00841e59b3c9f878151b05ffec7",
+    "native_engine_sha256": "c93e5c076be8dd7de8a21c91201eda52852f98cb8c3e91aa0250267c263e600a",
+    "regressions": {
+      "before": "Both new tests failed: fork download refused despite opt-in; unvisited plate selected slots instead of repaint.",
+      "after": "Both pass; the exported archive retains anchors, part flags and fork identity across the production session/client/worker message path.",
+      "plate_state_boundary": "Two-plate session metadata fixture verifies preservation defaults and saved choices. Actual worker download uses a real single-plate cube."
+    }
   }
 }
