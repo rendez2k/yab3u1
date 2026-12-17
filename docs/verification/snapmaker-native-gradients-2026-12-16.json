@@ -1,0 +1,1202 @@
+{
+  "date": "2026-12-16",
+  "scope": "Native Hermite execution, per-part domains, conversion, serialization and physical-tool G-code measurement. No physical print or optical color validation.",
+  "yab_base_commit": "fd2027679d3f395665157360bb28fc0b5ecb4bc4",
+  "yab_implementation_commit": "7a1a0340cb38cf0f30c36c9d57fd39c3c02e2119",
+  "native_build": {
+    "source_commit": "48c97c872989afcea05a4eec90b0bcdc9dcdc2f9",
+    "base_commit": "5e55489d183760c465c1fa114989c421c64e9b6c",
+    "configured_app_version": "2.5.0-native-gradients.1",
+    "observed_gcode_version": "2.5.0-native-gradients.1",
+    "qualified": true,
+    "executable_sha256": "28b2e46467149dbed8657a35806810bf7c1bae9a21569f4e932ae20455b74cfc",
+    "engine_sha256": "95b8977378e3f6306c4e0276da30e81897dd39b038b4a63fdf824a61ef85c493",
+    "configure": "Visual Studio 17 2022 x64, CMake 3.31.8, Release, BUILD_TESTS=ON",
+    "compiler": "MSVC 19.43.34809",
+    "native_slices": 18,
+    "expected_bound_rejection": true,
+    "behavior_checks": "passed",
+    "gui_save_as": "unverified; Windows automation timeout"
+  },
+  "source_files_sha256_lf": {
+    "web/shared/nativeMixing.js": "3a618de55b7dc7afde49aa83814875b3779c5300bac56542fabb27bd196b0176",
+    "web/shared/nativeBlends.js": "ea90aed31c58b9525cf45e2f5ba196d9f929654e8b7dca723ac22d3fb7240d29",
+    "web/shared/project.js": "a1fd3f3faffe69900721728be9d52ae3da0bfe6f2d9f35bf130d6d6467b3a322",
+    "tools/prepare-snapmaker-native-gradients.mjs": "f79156ee6a7dd8ca0a6af16fd66d721858c8e22b68f5e0ae685b41550fcb1ae1",
+    "tools/verify-native-gradient-archives.py": "6cbd88659a9aba73a3dea6e819d8323c5cdaf2aa3c693aecd837761f472a9a03",
+    "tools/verify-snapmaker-native-gradients.py": "c9431cda3bfcec6f461c15036257f3bc942e4ec5b1c7f90dc59b606351599595"
+  },
+  "preparation": {
+    "sources": [
+      {
+        "kind": "cube",
+        "file": "snapmaker-CubeLines.3mf",
+        "sha256": "798cc5f64268426829419bfd9473f181cbbb6a8bcf97be7201e9bca8a3cf0c1f"
+      },
+      {
+        "kind": "parts",
+        "file": "prusa-wipe-tower.3mf",
+        "sha256": "e29ae5594879dd90388aa4db40b42867c9cb6ceaf6d93270f9c1cff19ce3a072"
+      },
+      {
+        "kind": "painted",
+        "file": "parrot.3mf",
+        "sha256": "500aa9b63761f8f942126932e9bd0ac29441034471d04f4a4b429e5fc6693a60"
+      }
+    ],
+    "requires": "cdracars/snapmaker-orca native gradient fork",
+    "records": [
+      {
+        "kind": "cube",
+        "curve": "linear",
+        "perPart": false,
+        "source_file": "cube-linear-object-source.3mf",
+        "source_sha256": "0b39480e7e4259b725257bb0a169c9c2e5869ca3e0707ef5c2eb1f92cc567896",
+        "target": "snapmaker",
+        "native": true,
+        "file": "cube-linear-object.3mf",
+        "sha256": "3740957d9960de8f9016f67142ebde26c5d9ec5ad9f0d327f3cc0a0bc49e3adb"
+      },
+      {
+        "kind": "cube",
+        "curve": "linear",
+        "target": "snapmaker",
+        "stock_control": true,
+        "file": "cube-linear-object-stock-control.3mf",
+        "sha256": "a2639796ecf3b8f52ce06a254b42938cdaf2b9e81c18db26b43a81b12e0945d9"
+      },
+      {
+        "kind": "cube",
+        "curve": "smooth",
+        "perPart": false,
+        "source_file": "cube-smooth-object-source.3mf",
+        "source_sha256": "0ad1e747db97f5c3bbef05f5d2d835d4863ce0926acb330c21ff8767ae156c8f",
+        "target": "snapmaker",
+        "native": true,
+        "file": "cube-smooth-object.3mf",
+        "sha256": "b2db0d7a6aa77a3066f131de4b0299ab12cee66791811a4b8f06fab44ba7f54e"
+      },
+      {
+        "kind": "cube",
+        "curve": "smooth",
+        "target": "snapmaker",
+        "negative_control": true,
+        "file": "cube-smooth-object-disabled.3mf",
+        "sha256": "6f9d60d435f094c1786f8b278509aaa6290d5647793a6da0805b90f7521d0ee0"
+      },
+      {
+        "kind": "cube",
+        "curve": "custom",
+        "perPart": false,
+        "source_file": "cube-custom-object-source.3mf",
+        "source_sha256": "ba9d524c251b31aded92701817284b2fb08098010e9b9aa5cb630f8cb0dad198",
+        "target": "snapmaker",
+        "native": true,
+        "file": "cube-custom-object.3mf",
+        "sha256": "1836aab1daf7e0916192e4b9fdb2befff377e393471e637a2ac8f31362291348"
+      },
+      {
+        "kind": "cube",
+        "curve": "custom",
+        "target": "snapmaker",
+        "negative_control": true,
+        "file": "cube-custom-object-disabled.3mf",
+        "sha256": "a207431ee159042164e7d3ecf0008ac90e8224cf5a6202dea191798788591d75"
+      },
+      {
+        "kind": "cube",
+        "curve": "custom",
+        "reversed_ingredients": true,
+        "target": "snapmaker",
+        "file": "cube-custom-reversed.3mf",
+        "sha256": "6f18519ba15cab629bde58bc1b75d513e082b77ea3a98189c0c458d5c4f41268"
+      },
+      {
+        "kind": "parts",
+        "curve": "linear",
+        "perPart": false,
+        "source_file": "parts-linear-object-source.3mf",
+        "source_sha256": "7945b7ffef258e970f3194eb0d660bb78f0decb94b29406aff76fe0ff57b52e3",
+        "target": "snapmaker",
+        "native": true,
+        "file": "parts-linear-object.3mf",
+        "sha256": "8a27c768d82363562f547bc11f413e762cd37f839bc079bc1bb6a0c95a47ce5e"
+      },
+      {
+        "kind": "parts",
+        "curve": "linear",
+        "target": "snapmaker",
+        "stock_control": true,
+        "file": "parts-linear-object-stock-control.3mf",
+        "sha256": "82b86145c0257b2d5c7dd48a82547cf7a1719c17a6cdf35a2f0f57a0b4e3f846"
+      },
+      {
+        "kind": "parts",
+        "curve": "linear",
+        "perPart": true,
+        "source_file": "parts-linear-part-source.3mf",
+        "source_sha256": "d573ad34be89697f67a6c746f1d7f87e57704b2291077a74aa1e6aa78516d0da",
+        "target": "snapmaker",
+        "native": true,
+        "file": "parts-linear-part.3mf",
+        "sha256": "912dd0e2f576451660b3318e053f6cd8f49b3019ac77870619f178d24a790ec1"
+      },
+      {
+        "kind": "parts",
+        "curve": "smooth",
+        "perPart": false,
+        "source_file": "parts-smooth-object-source.3mf",
+        "source_sha256": "1d321e9ac8a93a189e514b7a928efbe49908a5f73bcf5c7c36b83442c26ea34b",
+        "target": "snapmaker",
+        "native": true,
+        "file": "parts-smooth-object.3mf",
+        "sha256": "74b496a95b487d42231c3f8551fcbce0d709da8b84eee9c35332528b0cf94d14"
+      },
+      {
+        "kind": "parts",
+        "curve": "smooth",
+        "perPart": true,
+        "source_file": "parts-smooth-part-source.3mf",
+        "source_sha256": "9acd9b3bb735a1ee1207b92ae913726189d6cac94855fe8d89df0fa65897fa1e",
+        "target": "snapmaker",
+        "native": true,
+        "file": "parts-smooth-part.3mf",
+        "sha256": "a37727e08df5f2d798301f7cfc58aa28f2e8ba64f80a35d6d521fdeeeee7b433"
+      },
+      {
+        "kind": "parts",
+        "curve": "custom",
+        "perPart": false,
+        "source_file": "parts-custom-object-source.3mf",
+        "source_sha256": "26b70084c3480eef94225dba0f148ed9d20771a89711e9ea3dac64737f467dbf",
+        "target": "snapmaker",
+        "native": true,
+        "file": "parts-custom-object.3mf",
+        "sha256": "2d30bf5813aca9ff58924a7d476040d0072c6d37af2f7921ec3fbe5d0a1dcd23"
+      },
+      {
+        "kind": "parts",
+        "curve": "custom",
+        "perPart": false,
+        "target": "snapmaker",
+        "controlled_feature_assignment": true,
+        "derived_from": "parts-custom-object.3mf",
+        "file": "parts-custom-object-walls.3mf",
+        "sha256": "cd602cbd6bc4215c887219bc953d9ebc6eb7b6b8a657f2f11cfceac4e5dd421b"
+      },
+      {
+        "kind": "parts",
+        "curve": "custom",
+        "perPart": true,
+        "source_file": "parts-custom-part-source.3mf",
+        "source_sha256": "05b37bc319d73b3aea5aea33a99c3ae493bae307aed230315f5c289c389d2ee6",
+        "target": "snapmaker",
+        "native": true,
+        "file": "parts-custom-part.3mf",
+        "sha256": "6e1006e8740c0d88000badd00775278abdfcc2cc7dbd4b944e7d287f41ad2cae"
+      },
+      {
+        "kind": "parts",
+        "curve": "custom",
+        "perPart": true,
+        "target": "snapmaker",
+        "controlled_feature_assignment": true,
+        "derived_from": "parts-custom-part.3mf",
+        "file": "parts-custom-part-walls.3mf",
+        "sha256": "256a05e44057910764856ad08e4994149d8c6192dba166352b813540f724a1f5"
+      },
+      {
+        "kind": "painted",
+        "source_file": "painted-custom-source.3mf",
+        "source_sha256": "75ee36b65af2198c8de8ee1321d9b87b58f71e95fc3a573fd864abb55a899f86",
+        "target": "snapmaker",
+        "native": true,
+        "file": "painted-custom.3mf",
+        "sha256": "4ad5b5f42cfea5f293c0be338933a0b64eaa986678057bba93fbcacee3706903"
+      },
+      {
+        "kind": "painted",
+        "target": "snapmaker",
+        "negative_control": true,
+        "file": "painted-custom-linear-control.3mf",
+        "sha256": "12b9c79d71daf90920d4fb0613c78fe8b12fc6c75a18c04f6938a1b8b4258ecc"
+      }
+    ]
+  },
+  "return_preparation": {
+    "destination_profile_sha256": "69e400e362e64ce5f64517d95dca9310875db6b5fbe1ef26bd7eeaeb56cf047d",
+    "destination_machine": "Bambu Lab X1 Carbon 0.4 nozzle",
+    "destination_profile_revision": "23a33758933e712c6041e1f8f135f7d6b50004aa",
+    "qualification": "Pinned Bambu machine/process base also supplies the Orca CLI harness; no production Orca profile adapter is claimed.",
+    "records": [
+      {
+        "file": "cube-custom-object-bambu.3mf",
+        "sha256": "3d646e5ed0f78b130595366b9066ce2197fb6ac14c9a535455b992246b240aa2",
+        "target": "bambu",
+        "source_file": "cube-custom-object.3mf",
+        "source_sha256": "1836aab1daf7e0916192e4b9fdb2befff377e393471e637a2ac8f31362291348",
+        "kind": "cube",
+        "curve": "custom",
+        "perPart": false
+      },
+      {
+        "file": "cube-custom-object-orca.3mf",
+        "sha256": "987699d9c2fcfac50d39c2aa38ef2ebd9132e00b36f85ad6b1b366b9439c8876",
+        "target": "orca",
+        "source_file": "cube-custom-object.3mf",
+        "source_sha256": "1836aab1daf7e0916192e4b9fdb2befff377e393471e637a2ac8f31362291348",
+        "kind": "cube",
+        "curve": "custom",
+        "perPart": false
+      },
+      {
+        "file": "parts-custom-part-bambu.3mf",
+        "sha256": "4c71ecb4732b11fdebd74f6837ed6108221ce56b2e43997a54bce2242b95bd00",
+        "target": "bambu",
+        "source_file": "parts-custom-part.3mf",
+        "source_sha256": "6e1006e8740c0d88000badd00775278abdfcc2cc7dbd4b944e7d287f41ad2cae",
+        "kind": "parts",
+        "curve": "custom",
+        "perPart": true
+      },
+      {
+        "file": "parts-custom-part-orca.3mf",
+        "sha256": "e5440cb99f4d6e6e133c8050693f52f14a37603bd050a4dddf07c4224e7f9c5b",
+        "target": "orca",
+        "source_file": "parts-custom-part.3mf",
+        "source_sha256": "6e1006e8740c0d88000badd00775278abdfcc2cc7dbd4b944e7d287f41ad2cae",
+        "kind": "parts",
+        "curve": "custom",
+        "perPart": true
+      },
+      {
+        "file": "painted-custom-bambu.3mf",
+        "sha256": "8ff65932b579513c113fe083bbafa4dee6c9a9768664071b7860dc96140552f3",
+        "target": "bambu",
+        "source_file": "painted-custom.3mf",
+        "source_sha256": "4ad5b5f42cfea5f293c0be338933a0b64eaa986678057bba93fbcacee3706903",
+        "kind": "painted"
+      },
+      {
+        "file": "painted-custom-orca.3mf",
+        "sha256": "cb052465f51e28dc6cdfecc3366dc3362489c277cb22818e9a4d250e8752bc71",
+        "target": "orca",
+        "source_file": "painted-custom.3mf",
+        "source_sha256": "4ad5b5f42cfea5f293c0be338933a0b64eaa986678057bba93fbcacee3706903",
+        "kind": "painted"
+      }
+    ]
+  },
+  "native_runs": [
+    {
+      "kind": "cube",
+      "curve": "linear",
+      "perPart": false,
+      "source_file": "cube-linear-object-source.3mf",
+      "source_sha256": "0b39480e7e4259b725257bb0a169c9c2e5869ca3e0707ef5c2eb1f92cc567896",
+      "target": "snapmaker",
+      "native": true,
+      "file": "cube-linear-object.3mf",
+      "sha256": "3740957d9960de8f9016f67142ebde26c5d9ec5ad9f0d327f3cc0a0bc49e3adb",
+      "exit_code": 0,
+      "seconds": 1.74,
+      "gcode_exists": true,
+      "gcode_sha256": "7ecf45300072ab69905462ae8ffaa813995f2a623791de066d5aa1f41d2d3be1"
+    },
+    {
+      "kind": "cube",
+      "curve": "linear",
+      "target": "snapmaker",
+      "stock_control": true,
+      "file": "cube-linear-object-stock-control.3mf",
+      "sha256": "a2639796ecf3b8f52ce06a254b42938cdaf2b9e81c18db26b43a81b12e0945d9",
+      "exit_code": 0,
+      "seconds": 1.4,
+      "gcode_exists": true,
+      "gcode_sha256": "21010a8589843fd03a8ffe116f746bf7595466a7cc0628eb34abc364d799bc68"
+    },
+    {
+      "kind": "cube",
+      "curve": "smooth",
+      "perPart": false,
+      "source_file": "cube-smooth-object-source.3mf",
+      "source_sha256": "0ad1e747db97f5c3bbef05f5d2d835d4863ce0926acb330c21ff8767ae156c8f",
+      "target": "snapmaker",
+      "native": true,
+      "file": "cube-smooth-object.3mf",
+      "sha256": "b2db0d7a6aa77a3066f131de4b0299ab12cee66791811a4b8f06fab44ba7f54e",
+      "exit_code": 0,
+      "seconds": 1.37,
+      "gcode_exists": true,
+      "gcode_sha256": "c68c184b2a2b73597a50e2b8948cf9eb568acc64a2b26fbf69c478d18710eaae"
+    },
+    {
+      "kind": "cube",
+      "curve": "smooth",
+      "target": "snapmaker",
+      "negative_control": true,
+      "file": "cube-smooth-object-disabled.3mf",
+      "sha256": "6f9d60d435f094c1786f8b278509aaa6290d5647793a6da0805b90f7521d0ee0",
+      "exit_code": 0,
+      "seconds": 1.37,
+      "gcode_exists": true,
+      "gcode_sha256": "e92a7422e4f9c3ec4e8cb9b30a8571c8b425c712c506ef2a4dd4df26986659d8"
+    },
+    {
+      "kind": "cube",
+      "curve": "custom",
+      "perPart": false,
+      "source_file": "cube-custom-object-source.3mf",
+      "source_sha256": "ba9d524c251b31aded92701817284b2fb08098010e9b9aa5cb630f8cb0dad198",
+      "target": "snapmaker",
+      "native": true,
+      "file": "cube-custom-object.3mf",
+      "sha256": "1836aab1daf7e0916192e4b9fdb2befff377e393471e637a2ac8f31362291348",
+      "exit_code": 0,
+      "seconds": 1.55,
+      "gcode_exists": true,
+      "gcode_sha256": "783f79a1799762eba750aa761e6845ea83cedc4c9927cd7a2fecc4a89f31dc03"
+    },
+    {
+      "kind": "cube",
+      "curve": "custom",
+      "target": "snapmaker",
+      "negative_control": true,
+      "file": "cube-custom-object-disabled.3mf",
+      "sha256": "a207431ee159042164e7d3ecf0008ac90e8224cf5a6202dea191798788591d75",
+      "exit_code": 0,
+      "seconds": 1.37,
+      "gcode_exists": true,
+      "gcode_sha256": "e3411688edb0574fa5ad8a8aa53106b5eda10d116a7a7d9c99e8768aaa8d86c1"
+    },
+    {
+      "kind": "cube",
+      "curve": "custom",
+      "reversed_ingredients": true,
+      "target": "snapmaker",
+      "file": "cube-custom-reversed.3mf",
+      "sha256": "6f18519ba15cab629bde58bc1b75d513e082b77ea3a98189c0c458d5c4f41268",
+      "exit_code": 0,
+      "seconds": 1.34,
+      "gcode_exists": true,
+      "gcode_sha256": "0aa016b5847f7da9ad0e309ffa06b15d46f38700fca16a9c6a25c73eba3dadcd"
+    },
+    {
+      "kind": "parts",
+      "curve": "linear",
+      "perPart": false,
+      "source_file": "parts-linear-object-source.3mf",
+      "source_sha256": "7945b7ffef258e970f3194eb0d660bb78f0decb94b29406aff76fe0ff57b52e3",
+      "target": "snapmaker",
+      "native": true,
+      "file": "parts-linear-object.3mf",
+      "sha256": "8a27c768d82363562f547bc11f413e762cd37f839bc079bc1bb6a0c95a47ce5e",
+      "exit_code": 0,
+      "seconds": 1.94,
+      "gcode_exists": true,
+      "gcode_sha256": "2b3ad88aad3e0e0c12700a0e375e4252cfa21ac39b1ba715b9076f8b658959a0"
+    },
+    {
+      "kind": "parts",
+      "curve": "linear",
+      "target": "snapmaker",
+      "stock_control": true,
+      "file": "parts-linear-object-stock-control.3mf",
+      "sha256": "82b86145c0257b2d5c7dd48a82547cf7a1719c17a6cdf35a2f0f57a0b4e3f846",
+      "exit_code": 0,
+      "seconds": 1.75,
+      "gcode_exists": true,
+      "gcode_sha256": "067ef24c8241609e47ca0ca671198dc5ae5757076d9f4719939e348697d46499"
+    },
+    {
+      "kind": "parts",
+      "curve": "linear",
+      "perPart": true,
+      "source_file": "parts-linear-part-source.3mf",
+      "source_sha256": "d573ad34be89697f67a6c746f1d7f87e57704b2291077a74aa1e6aa78516d0da",
+      "target": "snapmaker",
+      "native": true,
+      "file": "parts-linear-part.3mf",
+      "sha256": "912dd0e2f576451660b3318e053f6cd8f49b3019ac77870619f178d24a790ec1",
+      "exit_code": 0,
+      "seconds": 2.73,
+      "gcode_exists": true,
+      "gcode_sha256": "d834ef15f32de66c5d9460228756c9aec0ce34477e33e81431ff56671846a149"
+    },
+    {
+      "kind": "parts",
+      "curve": "smooth",
+      "perPart": false,
+      "source_file": "parts-smooth-object-source.3mf",
+      "source_sha256": "1d321e9ac8a93a189e514b7a928efbe49908a5f73bcf5c7c36b83442c26ea34b",
+      "target": "snapmaker",
+      "native": true,
+      "file": "parts-smooth-object.3mf",
+      "sha256": "74b496a95b487d42231c3f8551fcbce0d709da8b84eee9c35332528b0cf94d14",
+      "exit_code": 0,
+      "seconds": 1.81,
+      "gcode_exists": true,
+      "gcode_sha256": "8f3172a4759d60e07bead35382a13bc268efe1a9898bc24d5151d3431888621b"
+    },
+    {
+      "kind": "parts",
+      "curve": "smooth",
+      "perPart": true,
+      "source_file": "parts-smooth-part-source.3mf",
+      "source_sha256": "9acd9b3bb735a1ee1207b92ae913726189d6cac94855fe8d89df0fa65897fa1e",
+      "target": "snapmaker",
+      "native": true,
+      "file": "parts-smooth-part.3mf",
+      "sha256": "a37727e08df5f2d798301f7cfc58aa28f2e8ba64f80a35d6d521fdeeeee7b433",
+      "exit_code": 0,
+      "seconds": 3.2,
+      "gcode_exists": true,
+      "gcode_sha256": "221c60ed5a895812ad3159c33df3a6e7eeb749b19f7e86826fc502484c57d8ab"
+    },
+    {
+      "kind": "parts",
+      "curve": "custom",
+      "perPart": false,
+      "source_file": "parts-custom-object-source.3mf",
+      "source_sha256": "26b70084c3480eef94225dba0f148ed9d20771a89711e9ea3dac64737f467dbf",
+      "target": "snapmaker",
+      "native": true,
+      "file": "parts-custom-object.3mf",
+      "sha256": "2d30bf5813aca9ff58924a7d476040d0072c6d37af2f7921ec3fbe5d0a1dcd23",
+      "exit_code": 0,
+      "seconds": 1.88,
+      "gcode_exists": true,
+      "gcode_sha256": "54f0eccb71d5b1fd79130759c76e8034d45baebb243682e79b0a2a65d236dbf4"
+    },
+    {
+      "kind": "parts",
+      "curve": "custom",
+      "perPart": false,
+      "target": "snapmaker",
+      "controlled_feature_assignment": true,
+      "derived_from": "parts-custom-object.3mf",
+      "file": "parts-custom-object-walls.3mf",
+      "sha256": "cd602cbd6bc4215c887219bc953d9ebc6eb7b6b8a657f2f11cfceac4e5dd421b",
+      "exit_code": 0,
+      "seconds": 1.91,
+      "gcode_exists": true,
+      "gcode_sha256": "c313ea1f4c6a2358fa66b96e34c90b977368916f5e2970387a154069283ddd97"
+    },
+    {
+      "kind": "parts",
+      "curve": "custom",
+      "perPart": true,
+      "source_file": "parts-custom-part-source.3mf",
+      "source_sha256": "05b37bc319d73b3aea5aea33a99c3ae493bae307aed230315f5c289c389d2ee6",
+      "target": "snapmaker",
+      "native": true,
+      "file": "parts-custom-part.3mf",
+      "sha256": "6e1006e8740c0d88000badd00775278abdfcc2cc7dbd4b944e7d287f41ad2cae",
+      "exit_code": 0,
+      "seconds": 2.88,
+      "gcode_exists": true,
+      "gcode_sha256": "61f996cb127a152da3ee470ac222e51a554977e90ec7f5eb234d15c7fe4a1a19"
+    },
+    {
+      "kind": "parts",
+      "curve": "custom",
+      "perPart": true,
+      "target": "snapmaker",
+      "controlled_feature_assignment": true,
+      "derived_from": "parts-custom-part.3mf",
+      "file": "parts-custom-part-walls.3mf",
+      "sha256": "256a05e44057910764856ad08e4994149d8c6192dba166352b813540f724a1f5",
+      "exit_code": 0,
+      "seconds": 2.13,
+      "gcode_exists": true,
+      "gcode_sha256": "a845cee5985596ffc07edface6b427f014f867f2390f9f2a636d1e7b7759284c"
+    },
+    {
+      "kind": "painted",
+      "source_file": "painted-custom-source.3mf",
+      "source_sha256": "75ee36b65af2198c8de8ee1321d9b87b58f71e95fc3a573fd864abb55a899f86",
+      "target": "snapmaker",
+      "native": true,
+      "file": "painted-custom.3mf",
+      "sha256": "4ad5b5f42cfea5f293c0be338933a0b64eaa986678057bba93fbcacee3706903",
+      "exit_code": 0,
+      "seconds": 46.74,
+      "gcode_exists": true,
+      "gcode_sha256": "2b3c8ea472ef19a2650ddc9e1aace152fe42a1e339a484d43acec6f758dce69b"
+    },
+    {
+      "kind": "painted",
+      "target": "snapmaker",
+      "negative_control": true,
+      "file": "painted-custom-linear-control.3mf",
+      "sha256": "12b9c79d71daf90920d4fb0613c78fe8b12fc6c75a18c04f6938a1b8b4258ecc",
+      "exit_code": 0,
+      "seconds": 44.95,
+      "gcode_exists": true,
+      "gcode_sha256": "b6617558fdb1225fc1fff999b9757eb5806e5cef6d3d98e2e52539eeb507d2f6"
+    }
+  ],
+  "return_runs": [
+    {
+      "file": "cube-custom-object-bambu.3mf",
+      "sha256": "3d646e5ed0f78b130595366b9066ce2197fb6ac14c9a535455b992246b240aa2",
+      "target": "bambu",
+      "source_file": "cube-custom-object.3mf",
+      "source_sha256": "1836aab1daf7e0916192e4b9fdb2befff377e393471e637a2ac8f31362291348",
+      "kind": "cube",
+      "curve": "custom",
+      "perPart": false,
+      "exit_code": 0,
+      "seconds": 0.94,
+      "gcode_exists": true,
+      "gcode_sha256": "7d2c552287532dc79fa4247c2d31c1c5c08b4853aa6c42cdf46fa28a4fdef879"
+    },
+    {
+      "file": "cube-custom-object-orca.3mf",
+      "sha256": "987699d9c2fcfac50d39c2aa38ef2ebd9132e00b36f85ad6b1b366b9439c8876",
+      "target": "orca",
+      "source_file": "cube-custom-object.3mf",
+      "source_sha256": "1836aab1daf7e0916192e4b9fdb2befff377e393471e637a2ac8f31362291348",
+      "kind": "cube",
+      "curve": "custom",
+      "perPart": false,
+      "exit_code": 0,
+      "seconds": 1.39,
+      "gcode_exists": true,
+      "gcode_sha256": "def90dddbe262e9cc4e7b2467a3d5857871d3a3e05d7c08a977e044ff1d10d6b"
+    },
+    {
+      "file": "parts-custom-part-bambu.3mf",
+      "sha256": "4c71ecb4732b11fdebd74f6837ed6108221ce56b2e43997a54bce2242b95bd00",
+      "target": "bambu",
+      "source_file": "parts-custom-part.3mf",
+      "source_sha256": "6e1006e8740c0d88000badd00775278abdfcc2cc7dbd4b944e7d287f41ad2cae",
+      "kind": "parts",
+      "curve": "custom",
+      "perPart": true,
+      "exit_code": 0,
+      "seconds": 1.16,
+      "gcode_exists": true,
+      "gcode_sha256": "3467f94fb41244afd229a6ce314cdfb44504a0844628520da8882f1fb0792b72"
+    },
+    {
+      "file": "parts-custom-part-orca.3mf",
+      "sha256": "e5440cb99f4d6e6e133c8050693f52f14a37603bd050a4dddf07c4224e7f9c5b",
+      "target": "orca",
+      "source_file": "parts-custom-part.3mf",
+      "source_sha256": "6e1006e8740c0d88000badd00775278abdfcc2cc7dbd4b944e7d287f41ad2cae",
+      "kind": "parts",
+      "curve": "custom",
+      "perPart": true,
+      "exit_code": 0,
+      "seconds": 1.42,
+      "gcode_exists": true,
+      "gcode_sha256": "2b83d646cf2805cfc6eb1fc3f18ccea01b69065e04873e6bd70485e102be25d6"
+    },
+    {
+      "file": "painted-custom-bambu.3mf",
+      "sha256": "8ff65932b579513c113fe083bbafa4dee6c9a9768664071b7860dc96140552f3",
+      "target": "bambu",
+      "source_file": "painted-custom.3mf",
+      "source_sha256": "4ad5b5f42cfea5f293c0be338933a0b64eaa986678057bba93fbcacee3706903",
+      "kind": "painted",
+      "exit_code": 0,
+      "seconds": 18.26,
+      "gcode_exists": true,
+      "gcode_sha256": "ef525c341a5849eee39352ecc2279b8664378920c9c0417dc6996e0085d60d80"
+    },
+    {
+      "file": "painted-custom-orca.3mf",
+      "sha256": "cb052465f51e28dc6cdfecc3366dc3362489c277cb22818e9a4d250e8752bc71",
+      "target": "orca",
+      "source_file": "painted-custom.3mf",
+      "source_sha256": "4ad5b5f42cfea5f293c0be338933a0b64eaa986678057bba93fbcacee3706903",
+      "kind": "painted",
+      "exit_code": 0,
+      "seconds": 9.44,
+      "gcode_exists": true,
+      "gcode_sha256": "1b2edc7738793570e65f6887064d0e3245cc73bed224f903231af13c81039a54"
+    }
+  ],
+  "native_runtime": {
+    "path": "snapmaker-orca.exe",
+    "sha256": "28b2e46467149dbed8657a35806810bf7c1bae9a21569f4e932ae20455b74cfc",
+    "dll_sha256": {
+      "freetype.dll": "364825ef289fcdd74e985537d18a0a088ad3965f1a4731d292b34a695d30392e",
+      "libgmp-10.dll": "fec43cb18ce0ec8a5dd6ad1db745747167310ccb92b5acff0d445a8b3013f009",
+      "libmpfr-4.dll": "09b3b868b96433991fc15c9c5ae6f9a44c62d2e21194110442607917391ed927",
+      "sentry.dll": "600a98d98a5d44301bf026c11101ca40b9ef7e439d07f7ec919ee561016cfc9d",
+      "Snapmaker_Orca.dll": "95b8977378e3f6306c4e0276da30e81897dd39b038b4a63fdf824a61ef85c493",
+      "TKBO.dll": "0e272b11710883f7e6ca05d6ac97335aed32bc1d720f9135d80427c7ec166e4f",
+      "TKBRep.dll": "b266aadcc1d1b53114a11ea8045c6d59c8dcf6dcb29e913f03a1e60824aaa6b5",
+      "TKCAF.dll": "f6ac19996c2641f1adf1be897189285931dd1b7221372b20e0722f43d0b1fb73",
+      "TKCDF.dll": "1c5be4da608ce9c172cfcf71c98a7906d1f1d5f5cc32aa3a96a1b857d3677754",
+      "TKernel.dll": "fa3bb4b96387404b7a8479f719a0b9801c516e76b17ec01e8fe23e75287adc09",
+      "TKG2d.dll": "5de8d90f390c695f6c32b1c459f27a42192c9f37e3207d3bfda24ed75151d59b",
+      "TKG3d.dll": "88e49232242e208565fcb53405b15c0160d5d7ec88c2e7b3d0bf215960ed9581",
+      "TKGeomAlgo.dll": "45ba7f5e1a4d1f8d610848a223508a45547baea983d44da76f7a37da002fc402",
+      "TKGeomBase.dll": "273ed8d50ca36dc3c044d64ec04b02977e58ecc896e43cc4bf09e57a4e6bc546",
+      "TKHLR.dll": "b5293b030235e97993568b8c68cbd8f09b9749e7670eb7bfc79657d2ba5e341a",
+      "TKLCAF.dll": "be70a57b572d7564ce97be426aee18b7ac64e3c44204cf91d7bd569ba44c065a",
+      "TKMath.dll": "ce4f3bb99802aadda86d54f91b7da3c65d8feb9ce5f073b2010b51c6f0456c1a",
+      "TKMesh.dll": "07fa75b01f0d2dd0f9e191178c4de5e5ab341fafa3376b83bbcb2dda8eadba60",
+      "TKPrim.dll": "6ff43c6f023a595757c6a34fb18ed737bc342d7cc38a4df2b5feec882f4b064f",
+      "TKService.dll": "d90e39a2a883478fbb3754c163ae29b4ef8c248c110ae204c6471170d783b766",
+      "TKShHealing.dll": "2c16999139dba021e854ecdf932061b1f7b4abed0ec31198ecc2511b0e9ca38e",
+      "TKSTEP.dll": "9dd308e92c063553c56d28839bd4f3d4e2cc64d69c73a0d2ab8469a7d1a9ef6b",
+      "TKSTEP209.dll": "35f5cd89a6fc731eeccd63a76da38f456de11a1344c0c8780ceb85a643aab839",
+      "TKSTEPAttr.dll": "d73c26fa038b467c2ea24f43afd6ad89782e5916f1039538adfb680d883eb544",
+      "TKSTEPBase.dll": "edca671cc85743bfc32b32f2da8f21021364b8f9582b45208175d783e38d935c",
+      "TKTopAlgo.dll": "d4f3cdd4842ee7099feb3938a2a4e36fadc5c9af3663c5196f453cc4a9345801",
+      "TKV3d.dll": "ad16f0ebca0df63c8b297acf5d050ee8b4c086644098678483e38893716675f9",
+      "TKVCAF.dll": "11b5fa296e5657b7c6e714dc160d7a10a57f1b9582cd917f14f353cddb085da1",
+      "TKXCAF.dll": "d3048820e2697ec187428a7e5c9f4ccd1896674b483d7d41716501d91c3a17c1",
+      "TKXDESTEP.dll": "484deb33724185c07f6eaacc275037a617a6d1ef6ef8f68a834d40bafd22c221",
+      "TKXSBase.dll": "b455586e1ada0b5155c9d382c430b4a490524e5a69bb124929b7f77e05acade5",
+      "WebView2Loader.dll": "2d64a312551930dc56612cf358fcfd23133c0596a88c3ec1c467c392ff00b493"
+    }
+  },
+  "return_runtimes": {
+    "bambu": {
+      "path": "bambu-studio.exe",
+      "sha256": "73e626fc06484a38f2b26a5e4e21a1a7d80ba2969ad3993d497bc7d21b34a129",
+      "dll_sha256": {
+        "avcodec-61.dll": "d941641f800b36a76cb00ada8130cbe946a53fc0a64686a696d647db42564873",
+        "avutil-59.dll": "a024b11ac583fb1711b60c65f2aca6fd32bf86fe08e1d53221a389314ffb244f",
+        "BambuStudio.dll": "159143038f5e71f8de0d08e19419b2f4495a8783c82ea4dfcc36f9d77934675d",
+        "freetype.dll": "600f27af05d436fbc35836181548d7d5ae2ef0f74e6038093ded281363457a94",
+        "libgmp-10.dll": "fec43cb18ce0ec8a5dd6ad1db745747167310ccb92b5acff0d445a8b3013f009",
+        "libmpfr-4.dll": "09b3b868b96433991fc15c9c5ae6f9a44c62d2e21194110442607917391ed927",
+        "swresample-5.dll": "5ac61ad9710966b3937e0f31d2cf5fecb9668d1d029c879e1de7fd2ea51899bd",
+        "swscale-8.dll": "daba1f8be17b9bbd4c5410bd3a7a37993cbc588a1d23e586b12ea5e2596009f7",
+        "TKBO.dll": "9ced6e922fbb3b91b378501aad2239f0c9e225945e3c380010002dd6f339500f",
+        "TKBRep.dll": "ef448b9b3e664f7054ef9c17bd193b45a32440f448fdecbee835f60b0a0f482f",
+        "TKCAF.dll": "80430cf073c3a110cc4b7f820705fe150bc8cc2a4dc278e55228a9f1739d8916",
+        "TKCDF.dll": "61de12333411f654a7c89b65581fd4307e76a05ec9517449323e1d63bc397528",
+        "TKernel.dll": "3c9873fb6dc0f5ba53d4d8a1cc2a89f24b659778781443d3d38c7180a8360032",
+        "TKG2d.dll": "6e80ea500027f4d2b730809dc4edab8ffda6149ee683b39d40609cf2cb950c7d",
+        "TKG3d.dll": "cc16767e6c3a3f45c9eee26699f89a4e6a735c3aada4c86af65d84afc7daf55f",
+        "TKGeomAlgo.dll": "4f3c4aa84697c9da87580919152ad652699d0a017ef2abe06a15e2335a205c10",
+        "TKGeomBase.dll": "a91e7a9d7cef769e3122974f9c669b3d34920ae5e39bf7c37f85a7343cd38e50",
+        "TKHLR.dll": "fc88d21a7dd5d83c117cafa08869d8b3a64caddd0f4e66812d9c93391bc6b6ed",
+        "TKLCAF.dll": "ece64ce99d71e547e2f347c4b57c9bdac62c003b95e49a06106c9272a534012c",
+        "TKMath.dll": "7b19276ec3edc5519c708caefde3d06826fa5f1d9f892f24e23108646dc3ed88",
+        "TKMesh.dll": "d6369210acf03fd9bf24b45a090312b17041453d36e5e0b690193708b2d29a5f",
+        "TKPrim.dll": "f4be149f8655f4c9bdf870f98fba92ab6c184f3bbbe774b05691607822d6b223",
+        "TKService.dll": "2da1fc859d18739b269a43aa4fef4c624b22a58b0baf2b8ef6f9618f4af76a1c",
+        "TKShHealing.dll": "f264d97c8562687c53bd727e0c8e41d513427388a1113b50c22c304937d019d2",
+        "TKSTEP.dll": "0f5ca3b2a2e8f0950750a88ae98eee158d9459c5deefa31a76b8c617b98047dd",
+        "TKSTEP209.dll": "0853c1f58830ecd05a04d3e58d6e1d21e5b6b6f4ff45800013092cce66986b75",
+        "TKSTEPAttr.dll": "a6cd3fb504488ff9046ff467a558b99fc5082dd0c18df629e94b2d7ace34ac9e",
+        "TKSTEPBase.dll": "9c66d5caf022c2b33f9b1b31105075312684f8aa8287ba99beda2dac2c926fb1",
+        "TKTopAlgo.dll": "c357c8e1110723dbdbddf963310b7989b8624164f20148b3c42dc6dd38663353",
+        "TKV3d.dll": "19f759539280c71b657f04af93cbe567434ee9959e6ac809078ad8e45e6460cb",
+        "TKVCAF.dll": "df7947713aa87169ceb5b3d0c94873fae0d589350c3875f6bfa8fcc99fa4973a",
+        "TKXCAF.dll": "53fc84095665f060f022b5fff4c34cbb23170808c1c13722eb8811f4e89d410b",
+        "TKXDESTEP.dll": "e4df7f5067b99bb164be8b771557affaf016a74a4db57041cc9d9d9bf1c79d01",
+        "TKXSBase.dll": "64b5c67512fe894aee7e32cd308fe1db8da79ddedd3c41aa3a910d7473bdf0fa",
+        "WebView2Loader.dll": "4a2fabb4c19ae3a505b0536f2b5b0d5176ff36abd617898ca0d547f6b82cfd58"
+      }
+    },
+    "orca": {
+      "path": "orca-slicer.exe",
+      "sha256": "ea986e5415d872974fe1befaea46570f8be1f153b8e4d29c30eef525b509884d",
+      "dll_sha256": {
+        "avcodec-61.dll": "48c28e570c7cdfb2f047f15b971a2abdcb9579e63e35c7066ced80347b6d08e6",
+        "avformat-61.dll": "2ecfd5124ce013851f4d3719922e2ffa36d26cdc3953d0d907a75eac8752e0ec",
+        "avutil-59.dll": "1d98e2889c810b9e8289808d69408957c0c7c8ce2a57bc42cbdaae99ad5c55f5",
+        "concrt140.dll": "8efda0374a4b4df975feeefbea3d86cafdd36802a0144c3d261295bd268071c7",
+        "libgmp-10.dll": "df06d521b28ea06ee6ffb42841491700ebf2cb3f133c761928e5bed1e3ad421a",
+        "libmpfr-4.dll": "ec20c1a1f75d4b676538b05dbf081379c49a330ab57230ba1636f9497478fe9f",
+        "msvcp140.dll": "59d325227321d52b9a523ea401ce6787a5d59f78229a0ff3a6f124e5d3445685",
+        "msvcp140_1.dll": "1c6522f4d005539109aa040f063659704bfda94a224142f50942573cfbcf7ec9",
+        "msvcp140_2.dll": "56318c983acc3914f8523be61f6b1f1c91e6c1ae4b6c531169882aa59baaec6b",
+        "msvcp140_atomic_wait.dll": "8b10c6bd4c3c427ce7c8be96ef0fef0f8187bc236962be62a03caef834b37dcd",
+        "msvcp140_codecvt_ids.dll": "695dbb4921cc1536429d238488cbee73581357a2fa05bb5c87b0f6ae48efcaca",
+        "OrcaSlicer.dll": "b32a12b2c596678f7ab6c8848ad7e93e6458a0e237956860ad5ebf3ba742d030",
+        "swresample-5.dll": "7317a2cd246ca259462e19e8f7dd802300700cd2307f86f1233bd8e316f48043",
+        "swscale-8.dll": "106c0ace1bbfa6853e32aea0844ab25340470e75d724a29c39b537d8534ed9fe",
+        "TKBO.dll": "db6de281530e0c865828b3bbdec8feb81efa7b2f5a0dac07cecd80be2445e639",
+        "TKBool.dll": "5d7b3a8f5f265c186085489197da2be24bd20469d37b6d0e53414cd7b4ee930c",
+        "TKBRep.dll": "74963ce322fcffacd3bb4c6507a673da78b7330a68b91e5021f9572a8b55bf46",
+        "TKCAF.dll": "43752520d0dbc45de50b2e43321560b665ce6fddf3077330788e4cb901a1a04c",
+        "TKCDF.dll": "6466b1ed872a894e2e0d1aa139187ef24ef83e15507b3085b0655489b5641a6a",
+        "TKDE.dll": "ed801629e556ed22cc271a992e01795c7a8806bb047c714a947ce137983d8136",
+        "TKDESTEP.dll": "683c1ea43189502d42cf3e4a3a4f0190dbb3291f6c62d12173f9b68b205982a4",
+        "TKernel.dll": "bcf0976a94029187f83c4294aa65e2d01ef64bf2b0ae265b28583da458b3ecdb",
+        "TKFillet.dll": "eee6802ae1841c90f67adb3036a1059e0886450c534ac551960eeb14158f48a1",
+        "TKG2d.dll": "0e95bff70660346ce6d372a4c62477424040a2c8492a3d88536edb42123d8e02",
+        "TKG3d.dll": "defbb260ee3c4a9258e6adaa056505d41aa2bd3f890e8920f352370dffd51994",
+        "TKGeomAlgo.dll": "c168d27362b76510972526b5036bc4d386a2cc6827004fc658a1a89a976fbfbf",
+        "TKGeomBase.dll": "3ea6aef7572d58cf2548190da129f034c3bd91fc9a4125d697e024b508ac6fd7",
+        "TKHLR.dll": "ee4a510c7dd09226b274df554724cf9005675d90f5e729d7346dfbff3779fd64",
+        "TKLCAF.dll": "a4d617a48ede2d7bb7af31e15d7e34c350b420e29326590ce5084ead10bfec64",
+        "TKMath.dll": "3aa09e8997034699169477b2718b306778f10385a4adc60a896eabfdf1f6481a",
+        "TKMesh.dll": "a1297f930c7e26311bda729d371f6b671935a665e431fd3d8bec4aab77da619d",
+        "TKOffset.dll": "97e1022047e573d56fcc76201c9fb72a686bd54205563b2c1da8d1317e5207a6",
+        "TKPrim.dll": "e551ab91095b6a71d76ad1726e60cbb4f2dddea3227e942b2e6664f30ea86876",
+        "TKService.dll": "2789def96fdea91cc9607cb43d4875564e5ce7d3031cbe1bd0a2449ece54c79d",
+        "TKShHealing.dll": "fb746f8115f6f8839ff8dc192fb5eb66d7cdf5648d8af7d8b4955b0302ebcc27",
+        "TKTopAlgo.dll": "28154775426dc716ba43d4af30d79eb55acfe6a3ca3a02b22a35a87b0108ff90",
+        "TKV3d.dll": "d666a09a7a4ca5673006e027565aa6fc5f7a1f4d7b9793a3adc1b241bdece20f",
+        "TKVCAF.dll": "b509a7ec4a859aa97e8c7186653208ee92fca71f287d70e58779e0bbf562bace",
+        "TKXCAF.dll": "7b8fed9daeaa3dd9faa1d01129cec5f71e56b662f859866e521443845257b55c",
+        "TKXSBase.dll": "d82c2f2459b4410d1db96905e970409e2a2cbb4d0d3caf5286723f58d2f63de6",
+        "vcruntime140.dll": "eb1ee979bf02324712346e5bdbfc59c785388bc50d18cc2688aae4b0734915a0",
+        "vcruntime140_1.dll": "a14b4a42a2c6df04d6d53a8340816023d953406f7f3d94996c7cab30c414ff63",
+        "WebView2Loader.dll": "2d64a312551930dc56612cf358fcfd23133c0596a88c3ec1c467c392ff00b493"
+      }
+    }
+  },
+  "archive_comparisons": [
+    {
+      "file": "cube-linear-object.3mf",
+      "triangles": 12,
+      "gradients": 1,
+      "xy_translation_mm": [
+        0.0,
+        0.0
+      ],
+      "maximum_coordinate_error_mm": 0.0,
+      "source_sha256": "0b39480e7e4259b725257bb0a169c9c2e5869ca3e0707ef5c2eb1f92cc567896",
+      "output_sha256": "3740957d9960de8f9016f67142ebde26c5d9ec5ad9f0d327f3cc0a0bc49e3adb"
+    },
+    {
+      "file": "cube-smooth-object.3mf",
+      "triangles": 12,
+      "gradients": 1,
+      "xy_translation_mm": [
+        0.0,
+        0.0
+      ],
+      "maximum_coordinate_error_mm": 0.0,
+      "source_sha256": "0ad1e747db97f5c3bbef05f5d2d835d4863ce0926acb330c21ff8767ae156c8f",
+      "output_sha256": "b2db0d7a6aa77a3066f131de4b0299ab12cee66791811a4b8f06fab44ba7f54e"
+    },
+    {
+      "file": "cube-custom-object.3mf",
+      "triangles": 12,
+      "gradients": 1,
+      "xy_translation_mm": [
+        0.0,
+        0.0
+      ],
+      "maximum_coordinate_error_mm": 0.0,
+      "source_sha256": "ba9d524c251b31aded92701817284b2fb08098010e9b9aa5cb630f8cb0dad198",
+      "output_sha256": "1836aab1daf7e0916192e4b9fdb2befff377e393471e637a2ac8f31362291348"
+    },
+    {
+      "file": "parts-linear-object.3mf",
+      "triangles": 36,
+      "gradients": 1,
+      "xy_translation_mm": [
+        0.0,
+        0.0
+      ],
+      "maximum_coordinate_error_mm": 0.0,
+      "source_sha256": "7945b7ffef258e970f3194eb0d660bb78f0decb94b29406aff76fe0ff57b52e3",
+      "output_sha256": "8a27c768d82363562f547bc11f413e762cd37f839bc079bc1bb6a0c95a47ce5e"
+    },
+    {
+      "file": "parts-linear-part.3mf",
+      "triangles": 36,
+      "gradients": 1,
+      "xy_translation_mm": [
+        0.0,
+        0.0
+      ],
+      "maximum_coordinate_error_mm": 0.0,
+      "source_sha256": "d573ad34be89697f67a6c746f1d7f87e57704b2291077a74aa1e6aa78516d0da",
+      "output_sha256": "912dd0e2f576451660b3318e053f6cd8f49b3019ac77870619f178d24a790ec1"
+    },
+    {
+      "file": "parts-smooth-object.3mf",
+      "triangles": 36,
+      "gradients": 1,
+      "xy_translation_mm": [
+        0.0,
+        0.0
+      ],
+      "maximum_coordinate_error_mm": 0.0,
+      "source_sha256": "1d321e9ac8a93a189e514b7a928efbe49908a5f73bcf5c7c36b83442c26ea34b",
+      "output_sha256": "74b496a95b487d42231c3f8551fcbce0d709da8b84eee9c35332528b0cf94d14"
+    },
+    {
+      "file": "parts-smooth-part.3mf",
+      "triangles": 36,
+      "gradients": 1,
+      "xy_translation_mm": [
+        0.0,
+        0.0
+      ],
+      "maximum_coordinate_error_mm": 0.0,
+      "source_sha256": "9acd9b3bb735a1ee1207b92ae913726189d6cac94855fe8d89df0fa65897fa1e",
+      "output_sha256": "a37727e08df5f2d798301f7cfc58aa28f2e8ba64f80a35d6d521fdeeeee7b433"
+    },
+    {
+      "file": "parts-custom-object.3mf",
+      "triangles": 36,
+      "gradients": 1,
+      "xy_translation_mm": [
+        0.0,
+        0.0
+      ],
+      "maximum_coordinate_error_mm": 0.0,
+      "source_sha256": "26b70084c3480eef94225dba0f148ed9d20771a89711e9ea3dac64737f467dbf",
+      "output_sha256": "2d30bf5813aca9ff58924a7d476040d0072c6d37af2f7921ec3fbe5d0a1dcd23"
+    },
+    {
+      "file": "parts-custom-part.3mf",
+      "triangles": 36,
+      "gradients": 1,
+      "xy_translation_mm": [
+        0.0,
+        0.0
+      ],
+      "maximum_coordinate_error_mm": 0.0,
+      "source_sha256": "05b37bc319d73b3aea5aea33a99c3ae493bae307aed230315f5c289c389d2ee6",
+      "output_sha256": "6e1006e8740c0d88000badd00775278abdfcc2cc7dbd4b944e7d287f41ad2cae"
+    },
+    {
+      "file": "painted-custom.3mf",
+      "triangles": 81686,
+      "gradients": 5,
+      "xy_translation_mm": [
+        0.0,
+        0.0
+      ],
+      "maximum_coordinate_error_mm": 0.0,
+      "source_sha256": "75ee36b65af2198c8de8ee1321d9b87b58f71e95fc3a573fd864abb55a899f86",
+      "output_sha256": "4ad5b5f42cfea5f293c0be338933a0b64eaa986678057bba93fbcacee3706903"
+    },
+    {
+      "file": "cube-custom-object-bambu.3mf",
+      "triangles": 12,
+      "gradients": 1,
+      "xy_translation_mm": [
+        -7.5,
+        -8.0
+      ],
+      "maximum_coordinate_error_mm": 0.0,
+      "source_sha256": "1836aab1daf7e0916192e4b9fdb2befff377e393471e637a2ac8f31362291348",
+      "output_sha256": "3d646e5ed0f78b130595366b9066ce2197fb6ac14c9a535455b992246b240aa2"
+    },
+    {
+      "file": "cube-custom-object-orca.3mf",
+      "triangles": 12,
+      "gradients": 1,
+      "xy_translation_mm": [
+        0.0,
+        0.0
+      ],
+      "maximum_coordinate_error_mm": 0.0,
+      "source_sha256": "1836aab1daf7e0916192e4b9fdb2befff377e393471e637a2ac8f31362291348",
+      "output_sha256": "987699d9c2fcfac50d39c2aa38ef2ebd9132e00b36f85ad6b1b366b9439c8876"
+    },
+    {
+      "file": "parts-custom-part-bambu.3mf",
+      "triangles": 36,
+      "gradients": 1,
+      "xy_translation_mm": [
+        -48.099998,
+        23.0
+      ],
+      "maximum_coordinate_error_mm": 0.0,
+      "source_sha256": "6e1006e8740c0d88000badd00775278abdfcc2cc7dbd4b944e7d287f41ad2cae",
+      "output_sha256": "4c71ecb4732b11fdebd74f6837ed6108221ce56b2e43997a54bce2242b95bd00"
+    },
+    {
+      "file": "parts-custom-part-orca.3mf",
+      "triangles": 36,
+      "gradients": 1,
+      "xy_translation_mm": [
+        0.0,
+        0.0
+      ],
+      "maximum_coordinate_error_mm": 0.0,
+      "source_sha256": "6e1006e8740c0d88000badd00775278abdfcc2cc7dbd4b944e7d287f41ad2cae",
+      "output_sha256": "e5440cb99f4d6e6e133c8050693f52f14a37603bd050a4dddf07c4224e7f9c5b"
+    },
+    {
+      "file": "painted-custom-bambu.3mf",
+      "triangles": 81686,
+      "gradients": 5,
+      "xy_translation_mm": [
+        0.0,
+        0.0
+      ],
+      "maximum_coordinate_error_mm": 0.0,
+      "source_sha256": "4ad5b5f42cfea5f293c0be338933a0b64eaa986678057bba93fbcacee3706903",
+      "output_sha256": "8ff65932b579513c113fe083bbafa4dee6c9a9768664071b7860dc96140552f3"
+    },
+    {
+      "file": "painted-custom-orca.3mf",
+      "triangles": 81686,
+      "gradients": 5,
+      "xy_translation_mm": [
+        0.0,
+        0.0
+      ],
+      "maximum_coordinate_error_mm": 0.0,
+      "source_sha256": "4ad5b5f42cfea5f293c0be338933a0b64eaa986678057bba93fbcacee3706903",
+      "output_sha256": "cb052465f51e28dc6cdfecc3366dc3362489c277cb22818e9a4d250e8752bc71"
+    }
+  ],
+  "behavior_comparisons": [
+    {
+      "kind": "curve",
+      "enabled": {
+        "cube": 0.7092057142949981
+      },
+      "control": {
+        "cube": 0.6537339729654392
+      },
+      "enabled_sha256": "c68c184b2a2b73597a50e2b8948cf9eb568acc64a2b26fbf69c478d18710eaae",
+      "control_sha256": "7ecf45300072ab69905462ae8ffaa813995f2a623791de066d5aa1f41d2d3be1"
+    },
+    {
+      "disabled_curve": "smooth",
+      "whole_model_first_ingredient_share": 0.502304540615899,
+      "one_layer_quantization_bound": 0.004609081231798255
+    },
+    {
+      "kind": "custom",
+      "enabled": {
+        "cube": 0.5258920362652922
+      },
+      "control": {
+        "cube": 0.6537339729654392
+      },
+      "enabled_sha256": "783f79a1799762eba750aa761e6845ea83cedc4c9927cd7a2fecc4a89f31dc03",
+      "control_sha256": "7ecf45300072ab69905462ae8ffaa813995f2a623791de066d5aa1f41d2d3be1"
+    },
+    {
+      "disabled_curve": "custom",
+      "whole_model_first_ingredient_share": 0.502304540615899,
+      "one_layer_quantization_bound": 0.004609081231798255
+    },
+    {
+      "kind": "parts",
+      "enabled": {
+        "37.5mm": 0.6940612109864429,
+        "25mm": 0.6421797596259012,
+        "12.5mm": 0.5053976252086243
+      },
+      "control": {
+        "12.5mm": 0.6940612109864429,
+        "37.5mm": 0.6940612109864429,
+        "25mm": 0.6940612109864429
+      },
+      "enabled_sha256": "d834ef15f32de66c5d9460228756c9aec0ce34477e33e81431ff56671846a149",
+      "control_sha256": "2b3ad88aad3e0e0c12700a0e375e4252cfa21ac39b1ba715b9076f8b658959a0"
+    },
+    {
+      "kind": "parts",
+      "enabled": {
+        "37.5mm": 0.749713699217371,
+        "25mm": 0.6959922888452494,
+        "12.5mm": 0.49982706076839495
+      },
+      "control": {
+        "12.5mm": 0.749713699217371,
+        "37.5mm": 0.749713699217371,
+        "25mm": 0.749713699217371
+      },
+      "enabled_sha256": "221c60ed5a895812ad3159c33df3a6e7eeb749b19f7e86826fc502484c57d8ab",
+      "control_sha256": "8f3172a4759d60e07bead35382a13bc268efe1a9898bc24d5151d3431888621b"
+    },
+    {
+      "kind": "parts",
+      "enabled": {
+        "12.5mm": 0.3317692252015597,
+        "37.5mm": 0.6145321156149889,
+        "25mm": 0.49705726542402723
+      },
+      "control": {
+        "12.5mm": 0.6145321156149889,
+        "37.5mm": 0.6145321156149889,
+        "25mm": 0.6145321156149889
+      },
+      "enabled_sha256": "61f996cb127a152da3ee470ac222e51a554977e90ec7f5eb234d15c7fe4a1a19",
+      "control_sha256": "54f0eccb71d5b1fd79130759c76e8034d45baebb243682e79b0a2a65d236dbf4"
+    },
+    {
+      "kind": "parts",
+      "enabled": {
+        "12.5mm": 0.3317692252015597,
+        "37.5mm": 0.6145321156149889,
+        "25mm": 0.49705726542402723
+      },
+      "control": {
+        "12.5mm": 0.6145321156149889,
+        "37.5mm": 0.6145321156149889,
+        "25mm": 0.6145321156149889
+      },
+      "enabled_sha256": "a845cee5985596ffc07edface6b427f014f867f2390f9f2a636d1e7b7759284c",
+      "control_sha256": "c313ea1f4c6a2358fa66b96e34c90b977368916f5e2970387a154069283ddd97"
+    },
+    {
+      "normal_tool_0_share": 0.5258920362652922,
+      "reversed_tool_0_share": 0.47410796373470776
+    },
+    {
+      "painted_outer_wall_shares": [
+        {
+          "Outer wall|T0": 0.1894937398804103,
+          "Outer wall|T1": 0.3402949047008234,
+          "Outer wall|T2": 0.19865711703958788,
+          "Outer wall|T3": 0.2715542383791784
+        },
+        {
+          "Outer wall|T0": 0.21329297330295485,
+          "Outer wall|T1": 0.3407219249539374,
+          "Outer wall|T2": 0.19501066546573995,
+          "Outer wall|T3": 0.2509744362773678
+        }
+      ],
+      "maximum_share_change": 0.023799233422544558
+    },
+    {
+      "legacy_linear": "cube-linear-object-stock-control",
+      "stock": {
+        "cube": 0.6537339729654392
+      },
+      "fork": {
+        "cube": 0.6537339729654392
+      },
+      "maximum_share_change": 0.0
+    },
+    {
+      "legacy_linear": "parts-linear-object-stock-control",
+      "stock": {
+        "12.5mm": 0.6940612109864429,
+        "37.5mm": 0.6940612109864429,
+        "25mm": 0.6940612109864429
+      },
+      "fork": {
+        "12.5mm": 0.6940612109864429,
+        "37.5mm": 0.6940612109864429,
+        "25mm": 0.6940612109864429
+      },
+      "maximum_share_change": 0.0
+    }
+  ],
+  "bounds_rejection": [
+    {
+      "file": "incompatible-curve-bounds.3mf",
+      "sha256": "3029fd821d9c0e9004b6b26d3dca7924d0170328f8643673f1911029cdc8830c",
+      "target": "snapmaker",
+      "source_file": "cube-custom-object.3mf",
+      "source_sha256": "1836aab1daf7e0916192e4b9fdb2befff377e393471e637a2ac8f31362291348",
+      "expected_error": "Native gradient curve exceeds the configured sublayer height bounds",
+      "exit_code": 4294967196,
+      "seconds": 0.71,
+      "gcode_exists": false,
+      "gcode_sha256": null
+    }
+  ],
+  "stock_linear_controls": [
+    {
+      "kind": "cube",
+      "curve": "linear",
+      "target": "snapmaker",
+      "stock_control": true,
+      "file": "cube-linear-object-stock-control.3mf",
+      "sha256": "a2639796ecf3b8f52ce06a254b42938cdaf2b9e81c18db26b43a81b12e0945d9",
+      "exit_code": 0,
+      "seconds": 1.79,
+      "gcode_exists": true,
+      "gcode_sha256": "e7ee2eb644c3ea4950272d0f5694ff833ab1a3fcdaae9d02163ea9ee4be702d0"
+    },
+    {
+      "kind": "parts",
+      "curve": "linear",
+      "target": "snapmaker",
+      "stock_control": true,
+      "file": "parts-linear-object-stock-control.3mf",
+      "sha256": "82b86145c0257b2d5c7dd48a82547cf7a1719c17a6cdf35a2f0f57a0b4e3f846",
+      "exit_code": 0,
+      "seconds": 5.39,
+      "gcode_exists": true,
+      "gcode_sha256": "6c02b28a86991608b5009d1a930eb6e8c4ed9baf324ddecc6ddcb0fcc86f98cc"
+    }
+  ],
+  "stock_advanced_rejection": [
+    {
+      "kind": "cube",
+      "curve": "custom",
+      "perPart": false,
+      "source_file": "cube-custom-object-source.3mf",
+      "source_sha256": "ba9d524c251b31aded92701817284b2fb08098010e9b9aa5cb630f8cb0dad198",
+      "target": "snapmaker",
+      "native": true,
+      "file": "cube-custom-object.3mf",
+      "sha256": "1836aab1daf7e0916192e4b9fdb2befff377e393471e637a2ac8f31362291348",
+      "exit_code": 4294967272,
+      "seconds": 0.61,
+      "gcode_exists": false,
+      "gcode_sha256": null
+    }
+  ],
+  "automated_tests": {
+    "engine": {
+      "passed": 375
+    },
+    "workbench": {
+      "passed": 143,
+      "build": "passed"
+    },
+    "python_tools": {
+      "passed": 17
+    },
+    "python_full_suite": {
+      "run": 178,
+      "skipped": 12,
+      "failed": 4,
+      "failures": "pre-existing site-build failures"
+    },
+    "native_new": {
+      "cases": 10,
+      "assertions": 13178,
+      "passed": true
+    },
+    "native_relevant": {
+      "cases": 46,
+      "assertions": 22129,
+      "passed": true,
+      "receipt": "build-gradient-relevant-regressions-v2.log",
+      "applicability": "Core code unchanged since this run; final-head focused native tests rerun."
+    },
+    "native_broader": {
+      "cases": 225,
+      "passed": 215,
+      "failed": 7,
+      "skipped": 1,
+      "expected_failures": 2,
+      "failures": "Six assertion-free legacy sections under --warn NoAssertions; one unchanged hidden CURRENT BUG config_extruder cascade case."
+    }
+  },
+  "gui_acceptance": {
+    "imported_custom_preview": "observed",
+    "per_part_apply_and_editor_reopen": "retained custom curve and checked per-part flag",
+    "saved_file_persistence": "unverified; Windows Save As automation timed out",
+    "official_update_guard": "compiled; GUI action not verified after rebuild"
+  },
+  "properties": "Generated curve samples check interpolation and bounds; malformed-input controls check parsing; archive negative controls detect lost curve, part flag and ingredient order. Native UI and slicer CLI boundary, so Bombadil was not selected.",
+  "limits": [
+    "Requires the experimental native fork. Stock Snapmaker 2.4.2 retains its unsupported-feature refusal.",
+    "Native layer progress and planning need not yield identical G-code across slicers.",
+    "Per-part mode explicitly refuses parameter modifiers, height ranges and material overrides.",
+    "Painted and fuzzy volumes use the object domain.",
+    "Temporary part recipes count toward the 64-filament engine limit.",
+    "Full domain and infill subdivision are required; incompatible sampled sublayer heights fail explicitly.",
+    "Inactive stored curves remain source-format-only for cross-format conversion.",
+    "Custom anchor editing remains in the originating editor; fork UI authors linear or smooth curves and preserves imported custom curves.",
+    "Return execution uses a pinned Bambu profile base for the Orca CLI harness; it does not qualify a production Orca profile adapter."
+  ],
+  "resolved_failures": [
+    "Initial build used a duplicated upstream 2.4.2 runtime identity and rejected 2.5 projects. CMake now generates a shared identity header and final G-code verifies 2.5.0-native-gradients.1.",
+    "Initial return-profile preparation used an unsuitable flat config. Final inputs use the pinned destination setup snapshot.",
+    "Initial inactive-control oracle assumed 50/50 inside a narrow Z window. Native LayerCycle quantization requires a whole-model measured-pass bound; the two inactive curves also produce identical physical outer-wall paths."
+  ]
+}

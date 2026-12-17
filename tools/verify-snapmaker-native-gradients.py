@@ -1,5 +1,6 @@
 """Check the prepared native-fork slices with physical-tool G-code measurements."""
 import argparse
+from collections import defaultdict
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -24,9 +25,21 @@ def verify(directory, stock=None):
     results = []
     for mode, kind in [('smooth', 'curve'), ('custom', 'custom')]:
         results.append(curve['compare'](gcode('cube-' + mode + '-object'), gcode('cube-linear-object'), kind))
-        control = curve['shares'](gcode('cube-' + mode + '-object-disabled'), 'cube')['cube']
-        assert abs(control - .5) < .01, 'disabled custom curve changed the static 50/50 recipe'
-        results.append({'disabled_curve': mode, 'first_ingredient_share': control})
+        moves = curve['paths'](gcode('cube-' + mode + '-object-disabled'))
+        tools, layers = defaultdict(float), defaultdict(float)
+        for start, end, tool, amount in moves:
+            tools[tool] += amount
+            layers[end['Z']] += amount
+        total = sum(tools.values())
+        control, quantization_bound = tools[0] / total, max(layers.values()) / total
+        # r0 retains native m0 LayerCycle. A narrow Z band can contain an odd
+        # number of alternating layers; bound the whole-model result by one
+        # measured layer rather than assuming 50/50 inside every window.
+        assert abs(control - .5) <= quantization_bound + 1e-9, 'disabled curve changed the static recipe'
+        results.append({'disabled_curve': mode, 'whole_model_first_ingredient_share': control,
+                        'one_layer_quantization_bound': quantization_bound})
+    assert curve['paths'](gcode('cube-smooth-object-disabled')) == curve['paths'](gcode('cube-custom-object-disabled')), \
+        'inactive curve anchors changed the physical outer-wall paths'
     for mode in ['linear', 'smooth', 'custom']:
         results.append(curve['compare'](gcode('parts-' + mode + '-part'), gcode('parts-' + mode + '-object'), 'parts'))
     results.append(curve['compare'](gcode('parts-custom-part-walls'), gcode('parts-custom-object-walls'), 'parts'))

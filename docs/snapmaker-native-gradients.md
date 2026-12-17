@@ -45,16 +45,60 @@ linear controls. Original downloads remain unchanged.
 
 `tools/verify-native-gradient-archives.py` independently compares recipe
 ingredients, anchors, tangents, part flags, relative geometry, Z, paint and
-local settings. It passed all ten source conversions, including the
-81,686-triangle painted parrot. Its negative controls detect changed anchors,
+local settings. It passed all ten source conversions and six return conversions,
+including the 81,686-triangle painted parrot. Its negative controls detect changed anchors,
 lost per-part flags and reversed ingredients.
 
 The converter has passed 375 engine tests and 143 Workbench tests. The
 Workbench build passes. The Python suite ran 178 tests with 12 skips and the
 same four pre-existing site-build failures. Both legacy linear controls sliced
 in stock Snapmaker 2.4.2. The standalone native curve target passed 13,134
-assertions. Full native application and actual-file runtime acceptance are
-still in progress.
+assertions. The full native target passed all ten new cases with 13,178
+assertions; native and legacy serialization/gradient/resolution selections
+passed 22,129 assertions in 46 cases. A wider tagged run includes six failures
+from assertion-free legacy sections under the required warning flag, one
+unchanged hidden test labelled CURRENT BUG, one skip and two expected failures.
+Six qualified return conversions also sliced in Bambu Studio 2.9.1.70 and
+OrcaSlicer 2.5.3. The return harness uses the pinned Bambu destination-profile
+base for both targets, as in the earlier corpus; it does not establish a
+production Orca profile adapter.
+
+All 18 prepared projects produced G-code in the Windows native fork. Independent
+toolpath checks passed for nonlinear behavior, independent domains on unequal-height
+parts, wall-only assignments, reversed ingredients, disabled stored curves and
+the painted parrot. Both legacy linear controls had equal measured physical
+shares in stock 2.4.2 and the fork. The deliberately incompatible sublayer bounds
+case failed with the expected error and no G-code. All 17 Python tool tests pass.
+
+The native editor displayed the imported custom curve. Applying per-part restart
+and reopening the editor retained both controls. Windows Save As automation timed
+out, so GUI saved-file persistence remains unverified. Automated serialization
+tests cover the stored fields.
+
+The first application build identified itself as 2.4.2 because an upstream source
+header duplicated the package version. That build rejected the new projects.
+The rebuilt fork generates one identity header from `version.inc`; qualification
+checks its executable and engine DLL hashes and the actual G-code version.
+The fork also skips official binary updates so it cannot offer a stock binary
+that lacks these fields.
+
+The [machine-readable acceptance record](verification/snapmaker-native-gradients-2026-12-16.json)
+pins the tested inputs, runtimes, results and remaining limits.
+
+Run the prepared corpus against explicit executable paths in a fresh directory:
+
+```powershell
+python -B tools/slice-gradient-cases.py <cases> <fresh-output> --bambu <bambu-exe> --orca <orca-exe> --snapmaker <native-fork-exe> --timeout 180
+python -B tools/verify-snapmaker-native-gradients.py <fresh-output> --stock <stock-linear-control-output>
+```
+
+The case preparer writes separate `roundtrips` and `rejections` manifests.
+Run the former with the same slice command. Run the latter with
+`--expect-error 'Native gradient curve exceeds the configured sublayer height bounds'`.
+`--only cube-linear-object-stock-control.3mf parts-linear-object-stock-control.3mf`
+selects the stock linear controls from the main manifest. Keep the stock and
+fork output directories separate. Each run records input hashes, G-code hashes,
+exit codes and the executable and DLL hashes.
 
 The native curve tests enumerate generated curves and sample positions, check
 anchor interpolation and bounds, and reject malformed input. Focused native
