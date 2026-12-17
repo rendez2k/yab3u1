@@ -143,7 +143,7 @@
     width: 46px; height: 30px; padding: 0; border: 1px solid var(--line);
     border-radius: 6px; background: none; cursor: pointer;
   }
-  select, input[type=number] {
+  select, input[type=number], #savedprintertargets input[type=text] {
     background: var(--panel2); color: var(--text); border: 1px solid var(--line);
     border-radius: 12px; padding: 6px 10px; font: inherit; font-size: 14px;
   }
@@ -567,6 +567,8 @@
       <div id="convertalsolist" class="row"></div>
       <p class="hint">Tick any other slicers to get one zip with a project for each. Every project uses the colours and layout shown here; settings that belong to one slicer are checked when you choose it as the format. Creality Print, Orca-Flashforge, QIDI Studio, ElegooSlicer and Anycubic Slicer Next are built on OrcaSlicer and get the OrcaSlicer project under their own name; choose your printer in the slicer.</p>
     </fieldset>
+
+    <details id="savedprintertargets" class="also-targets"></details>
 
     <section id="bambuprinter" hidden aria-label="Bambu printer setup">
       <div class="row">

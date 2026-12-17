@@ -15,6 +15,7 @@ The contribution remains in [PR #81](https://github.com/rendez2k/yab3u1/pull/81)
 | Exact nonlinear curves and independent part domains in Snapmaker | Requires the explicit companion fork. Modifier, painted/fuzzy and shared-material cases have measured acceptance. Stock Snapmaker remains limited to representable cases. See [native gradients](snapmaker-native-gradients.md). |
 | Native project persistence | CLI export and GUI Save As have separate actual-file acceptance in the companion fork. See [GUI persistence](snapmaker-gui-save-as.md). This does not expand converter target coverage. |
 | Height-range wall and infill overrides | Now translated between Prusa and the Bambu family. Twelve actual slices distinguish wall-count and density losses in all four core slicers. Unknown settings remain reported omissions. See [height-range acceptance](height-range-settings.md). |
+| Saved printer targets and named groups | Local setup snapshots, membership, backup/restore and one project per saved printer for the selected plate. Browser persistence/download tests, independent archive checks and real slices are in [saved-target acceptance](saved-printer-targets.md). Same-slicer printers retain distinct profiles. |
 | Printer profiles and filament capacity | Existing Bambu official and U1 profile paths and explicit capacity handling. Generic installed-preset discovery and independently qualified adapters for every listed alias remain gaps. |
 
 These are bounded test cases, not a guarantee for arbitrary archives, every
@@ -24,17 +25,16 @@ still need work.
 
 ## Next product gaps
 
-1. Saved printer targets and named groups. Preserve each target's printer,
-   nozzle, process, filament choices and orientation, then generate all selected
-   projects from one source. Existing batch outputs do not establish this workflow.
-2. Deliberate target/profile adapters. Qualify the Orca profile path and the
+1. Deliberate target/profile adapters. Qualify the Orca profile path and the
    current generic Orca aliases independently. Add missing format writers with
    real import, save/reload and slice controls. Target labels alone do not count.
-3. Remaining conversion fidelity. Extend height-range settings and feature
+2. Remaining conversion fidelity. Extend height-range settings and feature
    selectors, handle mirrored painted components in Prusa export, and qualify
    painting behavior beyond the current cases.
-4. Optional desktop integration for installed presets and slicer launch. Keep
+3. Optional desktop integration for installed presets and slicer launch. Keep
    pure conversion available locally in the browser without uploads.
+4. Extend target groups with per-target model rotation and automatic all-plate
+   export. The implemented group workflow deliberately exports the selected plate.
 
 The dated [December 16 assessment](translator-parity-2026-12-16.md) retains the
 original commercial documentation references and baseline. Its earlier missing

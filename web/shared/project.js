@@ -958,11 +958,14 @@ function meshBox(entries, member, id, cache) {
 // Removing an object or changing a quantity must not read every remaining mesh again.
 const meshBoxCache = new WeakMap();
 export function selectionBounds(project, plateId, objectIds) {
+  return boundsForInstances(project, selectionInstances(project, plateId, objectIds));
+}
+
+function boundsForInstances(project, instances) {
   const box = emptyBox();
   if (!meshBoxCache.has(project)) meshBoxCache.set(project, new Map());
   const cache = meshBoxCache.get(project);
-  for (const [objectId, itemTransform] of selectionInstances(project, plateId,
-                                                             objectIds)) {
+  for (const [objectId, itemTransform] of instances) {
     const object = project.objects.get(objectId);
     if (!object) continue;
     const item = matrixFromText(itemTransform);
@@ -2766,6 +2769,14 @@ export function exportProject(project, plateId, objectIds, options) {
         });
       }
       if(options.nativeBlends)applyIncomingBlendSettings(cfg,options.nativeBlends,target);
+      if(target==='bambu' && options.bambuSetup) {
+        // Use the final, recentered instances rather than the source bed's bounds.
+        // Leaving these unset lets Bambu's back-edge default overflow on many changes.
+        const box=boundsForInstances(project,instances);
+        const spot=placePrimeTower(cfg,boxValid(box)?{x0:box.min[0],x1:box.max[0],y0:box.min[1],y1:box.max[1]}:null,
+          {keepoutBoxes:options.bambuSetup.bed.keepoutBoxes || []});
+        if(String(cfg.enable_prime_tower)==='1' && !spot)throw new ProjectError('No automatic prime-tower position fits the selected printer exclusions. Review the layout in your slicer.');
+      }
       members.set(SRC_BBL_PROJECT, encoder.encode(JSON.stringify(cfg, null, 4)));
       spec = { cfg };
     }
