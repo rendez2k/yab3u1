@@ -60,15 +60,11 @@ archive checker rejected that loss before the fix.
 Native tests save and reload twice through `store_bbs_3mf` and `load_bbs_3mf`,
 then slice the restored model. They cover shared and unused materials, escaped
 text, whitespace, precedence, invalid archives and occupied IDs. The retained
-native saves also pass an independent archive comparison. The exporter test
-uses the committed project's serializable setting subset and full defaults for
-slicing. It does not exercise the GUI Save As flow.
-
-The CLI `--export-3mf` path crashes on the unchanged control project in both the
-previous and new builds. This existing export-path problem remains unresolved;
-these results do not qualify CLI full-project export. Initial headless attempts
-with the entire default configuration also crashed in the existing JSON writer
-before the test was narrowed to the actual fixture's setting subset.
+native saves also pass an independent archive comparison. The later
+[CLI export follow-up](snapmaker-cli-export.md) removes the reduced-setting
+workaround and tests full project export/reload with actual files. It fixes
+static enum lookup tables, GUI-only renderer dependencies and missing default
+plate membership. GUI Save As remains outside that acceptance boundary.
 
 YAB passes 386 engine cases, 143 Workbench cases and its build. The Python
 acceptance tools pass 27 cases.

@@ -68,6 +68,25 @@ class NativeGradientArchives(unittest.TestCase):
                 with self.assertRaisesRegex(AssertionError,'material'):
                     checker['verify'](source,output,allow_same_format=True)
 
+    def test_explicit_native_float_tolerance_keeps_the_default_and_rejects_larger_changes(self):
+        import xml.etree.ElementTree as E
+        source=Path(__file__).resolve().parents[1]/'tests/fixtures/native-material-overrides/shared-gradient.3mf'
+        with zipfile.ZipFile(source) as archive:entries={n:archive.read(n) for n in archive.namelist()}
+        member='3D/Objects/prusa-volumes.model'
+        with tempfile.TemporaryDirectory() as folder:
+            output=Path(folder)/'quantized.3mf'
+            for amount in [3e-6,3e-5]:
+                tree=E.fromstring(entries[member]);vertex=next(tree.iter('{http://schemas.microsoft.com/3dmanufacturing/core/2015/02}vertex'))
+                vertex.set('x',str(float(vertex.get('x'))+amount))
+                with zipfile.ZipFile(output,'w') as archive:
+                    for name,data in entries.items():archive.writestr(name,E.tostring(tree) if name==member else data)
+                with self.assertRaisesRegex(AssertionError,'geometry'):checker['verify'](source,output,allow_same_format=True)
+                if amount<1e-5:
+                    result=checker['verify'](source,output,allow_same_format=True,coordinate_tolerance_mm=1e-5)
+                    self.assertGreater(result['maximum_coordinate_error_mm'],1e-6)
+                else:
+                    with self.assertRaisesRegex(AssertionError,'geometry'):checker['verify'](source,output,allow_same_format=True,coordinate_tolerance_mm=1e-5)
+
 
 if __name__ == '__main__':
     unittest.main()

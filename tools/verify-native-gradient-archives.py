@@ -7,6 +7,7 @@ import argparse
 from hashlib import sha256
 from itertools import zip_longest
 import json
+import math
 from pathlib import Path
 import runpy
 import zipfile
@@ -77,7 +78,8 @@ def materials(path):
     return records, bindings if any(bindings) else []
 
 
-def verify(source, output, *, allow_same_format=False):
+def verify(source, output, *, allow_same_format=False, coordinate_tolerance_mm=1e-6):
+    assert math.isfinite(coordinate_tolerance_mm) and coordinate_tolerance_mm>0, 'invalid coordinate tolerance'
     assert materials(source) == materials(output), 'material records, sharing or bindings changed'
     kind, before, cfg = _helpers['recipes'](source)
     target, after, converted = _helpers['recipes'](output)
@@ -100,12 +102,12 @@ def verify(source, output, *, allow_same_format=False):
                 offset = (other[0][0] - points[0][0], other[0][1] - points[0][1], 0.)
             error = max(abs(p[i] + offset[i] - q[i]) for p, q in zip(points, other) for i in range(3))
             maximum = max(maximum, error)
-            assert error <= 1e-6, 'relative geometry or Z changed'
+            assert error <= coordinate_tolerance_mm, 'relative geometry or Z changed'
             assert attrs == actual, 'paint, defaults, controls or local settings changed'
             count += 1
         assert count, 'no triangles'
         return {'triangles': count, 'materials':len(materials(source)[0]), 'gradients': len(curves), 'xy_translation_mm': offset[:2],
-                'maximum_coordinate_error_mm': maximum,
+                'maximum_coordinate_error_mm': maximum, 'coordinate_tolerance_mm':coordinate_tolerance_mm,
                 'source_sha256': sha256(Path(source).read_bytes()).hexdigest(),
                 'output_sha256': sha256(Path(output).read_bytes()).hexdigest()}
     finally:

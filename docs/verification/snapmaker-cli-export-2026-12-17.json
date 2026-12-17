@@ -1,0 +1,2058 @@
+{
+  "date": "2026-12-17",
+  "scope": "Windows Snapmaker native-fork CLI 3MF export/reload, offscreen thumbnails and full project configuration. No GUI Save As, physical-print or optical-color acceptance.",
+  "native_commit": "a332e92446ffddaaeff1bb5887dd7ba84df4610b",
+  "yab_base_commit": "b7ed58241be470f661fa2f9513d804f5d22ba3e6",
+  "native_source_sha256_lf": {
+    "src/libslic3r/PrintConfig.hpp": "d70f118369484cbb6fdafcd2777340351e88cbc7ce58cb002c41d1d07df5125e",
+    "src/slic3r/GUI/Camera.cpp": "d2004e4d607f9458bfb7606ac4d7e54708dd91a42cbf471f2bf17d4227b06f24",
+    "src/slic3r/GUI/GLModel.cpp": "5010734cfae3a9fd4b54cf3857937fae794f2660aee059f2d2ca871a2f0c151c",
+    "src/slic3r/GUI/GLModel.hpp": "d7f4ff54eb2d6f129c0619f24c640ded49e4cbc8b3ceada86e813dde7e5217fd",
+    "src/slic3r/GUI/3DScene.cpp": "cf15a7940b0c3c82f84647943b6a03a1a31ee8491db13eaea642051a1d4d4cc4",
+    "src/slic3r/GUI/3DScene.hpp": "b261918d31cf4b15b1a9e865908e77277cfa3a77a68a113f63e513db195108fd",
+    "tests/libslic3r/test_config.cpp": "9647036f9ce02811b071cc35cba1092a77326c0ba319436e8294a0660d1ff70b",
+    "tests/libslic3r/test_native_gradient.cpp": "85960d83ea8cc26c6023027144eee2144be5c77e14bba307323dfe82c35ab4c9",
+    "src/Snapmaker_Orca.cpp": "2c73e66f107a7facf9ff1e7e3fd07de0bbbc0b52d0c4a9f2e43315f3c1c70f68"
+  },
+  "tool_source_sha256_lf": {
+    "tools/check-cli-project-roundtrip.py": "c2102f40390748372e72c47016304dc5d9d654a97f8f24ccb9cbf2ae52c777a6",
+    "tools/verify-native-gradient-archives.py": "c94904cbfba7c5f9651b9334ea00eac72b91c29030ebed3db00560b96c731887",
+    "tools/test-cli-project-roundtrip.py": "dbb340eaa46ee5f6b42671f45fbe2391276b08332741408f0c67a35fd680f07c",
+    "tools/test-verify-native-gradient-archives.py": "b52e3e7799646cc11baf3a4110450b198916e420d728806562f75b308a7a6cdf"
+  },
+  "runtime": {
+    "executable": "snapmaker-orca.exe",
+    "executable_sha256": "28b2e46467149dbed8657a35806810bf7c1bae9a21569f4e932ae20455b74cfc",
+    "dll_sha256": {
+      "freetype.dll": "364825ef289fcdd74e985537d18a0a088ad3965f1a4731d292b34a695d30392e",
+      "libgmp-10.dll": "fec43cb18ce0ec8a5dd6ad1db745747167310ccb92b5acff0d445a8b3013f009",
+      "libmpfr-4.dll": "09b3b868b96433991fc15c9c5ae6f9a44c62d2e21194110442607917391ed927",
+      "sentry.dll": "600a98d98a5d44301bf026c11101ca40b9ef7e439d07f7ec919ee561016cfc9d",
+      "Snapmaker_Orca.dll": "06e072984f22036d744b787af7567e888e2dcfc6e10b721608d475cc1c1d53c2",
+      "TKBO.dll": "0e272b11710883f7e6ca05d6ac97335aed32bc1d720f9135d80427c7ec166e4f",
+      "TKBRep.dll": "b266aadcc1d1b53114a11ea8045c6d59c8dcf6dcb29e913f03a1e60824aaa6b5",
+      "TKCAF.dll": "f6ac19996c2641f1adf1be897189285931dd1b7221372b20e0722f43d0b1fb73",
+      "TKCDF.dll": "1c5be4da608ce9c172cfcf71c98a7906d1f1d5f5cc32aa3a96a1b857d3677754",
+      "TKernel.dll": "fa3bb4b96387404b7a8479f719a0b9801c516e76b17ec01e8fe23e75287adc09",
+      "TKG2d.dll": "5de8d90f390c695f6c32b1c459f27a42192c9f37e3207d3bfda24ed75151d59b",
+      "TKG3d.dll": "88e49232242e208565fcb53405b15c0160d5d7ec88c2e7b3d0bf215960ed9581",
+      "TKGeomAlgo.dll": "45ba7f5e1a4d1f8d610848a223508a45547baea983d44da76f7a37da002fc402",
+      "TKGeomBase.dll": "273ed8d50ca36dc3c044d64ec04b02977e58ecc896e43cc4bf09e57a4e6bc546",
+      "TKHLR.dll": "b5293b030235e97993568b8c68cbd8f09b9749e7670eb7bfc79657d2ba5e341a",
+      "TKLCAF.dll": "be70a57b572d7564ce97be426aee18b7ac64e3c44204cf91d7bd569ba44c065a",
+      "TKMath.dll": "ce4f3bb99802aadda86d54f91b7da3c65d8feb9ce5f073b2010b51c6f0456c1a",
+      "TKMesh.dll": "07fa75b01f0d2dd0f9e191178c4de5e5ab341fafa3376b83bbcb2dda8eadba60",
+      "TKPrim.dll": "6ff43c6f023a595757c6a34fb18ed737bc342d7cc38a4df2b5feec882f4b064f",
+      "TKService.dll": "d90e39a2a883478fbb3754c163ae29b4ef8c248c110ae204c6471170d783b766",
+      "TKShHealing.dll": "2c16999139dba021e854ecdf932061b1f7b4abed0ec31198ecc2511b0e9ca38e",
+      "TKSTEP.dll": "9dd308e92c063553c56d28839bd4f3d4e2cc64d69c73a0d2ab8469a7d1a9ef6b",
+      "TKSTEP209.dll": "35f5cd89a6fc731eeccd63a76da38f456de11a1344c0c8780ceb85a643aab839",
+      "TKSTEPAttr.dll": "d73c26fa038b467c2ea24f43afd6ad89782e5916f1039538adfb680d883eb544",
+      "TKSTEPBase.dll": "edca671cc85743bfc32b32f2da8f21021364b8f9582b45208175d783e38d935c",
+      "TKTopAlgo.dll": "d4f3cdd4842ee7099feb3938a2a4e36fadc5c9af3663c5196f453cc4a9345801",
+      "TKV3d.dll": "ad16f0ebca0df63c8b297acf5d050ee8b4c086644098678483e38893716675f9",
+      "TKVCAF.dll": "11b5fa296e5657b7c6e714dc160d7a10a57f1b9582cd917f14f353cddb085da1",
+      "TKXCAF.dll": "d3048820e2697ec187428a7e5c9f4ccd1896674b483d7d41716501d91c3a17c1",
+      "TKXDESTEP.dll": "484deb33724185c07f6eaacc275037a617a6d1ef6ef8f68a834d40bafd22c221",
+      "TKXSBase.dll": "b455586e1ada0b5155c9d382c430b4a490524e5a69bb124929b7f77e05acade5",
+      "WebView2Loader.dll": "2d64a312551930dc56612cf358fcfd23133c0596a88c3ec1c467c392ff00b493"
+    },
+    "windows_build_returncode": 0
+  },
+  "causes_fixed": [
+    "Static enum-vector defaults copied values without their definition lookup table, crashing JSON serialization at cooling_slowdown_logic.",
+    "Offscreen thumbnails read GUI camera preferences and obtained the active shader through the GUI singleton. Explicit shader draw methods now carry the CLI shader through normal, LOD and painted rendering.",
+    "Inputs without native plate metadata exported meshes but no plate membership. Default membership is now reconstructed before CLI actions."
+  ],
+  "before": {
+    "cli_harness": {
+      "executable": "snapmaker-orca.exe",
+      "executable_sha256": "28b2e46467149dbed8657a35806810bf7c1bae9a21569f4e932ae20455b74cfc",
+      "dll_sha256": {
+        "freetype.dll": "364825ef289fcdd74e985537d18a0a088ad3965f1a4731d292b34a695d30392e",
+        "libgmp-10.dll": "fec43cb18ce0ec8a5dd6ad1db745747167310ccb92b5acff0d445a8b3013f009",
+        "libmpfr-4.dll": "09b3b868b96433991fc15c9c5ae6f9a44c62d2e21194110442607917391ed927",
+        "sentry.dll": "600a98d98a5d44301bf026c11101ca40b9ef7e439d07f7ec919ee561016cfc9d",
+        "Snapmaker_Orca.dll": "7020de2d2f19b83de90f2daacf47316eec2c6a85b4b7fd1dd1c39c4a34c4fac2",
+        "TKBO.dll": "0e272b11710883f7e6ca05d6ac97335aed32bc1d720f9135d80427c7ec166e4f",
+        "TKBRep.dll": "b266aadcc1d1b53114a11ea8045c6d59c8dcf6dcb29e913f03a1e60824aaa6b5",
+        "TKCAF.dll": "f6ac19996c2641f1adf1be897189285931dd1b7221372b20e0722f43d0b1fb73",
+        "TKCDF.dll": "1c5be4da608ce9c172cfcf71c98a7906d1f1d5f5cc32aa3a96a1b857d3677754",
+        "TKernel.dll": "fa3bb4b96387404b7a8479f719a0b9801c516e76b17ec01e8fe23e75287adc09",
+        "TKG2d.dll": "5de8d90f390c695f6c32b1c459f27a42192c9f37e3207d3bfda24ed75151d59b",
+        "TKG3d.dll": "88e49232242e208565fcb53405b15c0160d5d7ec88c2e7b3d0bf215960ed9581",
+        "TKGeomAlgo.dll": "45ba7f5e1a4d1f8d610848a223508a45547baea983d44da76f7a37da002fc402",
+        "TKGeomBase.dll": "273ed8d50ca36dc3c044d64ec04b02977e58ecc896e43cc4bf09e57a4e6bc546",
+        "TKHLR.dll": "b5293b030235e97993568b8c68cbd8f09b9749e7670eb7bfc79657d2ba5e341a",
+        "TKLCAF.dll": "be70a57b572d7564ce97be426aee18b7ac64e3c44204cf91d7bd569ba44c065a",
+        "TKMath.dll": "ce4f3bb99802aadda86d54f91b7da3c65d8feb9ce5f073b2010b51c6f0456c1a",
+        "TKMesh.dll": "07fa75b01f0d2dd0f9e191178c4de5e5ab341fafa3376b83bbcb2dda8eadba60",
+        "TKPrim.dll": "6ff43c6f023a595757c6a34fb18ed737bc342d7cc38a4df2b5feec882f4b064f",
+        "TKService.dll": "d90e39a2a883478fbb3754c163ae29b4ef8c248c110ae204c6471170d783b766",
+        "TKShHealing.dll": "2c16999139dba021e854ecdf932061b1f7b4abed0ec31198ecc2511b0e9ca38e",
+        "TKSTEP.dll": "9dd308e92c063553c56d28839bd4f3d4e2cc64d69c73a0d2ab8469a7d1a9ef6b",
+        "TKSTEP209.dll": "35f5cd89a6fc731eeccd63a76da38f456de11a1344c0c8780ceb85a643aab839",
+        "TKSTEPAttr.dll": "d73c26fa038b467c2ea24f43afd6ad89782e5916f1039538adfb680d883eb544",
+        "TKSTEPBase.dll": "edca671cc85743bfc32b32f2da8f21021364b8f9582b45208175d783e38d935c",
+        "TKTopAlgo.dll": "d4f3cdd4842ee7099feb3938a2a4e36fadc5c9af3663c5196f453cc4a9345801",
+        "TKV3d.dll": "ad16f0ebca0df63c8b297acf5d050ee8b4c086644098678483e38893716675f9",
+        "TKVCAF.dll": "11b5fa296e5657b7c6e714dc160d7a10a57f1b9582cd917f14f353cddb085da1",
+        "TKXCAF.dll": "d3048820e2697ec187428a7e5c9f4ccd1896674b483d7d41716501d91c3a17c1",
+        "TKXDESTEP.dll": "484deb33724185c07f6eaacc275037a617a6d1ef6ef8f68a834d40bafd22c221",
+        "TKXSBase.dll": "b455586e1ada0b5155c9d382c430b4a490524e5a69bb124929b7f77e05acade5",
+        "WebView2Loader.dll": "2d64a312551930dc56612cf358fcfd23133c0596a88c3ec1c467c392ff00b493"
+      },
+      "rounds": 2,
+      "cases": [
+        {
+          "file": "parts-reference.3mf",
+          "source_sha256": "70cc7c30fec6649fe8265dbe929e405e48cfb4cd9d5676ca58dabad43d43120e",
+          "exports": [
+            {
+              "exit_code": 3221225477,
+              "seconds": 2.75,
+              "output_exists": false,
+              "output_sha256": null
+            }
+          ],
+          "slices": [
+            {
+              "exit_code": 0,
+              "seconds": 4.87,
+              "output_exists": true,
+              "output_sha256": "0b07fe3cd1f64cdabbe588a395c372ec36bb20d0e801490f6ac0186ad1b7df74"
+            }
+          ]
+        }
+      ]
+    },
+    "json_regression": {
+      "exit_code": 3221225477,
+      "failed_option": "cooling_slowdown_logic",
+      "log_sha256": "3aea7d6ca8dc0b7058ea58d99505ae0934bbd5cf60b0e8a9009b164758971715"
+    },
+    "debugger": {
+      "exception": "0xC0000005",
+      "symbol": "Slic3r::GLShadersManager::get_current_shader",
+      "symbol_offset": "0x3a",
+      "file": "src/slic3r/GUI/GLShadersManager.cpp",
+      "line": 141
+    },
+    "intermediate_geometry_loss": {
+      "archive_sha256": "001c5f5b7a4cd04739a5ed6e15ac2546bedfd648ca28bdb03795615579678633",
+      "mesh_triangles": 36,
+      "plate_triangles": 0,
+      "native_reload_exit_code": 4294967290,
+      "meaning": "After the crashes were repaired, the independent oracle rejected missing plate membership and the native CLI reported the saved file as empty."
+    }
+  },
+  "plain_export_acceptance": {
+    "executable": "snapmaker-orca.exe",
+    "executable_sha256": "28b2e46467149dbed8657a35806810bf7c1bae9a21569f4e932ae20455b74cfc",
+    "dll_sha256": {
+      "freetype.dll": "364825ef289fcdd74e985537d18a0a088ad3965f1a4731d292b34a695d30392e",
+      "libgmp-10.dll": "fec43cb18ce0ec8a5dd6ad1db745747167310ccb92b5acff0d445a8b3013f009",
+      "libmpfr-4.dll": "09b3b868b96433991fc15c9c5ae6f9a44c62d2e21194110442607917391ed927",
+      "sentry.dll": "600a98d98a5d44301bf026c11101ca40b9ef7e439d07f7ec919ee561016cfc9d",
+      "Snapmaker_Orca.dll": "06e072984f22036d744b787af7567e888e2dcfc6e10b721608d475cc1c1d53c2",
+      "TKBO.dll": "0e272b11710883f7e6ca05d6ac97335aed32bc1d720f9135d80427c7ec166e4f",
+      "TKBRep.dll": "b266aadcc1d1b53114a11ea8045c6d59c8dcf6dcb29e913f03a1e60824aaa6b5",
+      "TKCAF.dll": "f6ac19996c2641f1adf1be897189285931dd1b7221372b20e0722f43d0b1fb73",
+      "TKCDF.dll": "1c5be4da608ce9c172cfcf71c98a7906d1f1d5f5cc32aa3a96a1b857d3677754",
+      "TKernel.dll": "fa3bb4b96387404b7a8479f719a0b9801c516e76b17ec01e8fe23e75287adc09",
+      "TKG2d.dll": "5de8d90f390c695f6c32b1c459f27a42192c9f37e3207d3bfda24ed75151d59b",
+      "TKG3d.dll": "88e49232242e208565fcb53405b15c0160d5d7ec88c2e7b3d0bf215960ed9581",
+      "TKGeomAlgo.dll": "45ba7f5e1a4d1f8d610848a223508a45547baea983d44da76f7a37da002fc402",
+      "TKGeomBase.dll": "273ed8d50ca36dc3c044d64ec04b02977e58ecc896e43cc4bf09e57a4e6bc546",
+      "TKHLR.dll": "b5293b030235e97993568b8c68cbd8f09b9749e7670eb7bfc79657d2ba5e341a",
+      "TKLCAF.dll": "be70a57b572d7564ce97be426aee18b7ac64e3c44204cf91d7bd569ba44c065a",
+      "TKMath.dll": "ce4f3bb99802aadda86d54f91b7da3c65d8feb9ce5f073b2010b51c6f0456c1a",
+      "TKMesh.dll": "07fa75b01f0d2dd0f9e191178c4de5e5ab341fafa3376b83bbcb2dda8eadba60",
+      "TKPrim.dll": "6ff43c6f023a595757c6a34fb18ed737bc342d7cc38a4df2b5feec882f4b064f",
+      "TKService.dll": "d90e39a2a883478fbb3754c163ae29b4ef8c248c110ae204c6471170d783b766",
+      "TKShHealing.dll": "2c16999139dba021e854ecdf932061b1f7b4abed0ec31198ecc2511b0e9ca38e",
+      "TKSTEP.dll": "9dd308e92c063553c56d28839bd4f3d4e2cc64d69c73a0d2ab8469a7d1a9ef6b",
+      "TKSTEP209.dll": "35f5cd89a6fc731eeccd63a76da38f456de11a1344c0c8780ceb85a643aab839",
+      "TKSTEPAttr.dll": "d73c26fa038b467c2ea24f43afd6ad89782e5916f1039538adfb680d883eb544",
+      "TKSTEPBase.dll": "edca671cc85743bfc32b32f2da8f21021364b8f9582b45208175d783e38d935c",
+      "TKTopAlgo.dll": "d4f3cdd4842ee7099feb3938a2a4e36fadc5c9af3663c5196f453cc4a9345801",
+      "TKV3d.dll": "ad16f0ebca0df63c8b297acf5d050ee8b4c086644098678483e38893716675f9",
+      "TKVCAF.dll": "11b5fa296e5657b7c6e714dc160d7a10a57f1b9582cd917f14f353cddb085da1",
+      "TKXCAF.dll": "d3048820e2697ec187428a7e5c9f4ccd1896674b483d7d41716501d91c3a17c1",
+      "TKXDESTEP.dll": "484deb33724185c07f6eaacc275037a617a6d1ef6ef8f68a834d40bafd22c221",
+      "TKXSBase.dll": "b455586e1ada0b5155c9d382c430b4a490524e5a69bb124929b7f77e05acade5",
+      "WebView2Loader.dll": "2d64a312551930dc56612cf358fcfd23133c0596a88c3ec1c467c392ff00b493"
+    },
+    "rounds": 2,
+    "export_sliced": false,
+    "cases": [
+      {
+        "file": "parts-reference.3mf",
+        "source_sha256": "70cc7c30fec6649fe8265dbe929e405e48cfb4cd9d5676ca58dabad43d43120e",
+        "exports": [
+          {
+            "exit_code": 0,
+            "seconds": 0.87,
+            "output_exists": true,
+            "output_sha256": "bee34d9a1dbb7976f77aa7332d9b41eeee0b9ef9079b45328d5e4b3fb07d3535",
+            "thumbnail_sha256": "bf3c94281f7f75d23f9b836a49059c7f4507d4a00de29e7b5db0050bb704c3f3",
+            "thumbnail_size": [
+              512,
+              512
+            ],
+            "archive_check": {
+              "triangles": 36,
+              "materials": 0,
+              "gradients": 1,
+              "xy_translation_mm": [
+                0.0,
+                -8.999999892012056e-07
+              ],
+              "maximum_coordinate_error_mm": 1.8000000068241206e-06,
+              "coordinate_tolerance_mm": 1e-05,
+              "source_sha256": "70cc7c30fec6649fe8265dbe929e405e48cfb4cd9d5676ca58dabad43d43120e",
+              "output_sha256": "bee34d9a1dbb7976f77aa7332d9b41eeee0b9ef9079b45328d5e4b3fb07d3535"
+            },
+            "preserved_profile": {
+              "filament_z_hop_types": [
+                "nil",
+                "nil",
+                "nil",
+                "nil"
+              ],
+              "fuzzy_skin": "none",
+              "fuzzy_skin_point_distance": "0.3",
+              "fuzzy_skin_thickness": "0.2",
+              "initial_layer_print_height": "0.1",
+              "layer_height": "0.2",
+              "sparse_infill_density": "15%",
+              "wall_loops": "2",
+              "mixed_filament_definitions": "1,2,1,1,50,0,g,w,m0,z0,xa0,xb0,d0,o0,u1,cm3,r1/0.8/0.2,rc0:0.8:0:0|0.4:0.35:0:0|1:0.2:0:0,rp1",
+              "mixed_color_layer_height_a": "0",
+              "mixed_color_layer_height_b": "0",
+              "mixed_filament_gradient_mode": "0",
+              "mixed_filament_advanced_dithering": "0",
+              "mixed_filament_height_lower_bound": "0.01",
+              "mixed_filament_height_upper_bound": "0.2",
+              "dithering_z_step_size": "0",
+              "dithering_local_z_mode": "1",
+              "dithering_step_painted_zones_only": "1",
+              "dithering_local_z_whole_objects": "1",
+              "dithering_local_z_infill": "1",
+              "dithering_local_z_direct_multicolor": "1"
+            },
+            "height_ranges": []
+          },
+          {
+            "exit_code": 0,
+            "seconds": 0.56,
+            "output_exists": true,
+            "output_sha256": "9b1a34fb43f69a717a3223cbddbcafc4c4fac0e60aa6de891a8ef89b5c47be8c",
+            "thumbnail_sha256": "bf3c94281f7f75d23f9b836a49059c7f4507d4a00de29e7b5db0050bb704c3f3",
+            "thumbnail_size": [
+              512,
+              512
+            ],
+            "archive_check": {
+              "triangles": 36,
+              "materials": 0,
+              "gradients": 1,
+              "xy_translation_mm": [
+                0.0,
+                -9.99999983264388e-07
+              ],
+              "maximum_coordinate_error_mm": 1.999999966528776e-06,
+              "coordinate_tolerance_mm": 1e-05,
+              "source_sha256": "70cc7c30fec6649fe8265dbe929e405e48cfb4cd9d5676ca58dabad43d43120e",
+              "output_sha256": "9b1a34fb43f69a717a3223cbddbcafc4c4fac0e60aa6de891a8ef89b5c47be8c"
+            },
+            "preserved_profile": {
+              "filament_z_hop_types": [
+                "nil",
+                "nil",
+                "nil",
+                "nil"
+              ],
+              "fuzzy_skin": "none",
+              "fuzzy_skin_point_distance": "0.3",
+              "fuzzy_skin_thickness": "0.2",
+              "initial_layer_print_height": "0.1",
+              "layer_height": "0.2",
+              "sparse_infill_density": "15%",
+              "wall_loops": "2",
+              "mixed_filament_definitions": "1,2,1,1,50,0,g,w,m0,z0,xa0,xb0,d0,o0,u1,cm3,r1/0.8/0.2,rc0:0.8:0:0|0.4:0.35:0:0|1:0.2:0:0,rp1",
+              "mixed_color_layer_height_a": "0",
+              "mixed_color_layer_height_b": "0",
+              "mixed_filament_gradient_mode": "0",
+              "mixed_filament_advanced_dithering": "0",
+              "mixed_filament_height_lower_bound": "0.01",
+              "mixed_filament_height_upper_bound": "0.2",
+              "dithering_z_step_size": "0",
+              "dithering_local_z_mode": "1",
+              "dithering_step_painted_zones_only": "1",
+              "dithering_local_z_whole_objects": "1",
+              "dithering_local_z_infill": "1",
+              "dithering_local_z_direct_multicolor": "1"
+            },
+            "height_ranges": []
+          }
+        ],
+        "slices": [
+          {
+            "exit_code": 0,
+            "seconds": 2.98,
+            "output_exists": true,
+            "output_sha256": "caebe73c0a95cf01922946172d3f4319ba34f0d12827e8e56a1844c91221b383"
+          },
+          {
+            "exit_code": 0,
+            "seconds": 2.64,
+            "output_exists": true,
+            "output_sha256": "f04b116af89d1a49e09a1ff00a7e4a4d353193396a9f66de7a5d59b948ab1785"
+          },
+          {
+            "exit_code": 0,
+            "seconds": 2.89,
+            "output_exists": true,
+            "output_sha256": "04b746bcf440bed832a2e60fdea72e68b57a93c15e3715ad6642b24f448d6c69"
+          }
+        ]
+      },
+      {
+        "file": "shared-gradient.3mf",
+        "source_sha256": "49789d49facfbb528929069f2fcbf1cb66875502b29347ae6bb5e18ecaebf253",
+        "exports": [
+          {
+            "exit_code": 0,
+            "seconds": 0.86,
+            "output_exists": true,
+            "output_sha256": "f1711b43f28791d3cc18a16ec99b62022277aa0718bf3d1d38e28491e2cd39de",
+            "thumbnail_sha256": "bf3c94281f7f75d23f9b836a49059c7f4507d4a00de29e7b5db0050bb704c3f3",
+            "thumbnail_size": [
+              512,
+              512
+            ],
+            "archive_check": {
+              "triangles": 36,
+              "materials": 2,
+              "gradients": 1,
+              "xy_translation_mm": [
+                0.0,
+                -8.999999892012056e-07
+              ],
+              "maximum_coordinate_error_mm": 1.8000000068241206e-06,
+              "coordinate_tolerance_mm": 1e-05,
+              "source_sha256": "49789d49facfbb528929069f2fcbf1cb66875502b29347ae6bb5e18ecaebf253",
+              "output_sha256": "f1711b43f28791d3cc18a16ec99b62022277aa0718bf3d1d38e28491e2cd39de"
+            },
+            "preserved_profile": {
+              "filament_z_hop_types": [
+                "nil",
+                "nil",
+                "nil",
+                "nil"
+              ],
+              "fuzzy_skin": "none",
+              "fuzzy_skin_point_distance": "0.3",
+              "fuzzy_skin_thickness": "0.2",
+              "initial_layer_print_height": "0.1",
+              "layer_height": "0.2",
+              "sparse_infill_density": "15%",
+              "wall_loops": "2",
+              "mixed_filament_definitions": "1,2,1,1,50,0,g,w,m0,z0,xa0,xb0,d0,o0,u1,cm3,r1/0.8/0.2,rc0:0.8:0:0|0.4:0.35:0:0|1:0.2:0:0,rp1",
+              "mixed_color_layer_height_a": "0",
+              "mixed_color_layer_height_b": "0",
+              "mixed_filament_gradient_mode": "0",
+              "mixed_filament_advanced_dithering": "0",
+              "mixed_filament_height_lower_bound": "0.01",
+              "mixed_filament_height_upper_bound": "0.2",
+              "dithering_z_step_size": "0",
+              "dithering_local_z_mode": "1",
+              "dithering_step_painted_zones_only": "1",
+              "dithering_local_z_whole_objects": "1",
+              "dithering_local_z_infill": "1",
+              "dithering_local_z_direct_multicolor": "1"
+            },
+            "height_ranges": []
+          },
+          {
+            "exit_code": 0,
+            "seconds": 0.64,
+            "output_exists": true,
+            "output_sha256": "b8f3cfa30b80f3678930b06d8646c047f919b9a93a3fa6057daaf944dcba6bc0",
+            "thumbnail_sha256": "bf3c94281f7f75d23f9b836a49059c7f4507d4a00de29e7b5db0050bb704c3f3",
+            "thumbnail_size": [
+              512,
+              512
+            ],
+            "archive_check": {
+              "triangles": 36,
+              "materials": 2,
+              "gradients": 1,
+              "xy_translation_mm": [
+                0.0,
+                -9.99999983264388e-07
+              ],
+              "maximum_coordinate_error_mm": 1.999999966528776e-06,
+              "coordinate_tolerance_mm": 1e-05,
+              "source_sha256": "49789d49facfbb528929069f2fcbf1cb66875502b29347ae6bb5e18ecaebf253",
+              "output_sha256": "b8f3cfa30b80f3678930b06d8646c047f919b9a93a3fa6057daaf944dcba6bc0"
+            },
+            "preserved_profile": {
+              "filament_z_hop_types": [
+                "nil",
+                "nil",
+                "nil",
+                "nil"
+              ],
+              "fuzzy_skin": "none",
+              "fuzzy_skin_point_distance": "0.3",
+              "fuzzy_skin_thickness": "0.2",
+              "initial_layer_print_height": "0.1",
+              "layer_height": "0.2",
+              "sparse_infill_density": "15%",
+              "wall_loops": "2",
+              "mixed_filament_definitions": "1,2,1,1,50,0,g,w,m0,z0,xa0,xb0,d0,o0,u1,cm3,r1/0.8/0.2,rc0:0.8:0:0|0.4:0.35:0:0|1:0.2:0:0,rp1",
+              "mixed_color_layer_height_a": "0",
+              "mixed_color_layer_height_b": "0",
+              "mixed_filament_gradient_mode": "0",
+              "mixed_filament_advanced_dithering": "0",
+              "mixed_filament_height_lower_bound": "0.01",
+              "mixed_filament_height_upper_bound": "0.2",
+              "dithering_z_step_size": "0",
+              "dithering_local_z_mode": "1",
+              "dithering_step_painted_zones_only": "1",
+              "dithering_local_z_whole_objects": "1",
+              "dithering_local_z_infill": "1",
+              "dithering_local_z_direct_multicolor": "1"
+            },
+            "height_ranges": []
+          }
+        ],
+        "slices": [
+          {
+            "exit_code": 0,
+            "seconds": 6.28,
+            "output_exists": true,
+            "output_sha256": "21694a35c53264ee059a1775722cacb1f32b0d8b17c0833a10f3d1dabc1ceee5"
+          },
+          {
+            "exit_code": 0,
+            "seconds": 6.37,
+            "output_exists": true,
+            "output_sha256": "a46aaa10a6247ec2c78f9430939a285a65060bb54d499c95cd8fe48dde34df5c"
+          },
+          {
+            "exit_code": 0,
+            "seconds": 6.11,
+            "output_exists": true,
+            "output_sha256": "6fe61352dbf8febdaf0b13496d1428f24f7caf603c2ebb8c26ee13f157f097b2"
+          }
+        ]
+      },
+      {
+        "file": "feature-gradient.3mf",
+        "source_sha256": "52b10293fc2f63f28e55f11186df3b8b4b0ccdb8f4e54661ee2e0e55fddded58",
+        "exports": [
+          {
+            "exit_code": 0,
+            "seconds": 0.94,
+            "output_exists": true,
+            "output_sha256": "008ac63680e70e714ad9a1f3356818c3bc8371b9f313f2a16f0521bdf80d94fb",
+            "thumbnail_sha256": "5e7877754abd1e7bce0482edbc22c8e4ad0d81734d2c01ec1a32ccf62b7b60b9",
+            "thumbnail_size": [
+              512,
+              512
+            ],
+            "archive_check": {
+              "triangles": 36,
+              "materials": 2,
+              "gradients": 1,
+              "xy_translation_mm": [
+                0.0,
+                -8.999999892012056e-07
+              ],
+              "maximum_coordinate_error_mm": 1.8000000068241206e-06,
+              "coordinate_tolerance_mm": 1e-05,
+              "source_sha256": "52b10293fc2f63f28e55f11186df3b8b4b0ccdb8f4e54661ee2e0e55fddded58",
+              "output_sha256": "008ac63680e70e714ad9a1f3356818c3bc8371b9f313f2a16f0521bdf80d94fb"
+            },
+            "preserved_profile": {
+              "filament_z_hop_types": [
+                "nil",
+                "nil",
+                "nil",
+                "nil"
+              ],
+              "fuzzy_skin": "none",
+              "fuzzy_skin_point_distance": "0.3",
+              "fuzzy_skin_thickness": "0.2",
+              "initial_layer_print_height": "0.1",
+              "layer_height": "0.2",
+              "sparse_infill_density": "15%",
+              "wall_loops": "2",
+              "mixed_filament_definitions": "1,2,1,1,50,0,g,w,m0,z0,xa0,xb0,d0,o0,u1,cm3,r1/0.8/0.2,rc0:0.8:0:0|0.4:0.35:0:0|1:0.2:0:0,rp1",
+              "mixed_color_layer_height_a": "0",
+              "mixed_color_layer_height_b": "0",
+              "mixed_filament_gradient_mode": "0",
+              "mixed_filament_advanced_dithering": "0",
+              "mixed_filament_height_lower_bound": "0.01",
+              "mixed_filament_height_upper_bound": "0.2",
+              "dithering_z_step_size": "0",
+              "dithering_local_z_mode": "1",
+              "dithering_step_painted_zones_only": "1",
+              "dithering_local_z_whole_objects": "1",
+              "dithering_local_z_infill": "1",
+              "dithering_local_z_direct_multicolor": "1"
+            },
+            "height_ranges": []
+          },
+          {
+            "exit_code": 0,
+            "seconds": 0.66,
+            "output_exists": true,
+            "output_sha256": "133b46ea8cf7324ae1abec1f9771ecb6f83f9fc06849730d0aa34d08daee8cf3",
+            "thumbnail_sha256": "5e7877754abd1e7bce0482edbc22c8e4ad0d81734d2c01ec1a32ccf62b7b60b9",
+            "thumbnail_size": [
+              512,
+              512
+            ],
+            "archive_check": {
+              "triangles": 36,
+              "materials": 2,
+              "gradients": 1,
+              "xy_translation_mm": [
+                0.0,
+                -9.99999983264388e-07
+              ],
+              "maximum_coordinate_error_mm": 1.999999966528776e-06,
+              "coordinate_tolerance_mm": 1e-05,
+              "source_sha256": "52b10293fc2f63f28e55f11186df3b8b4b0ccdb8f4e54661ee2e0e55fddded58",
+              "output_sha256": "133b46ea8cf7324ae1abec1f9771ecb6f83f9fc06849730d0aa34d08daee8cf3"
+            },
+            "preserved_profile": {
+              "filament_z_hop_types": [
+                "nil",
+                "nil",
+                "nil",
+                "nil"
+              ],
+              "fuzzy_skin": "none",
+              "fuzzy_skin_point_distance": "0.3",
+              "fuzzy_skin_thickness": "0.2",
+              "initial_layer_print_height": "0.1",
+              "layer_height": "0.2",
+              "sparse_infill_density": "15%",
+              "wall_loops": "2",
+              "mixed_filament_definitions": "1,2,1,1,50,0,g,w,m0,z0,xa0,xb0,d0,o0,u1,cm3,r1/0.8/0.2,rc0:0.8:0:0|0.4:0.35:0:0|1:0.2:0:0,rp1",
+              "mixed_color_layer_height_a": "0",
+              "mixed_color_layer_height_b": "0",
+              "mixed_filament_gradient_mode": "0",
+              "mixed_filament_advanced_dithering": "0",
+              "mixed_filament_height_lower_bound": "0.01",
+              "mixed_filament_height_upper_bound": "0.2",
+              "dithering_z_step_size": "0",
+              "dithering_local_z_mode": "1",
+              "dithering_step_painted_zones_only": "1",
+              "dithering_local_z_whole_objects": "1",
+              "dithering_local_z_infill": "1",
+              "dithering_local_z_direct_multicolor": "1"
+            },
+            "height_ranges": []
+          }
+        ],
+        "slices": [
+          {
+            "exit_code": 0,
+            "seconds": 2.13,
+            "output_exists": true,
+            "output_sha256": "89bcf0e0cea9dfdb4651b8f54a291797893f5989a6f4a8ca3faa13d9e7663485"
+          },
+          {
+            "exit_code": 0,
+            "seconds": 2.16,
+            "output_exists": true,
+            "output_sha256": "fb59fc5a9e59ea08f449f189a0aa9b8350e57819c3baaa29e00e02608d756c91"
+          },
+          {
+            "exit_code": 0,
+            "seconds": 2.25,
+            "output_exists": true,
+            "output_sha256": "847f565bcb6d70540d109702bb7be64eb68d7de07e9c05d11aac27138d236837"
+          }
+        ]
+      },
+      {
+        "file": "enum-vectors.3mf",
+        "source_sha256": "47a5fcf7cfb0e7076f3e822f3cab726ed894a2e4a67aed3ed7d8ac71829f7e27",
+        "exports": [
+          {
+            "exit_code": 0,
+            "seconds": 0.96,
+            "output_exists": true,
+            "output_sha256": "8425b64b42bb8b209dc8520f73cadc7f41e5aaaf388d4fc5ce762ad6964c99e9",
+            "thumbnail_sha256": "bf3c94281f7f75d23f9b836a49059c7f4507d4a00de29e7b5db0050bb704c3f3",
+            "thumbnail_size": [
+              512,
+              512
+            ],
+            "archive_check": {
+              "triangles": 36,
+              "materials": 2,
+              "gradients": 1,
+              "xy_translation_mm": [
+                0.0,
+                -8.999999892012056e-07
+              ],
+              "maximum_coordinate_error_mm": 1.8000000068241206e-06,
+              "coordinate_tolerance_mm": 1e-05,
+              "source_sha256": "47a5fcf7cfb0e7076f3e822f3cab726ed894a2e4a67aed3ed7d8ac71829f7e27",
+              "output_sha256": "8425b64b42bb8b209dc8520f73cadc7f41e5aaaf388d4fc5ce762ad6964c99e9"
+            },
+            "preserved_profile": {
+              "filament_z_hop_types": [
+                "nil",
+                "Slope Lift",
+                "Normal Lift",
+                "Spiral Lift"
+              ],
+              "fuzzy_skin": "none",
+              "fuzzy_skin_point_distance": "0.3",
+              "fuzzy_skin_thickness": "0.2",
+              "initial_layer_print_height": "0.1",
+              "layer_height": "0.2",
+              "sparse_infill_density": "15%",
+              "wall_loops": "2",
+              "mixed_filament_definitions": "1,2,1,1,50,0,g,w,m0,z0,xa0,xb0,d0,o0,u1,cm3,r1/0.8/0.2,rc0:0.8:0:0|0.4:0.35:0:0|1:0.2:0:0,rp1",
+              "mixed_color_layer_height_a": "0",
+              "mixed_color_layer_height_b": "0",
+              "mixed_filament_gradient_mode": "0",
+              "mixed_filament_advanced_dithering": "0",
+              "mixed_filament_height_lower_bound": "0.01",
+              "mixed_filament_height_upper_bound": "0.2",
+              "dithering_z_step_size": "0",
+              "dithering_local_z_mode": "1",
+              "dithering_step_painted_zones_only": "1",
+              "dithering_local_z_whole_objects": "1",
+              "dithering_local_z_infill": "1",
+              "dithering_local_z_direct_multicolor": "1",
+              "nozzle_volume_type": [
+                "standard",
+                "high_flow",
+                "standard",
+                "high_flow"
+              ],
+              "filament_volume_type": [
+                "high_flow",
+                "standard",
+                "standard",
+                "high_flow"
+              ],
+              "cooling_slowdown_logic": [
+                "consistent_surface",
+                "uniform_cooling",
+                "consistent_surface",
+                "uniform_cooling"
+              ]
+            },
+            "height_ranges": []
+          },
+          {
+            "exit_code": 0,
+            "seconds": 0.67,
+            "output_exists": true,
+            "output_sha256": "e5349a454ebce468d61f4e67d0dcab7e31d0f753a6e3b261999275871599212b",
+            "thumbnail_sha256": "bf3c94281f7f75d23f9b836a49059c7f4507d4a00de29e7b5db0050bb704c3f3",
+            "thumbnail_size": [
+              512,
+              512
+            ],
+            "archive_check": {
+              "triangles": 36,
+              "materials": 2,
+              "gradients": 1,
+              "xy_translation_mm": [
+                0.0,
+                -9.99999983264388e-07
+              ],
+              "maximum_coordinate_error_mm": 1.999999966528776e-06,
+              "coordinate_tolerance_mm": 1e-05,
+              "source_sha256": "47a5fcf7cfb0e7076f3e822f3cab726ed894a2e4a67aed3ed7d8ac71829f7e27",
+              "output_sha256": "e5349a454ebce468d61f4e67d0dcab7e31d0f753a6e3b261999275871599212b"
+            },
+            "preserved_profile": {
+              "filament_z_hop_types": [
+                "nil",
+                "Slope Lift",
+                "Normal Lift",
+                "Spiral Lift"
+              ],
+              "fuzzy_skin": "none",
+              "fuzzy_skin_point_distance": "0.3",
+              "fuzzy_skin_thickness": "0.2",
+              "initial_layer_print_height": "0.1",
+              "layer_height": "0.2",
+              "sparse_infill_density": "15%",
+              "wall_loops": "2",
+              "mixed_filament_definitions": "1,2,1,1,50,0,g,w,m0,z0,xa0,xb0,d0,o0,u1,cm3,r1/0.8/0.2,rc0:0.8:0:0|0.4:0.35:0:0|1:0.2:0:0,rp1",
+              "mixed_color_layer_height_a": "0",
+              "mixed_color_layer_height_b": "0",
+              "mixed_filament_gradient_mode": "0",
+              "mixed_filament_advanced_dithering": "0",
+              "mixed_filament_height_lower_bound": "0.01",
+              "mixed_filament_height_upper_bound": "0.2",
+              "dithering_z_step_size": "0",
+              "dithering_local_z_mode": "1",
+              "dithering_step_painted_zones_only": "1",
+              "dithering_local_z_whole_objects": "1",
+              "dithering_local_z_infill": "1",
+              "dithering_local_z_direct_multicolor": "1",
+              "nozzle_volume_type": [
+                "standard",
+                "high_flow",
+                "standard",
+                "high_flow"
+              ],
+              "filament_volume_type": [
+                "high_flow",
+                "standard",
+                "standard",
+                "high_flow"
+              ],
+              "cooling_slowdown_logic": [
+                "consistent_surface",
+                "uniform_cooling",
+                "consistent_surface",
+                "uniform_cooling"
+              ]
+            },
+            "height_ranges": []
+          }
+        ],
+        "slices": [
+          {
+            "exit_code": 0,
+            "seconds": 6.24,
+            "output_exists": true,
+            "output_sha256": "6963ea7c92453c24022d0a25efd4c931b0897e4aa1ff60c431bd1aede3d0a31f"
+          },
+          {
+            "exit_code": 0,
+            "seconds": 5.75,
+            "output_exists": true,
+            "output_sha256": "670a68487eba18beaeeaf359033dd8f98d5ba50e7bad63deb982b5862ffd7348"
+          },
+          {
+            "exit_code": 0,
+            "seconds": 5.82,
+            "output_exists": true,
+            "output_sha256": "217ce9b2c2184f49c1bcac3a7dfe97db4920125e0385161c24191164e7ffc2a3"
+          }
+        ]
+      },
+      {
+        "file": "modifier-nested.3mf",
+        "source_sha256": "318db8f55d88e629447210064e0f77a131d30b1868290edb60079f3eedfad4b1",
+        "exports": [
+          {
+            "exit_code": 0,
+            "seconds": 0.88,
+            "output_exists": true,
+            "output_sha256": "1ef2feadba1cc093834db87548d93e39873cd1b8ef904640d57acb47116318f3",
+            "thumbnail_sha256": "5e7877754abd1e7bce0482edbc22c8e4ad0d81734d2c01ec1a32ccf62b7b60b9",
+            "thumbnail_size": [
+              512,
+              512
+            ],
+            "archive_check": {
+              "triangles": 60,
+              "materials": 0,
+              "gradients": 1,
+              "xy_translation_mm": [
+                0.0,
+                -8.999999892012056e-07
+              ],
+              "maximum_coordinate_error_mm": 2.399999992519497e-06,
+              "coordinate_tolerance_mm": 1e-05,
+              "source_sha256": "318db8f55d88e629447210064e0f77a131d30b1868290edb60079f3eedfad4b1",
+              "output_sha256": "1ef2feadba1cc093834db87548d93e39873cd1b8ef904640d57acb47116318f3"
+            },
+            "preserved_profile": {
+              "filament_z_hop_types": [
+                "nil",
+                "nil",
+                "nil",
+                "nil"
+              ],
+              "fuzzy_skin": "none",
+              "fuzzy_skin_point_distance": "0.3",
+              "fuzzy_skin_thickness": "0.2",
+              "initial_layer_print_height": "0.1",
+              "layer_height": "0.2",
+              "sparse_infill_density": "15%",
+              "wall_loops": "2",
+              "mixed_filament_definitions": "1,2,1,1,50,0,g,w,m0,z0,xa0,xb0,d0,o0,u1,cm3,r1/0.8/0.2,rc0:0.8:0:0|0.4:0.35:0:0|1:0.2:0:0,rp1",
+              "mixed_color_layer_height_a": "0",
+              "mixed_color_layer_height_b": "0",
+              "mixed_filament_gradient_mode": "0",
+              "mixed_filament_advanced_dithering": "0",
+              "mixed_filament_height_lower_bound": "0.01",
+              "mixed_filament_height_upper_bound": "0.2",
+              "dithering_z_step_size": "0",
+              "dithering_local_z_mode": "1",
+              "dithering_step_painted_zones_only": "1",
+              "dithering_local_z_whole_objects": "1",
+              "dithering_local_z_infill": "1",
+              "dithering_local_z_direct_multicolor": "1"
+            },
+            "height_ranges": []
+          },
+          {
+            "exit_code": 0,
+            "seconds": 0.61,
+            "output_exists": true,
+            "output_sha256": "5760f422eabce747c0f3662d01614b5c4e20664ab63b28aa5e1cf963e2e2492a",
+            "thumbnail_sha256": "5e7877754abd1e7bce0482edbc22c8e4ad0d81734d2c01ec1a32ccf62b7b60b9",
+            "thumbnail_size": [
+              512,
+              512
+            ],
+            "archive_check": {
+              "triangles": 60,
+              "materials": 0,
+              "gradients": 1,
+              "xy_translation_mm": [
+                0.0,
+                -9.99999983264388e-07
+              ],
+              "maximum_coordinate_error_mm": 2.4999999865826794e-06,
+              "coordinate_tolerance_mm": 1e-05,
+              "source_sha256": "318db8f55d88e629447210064e0f77a131d30b1868290edb60079f3eedfad4b1",
+              "output_sha256": "5760f422eabce747c0f3662d01614b5c4e20664ab63b28aa5e1cf963e2e2492a"
+            },
+            "preserved_profile": {
+              "filament_z_hop_types": [
+                "nil",
+                "nil",
+                "nil",
+                "nil"
+              ],
+              "fuzzy_skin": "none",
+              "fuzzy_skin_point_distance": "0.3",
+              "fuzzy_skin_thickness": "0.2",
+              "initial_layer_print_height": "0.1",
+              "layer_height": "0.2",
+              "sparse_infill_density": "15%",
+              "wall_loops": "2",
+              "mixed_filament_definitions": "1,2,1,1,50,0,g,w,m0,z0,xa0,xb0,d0,o0,u1,cm3,r1/0.8/0.2,rc0:0.8:0:0|0.4:0.35:0:0|1:0.2:0:0,rp1",
+              "mixed_color_layer_height_a": "0",
+              "mixed_color_layer_height_b": "0",
+              "mixed_filament_gradient_mode": "0",
+              "mixed_filament_advanced_dithering": "0",
+              "mixed_filament_height_lower_bound": "0.01",
+              "mixed_filament_height_upper_bound": "0.2",
+              "dithering_z_step_size": "0",
+              "dithering_local_z_mode": "1",
+              "dithering_step_painted_zones_only": "1",
+              "dithering_local_z_whole_objects": "1",
+              "dithering_local_z_infill": "1",
+              "dithering_local_z_direct_multicolor": "1"
+            },
+            "height_ranges": []
+          }
+        ],
+        "slices": [
+          {
+            "exit_code": 0,
+            "seconds": 2.27,
+            "output_exists": true,
+            "output_sha256": "1955459e50a116f0bdd1c5bff07462169baf86fac399b5723f6286e95a4ad912"
+          },
+          {
+            "exit_code": 0,
+            "seconds": 2.18,
+            "output_exists": true,
+            "output_sha256": "25744f5fd8e54cd621548080b88a100c4bcc1fdb31ea18d8c5b7c1c9eb4ad624"
+          },
+          {
+            "exit_code": 0,
+            "seconds": 2.2,
+            "output_exists": true,
+            "output_sha256": "194cd1ff7984a4c96bec43c4c03aa9b9fdd155f675de6630bb3556002cf81f18"
+          }
+        ]
+      },
+      {
+        "file": "height-and-modifier.3mf",
+        "source_sha256": "07684e95a364906ebf27c983dcf2179cd87730cfb846fdac7687b729b9a78151",
+        "exports": [
+          {
+            "exit_code": 0,
+            "seconds": 1.95,
+            "output_exists": true,
+            "output_sha256": "38935d20c53be2f45744c0678c3423afd1dd0a3fab30b575f04b6e4cdb65859e",
+            "thumbnail_sha256": "bf3c94281f7f75d23f9b836a49059c7f4507d4a00de29e7b5db0050bb704c3f3",
+            "thumbnail_size": [
+              512,
+              512
+            ],
+            "archive_check": {
+              "triangles": 48,
+              "materials": 0,
+              "gradients": 1,
+              "xy_translation_mm": [
+                0.0,
+                -8.999999892012056e-07
+              ],
+              "maximum_coordinate_error_mm": 2.399999992519497e-06,
+              "coordinate_tolerance_mm": 1e-05,
+              "source_sha256": "07684e95a364906ebf27c983dcf2179cd87730cfb846fdac7687b729b9a78151",
+              "output_sha256": "38935d20c53be2f45744c0678c3423afd1dd0a3fab30b575f04b6e4cdb65859e"
+            },
+            "preserved_profile": {
+              "filament_z_hop_types": [
+                "nil",
+                "nil",
+                "nil",
+                "nil"
+              ],
+              "fuzzy_skin": "none",
+              "fuzzy_skin_point_distance": "0.3",
+              "fuzzy_skin_thickness": "0.2",
+              "initial_layer_print_height": "0.1",
+              "layer_height": "0.2",
+              "sparse_infill_density": "15%",
+              "wall_loops": "2",
+              "mixed_filament_definitions": "1,2,1,1,50,0,g,w,m0,z0,xa0,xb0,d0,o0,u1,cm3,r1/0.8/0.2,rc0:0.8:0:0|0.4:0.35:0:0|1:0.2:0:0,rp1",
+              "mixed_color_layer_height_a": "0",
+              "mixed_color_layer_height_b": "0",
+              "mixed_filament_gradient_mode": "0",
+              "mixed_filament_advanced_dithering": "0",
+              "mixed_filament_height_lower_bound": "0.01",
+              "mixed_filament_height_upper_bound": "0.2",
+              "dithering_z_step_size": "0",
+              "dithering_local_z_mode": "1",
+              "dithering_step_painted_zones_only": "1",
+              "dithering_local_z_whole_objects": "1",
+              "dithering_local_z_infill": "1",
+              "dithering_local_z_direct_multicolor": "1"
+            },
+            "height_ranges": [
+              [
+                1,
+                [
+                  [
+                    0.0,
+                    4.0,
+                    [
+                      [
+                        "extruder",
+                        "3"
+                      ],
+                      [
+                        "layer_height",
+                        "0.2"
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          },
+          {
+            "exit_code": 0,
+            "seconds": 0.56,
+            "output_exists": true,
+            "output_sha256": "a4052f7153446138228c9365fa36b923f6a7284227053f56c71a1c914f68360a",
+            "thumbnail_sha256": "bf3c94281f7f75d23f9b836a49059c7f4507d4a00de29e7b5db0050bb704c3f3",
+            "thumbnail_size": [
+              512,
+              512
+            ],
+            "archive_check": {
+              "triangles": 48,
+              "materials": 0,
+              "gradients": 1,
+              "xy_translation_mm": [
+                0.0,
+                -9.99999983264388e-07
+              ],
+              "maximum_coordinate_error_mm": 2.4999999865826794e-06,
+              "coordinate_tolerance_mm": 1e-05,
+              "source_sha256": "07684e95a364906ebf27c983dcf2179cd87730cfb846fdac7687b729b9a78151",
+              "output_sha256": "a4052f7153446138228c9365fa36b923f6a7284227053f56c71a1c914f68360a"
+            },
+            "preserved_profile": {
+              "filament_z_hop_types": [
+                "nil",
+                "nil",
+                "nil",
+                "nil"
+              ],
+              "fuzzy_skin": "none",
+              "fuzzy_skin_point_distance": "0.3",
+              "fuzzy_skin_thickness": "0.2",
+              "initial_layer_print_height": "0.1",
+              "layer_height": "0.2",
+              "sparse_infill_density": "15%",
+              "wall_loops": "2",
+              "mixed_filament_definitions": "1,2,1,1,50,0,g,w,m0,z0,xa0,xb0,d0,o0,u1,cm3,r1/0.8/0.2,rc0:0.8:0:0|0.4:0.35:0:0|1:0.2:0:0,rp1",
+              "mixed_color_layer_height_a": "0",
+              "mixed_color_layer_height_b": "0",
+              "mixed_filament_gradient_mode": "0",
+              "mixed_filament_advanced_dithering": "0",
+              "mixed_filament_height_lower_bound": "0.01",
+              "mixed_filament_height_upper_bound": "0.2",
+              "dithering_z_step_size": "0",
+              "dithering_local_z_mode": "1",
+              "dithering_step_painted_zones_only": "1",
+              "dithering_local_z_whole_objects": "1",
+              "dithering_local_z_infill": "1",
+              "dithering_local_z_direct_multicolor": "1"
+            },
+            "height_ranges": [
+              [
+                1,
+                [
+                  [
+                    0.0,
+                    4.0,
+                    [
+                      [
+                        "extruder",
+                        "3"
+                      ],
+                      [
+                        "layer_height",
+                        "0.2"
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          }
+        ],
+        "slices": [
+          {
+            "exit_code": 0,
+            "seconds": 3.24,
+            "output_exists": true,
+            "output_sha256": "504b354814af2a51b696ef7b23445825b4186c7e7baa0dcbbbcb0630920b38ab"
+          },
+          {
+            "exit_code": 0,
+            "seconds": 3.16,
+            "output_exists": true,
+            "output_sha256": "4f069aba53c70b8b495d323f2fa98ff7832842a2a9281619794ea19401ebf08a"
+          },
+          {
+            "exit_code": 0,
+            "seconds": 3.09,
+            "output_exists": true,
+            "output_sha256": "025ce40a9fa6fe167542833bf25df76234aaf32e4c22bb1c9ee9006bf2fabab7"
+          }
+        ]
+      },
+      {
+        "file": "painted-zones-part.3mf",
+        "source_sha256": "251f794133e2354b3f6939328044fb579404525789e6d2c0853d8a824d974d7a",
+        "exports": [
+          {
+            "exit_code": 0,
+            "seconds": 0.9,
+            "output_exists": true,
+            "output_sha256": "3654a4eca63dea95399830a96588d626809012462316fe8309caaa602097e5ab",
+            "thumbnail_sha256": "5e7877754abd1e7bce0482edbc22c8e4ad0d81734d2c01ec1a32ccf62b7b60b9",
+            "thumbnail_size": [
+              512,
+              512
+            ],
+            "archive_check": {
+              "triangles": 36,
+              "materials": 0,
+              "gradients": 1,
+              "xy_translation_mm": [
+                0.0,
+                -8.999999892012056e-07
+              ],
+              "maximum_coordinate_error_mm": 1.8000000068241206e-06,
+              "coordinate_tolerance_mm": 1e-05,
+              "source_sha256": "251f794133e2354b3f6939328044fb579404525789e6d2c0853d8a824d974d7a",
+              "output_sha256": "3654a4eca63dea95399830a96588d626809012462316fe8309caaa602097e5ab"
+            },
+            "preserved_profile": {
+              "filament_z_hop_types": [
+                "nil",
+                "nil",
+                "nil",
+                "nil"
+              ],
+              "fuzzy_skin": "none",
+              "fuzzy_skin_point_distance": "0.6",
+              "fuzzy_skin_thickness": "0.3",
+              "initial_layer_print_height": "0.1",
+              "layer_height": "0.2",
+              "sparse_infill_density": "15%",
+              "wall_loops": "2",
+              "mixed_filament_definitions": "1,2,1,1,50,0,g,w,m0,z0,xa0,xb0,d0,o0,u1,cm3,r1/0.8/0.2,rc0:0.8:0:0|0.4:0.35:0:0|1:0.2:0:0,rp1",
+              "mixed_color_layer_height_a": "0",
+              "mixed_color_layer_height_b": "0",
+              "mixed_filament_gradient_mode": "0",
+              "mixed_filament_advanced_dithering": "0",
+              "mixed_filament_height_lower_bound": "0.01",
+              "mixed_filament_height_upper_bound": "0.2",
+              "dithering_z_step_size": "0",
+              "dithering_local_z_mode": "1",
+              "dithering_step_painted_zones_only": "1",
+              "dithering_local_z_whole_objects": "1",
+              "dithering_local_z_infill": "1",
+              "dithering_local_z_direct_multicolor": "1"
+            },
+            "height_ranges": []
+          },
+          {
+            "exit_code": 0,
+            "seconds": 0.63,
+            "output_exists": true,
+            "output_sha256": "6483828cad5039a766df4b0cecd410b931e4452a988b24343388417378316bb9",
+            "thumbnail_sha256": "5e7877754abd1e7bce0482edbc22c8e4ad0d81734d2c01ec1a32ccf62b7b60b9",
+            "thumbnail_size": [
+              512,
+              512
+            ],
+            "archive_check": {
+              "triangles": 36,
+              "materials": 0,
+              "gradients": 1,
+              "xy_translation_mm": [
+                0.0,
+                -9.99999983264388e-07
+              ],
+              "maximum_coordinate_error_mm": 1.999999966528776e-06,
+              "coordinate_tolerance_mm": 1e-05,
+              "source_sha256": "251f794133e2354b3f6939328044fb579404525789e6d2c0853d8a824d974d7a",
+              "output_sha256": "6483828cad5039a766df4b0cecd410b931e4452a988b24343388417378316bb9"
+            },
+            "preserved_profile": {
+              "filament_z_hop_types": [
+                "nil",
+                "nil",
+                "nil",
+                "nil"
+              ],
+              "fuzzy_skin": "none",
+              "fuzzy_skin_point_distance": "0.6",
+              "fuzzy_skin_thickness": "0.3",
+              "initial_layer_print_height": "0.1",
+              "layer_height": "0.2",
+              "sparse_infill_density": "15%",
+              "wall_loops": "2",
+              "mixed_filament_definitions": "1,2,1,1,50,0,g,w,m0,z0,xa0,xb0,d0,o0,u1,cm3,r1/0.8/0.2,rc0:0.8:0:0|0.4:0.35:0:0|1:0.2:0:0,rp1",
+              "mixed_color_layer_height_a": "0",
+              "mixed_color_layer_height_b": "0",
+              "mixed_filament_gradient_mode": "0",
+              "mixed_filament_advanced_dithering": "0",
+              "mixed_filament_height_lower_bound": "0.01",
+              "mixed_filament_height_upper_bound": "0.2",
+              "dithering_z_step_size": "0",
+              "dithering_local_z_mode": "1",
+              "dithering_step_painted_zones_only": "1",
+              "dithering_local_z_whole_objects": "1",
+              "dithering_local_z_infill": "1",
+              "dithering_local_z_direct_multicolor": "1"
+            },
+            "height_ranges": []
+          }
+        ],
+        "slices": [
+          {
+            "exit_code": 0,
+            "seconds": 3.1,
+            "output_exists": true,
+            "output_sha256": "47dcbed84c90c96ef9cd85068f96a215bf638c67da10fe8164b78cbc82e3a254"
+          },
+          {
+            "exit_code": 0,
+            "seconds": 3.02,
+            "output_exists": true,
+            "output_sha256": "3a32e6b9179a8a78a0bcb39a7afdf3e742e4f05b699984bdc905da5de1aecbfe"
+          },
+          {
+            "exit_code": 0,
+            "seconds": 3.12,
+            "output_exists": true,
+            "output_sha256": "3c81135bda86ecdaccd42a1e9ac53927a0848ab1ec6da91c4c6186cb05ca99e5"
+          }
+        ]
+      },
+      {
+        "file": "fuzzy-painted-part.3mf",
+        "source_sha256": "f3ae04ee3f269505df859b45948a5b44af245f95c50fef9594fd0ebbc67356ba",
+        "exports": [
+          {
+            "exit_code": 0,
+            "seconds": 0.85,
+            "output_exists": true,
+            "output_sha256": "b76c91ccef29a5c49a2348e58649319a3b2fdd85d0b080b6e86f2e6701382571",
+            "thumbnail_sha256": "bf3c94281f7f75d23f9b836a49059c7f4507d4a00de29e7b5db0050bb704c3f3",
+            "thumbnail_size": [
+              512,
+              512
+            ],
+            "archive_check": {
+              "triangles": 36,
+              "materials": 0,
+              "gradients": 1,
+              "xy_translation_mm": [
+                0.0,
+                -8.999999892012056e-07
+              ],
+              "maximum_coordinate_error_mm": 1.8000000068241206e-06,
+              "coordinate_tolerance_mm": 1e-05,
+              "source_sha256": "f3ae04ee3f269505df859b45948a5b44af245f95c50fef9594fd0ebbc67356ba",
+              "output_sha256": "b76c91ccef29a5c49a2348e58649319a3b2fdd85d0b080b6e86f2e6701382571"
+            },
+            "preserved_profile": {
+              "filament_z_hop_types": [
+                "nil",
+                "nil",
+                "nil",
+                "nil"
+              ],
+              "fuzzy_skin": "none",
+              "fuzzy_skin_point_distance": "0.6",
+              "fuzzy_skin_thickness": "0.3",
+              "initial_layer_print_height": "0.1",
+              "layer_height": "0.2",
+              "sparse_infill_density": "15%",
+              "wall_loops": "2",
+              "mixed_filament_definitions": "1,2,1,1,50,0,g,w,m0,z0,xa0,xb0,d0,o0,u1,cm3,r1/0.8/0.2,rc0:0.8:0:0|0.4:0.35:0:0|1:0.2:0:0,rp1",
+              "mixed_color_layer_height_a": "0",
+              "mixed_color_layer_height_b": "0",
+              "mixed_filament_gradient_mode": "0",
+              "mixed_filament_advanced_dithering": "0",
+              "mixed_filament_height_lower_bound": "0.01",
+              "mixed_filament_height_upper_bound": "0.2",
+              "dithering_z_step_size": "0",
+              "dithering_local_z_mode": "1",
+              "dithering_step_painted_zones_only": "1",
+              "dithering_local_z_whole_objects": "1",
+              "dithering_local_z_infill": "1",
+              "dithering_local_z_direct_multicolor": "1"
+            },
+            "height_ranges": []
+          },
+          {
+            "exit_code": 0,
+            "seconds": 0.62,
+            "output_exists": true,
+            "output_sha256": "b9636e5e4d8b3090b2ee1091575884450e94465ceff6094b934c89a810a9ab39",
+            "thumbnail_sha256": "bf3c94281f7f75d23f9b836a49059c7f4507d4a00de29e7b5db0050bb704c3f3",
+            "thumbnail_size": [
+              512,
+              512
+            ],
+            "archive_check": {
+              "triangles": 36,
+              "materials": 0,
+              "gradients": 1,
+              "xy_translation_mm": [
+                0.0,
+                -9.99999983264388e-07
+              ],
+              "maximum_coordinate_error_mm": 1.999999966528776e-06,
+              "coordinate_tolerance_mm": 1e-05,
+              "source_sha256": "f3ae04ee3f269505df859b45948a5b44af245f95c50fef9594fd0ebbc67356ba",
+              "output_sha256": "b9636e5e4d8b3090b2ee1091575884450e94465ceff6094b934c89a810a9ab39"
+            },
+            "preserved_profile": {
+              "filament_z_hop_types": [
+                "nil",
+                "nil",
+                "nil",
+                "nil"
+              ],
+              "fuzzy_skin": "none",
+              "fuzzy_skin_point_distance": "0.6",
+              "fuzzy_skin_thickness": "0.3",
+              "initial_layer_print_height": "0.1",
+              "layer_height": "0.2",
+              "sparse_infill_density": "15%",
+              "wall_loops": "2",
+              "mixed_filament_definitions": "1,2,1,1,50,0,g,w,m0,z0,xa0,xb0,d0,o0,u1,cm3,r1/0.8/0.2,rc0:0.8:0:0|0.4:0.35:0:0|1:0.2:0:0,rp1",
+              "mixed_color_layer_height_a": "0",
+              "mixed_color_layer_height_b": "0",
+              "mixed_filament_gradient_mode": "0",
+              "mixed_filament_advanced_dithering": "0",
+              "mixed_filament_height_lower_bound": "0.01",
+              "mixed_filament_height_upper_bound": "0.2",
+              "dithering_z_step_size": "0",
+              "dithering_local_z_mode": "1",
+              "dithering_step_painted_zones_only": "1",
+              "dithering_local_z_whole_objects": "1",
+              "dithering_local_z_infill": "1",
+              "dithering_local_z_direct_multicolor": "1"
+            },
+            "height_ranges": []
+          }
+        ],
+        "slices": [
+          {
+            "exit_code": 0,
+            "seconds": 3.35,
+            "output_exists": true,
+            "output_sha256": "19fd752ef4e270ccedb7f5073dadc3c398430fce788da5196baa85a4a7d9c54e"
+          },
+          {
+            "exit_code": 0,
+            "seconds": 3.55,
+            "output_exists": true,
+            "output_sha256": "e8bad45bf56f709e5121019555cef7984dd76953824c0fd71760b9c96072b2e5"
+          },
+          {
+            "exit_code": 0,
+            "seconds": 3.7,
+            "output_exists": true,
+            "output_sha256": "97860e6f2d9f65ae1fe6991e0f9762af984076e2720e5b5b5391f0196ffe0e66"
+          }
+        ]
+      },
+      {
+        "file": "session-native-gradient.3mf",
+        "source_sha256": "baaa0cf7053414a20591a4809f47f03ee557cd246f70d9cf2ec5a405b11fbeb8",
+        "exports": [
+          {
+            "exit_code": 0,
+            "seconds": 1.56,
+            "output_exists": true,
+            "output_sha256": "e91a5b1a221f0c88bdbd58abf7dcbd935c042313b09dd7b1128caba71616413c",
+            "thumbnail_sha256": "e279b17ba2d7d1faea2698da35d30bf9ddf80f91376cabc1b0ed7c477e684909",
+            "thumbnail_size": [
+              512,
+              512
+            ],
+            "archive_check": {
+              "triangles": 81686,
+              "materials": 0,
+              "gradients": 5,
+              "xy_translation_mm": [
+                -2.933186351583572e-07,
+                1.199999815071351e-07
+              ],
+              "maximum_coordinate_error_mm": 4.584723001244129e-08,
+              "coordinate_tolerance_mm": 1e-05,
+              "source_sha256": "baaa0cf7053414a20591a4809f47f03ee557cd246f70d9cf2ec5a405b11fbeb8",
+              "output_sha256": "e91a5b1a221f0c88bdbd58abf7dcbd935c042313b09dd7b1128caba71616413c"
+            },
+            "preserved_profile": {
+              "filament_z_hop_types": [
+                "nil",
+                "nil",
+                "nil",
+                "nil"
+              ],
+              "fuzzy_skin": "none",
+              "fuzzy_skin_point_distance": "0.3",
+              "fuzzy_skin_thickness": "0.2",
+              "initial_layer_print_height": "0.1",
+              "layer_height": "0.2",
+              "sparse_infill_density": "15%",
+              "wall_loops": "2",
+              "mixed_filament_definitions": "1,2,1,1,50,0,g,w,m0,z0,xa0,xb0,d0,o0,u1,cm3,r1/0.8/0.2,rc0:0.8:0:0|0.4:0.35:0:0|1:0.2:0:0,rp1;1,3,1,1,50,0,g,w,m0,z0,xa0,xb0,d0,o0,u2,cm3,r1/0.8/0.2,rc0:0.8:0:0|0.4:0.35:0:0|1:0.2:0:0,rp1;1,4,1,1,50,0,g,w,m0,z0,xa0,xb0,d0,o0,u3,cm3,r1/0.8/0.2,rc0:0.8:0:0|0.4:0.35:0:0|1:0.2:0:0,rp1;2,3,1,1,50,0,g,w,m0,z0,xa0,xb0,d0,o0,u4,cm3,r1/0.8/0.2,rc0:0.8:0:0|0.4:0.35:0:0|1:0.2:0:0,rp1;2,4,1,1,50,0,g,w,m0,z0,xa0,xb0,d0,o0,u5,cm3,r1/0.8/0.2,rc0:0.8:0:0|0.4:0.35:0:0|1:0.2:0:0,rp1",
+              "mixed_color_layer_height_a": "0",
+              "mixed_color_layer_height_b": "0",
+              "mixed_filament_gradient_mode": "0",
+              "mixed_filament_advanced_dithering": "0",
+              "mixed_filament_height_lower_bound": "0.01",
+              "mixed_filament_height_upper_bound": "0.2",
+              "dithering_z_step_size": "0",
+              "dithering_local_z_mode": "1",
+              "dithering_step_painted_zones_only": "1",
+              "dithering_local_z_whole_objects": "1",
+              "dithering_local_z_infill": "1",
+              "dithering_local_z_direct_multicolor": "1"
+            },
+            "height_ranges": []
+          },
+          {
+            "exit_code": 0,
+            "seconds": 1.11,
+            "output_exists": true,
+            "output_sha256": "4819788069c5a5b35eabd2844d86b201e6bd8727bf9f6d02114eedacc26de1d7",
+            "thumbnail_sha256": "e279b17ba2d7d1faea2698da35d30bf9ddf80f91376cabc1b0ed7c477e684909",
+            "thumbnail_size": [
+              512,
+              512
+            ],
+            "archive_check": {
+              "triangles": 81686,
+              "materials": 0,
+              "gradients": 5,
+              "xy_translation_mm": [
+                -2.933186351583572e-07,
+                1.199999815071351e-07
+              ],
+              "maximum_coordinate_error_mm": 4.584723001244129e-08,
+              "coordinate_tolerance_mm": 1e-05,
+              "source_sha256": "baaa0cf7053414a20591a4809f47f03ee557cd246f70d9cf2ec5a405b11fbeb8",
+              "output_sha256": "4819788069c5a5b35eabd2844d86b201e6bd8727bf9f6d02114eedacc26de1d7"
+            },
+            "preserved_profile": {
+              "filament_z_hop_types": [
+                "nil",
+                "nil",
+                "nil",
+                "nil"
+              ],
+              "fuzzy_skin": "none",
+              "fuzzy_skin_point_distance": "0.3",
+              "fuzzy_skin_thickness": "0.2",
+              "initial_layer_print_height": "0.1",
+              "layer_height": "0.2",
+              "sparse_infill_density": "15%",
+              "wall_loops": "2",
+              "mixed_filament_definitions": "1,2,1,1,50,0,g,w,m0,z0,xa0,xb0,d0,o0,u1,cm3,r1/0.8/0.2,rc0:0.8:0:0|0.4:0.35:0:0|1:0.2:0:0,rp1;1,3,1,1,50,0,g,w,m0,z0,xa0,xb0,d0,o0,u2,cm3,r1/0.8/0.2,rc0:0.8:0:0|0.4:0.35:0:0|1:0.2:0:0,rp1;1,4,1,1,50,0,g,w,m0,z0,xa0,xb0,d0,o0,u3,cm3,r1/0.8/0.2,rc0:0.8:0:0|0.4:0.35:0:0|1:0.2:0:0,rp1;2,3,1,1,50,0,g,w,m0,z0,xa0,xb0,d0,o0,u4,cm3,r1/0.8/0.2,rc0:0.8:0:0|0.4:0.35:0:0|1:0.2:0:0,rp1;2,4,1,1,50,0,g,w,m0,z0,xa0,xb0,d0,o0,u5,cm3,r1/0.8/0.2,rc0:0.8:0:0|0.4:0.35:0:0|1:0.2:0:0,rp1",
+              "mixed_color_layer_height_a": "0",
+              "mixed_color_layer_height_b": "0",
+              "mixed_filament_gradient_mode": "0",
+              "mixed_filament_advanced_dithering": "0",
+              "mixed_filament_height_lower_bound": "0.01",
+              "mixed_filament_height_upper_bound": "0.2",
+              "dithering_z_step_size": "0",
+              "dithering_local_z_mode": "1",
+              "dithering_step_painted_zones_only": "1",
+              "dithering_local_z_whole_objects": "1",
+              "dithering_local_z_infill": "1",
+              "dithering_local_z_direct_multicolor": "1"
+            },
+            "height_ranges": []
+          }
+        ],
+        "slices": [
+          {
+            "exit_code": 0,
+            "seconds": 41.24,
+            "output_exists": true,
+            "output_sha256": "35c50d12e60b928b0eb0d9e3b460ca848e8cfa6708c094c588e440929143747c"
+          },
+          {
+            "exit_code": 0,
+            "seconds": 40.5,
+            "output_exists": true,
+            "output_sha256": "879650648b2da08abccb75bf0cea0def06f687388056c0468b2bcba87188c2ff"
+          },
+          {
+            "exit_code": 0,
+            "seconds": 46.15,
+            "output_exists": true,
+            "output_sha256": "fd2660c403124b29edceba58f4121e5e6815e782cd94baac96d5ad4f5896db5a"
+          }
+        ]
+      }
+    ]
+  },
+  "slice_and_export_acceptance": {
+    "executable": "snapmaker-orca.exe",
+    "executable_sha256": "28b2e46467149dbed8657a35806810bf7c1bae9a21569f4e932ae20455b74cfc",
+    "dll_sha256": {
+      "freetype.dll": "364825ef289fcdd74e985537d18a0a088ad3965f1a4731d292b34a695d30392e",
+      "libgmp-10.dll": "fec43cb18ce0ec8a5dd6ad1db745747167310ccb92b5acff0d445a8b3013f009",
+      "libmpfr-4.dll": "09b3b868b96433991fc15c9c5ae6f9a44c62d2e21194110442607917391ed927",
+      "sentry.dll": "600a98d98a5d44301bf026c11101ca40b9ef7e439d07f7ec919ee561016cfc9d",
+      "Snapmaker_Orca.dll": "06e072984f22036d744b787af7567e888e2dcfc6e10b721608d475cc1c1d53c2",
+      "TKBO.dll": "0e272b11710883f7e6ca05d6ac97335aed32bc1d720f9135d80427c7ec166e4f",
+      "TKBRep.dll": "b266aadcc1d1b53114a11ea8045c6d59c8dcf6dcb29e913f03a1e60824aaa6b5",
+      "TKCAF.dll": "f6ac19996c2641f1adf1be897189285931dd1b7221372b20e0722f43d0b1fb73",
+      "TKCDF.dll": "1c5be4da608ce9c172cfcf71c98a7906d1f1d5f5cc32aa3a96a1b857d3677754",
+      "TKernel.dll": "fa3bb4b96387404b7a8479f719a0b9801c516e76b17ec01e8fe23e75287adc09",
+      "TKG2d.dll": "5de8d90f390c695f6c32b1c459f27a42192c9f37e3207d3bfda24ed75151d59b",
+      "TKG3d.dll": "88e49232242e208565fcb53405b15c0160d5d7ec88c2e7b3d0bf215960ed9581",
+      "TKGeomAlgo.dll": "45ba7f5e1a4d1f8d610848a223508a45547baea983d44da76f7a37da002fc402",
+      "TKGeomBase.dll": "273ed8d50ca36dc3c044d64ec04b02977e58ecc896e43cc4bf09e57a4e6bc546",
+      "TKHLR.dll": "b5293b030235e97993568b8c68cbd8f09b9749e7670eb7bfc79657d2ba5e341a",
+      "TKLCAF.dll": "be70a57b572d7564ce97be426aee18b7ac64e3c44204cf91d7bd569ba44c065a",
+      "TKMath.dll": "ce4f3bb99802aadda86d54f91b7da3c65d8feb9ce5f073b2010b51c6f0456c1a",
+      "TKMesh.dll": "07fa75b01f0d2dd0f9e191178c4de5e5ab341fafa3376b83bbcb2dda8eadba60",
+      "TKPrim.dll": "6ff43c6f023a595757c6a34fb18ed737bc342d7cc38a4df2b5feec882f4b064f",
+      "TKService.dll": "d90e39a2a883478fbb3754c163ae29b4ef8c248c110ae204c6471170d783b766",
+      "TKShHealing.dll": "2c16999139dba021e854ecdf932061b1f7b4abed0ec31198ecc2511b0e9ca38e",
+      "TKSTEP.dll": "9dd308e92c063553c56d28839bd4f3d4e2cc64d69c73a0d2ab8469a7d1a9ef6b",
+      "TKSTEP209.dll": "35f5cd89a6fc731eeccd63a76da38f456de11a1344c0c8780ceb85a643aab839",
+      "TKSTEPAttr.dll": "d73c26fa038b467c2ea24f43afd6ad89782e5916f1039538adfb680d883eb544",
+      "TKSTEPBase.dll": "edca671cc85743bfc32b32f2da8f21021364b8f9582b45208175d783e38d935c",
+      "TKTopAlgo.dll": "d4f3cdd4842ee7099feb3938a2a4e36fadc5c9af3663c5196f453cc4a9345801",
+      "TKV3d.dll": "ad16f0ebca0df63c8b297acf5d050ee8b4c086644098678483e38893716675f9",
+      "TKVCAF.dll": "11b5fa296e5657b7c6e714dc160d7a10a57f1b9582cd917f14f353cddb085da1",
+      "TKXCAF.dll": "d3048820e2697ec187428a7e5c9f4ccd1896674b483d7d41716501d91c3a17c1",
+      "TKXDESTEP.dll": "484deb33724185c07f6eaacc275037a617a6d1ef6ef8f68a834d40bafd22c221",
+      "TKXSBase.dll": "b455586e1ada0b5155c9d382c430b4a490524e5a69bb124929b7f77e05acade5",
+      "WebView2Loader.dll": "2d64a312551930dc56612cf358fcfd23133c0596a88c3ec1c467c392ff00b493"
+    },
+    "rounds": 2,
+    "export_sliced": true,
+    "cases": [
+      {
+        "file": "shared-gradient.3mf",
+        "source_sha256": "49789d49facfbb528929069f2fcbf1cb66875502b29347ae6bb5e18ecaebf253",
+        "exports": [
+          {
+            "exit_code": 0,
+            "seconds": 8.28,
+            "output_exists": true,
+            "output_sha256": "67c8f8f4c0bf5d86e52247d3388e396d306d6053a1b517a613027f2959f8552d",
+            "thumbnail_sha256": "bf3c94281f7f75d23f9b836a49059c7f4507d4a00de29e7b5db0050bb704c3f3",
+            "thumbnail_size": [
+              512,
+              512
+            ],
+            "archive_check": {
+              "triangles": 36,
+              "materials": 2,
+              "gradients": 1,
+              "xy_translation_mm": [
+                0.0,
+                -8.999999892012056e-07
+              ],
+              "maximum_coordinate_error_mm": 1.8000000068241206e-06,
+              "coordinate_tolerance_mm": 1e-05,
+              "source_sha256": "49789d49facfbb528929069f2fcbf1cb66875502b29347ae6bb5e18ecaebf253",
+              "output_sha256": "67c8f8f4c0bf5d86e52247d3388e396d306d6053a1b517a613027f2959f8552d"
+            },
+            "preserved_profile": {
+              "filament_z_hop_types": [
+                "nil",
+                "nil",
+                "nil",
+                "nil"
+              ],
+              "fuzzy_skin": "none",
+              "fuzzy_skin_point_distance": "0.3",
+              "fuzzy_skin_thickness": "0.2",
+              "initial_layer_print_height": "0.1",
+              "layer_height": "0.2",
+              "sparse_infill_density": "15%",
+              "wall_loops": "2",
+              "mixed_filament_definitions": "1,2,1,1,50,0,g,w,m0,z0,xa0,xb0,d0,o0,u1,cm3,r1/0.8/0.2,rc0:0.8:0:0|0.4:0.35:0:0|1:0.2:0:0,rp1",
+              "mixed_color_layer_height_a": "0",
+              "mixed_color_layer_height_b": "0",
+              "mixed_filament_gradient_mode": "0",
+              "mixed_filament_advanced_dithering": "0",
+              "mixed_filament_height_lower_bound": "0.01",
+              "mixed_filament_height_upper_bound": "0.2",
+              "dithering_z_step_size": "0",
+              "dithering_local_z_mode": "1",
+              "dithering_step_painted_zones_only": "1",
+              "dithering_local_z_whole_objects": "1",
+              "dithering_local_z_infill": "1",
+              "dithering_local_z_direct_multicolor": "1"
+            },
+            "height_ranges": []
+          },
+          {
+            "exit_code": 0,
+            "seconds": 7.8,
+            "output_exists": true,
+            "output_sha256": "bfe93b8f56380b04113a2c788eb507e64bc7920a9a0b03d0af58491952a6993c",
+            "thumbnail_sha256": "bf3c94281f7f75d23f9b836a49059c7f4507d4a00de29e7b5db0050bb704c3f3",
+            "thumbnail_size": [
+              512,
+              512
+            ],
+            "archive_check": {
+              "triangles": 36,
+              "materials": 2,
+              "gradients": 1,
+              "xy_translation_mm": [
+                0.0,
+                -9.99999983264388e-07
+              ],
+              "maximum_coordinate_error_mm": 1.999999966528776e-06,
+              "coordinate_tolerance_mm": 1e-05,
+              "source_sha256": "49789d49facfbb528929069f2fcbf1cb66875502b29347ae6bb5e18ecaebf253",
+              "output_sha256": "bfe93b8f56380b04113a2c788eb507e64bc7920a9a0b03d0af58491952a6993c"
+            },
+            "preserved_profile": {
+              "filament_z_hop_types": [
+                "nil",
+                "nil",
+                "nil",
+                "nil"
+              ],
+              "fuzzy_skin": "none",
+              "fuzzy_skin_point_distance": "0.3",
+              "fuzzy_skin_thickness": "0.2",
+              "initial_layer_print_height": "0.1",
+              "layer_height": "0.2",
+              "sparse_infill_density": "15%",
+              "wall_loops": "2",
+              "mixed_filament_definitions": "1,2,1,1,50,0,g,w,m0,z0,xa0,xb0,d0,o0,u1,cm3,r1/0.8/0.2,rc0:0.8:0:0|0.4:0.35:0:0|1:0.2:0:0,rp1",
+              "mixed_color_layer_height_a": "0",
+              "mixed_color_layer_height_b": "0",
+              "mixed_filament_gradient_mode": "0",
+              "mixed_filament_advanced_dithering": "0",
+              "mixed_filament_height_lower_bound": "0.01",
+              "mixed_filament_height_upper_bound": "0.2",
+              "dithering_z_step_size": "0",
+              "dithering_local_z_mode": "1",
+              "dithering_step_painted_zones_only": "1",
+              "dithering_local_z_whole_objects": "1",
+              "dithering_local_z_infill": "1",
+              "dithering_local_z_direct_multicolor": "1"
+            },
+            "height_ranges": []
+          }
+        ],
+        "slices": [
+          {
+            "exit_code": 0,
+            "seconds": 7.0,
+            "output_exists": true,
+            "output_sha256": "fcd45f748b009d2d458d1b4c6c8c17a6c75181f74f00eb0bb749d72dc06df4e9"
+          },
+          {
+            "exit_code": 0,
+            "seconds": 6.4,
+            "output_exists": true,
+            "output_sha256": "f7bc0dcf54efaf24b5a5b2aaebaa5f751c130f8ce7a945a0f3f2f0f9a0192f11"
+          },
+          {
+            "exit_code": 0,
+            "seconds": 6.0,
+            "output_exists": true,
+            "output_sha256": "9483ffc0aee8d1c86bd16f291903a1d34ce0d3007752fc9b91beb2b94b086578"
+          }
+        ]
+      },
+      {
+        "file": "painted-zones-part.3mf",
+        "source_sha256": "251f794133e2354b3f6939328044fb579404525789e6d2c0853d8a824d974d7a",
+        "exports": [
+          {
+            "exit_code": 0,
+            "seconds": 3.66,
+            "output_exists": true,
+            "output_sha256": "ea4329d0841668c2eea557c350bac7b568be72c56b8d099aa77fe457e1dea7bb",
+            "thumbnail_sha256": "5e7877754abd1e7bce0482edbc22c8e4ad0d81734d2c01ec1a32ccf62b7b60b9",
+            "thumbnail_size": [
+              512,
+              512
+            ],
+            "archive_check": {
+              "triangles": 36,
+              "materials": 0,
+              "gradients": 1,
+              "xy_translation_mm": [
+                0.0,
+                -8.999999892012056e-07
+              ],
+              "maximum_coordinate_error_mm": 1.8000000068241206e-06,
+              "coordinate_tolerance_mm": 1e-05,
+              "source_sha256": "251f794133e2354b3f6939328044fb579404525789e6d2c0853d8a824d974d7a",
+              "output_sha256": "ea4329d0841668c2eea557c350bac7b568be72c56b8d099aa77fe457e1dea7bb"
+            },
+            "preserved_profile": {
+              "filament_z_hop_types": [
+                "nil",
+                "nil",
+                "nil",
+                "nil"
+              ],
+              "fuzzy_skin": "none",
+              "fuzzy_skin_point_distance": "0.6",
+              "fuzzy_skin_thickness": "0.3",
+              "initial_layer_print_height": "0.1",
+              "layer_height": "0.2",
+              "sparse_infill_density": "15%",
+              "wall_loops": "2",
+              "mixed_filament_definitions": "1,2,1,1,50,0,g,w,m0,z0,xa0,xb0,d0,o0,u1,cm3,r1/0.8/0.2,rc0:0.8:0:0|0.4:0.35:0:0|1:0.2:0:0,rp1",
+              "mixed_color_layer_height_a": "0",
+              "mixed_color_layer_height_b": "0",
+              "mixed_filament_gradient_mode": "0",
+              "mixed_filament_advanced_dithering": "0",
+              "mixed_filament_height_lower_bound": "0.01",
+              "mixed_filament_height_upper_bound": "0.2",
+              "dithering_z_step_size": "0",
+              "dithering_local_z_mode": "1",
+              "dithering_step_painted_zones_only": "1",
+              "dithering_local_z_whole_objects": "1",
+              "dithering_local_z_infill": "1",
+              "dithering_local_z_direct_multicolor": "1"
+            },
+            "height_ranges": []
+          },
+          {
+            "exit_code": 0,
+            "seconds": 3.24,
+            "output_exists": true,
+            "output_sha256": "9d14103477560101acae4d6c056ecc2a7ee650df0d93c0514e9f652c1ce54190",
+            "thumbnail_sha256": "5e7877754abd1e7bce0482edbc22c8e4ad0d81734d2c01ec1a32ccf62b7b60b9",
+            "thumbnail_size": [
+              512,
+              512
+            ],
+            "archive_check": {
+              "triangles": 36,
+              "materials": 0,
+              "gradients": 1,
+              "xy_translation_mm": [
+                0.0,
+                -9.99999983264388e-07
+              ],
+              "maximum_coordinate_error_mm": 1.999999966528776e-06,
+              "coordinate_tolerance_mm": 1e-05,
+              "source_sha256": "251f794133e2354b3f6939328044fb579404525789e6d2c0853d8a824d974d7a",
+              "output_sha256": "9d14103477560101acae4d6c056ecc2a7ee650df0d93c0514e9f652c1ce54190"
+            },
+            "preserved_profile": {
+              "filament_z_hop_types": [
+                "nil",
+                "nil",
+                "nil",
+                "nil"
+              ],
+              "fuzzy_skin": "none",
+              "fuzzy_skin_point_distance": "0.6",
+              "fuzzy_skin_thickness": "0.3",
+              "initial_layer_print_height": "0.1",
+              "layer_height": "0.2",
+              "sparse_infill_density": "15%",
+              "wall_loops": "2",
+              "mixed_filament_definitions": "1,2,1,1,50,0,g,w,m0,z0,xa0,xb0,d0,o0,u1,cm3,r1/0.8/0.2,rc0:0.8:0:0|0.4:0.35:0:0|1:0.2:0:0,rp1",
+              "mixed_color_layer_height_a": "0",
+              "mixed_color_layer_height_b": "0",
+              "mixed_filament_gradient_mode": "0",
+              "mixed_filament_advanced_dithering": "0",
+              "mixed_filament_height_lower_bound": "0.01",
+              "mixed_filament_height_upper_bound": "0.2",
+              "dithering_z_step_size": "0",
+              "dithering_local_z_mode": "1",
+              "dithering_step_painted_zones_only": "1",
+              "dithering_local_z_whole_objects": "1",
+              "dithering_local_z_infill": "1",
+              "dithering_local_z_direct_multicolor": "1"
+            },
+            "height_ranges": []
+          }
+        ],
+        "slices": [
+          {
+            "exit_code": 0,
+            "seconds": 2.96,
+            "output_exists": true,
+            "output_sha256": "4dbfd20ca0f732065a182bf54668e67da0962c73c048b6f8bfa7a8a69b5060c5"
+          },
+          {
+            "exit_code": 0,
+            "seconds": 3.06,
+            "output_exists": true,
+            "output_sha256": "8a10fc8eca297548015836a538f9550a64fed45c0ae1253205642be4535f094b"
+          },
+          {
+            "exit_code": 0,
+            "seconds": 2.96,
+            "output_exists": true,
+            "output_sha256": "658bc6d3ce7ae1c2835316a91fda0b5d1d1470253684edb5538abc0b4b13b919"
+          }
+        ]
+      }
+    ]
+  },
+  "summary": {
+    "cli-export-acceptance-final": {
+      "cases": 9,
+      "exports": 18,
+      "standalone_slices": 27,
+      "maximum_coordinate_error_mm": 2.4999999865826794e-06,
+      "nonblank_thumbnail_checks": [
+        {
+          "file": "parts-reference.3mf",
+          "round": 1,
+          "alpha_bbox": [
+            12,
+            108,
+            500,
+            501
+          ],
+          "rgba_colors": 4
+        },
+        {
+          "file": "parts-reference.3mf",
+          "round": 2,
+          "alpha_bbox": [
+            12,
+            108,
+            500,
+            501
+          ],
+          "rgba_colors": 4
+        },
+        {
+          "file": "shared-gradient.3mf",
+          "round": 1,
+          "alpha_bbox": [
+            12,
+            108,
+            500,
+            501
+          ],
+          "rgba_colors": 4
+        },
+        {
+          "file": "shared-gradient.3mf",
+          "round": 2,
+          "alpha_bbox": [
+            12,
+            108,
+            500,
+            501
+          ],
+          "rgba_colors": 4
+        },
+        {
+          "file": "feature-gradient.3mf",
+          "round": 1,
+          "alpha_bbox": [
+            12,
+            108,
+            500,
+            501
+          ],
+          "rgba_colors": 4
+        },
+        {
+          "file": "feature-gradient.3mf",
+          "round": 2,
+          "alpha_bbox": [
+            12,
+            108,
+            500,
+            501
+          ],
+          "rgba_colors": 4
+        },
+        {
+          "file": "enum-vectors.3mf",
+          "round": 1,
+          "alpha_bbox": [
+            12,
+            108,
+            500,
+            501
+          ],
+          "rgba_colors": 4
+        },
+        {
+          "file": "enum-vectors.3mf",
+          "round": 2,
+          "alpha_bbox": [
+            12,
+            108,
+            500,
+            501
+          ],
+          "rgba_colors": 4
+        },
+        {
+          "file": "modifier-nested.3mf",
+          "round": 1,
+          "alpha_bbox": [
+            12,
+            108,
+            500,
+            501
+          ],
+          "rgba_colors": 4
+        },
+        {
+          "file": "modifier-nested.3mf",
+          "round": 2,
+          "alpha_bbox": [
+            12,
+            108,
+            500,
+            501
+          ],
+          "rgba_colors": 4
+        },
+        {
+          "file": "height-and-modifier.3mf",
+          "round": 1,
+          "alpha_bbox": [
+            12,
+            108,
+            500,
+            501
+          ],
+          "rgba_colors": 4
+        },
+        {
+          "file": "height-and-modifier.3mf",
+          "round": 2,
+          "alpha_bbox": [
+            12,
+            108,
+            500,
+            501
+          ],
+          "rgba_colors": 4
+        },
+        {
+          "file": "painted-zones-part.3mf",
+          "round": 1,
+          "alpha_bbox": [
+            12,
+            108,
+            500,
+            501
+          ],
+          "rgba_colors": 4
+        },
+        {
+          "file": "painted-zones-part.3mf",
+          "round": 2,
+          "alpha_bbox": [
+            12,
+            108,
+            500,
+            501
+          ],
+          "rgba_colors": 4
+        },
+        {
+          "file": "fuzzy-painted-part.3mf",
+          "round": 1,
+          "alpha_bbox": [
+            12,
+            108,
+            500,
+            501
+          ],
+          "rgba_colors": 4
+        },
+        {
+          "file": "fuzzy-painted-part.3mf",
+          "round": 2,
+          "alpha_bbox": [
+            12,
+            108,
+            500,
+            501
+          ],
+          "rgba_colors": 4
+        },
+        {
+          "file": "session-native-gradient.3mf",
+          "round": 1,
+          "alpha_bbox": [
+            137,
+            150,
+            375,
+            408
+          ],
+          "rgba_colors": 726
+        },
+        {
+          "file": "session-native-gradient.3mf",
+          "round": 2,
+          "alpha_bbox": [
+            137,
+            150,
+            375,
+            408
+          ],
+          "rgba_colors": 726
+        }
+      ]
+    },
+    "cli-export-acceptance-sliced": {
+      "cases": 2,
+      "exports": 4,
+      "standalone_slices": 6,
+      "maximum_coordinate_error_mm": 1.999999966528776e-06,
+      "nonblank_thumbnail_checks": [
+        {
+          "file": "shared-gradient.3mf",
+          "round": 1,
+          "alpha_bbox": [
+            12,
+            108,
+            500,
+            501
+          ],
+          "rgba_colors": 4
+        },
+        {
+          "file": "shared-gradient.3mf",
+          "round": 2,
+          "alpha_bbox": [
+            12,
+            108,
+            500,
+            501
+          ],
+          "rgba_colors": 4
+        },
+        {
+          "file": "painted-zones-part.3mf",
+          "round": 1,
+          "alpha_bbox": [
+            12,
+            108,
+            500,
+            501
+          ],
+          "rgba_colors": 4
+        },
+        {
+          "file": "painted-zones-part.3mf",
+          "round": 2,
+          "alpha_bbox": [
+            12,
+            108,
+            500,
+            501
+          ],
+          "rgba_colors": 4
+        }
+      ]
+    }
+  },
+  "tests": {
+    "full_default_json_and_native": {
+      "cases": 23,
+      "assertions": 15605,
+      "full_configuration": true,
+      "artifact_output_enabled": true
+    },
+    "configuration": {
+      "cases": 14,
+      "assertions": 2351
+    },
+    "native_configuration_and_legacy_selection": {
+      "cases": 72,
+      "assertions": 24632
+    },
+    "native_flags": "--order rand --warn NoAssertions --rng-seed 0xBEEF",
+    "python_acceptance_tool_cases": 31,
+    "production_js": "Unchanged from b7ed582; the previous 386 engine and 143 Workbench results were not rerun for this tools/docs extension."
+  },
+  "coordinate_validation": {
+    "existing_converter_default_mm": 1e-06,
+    "explicit_cli_tolerance_mm": 1e-05,
+    "maximum_observed_mm": 2.4999999865826794e-06,
+    "negative_control": "A 3e-6 mm single-vertex perturbation is rejected by the unchanged default and accepted by the explicit native bound. A 3e-5 mm shape change is rejected by both. Absolute bed drift is also bounded by 1e-5 mm."
+  },
+  "parrot_provenance": "The converted public parrot and its original attribution are pinned in snapmaker-painted-gradients-2026-12-17.json and the associated guide. This follow-up uses its existing session-native-gradient.3mf download.",
+  "limits": [
+    "Windows and its existing offscreen OpenGL context were tested. Other operating systems and GUI Save As were not tested.",
+    "The parrot retains pre-existing Potentially lost branch!, critical: 1 and Unable to create exclude triangles diagnostics. Export/slice acceptance does not qualify its support quality.",
+    "The coordinate allowance is an observed corpus bound for native float serialization, not a guarantee for arbitrarily large models.",
+    "No physical print, optical-color or GUI workflow acceptance is claimed.",
+    "Thumbnail inspection establishes valid nonblank images; preview color matching was not qualified."
+  ],
+  "evidence_applicability": {
+    "post_acceptance_formatting": [],
+    "check": "Only surplus trailing whitespace was removed; Python ASTs are unchanged. All 31 tool tests pass again."
+  }
+}
